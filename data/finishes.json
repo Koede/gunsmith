@@ -1,0 +1,26 @@
+[
+  {"id": "black_oxide", "name": "Black Oxide", "zones": {
+    "metal":   {"albedo": "#25272a", "metallic": 0.92, "roughness": 0.46, "grain": 3.0},
+    "alu":     {"albedo": "#222427", "metallic": 0.85, "roughness": 0.40, "grain": 1.5},
+    "polymer": {"albedo": "#1c1d1f", "roughness": 0.62, "grain": 4.0}}},
+  {"id": "dark_earth", "name": "Flat Dark Earth Coat", "zones": {
+    "metal":   {"albedo": "#8a7452", "metallic": 0.35, "roughness": 0.62, "grain": 3.0},
+    "alu":     {"albedo": "#8a7452", "metallic": 0.35, "roughness": 0.58, "grain": 2.0},
+    "polymer": {"albedo": "#7d6a4a", "roughness": 0.68, "grain": 4.0}}},
+  {"id": "olive_drab", "name": "Olive Drab Coat", "zones": {
+    "metal":   {"albedo": "#4d5638", "metallic": 0.3, "roughness": 0.6, "grain": 3.0},
+    "alu":     {"albedo": "#4d5638", "metallic": 0.3, "roughness": 0.56, "grain": 2.0},
+    "polymer": {"albedo": "#464e33", "roughness": 0.7, "grain": 4.0}}},
+  {"id": "storm_grey", "name": "Storm Grey Anodize", "zones": {
+    "metal":   {"albedo": "#6b7075", "metallic": 0.9, "roughness": 0.4, "grain": 2.5},
+    "alu":     {"albedo": "#767b80", "metallic": 0.88, "roughness": 0.34, "grain": 1.5},
+    "polymer": {"albedo": "#55595d", "roughness": 0.6, "grain": 4.0}}},
+  {"id": "brushed_steel", "name": "Brushed Steel", "zones": {
+    "metal":   {"albedo": "#b9bcc0", "metallic": 1.0, "roughness": 0.3, "grain": 2.0},
+    "alu":     {"albedo": "#c4c7cb", "metallic": 1.0, "roughness": 0.28, "grain": 1.2},
+    "polymer": {"albedo": "#2a2b2d", "roughness": 0.55, "grain": 4.0}}},
+  {"id": "ember_red", "name": "Ember Red Anodize", "zones": {
+    "metal":   {"albedo": "#2a2022", "metallic": 0.9, "roughness": 0.45, "grain": 3.0},
+    "alu":     {"albedo": "#8f1d1a", "metallic": 0.85, "roughness": 0.3, "grain": 1.5, "clearcoat": 0.4},
+    "polymer": {"albedo": "#5a1513", "roughness": 0.6, "grain": 4.0}}}
+]
