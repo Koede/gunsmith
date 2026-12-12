@@ -557,7 +557,8 @@ func _on_tree_selected() -> void:
 	if it == null:
 		return
 	selected_path = it.get_metadata(0)
-	_rebuild_selection_only()
+	# Tree refuses clear() while it is still handling the click, so rebuild afterwards.
+	_rebuild_selection_only.call_deferred()
 
 func _rebuild_selection_only() -> void:
 	_rebuild()

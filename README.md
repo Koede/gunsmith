@@ -47,6 +47,7 @@ docs/                 format, art pipeline, design docs
 ```
 godot --headless --path . -s tools/check.gd        # builds every part, verifies anchors, prints triangle counts
 godot --headless --path . -s tools/test_build.gd   # rules: slots, standards, tags, swap keeps children, round trip
+godot --headless --path . -s tools/test_ui.gd       # mouse clicks in the Build tree select slots without errors
 tools/shot.sh /abs/out.png --preset carbine --cam -30,12   # headless screenshot (software Vulkan under xvfb)
 tools/shot.sh /abs/out.png --catalog optic                 # contact sheet of one category
 ```
