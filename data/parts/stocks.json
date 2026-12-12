@@ -1,0 +1,121 @@
+[
+ {
+  "id": "st_ridge_fixed",
+  "name": "Ridge A-Frame Fixed Stock",
+  "family": "ridge_stock",
+  "category": "stock",
+  "fits": {
+   "slot": "stock",
+   "standard": "ridge_tube"
+  },
+  "offers": [],
+  "tags": [
+   "stock:fixed"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.52
+   },
+   {
+    "stat": "recoil",
+    "op": "mul",
+    "value": 0.9
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -2
+   }
+  ],
+  "asset": {
+   "builder": "stock",
+   "variant": "st_fixed"
+  },
+  "weight": 0.52,
+  "price": 60,
+  "rarity": "common",
+  "note": "Solid polymer stock. Fixed length, soft recoil."
+ },
+ {
+  "id": "st_ridge_slide",
+  "name": "Ridge Slide 6-Position Stock",
+  "family": "ridge_stock",
+  "category": "stock",
+  "fits": {
+   "slot": "stock",
+   "standard": "ridge_tube"
+  },
+  "offers": [],
+  "tags": [
+   "stock:adjustable"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.36
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3
+   }
+  ],
+  "asset": {
+   "builder": "stock",
+   "variant": "st_collapse"
+  },
+  "weight": 0.36,
+  "price": 85,
+  "rarity": "common",
+  "note": "Telescoping stock on a six-notch tube. Animates when firing."
+ },
+ {
+  "id": "st_ridge_skel",
+  "name": "Ridge Skeleton Wire Stock",
+  "family": "ridge_stock",
+  "category": "stock",
+  "fits": {
+   "slot": "stock",
+   "standard": "ridge_tube"
+  },
+  "offers": [],
+  "tags": [
+   "stock:fixed",
+   "stock:light"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.22
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 5
+   },
+   {
+    "stat": "recoil",
+    "op": "mul",
+    "value": 1.1
+   }
+  ],
+  "asset": {
+   "builder": "stock",
+   "variant": "st_skel"
+  },
+  "weight": 0.22,
+  "price": 110,
+  "rarity": "uncommon",
+  "note": "Light wire frame. Quick to shoulder, stiffer recoil."
+ }
+]

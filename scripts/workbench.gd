@@ -1,0 +1,802 @@
+extends Node3D
+## Workbench: assemble a build from parts, swap parts per slot, inspect (orbit, x-ray, explode, animate).
+## Command line (after `--`): --preset <id>  --shot <file.png>  --cam yaw,pitch,dist  --xray  --explode <0..1>
+##                            --anim <0..1>  --target x,y,z  --finish <id>  --select <anchor/path>  --wire
+
+var build := Build.new()
+var selected_path: Array = []          # anchors from root to the selected slot
+var model_root: Node3D
+var cam: Camera3D
+var cam_target := Vector3(0.05, 0.0, 0.0)
+var yaw := -32.0
+var pitch := 14.0
+var dist := 0.95
+var turntable := false
+var xray := false
+var explode := 0.0
+var animate := false
+var anim_t := 0.0
+var show_anchors := true
+var force_lod := -1
+var catalog_mode := false
+var catalog_filter := ""
+var presets := []
+var _template_cache := {}
+var _part_nodes := {}                  # path key -> Node3D
+var _animated: Array = []
+var _anchor_gizmos: Node3D
+var _shot_path := ""
+var _frames := 0
+
+# UI
+var tree: Tree
+var cand_list: ItemList
+var info: RichTextLabel
+var status: Label
+var finish_opt: OptionButton
+var preset_opt: OptionButton
+var _cand_ids: Array = []
+var _cand_offer := {}
+var _cand_parent := {}
+
+func _ready() -> void:
+	PartDB.ensure_loaded()
+	Mats.load_finishes()
+	_load_presets()
+	_make_environment()
+	model_root = Node3D.new()
+	add_child(model_root)
+	_anchor_gizmos = Node3D.new()
+	add_child(_anchor_gizmos)
+	_build_ui()
+	var args := _parse_args()
+	var preset_id: String = args.get("preset", presets[0]["id"] if presets.size() > 0 else "")
+	_apply_preset(preset_id)
+	if args.has("finish"):
+		_set_all_finish(args["finish"])
+	if args.has("catalog"):
+		catalog_mode = true
+		catalog_filter = "" if args["catalog"] == "1" else String(args["catalog"])
+		force_lod = 0
+	if args.has("target"):
+		var t: PackedStringArray = args["target"].split(",")
+		cam_target = Vector3(float(t[0]), float(t[1]), float(t[2]))
+	if args.has("xray"):
+		xray = true
+	if args.has("explode"):
+		explode = float(args["explode"])
+	if args.has("anim"):
+		animate = false
+		anim_t = float(args["anim"])
+	if args.has("select"):
+		selected_path = Array(String(args["select"]).split("|"))
+		if args["select"] == "none":
+			selected_path = ["__none__"]
+	if args.has("wire"):
+		get_viewport().debug_draw = Viewport.DEBUG_DRAW_WIREFRAME
+	if args.has("hideui"):
+		$UI.visible = false
+	if args.has("lod"):
+		force_lod = int(args["lod"])
+	_rebuild()
+	if not args.has("target"):
+		_frame_build()
+	if args.has("cam"):
+		var c: PackedStringArray = args["cam"].split(",")
+		yaw = float(c[0]); pitch = float(c[1])
+		if c.size() > 2 and float(c[2]) > 0.0:
+			dist = float(c[2])
+	if args.has("shot"):
+		_shot_path = args["shot"]
+
+func _parse_args() -> Dictionary:
+	var out := {}
+	var a := OS.get_cmdline_user_args()
+	var i := 0
+	while i < a.size():
+		var k := String(a[i])
+		if k.begins_with("--"):
+			var key := k.substr(2)
+			if i + 1 < a.size() and not String(a[i + 1]).begins_with("--"):
+				out[key] = a[i + 1]
+				i += 1
+			else:
+				out[key] = "1"
+		i += 1
+	return out
+
+func _load_presets() -> void:
+	var f := FileAccess.open("res://data/presets.json", FileAccess.READ)
+	if f:
+		presets = JSON.parse_string(f.get_as_text())
+
+# --- environment -------------------------------------------------------------------
+
+func _make_environment() -> void:
+	var env := Environment.new()
+	var sky := Sky.new()
+	var sm := ProceduralSkyMaterial.new()
+	sm.sky_top_color = Color(0.50, 0.58, 0.72)
+	sm.sky_horizon_color = Color(0.92, 0.93, 0.96)
+	sm.ground_horizon_color = Color(0.62, 0.62, 0.64)
+	sm.ground_bottom_color = Color(0.22, 0.22, 0.24)
+	sm.sky_energy_multiplier = 1.3
+	sm.sun_angle_max = 18.0
+	sky.sky_material = sm
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(0.085, 0.09, 0.10)
+	env.sky = sky
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	env.ambient_light_energy = 1.0
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.tonemap_exposure = 1.05
+	env.ssao_enabled = true
+	env.ssao_radius = 0.06
+	env.ssao_intensity = 2.0
+	env.glow_enabled = true
+	env.glow_intensity = 0.5
+	env.glow_hdr_threshold = 1.2
+	var we := WorldEnvironment.new()
+	we.environment = env
+	add_child(we)
+	var key := DirectionalLight3D.new()
+	key.rotation_degrees = Vector3(-48, -35, 0)
+	key.light_energy = 3.0
+	key.shadow_enabled = true
+	key.directional_shadow_max_distance = 4.0
+	key.shadow_bias = 0.01
+	key.shadow_normal_bias = 0.6
+	add_child(key)
+	var rim := DirectionalLight3D.new()
+	rim.rotation_degrees = Vector3(-20, 140, 0)
+	rim.light_energy = 1.2
+	rim.light_color = Color(0.75, 0.85, 1.0)
+	add_child(rim)
+	var fill := OmniLight3D.new()
+	fill.position = Vector3(0.3, 0.6, 0.8)
+	fill.light_energy = 1.2
+	fill.omni_range = 4.0
+	add_child(fill)
+	# bench surface
+	var floor_mi := MeshInstance3D.new()
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(6, 6)
+	floor_mi.mesh = pm
+	floor_mi.position = Vector3(0.05, -0.30, 0)
+	var fm := StandardMaterial3D.new()
+	fm.albedo_color = Color(0.10, 0.105, 0.115)
+	fm.roughness = 0.85
+	fm.metallic = 0.0
+	floor_mi.material_override = fm
+	add_child(floor_mi)
+	cam = Camera3D.new()
+	cam.fov = 38
+	cam.near = 0.01
+	cam.far = 40.0
+	add_child(cam)
+	cam.current = true
+
+# --- UI ----------------------------------------------------------------------------------
+
+func _build_ui() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "UI"
+	add_child(layer)
+	var left := PanelContainer.new()
+	left.position = Vector2(8, 8)
+	left.size = Vector2(340, 880)
+	layer.add_child(left)
+	var lv := VBoxContainer.new()
+	left.add_child(lv)
+	var title := Label.new()
+	title.text = "GUNSMITH  /  Workbench"
+	title.add_theme_font_size_override("font_size", 16)
+	lv.add_child(title)
+	preset_opt = OptionButton.new()
+	for p in presets:
+		preset_opt.add_item(p["name"])
+	preset_opt.item_selected.connect(func(i): _apply_preset(presets[i]["id"]); _rebuild())
+	lv.add_child(preset_opt)
+	var l1 := Label.new()
+	l1.text = "Build (click a slot)"
+	lv.add_child(l1)
+	tree = Tree.new()
+	tree.custom_minimum_size = Vector2(320, 330)
+	tree.hide_root = true
+	tree.item_selected.connect(_on_tree_selected)
+	lv.add_child(tree)
+	var row := HBoxContainer.new()
+	lv.add_child(row)
+	var rem := Button.new()
+	rem.text = "Remove part"
+	rem.pressed.connect(_on_remove)
+	row.add_child(rem)
+	var l2 := Label.new()
+	l2.text = "Parts that fit this slot (double-click to install)"
+	lv.add_child(l2)
+	cand_list = ItemList.new()
+	cand_list.custom_minimum_size = Vector2(320, 300)
+	cand_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	cand_list.item_selected.connect(_on_cand_clicked)
+	cand_list.item_activated.connect(_on_cand_install)
+	lv.add_child(cand_list)
+
+	var right := PanelContainer.new()
+	right.anchor_left = 1.0
+	right.anchor_right = 1.0
+	right.offset_left = -340
+	right.offset_right = -8
+	right.offset_top = 8
+	right.offset_bottom = 888
+	layer.add_child(right)
+	var rv := VBoxContainer.new()
+	right.add_child(rv)
+	var fl := Label.new()
+	fl.text = "Finish (applies to whole gun)"
+	rv.add_child(fl)
+	finish_opt = OptionButton.new()
+	var fids := Mats.finishes.keys()
+	for fid in fids:
+		finish_opt.add_item(Mats.finishes[fid]["name"])
+		finish_opt.set_item_metadata(finish_opt.item_count - 1, fid)
+	finish_opt.item_selected.connect(func(i): _set_all_finish(finish_opt.get_item_metadata(i)); _rebuild())
+	rv.add_child(finish_opt)
+	_add_check(rv, "Animate firing cycle", false, func(v): animate = v)
+	_add_check(rv, "X-ray shell (see internals)", false, func(v): xray = v; _apply_xray())
+	_add_check(rv, "Turntable", false, func(v): turntable = v)
+	_add_check(rv, "Show slot markers", true, func(v): show_anchors = v; _anchor_gizmos.visible = v)
+	_add_check(rv, "Wireframe", false, func(v): get_viewport().debug_draw = Viewport.DEBUG_DRAW_WIREFRAME if v else Viewport.DEBUG_DRAW_DISABLED)
+	var el := Label.new()
+	el.text = "Explode"
+	rv.add_child(el)
+	var es := HSlider.new()
+	es.min_value = 0.0
+	es.max_value = 1.0
+	es.step = 0.01
+	es.value_changed.connect(func(v): explode = v; _rebuild(false))
+	rv.add_child(es)
+	var ll := Label.new()
+	ll.text = "LOD"
+	rv.add_child(ll)
+	var lo := OptionButton.new()
+	for t in ["Auto (by distance)", "Force LOD 0 (full)", "Force LOD 1", "Force LOD 2"]:
+		lo.add_item(t)
+	lo.item_selected.connect(func(i): force_lod = i - 1)
+	rv.add_child(lo)
+	var fr := Button.new()
+	fr.text = "Frame build (F)"
+	fr.pressed.connect(_frame_build)
+	rv.add_child(fr)
+	info = RichTextLabel.new()
+	info.bbcode_enabled = true
+	info.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	info.custom_minimum_size = Vector2(300, 400)
+	rv.add_child(info)
+	status = Label.new()
+	status.anchor_top = 1.0
+	status.anchor_bottom = 1.0
+	status.offset_left = 360
+	status.offset_top = -52
+	status.offset_right = 1400
+	status.offset_bottom = -8
+	layer.add_child(status)
+
+func _add_check(parent: Control, text: String, val: bool, cb: Callable) -> void:
+	var c := CheckBox.new()
+	c.text = text
+	c.button_pressed = val
+	c.toggled.connect(cb)
+	parent.add_child(c)
+
+# --- presets / data ---------------------------------------------------------------------
+
+func _apply_preset(preset_id: String) -> void:
+	for p in presets:
+		if p["id"] == preset_id:
+			build.root = build.from_dict(p["tree"])
+			selected_path = []
+			return
+
+func _set_all_finish(fid: String) -> void:
+	build.default_finish = fid
+	for n in build.all_nodes():
+		n["finish"] = fid
+
+func _node_at(path: Array) -> Dictionary:
+	var n := build.root
+	for aid in path:
+		if not n["children"].has(aid):
+			return {}
+		n = n["children"][aid]
+	return n
+
+func _offer_for(parent: Dictionary, anchor: String) -> Dictionary:
+	for o in PartDB.get_part(parent["id"]).get("offers", []):
+		if o["anchor"] == anchor:
+			return o
+	return {}
+
+# --- assembly ---------------------------------------------------------------------------
+
+func _template(part_id: String, finish: String) -> Node3D:
+	var key := part_id + "|" + finish
+	if not _template_cache.has(key):
+		_template_cache[key] = PartDB.make_node(part_id, finish)
+	return _template_cache[key]
+
+func _clone(src: Node3D) -> Node3D:
+	var n: Node3D
+	if src is MeshInstance3D:
+		var mi := MeshInstance3D.new()
+		mi.mesh = src.mesh
+		mi.material_override = src.material_override
+		mi.visibility_range_begin = src.visibility_range_begin
+		mi.visibility_range_end = src.visibility_range_end
+		mi.visibility_range_begin_margin = src.visibility_range_begin_margin
+		mi.visibility_range_end_margin = src.visibility_range_end_margin
+		mi.visibility_range_fade_mode = src.visibility_range_fade_mode
+		n = mi
+	else:
+		n = Node3D.new()
+	n.name = src.name
+	n.transform = src.transform
+	for m in src.get_meta_list():
+		n.set_meta(m, src.get_meta(m))
+	for c in src.get_children():
+		n.add_child(_clone(c))
+	return n
+
+func _rebuild(full: bool = true) -> void:
+	for c in model_root.get_children():
+		c.queue_free()
+	for c in _anchor_gizmos.get_children():
+		c.queue_free()
+	_part_nodes.clear()
+	_animated.clear()
+	if catalog_mode:
+		_build_catalog()
+		_refresh_tree()
+		_update_status()
+		return
+	_place(build.root, model_root, [], Transform3D.IDENTITY)
+	_apply_xray()
+	_refresh_tree()
+	_refresh_candidates()
+	_refresh_info()
+	_update_status()
+
+func _place(node: Dictionary, parent: Node3D, path: Array, local_xf: Transform3D) -> void:
+	var rec := PartDB.get_part(node["id"])
+	var fin: String = node["finish"] if node["finish"] != "" else build.default_finish
+	var tpl := _template(node["id"], fin)
+	var inst := _clone(tpl)
+	inst.set_meta("path", path)
+	inst.set_meta("shell", rec.get("shell", false))
+	var mount := PartDB.anchor_transform(tpl, "mount")
+	inst.transform = local_xf * mount.affine_inverse()
+	parent.add_child(inst)
+	_part_nodes["|".join(path)] = inst
+	for c in inst.get_children():
+		if c.has_meta("anim") and not (c.get_meta("anim") as Dictionary).is_empty():
+			_animated.append(c)
+	var offers: Array = rec.get("offers", [])
+	for o in offers:
+		var axf := PartDB.anchor_transform(tpl, o["anchor"])
+		var child_path := path + [o["anchor"]]
+		var ex := Vector3.ZERO
+		if explode > 0.0:
+			var dirv: Array = o.get("explode", [])
+			var d := Vector3(dirv[0], dirv[1], dirv[2]) if dirv.size() == 3 else (axf.origin.normalized() if axf.origin.length() > 0.01 else Vector3.UP)
+			ex = d.normalized() * explode * 0.075
+		var slot_xf := Transform3D(axf.basis, axf.origin + ex)
+		if node["children"].has(o["anchor"]):
+			_place(node["children"][o["anchor"]], inst, child_path, slot_xf)
+		else:
+			_add_gizmo(inst, slot_xf, child_path, o)
+	_apply_selection_highlight(inst, path)
+
+func _add_gizmo(parent: Node3D, xf: Transform3D, path: Array, offer: Dictionary) -> void:
+	var mi := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = 0.0045
+	sm.height = 0.009
+	sm.radial_segments = 12
+	sm.rings = 6
+	mi.mesh = sm
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var sel: bool = (path == selected_path)
+	m.albedo_color = Color(0.2, 0.9, 1.0, 0.95) if sel else (Color(1.0, 0.75, 0.2, 0.85) if offer.get("required", false) else Color(0.6, 0.65, 0.7, 0.6))
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.no_depth_test = true
+	mi.material_override = m
+	mi.transform = xf
+	mi.visible = show_anchors
+	mi.set_meta("gizmo", true)
+	if sel:
+		mi.scale = Vector3.ONE * 1.5
+	parent.add_child(mi)
+
+func _apply_selection_highlight(inst: Node3D, path: Array) -> void:
+	if path != selected_path:
+		return
+	var ov := StandardMaterial3D.new()
+	ov.albedo_color = Color(0.2, 0.8, 1.0, 0.10)
+	ov.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	ov.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	ov.grow = true
+	ov.grow_amount = 0.0005
+	for mi in _meshes_of(inst):
+		mi.material_overlay = ov
+
+func _meshes_of(inst: Node3D) -> Array:
+	var out := []
+	for c in inst.get_children():
+		if c is MeshInstance3D and not c.has_meta("gizmo"):
+			out.append(c)
+		elif c is Node3D and c.has_meta("anim"):
+			for cc in c.get_children():
+				if cc is MeshInstance3D:
+					out.append(cc)
+	return out
+
+var _xray_mats := {}
+
+func _apply_xray() -> void:
+	for key in _part_nodes:
+		var inst: Node3D = _part_nodes[key]
+		var shell: bool = inst.get_meta("shell", false)
+		for mi in _meshes_of(inst):
+			var zone: String = mi.get_meta("zone", "")
+			var base: Material = mi.get_meta("base_mat") if mi.has_meta("base_mat") else mi.material_override
+			if not mi.has_meta("base_mat"):
+				mi.set_meta("base_mat", base)
+			if xray and (shell or zone in ["glass"]):
+				mi.material_override = _xray_of(base)
+			else:
+				mi.material_override = base
+
+func _xray_of(base: Material) -> Material:
+	if _xray_mats.has(base):
+		return _xray_mats[base]
+	var m: StandardMaterial3D = (base as StandardMaterial3D).duplicate()
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.albedo_color.a = 0.14
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	_xray_mats[base] = m
+	return m
+
+const CATALOG_ORDER := ["receiver", "barrel", "handguard", "stock", "grip", "magazine", "optic", "muzzle", "accessory", "internals"]
+
+func _build_catalog() -> void:
+	var z := 0.0
+	for cat in CATALOG_ORDER:
+		if catalog_filter != "" and cat != catalog_filter:
+			continue
+		var x := 0.0
+		var row_depth := 0.12
+		for pid in PartDB.parts:
+			var rec := PartDB.get_part(pid)
+			if rec["category"] != cat:
+				continue
+			var fin := build.default_finish
+			var tpl := _template(pid, fin)
+			var inst := _clone(tpl)
+			var aabb := AABB()
+			var first := true
+			for mi in _meshes_of(tpl):
+				if mi.visibility_range_begin > 0.0 or mi.mesh == null:
+					continue
+				var bb: AABB = mi.mesh.get_aabb()
+				aabb = bb if first else aabb.merge(bb)
+				first = false
+			var sx := aabb.size.x if not first else 0.1
+			var cx := aabb.position.x if not first else 0.0
+			var mount := PartDB.anchor_transform(tpl, "mount")
+			if rec["category"] == "receiver":
+				mount = Transform3D.IDENTITY
+			inst.position = Vector3(x - cx, 0.0, z)
+			inst.set_meta("shell", rec.get("shell", false))
+			inst.set_meta("path", [pid])
+			model_root.add_child(inst)
+			_part_nodes[pid] = inst
+			for c in inst.get_children():
+				if c.has_meta("anim") and not (c.get_meta("anim") as Dictionary).is_empty():
+					_animated.append(c)
+			var lbl := Label3D.new()
+			lbl.text = rec["name"]
+			lbl.font_size = 26
+			lbl.pixel_size = 0.0006
+			lbl.position = Vector3(x + sx * 0.5, -0.298, z + 0.06)
+			lbl.rotation_degrees = Vector3(-90, 0, 0)
+			lbl.modulate = Color(0.85, 0.9, 1.0)
+			lbl.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+			lbl.no_depth_test = false
+			model_root.add_child(lbl)
+			x += sx + 0.05
+		z -= 0.30
+	_apply_xray()
+
+# --- tree & lists ---------------------------------------------------------------------------
+
+var _refreshing := false
+
+func _refresh_tree() -> void:
+	_refreshing = true
+	tree.clear()
+	var root_item := tree.create_item()
+	var item := tree.create_item(root_item)
+	_fill_tree(item, build.root, [], "")
+	item.set_collapsed(false)
+	_refreshing = false
+
+func _fill_tree(item: TreeItem, node: Dictionary, path: Array, slot_label: String) -> void:
+	var rec := PartDB.get_part(node["id"])
+	item.set_text(0, ("%s: " % slot_label if slot_label != "" else "") + rec["name"])
+	item.set_metadata(0, path)
+	if path == selected_path:
+		item.select(0)
+	for o in rec.get("offers", []):
+		var child_path := path + [o["anchor"]]
+		var child := tree.create_item(item)
+		if node["children"].has(o["anchor"]):
+			_fill_tree(child, node["children"][o["anchor"]], child_path, String(o["slot"]).replace("_", " "))
+		else:
+			child.set_text(0, "%s: (empty)" % String(o["slot"]).replace("_", " "))
+			child.set_metadata(0, child_path)
+			child.set_custom_color(0, Color(1.0, 0.8, 0.3) if o.get("required", false) else Color(0.6, 0.65, 0.7))
+			if child_path == selected_path:
+				child.select(0)
+
+func _on_tree_selected() -> void:
+	if _refreshing:
+		return
+	var it := tree.get_selected()
+	if it == null:
+		return
+	selected_path = it.get_metadata(0)
+	_rebuild_selection_only()
+
+func _rebuild_selection_only() -> void:
+	_rebuild()
+
+func _slot_of_selection() -> Dictionary:
+	# returns {parent, offer, node} for the selected path; for the root, parent is empty
+	if selected_path.is_empty():
+		return {"parent": {}, "offer": {}, "node": build.root}
+	var parent := _node_at(selected_path.slice(0, selected_path.size() - 1))
+	if parent.is_empty():
+		return {}
+	var anchor: String = selected_path[selected_path.size() - 1]
+	return {"parent": parent, "offer": _offer_for(parent, anchor), "node": parent["children"].get(anchor, {})}
+
+func _refresh_candidates() -> void:
+	cand_list.clear()
+	_cand_ids.clear()
+	var sel := _slot_of_selection()
+	if sel.is_empty():
+		return
+	var slot_type := "root"
+	if not sel["offer"].is_empty():
+		slot_type = sel["offer"]["slot"]
+	_cand_offer = sel["offer"]
+	_cand_parent = sel["parent"]
+	for pid in PartDB.candidates(slot_type):
+		var rec := PartDB.get_part(pid)
+		var ok := true
+		var tip := ""
+		var warn := ""
+		if not sel["offer"].is_empty():
+			var r := Validator.can_install(build, sel["parent"], sel["offer"], pid)
+			ok = r["ok"]
+			tip = "\n".join(r["reasons"])
+			warn = "\n".join(r["warnings"])
+		var cur: bool = (not sel["node"].is_empty() and sel["node"]["id"] == pid)
+		var label: String = ("● " if cur else "") + rec["name"]
+		if warn != "":
+			label += "  (!)"
+		var i := cand_list.add_item(label)
+		_cand_ids.append(pid)
+		cand_list.set_item_tooltip(i, tip if tip != "" else warn)
+		if not ok:
+			cand_list.set_item_custom_fg_color(i, Color(0.9, 0.35, 0.35))
+			cand_list.set_item_tooltip(i, "Cannot install: " + tip)
+		elif warn != "":
+			cand_list.set_item_custom_fg_color(i, Color(1.0, 0.8, 0.3))
+		if cur:
+			cand_list.select(i)
+
+func _on_cand_clicked(i: int) -> void:
+	_refresh_info(_cand_ids[i])
+
+func _on_cand_install(i: int) -> void:
+	install_part(_cand_ids[i])
+
+func install_part(pid: String) -> bool:
+	var sel := _slot_of_selection()
+	if sel.is_empty() or sel["offer"].is_empty():
+		# swapping the root receiver: keep the compatible children
+		if selected_path.is_empty():
+			var old := build.root
+			var node := Build.make_node(pid, old["finish"])
+			var offers := {}
+			for o in PartDB.get_part(pid).get("offers", []):
+				offers[o["anchor"]] = o
+			for aid in old["children"]:
+				if offers.has(aid):
+					node["children"][aid] = old["children"][aid]
+			build.root = node
+			_rebuild()
+			return true
+		return false
+	var r := Validator.can_install(build, sel["parent"], sel["offer"], pid)
+	if not r["ok"]:
+		_refresh_info(pid)
+		return false
+	var anchor: String = selected_path[selected_path.size() - 1]
+	build.install(sel["parent"], anchor, pid)
+	_rebuild()
+	return true
+
+func _on_remove() -> void:
+	var sel := _slot_of_selection()
+	if sel.is_empty() or sel["offer"].is_empty():
+		return
+	build.remove(sel["parent"], selected_path[selected_path.size() - 1])
+	_rebuild()
+
+func _refresh_info(preview_id: String = "") -> void:
+	var sel := _slot_of_selection()
+	var pid := preview_id
+	if pid == "" and not sel.is_empty() and not sel["node"].is_empty():
+		pid = sel["node"]["id"]
+	if pid == "":
+		info.text = "[i]Empty slot. Pick a part from the list.[/i]"
+		return
+	var rec := PartDB.get_part(pid)
+	var t := "[b]%s[/b]\n[color=#9aa]%s  ·  %s[/color]\n" % [rec["name"], rec["category"], rec.get("rarity", "")]
+	t += "Weight %.2f kg   Price %d\n" % [rec.get("weight", 0.0), rec.get("price", 0)]
+	if rec.has("caliber"):
+		t += "Calibers: %s\n" % ", ".join(rec["caliber"])
+	t += "Tags: %s\n" % ", ".join(rec.get("tags", []))
+	if rec.get("requires", []).size() > 0:
+		t += "Requires: %s\n" % ", ".join(rec["requires"])
+	if rec.get("forbids", []).size() > 0:
+		t += "Conflicts: %s\n" % ", ".join(rec["forbids"])
+	for mod in rec.get("modifiers", []):
+		var v: float = mod["value"]
+		t += "  %s %s %s\n" % [mod["stat"], "+" if mod["op"] == "add" and v >= 0 else ("×" if mod["op"] == "mul" else ""), str(v)]
+	if rec.has("note"):
+		t += "\n[i]%s[/i]\n" % rec["note"]
+	if not sel.is_empty() and not sel["offer"].is_empty() and preview_id != "":
+		var r := Validator.can_install(build, sel["parent"], sel["offer"], pid)
+		if not r["ok"]:
+			t += "\n[color=#e55]Cannot install:\n - %s[/color]\n" % "\n - ".join(r["reasons"])
+		for w in r["warnings"]:
+			t += "\n[color=#fc3]Warning: %s[/color]\n" % w
+	var anchors := []
+	for o in rec.get("offers", []):
+		anchors.append(String(o["slot"]))
+	if anchors.size() > 0:
+		t += "\nOffers slots: %s\n" % ", ".join(anchors)
+	info.text = t
+
+func _update_status() -> void:
+	var tris := 0
+	for n in build.all_nodes():
+		pass
+	for key in _part_nodes:
+		tris += int(_part_nodes[key].get_meta("tris", 0))
+	var issues := Validator.audit(build)
+	var cal := Validator.usable_calibers(build, null)
+	var txt := "Weight %.2f kg   |   Parts %d   |   Full-detail triangles ≈ %d   |   Usable ammo: %s" % [build.total_weight(), build.all_nodes().size(), tris, ", ".join(cal) if cal.size() > 0 else "NONE"]
+	if issues.size() > 0:
+		txt += "\n⚠ " + "  ·  ".join(issues.slice(0, 4))
+	status.text = txt
+
+# --- camera / input -----------------------------------------------------------------------------
+
+func _frame_build() -> void:
+	var aabb := AABB()
+	var first := true
+	for key in _part_nodes:
+		for mi in _meshes_of(_part_nodes[key]):
+			if mi.visibility_range_begin > 0.0 or mi.mesh == null:
+				continue
+			var wb: AABB = mi.global_transform * mi.mesh.get_aabb()
+			aabb = wb if first else aabb.merge(wb)
+			first = false
+	if not first:
+		cam_target = aabb.get_center()
+		if catalog_mode:
+			dist = clampf(maxf(aabb.size.x * 1.15, maxf(aabb.size.y * 2.0, aabb.size.z * 1.5 + 0.2)), 0.3, 6.0)
+			cam_target.y -= 0.1
+		else:
+			dist = clampf(aabb.size.length() * 1.15, 0.3, 4.0)
+
+func _unhandled_input(ev: InputEvent) -> void:
+	if ev is InputEventMouseMotion:
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			yaw -= ev.relative.x * 0.35
+			pitch = clampf(pitch + ev.relative.y * 0.35, -85.0, 85.0)
+		elif Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) or Input.is_mouse_button_pressed(MOUSE_BUTTON_MIDDLE):
+			var right := cam.global_transform.basis.x
+			var up := cam.global_transform.basis.y
+			cam_target += (-right * ev.relative.x + up * ev.relative.y) * dist * 0.0014
+	elif ev is InputEventMouseButton and ev.pressed:
+		if ev.button_index == MOUSE_BUTTON_WHEEL_UP:
+			dist = maxf(0.08, dist * 0.9)
+		elif ev.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			dist = minf(6.0, dist * 1.1)
+	elif ev is InputEventKey and ev.pressed and ev.keycode == KEY_F:
+		_frame_build()
+
+func _process(delta: float) -> void:
+	if turntable:
+		yaw += delta * 14.0
+	var yr := deg_to_rad(yaw)
+	var pr := deg_to_rad(pitch)
+	cam.position = cam_target + Vector3(sin(yr) * cos(pr), sin(pr), cos(yr) * cos(pr)) * dist
+	cam.look_at(cam_target, Vector3.UP)
+	if animate:
+		anim_t = fmod(anim_t + delta * 0.6, 1.0)
+	_apply_animation()
+	_apply_lod_override()
+	_frames += 1
+	if _shot_path != "" and _frames > 12:
+		RenderingServer.frame_post_draw.connect(_save_shot, CONNECT_ONE_SHOT)
+		_shot_path = _shot_path
+		set_process(false)
+
+func _save_shot() -> void:
+	var img := get_viewport().get_texture().get_image()
+	img.save_png(_shot_path)
+	get_tree().quit()
+
+func _sample(keys: Array, t: float) -> float:
+	if keys.is_empty():
+		return t
+	for i in range(keys.size() - 1):
+		if t >= keys[i][0] and t <= keys[i + 1][0]:
+			var span: float = keys[i + 1][0] - keys[i][0]
+			var f: float = 0.0 if span <= 0.0 else (t - keys[i][0]) / span
+			f = f * f * (3.0 - 2.0 * f)
+			return lerpf(keys[i][1], keys[i + 1][1], f)
+	return keys[keys.size() - 1][1]
+
+func _apply_animation() -> void:
+	for g in _animated:
+		if not is_instance_valid(g):
+			continue
+		var a: Dictionary = g.get_meta("anim")
+		var v := _sample(a.get("keys", []), anim_t)
+		var rest: Vector3 = g.get_meta("rest")
+		var axis: Vector3 = a.get("axis", Vector3.RIGHT)
+		if a.get("type", "slide") == "slide":
+			g.position = rest + axis * (v * float(a.get("amount", 0.0)))
+		else:
+			g.position = rest
+			g.basis = Basis(axis.normalized(), deg_to_rad(v * float(a.get("amount", 0.0))))
+
+func _apply_lod_override() -> void:
+	for key in _part_nodes:
+		for mi in _all_mesh_instances(_part_nodes[key]):
+			if mi.has_meta("gizmo"):
+				continue
+			var lod := -1
+			if String(mi.name).ends_with("lod0"): lod = 0
+			elif String(mi.name).ends_with("lod1"): lod = 1
+			elif String(mi.name).ends_with("lod2"): lod = 2
+			if lod >= 0:
+				mi.visible = (force_lod < 0 or lod == force_lod)
+
+func _all_mesh_instances(n: Node) -> Array:
+	var out := []
+	for c in n.get_children():
+		if c is MeshInstance3D:
+			out.append(c)
+		elif c is Node3D and not (c.has_meta("part_id")):
+			out.append_array(_all_mesh_instances(c))
+	return out

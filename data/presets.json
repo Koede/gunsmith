@@ -1,0 +1,290 @@
+[
+ {
+  "id": "carbine",
+  "name": "Carbine (red dot)",
+  "tree": {
+   "id": "rx_ridge_r1",
+   "children": {
+    "slot:barrel": {
+     "id": "br_ridge_16",
+     "children": {
+      "slot:muzzle": {
+       "id": "mz_prong_flash",
+       "children": {}
+      }
+     }
+    },
+    "slot:handguard": {
+     "id": "hg_ridge_float9",
+     "children": {
+      "slot:front_sight": {
+       "id": "sg_post_front",
+       "children": {}
+      }
+     }
+    },
+    "slot:stock": {
+     "id": "st_ridge_slide",
+     "children": {}
+    },
+    "slot:grip": {
+     "id": "gr_ridge_classic",
+     "children": {}
+    },
+    "slot:charging_handle": {
+     "id": "ch_ridge_std",
+     "children": {}
+    },
+    "slot:bolt": {
+     "id": "bc_ridge_std",
+     "children": {}
+    },
+    "slot:trigger": {
+     "id": "tg_ridge_curve",
+     "children": {}
+    },
+    "slot:hammer": {
+     "id": "hm_ridge",
+     "children": {}
+    },
+    "slot:selector": {
+     "id": "se_ridge",
+     "children": {}
+    },
+    "slot:magazine": {
+     "id": "mg_kestrel_30",
+     "children": {}
+    },
+    "slot:optic": {
+     "id": "op_ember_dot",
+     "children": {}
+    },
+    "slot:rear_sight": {
+     "id": "sg_flip_rear",
+     "children": {}
+    }
+   }
+  }
+ },
+ {
+  "id": "marksman",
+  "name": "Marksman (4x, match barrel)",
+  "tree": {
+   "id": "rx_ridge_r1",
+   "children": {
+    "slot:barrel": {
+     "id": "br_strake_20",
+     "children": {
+      "slot:muzzle": {
+       "id": "mz_port_brake",
+       "children": {}
+      }
+     }
+    },
+    "slot:handguard": {
+     "id": "hg_ridge_quad14",
+     "children": {
+      "slot:front_sight": {
+       "id": "sg_post_front",
+       "children": {}
+      },
+      "slot:underbarrel": {
+       "id": "ac_vgrip",
+       "children": {}
+      }
+     }
+    },
+    "slot:stock": {
+     "id": "st_ridge_fixed",
+     "children": {}
+    },
+    "slot:grip": {
+     "id": "gr_ridge_palm",
+     "children": {}
+    },
+    "slot:charging_handle": {
+     "id": "ch_ridge_tac",
+     "children": {}
+    },
+    "slot:bolt": {
+     "id": "bc_ridge_skel",
+     "children": {}
+    },
+    "slot:trigger": {
+     "id": "tg_ridge_flat",
+     "children": {}
+    },
+    "slot:hammer": {
+     "id": "hm_ridge",
+     "children": {}
+    },
+    "slot:selector": {
+     "id": "se_ridge",
+     "children": {}
+    },
+    "slot:magazine": {
+     "id": "mg_kestrel_20",
+     "children": {}
+    },
+    "slot:optic": {
+     "id": "op_halcyon_4x",
+     "children": {}
+    }
+   }
+  }
+ },
+ {
+  "id": "compact",
+  "name": "Compact (suppressed)",
+  "tree": {
+   "id": "rx_ridge_r1s",
+   "children": {
+    "slot:barrel": {
+     "id": "br_ridge_10",
+     "children": {
+      "slot:muzzle": {
+       "id": "mz_hush_can",
+       "children": {}
+      }
+     }
+    },
+    "slot:handguard": {
+     "id": "hg_ridge_short",
+     "children": {
+      "slot:front_sight": {
+       "id": "sg_post_front",
+       "children": {}
+      }
+     }
+    },
+    "slot:stock": {
+     "id": "st_ridge_skel",
+     "children": {}
+    },
+    "slot:grip": {
+     "id": "gr_ridge_slim",
+     "children": {}
+    },
+    "slot:charging_handle": {
+     "id": "ch_ridge_std",
+     "children": {}
+    },
+    "slot:bolt": {
+     "id": "bc_ridge_std",
+     "children": {}
+    },
+    "slot:trigger": {
+     "id": "tg_ridge_curve",
+     "children": {}
+    },
+    "slot:hammer": {
+     "id": "hm_ridge",
+     "children": {}
+    },
+    "slot:selector": {
+     "id": "se_ridge",
+     "children": {}
+    },
+    "slot:magazine": {
+     "id": "mg_kestrel_20",
+     "children": {}
+    },
+    "slot:optic": {
+     "id": "op_lumen_prism",
+     "children": {}
+    },
+    "slot:rear_sight": {
+     "id": "sg_flip_rear",
+     "children": {}
+    }
+   }
+  }
+ },
+ {
+  "id": "heavy",
+  "name": "Support (LPVO, drum, accessories)",
+  "tree": {
+   "id": "rx_ridge_r1",
+   "children": {
+    "slot:barrel": {
+     "id": "br_ridge_16",
+     "children": {
+      "slot:muzzle": {
+       "id": "mz_port_brake",
+       "children": {}
+      }
+     }
+    },
+    "slot:handguard": {
+     "id": "hg_ridge_quad14",
+     "children": {
+      "slot:front_sight": {
+       "id": "sg_post_front",
+       "children": {}
+      },
+      "slot:underbarrel": {
+       "id": "ac_lamp",
+       "children": {}
+      },
+      "slot:side_left": {
+       "id": "ac_laser",
+       "children": {}
+      },
+      "slot:side_right": {
+       "id": "ac_vgrip",
+       "children": {}
+      }
+     }
+    },
+    "slot:stock": {
+     "id": "st_ridge_slide",
+     "children": {}
+    },
+    "slot:grip": {
+     "id": "gr_ridge_classic",
+     "children": {}
+    },
+    "slot:charging_handle": {
+     "id": "ch_ridge_tac",
+     "children": {}
+    },
+    "slot:bolt": {
+     "id": "bc_ridge_std",
+     "children": {}
+    },
+    "slot:trigger": {
+     "id": "tg_ridge_flat",
+     "children": {}
+    },
+    "slot:hammer": {
+     "id": "hm_ridge",
+     "children": {}
+    },
+    "slot:selector": {
+     "id": "se_ridge",
+     "children": {}
+    },
+    "slot:magazine": {
+     "id": "mg_hopper_60",
+     "children": {}
+    },
+    "slot:optic": {
+     "id": "op_oriel_lpvo",
+     "children": {}
+    },
+    "slot:rear_sight": {
+     "id": "sg_flip_rear",
+     "children": {}
+    }
+   }
+  }
+ },
+ {
+  "id": "bare",
+  "name": "Bare receiver",
+  "tree": {
+   "id": "rx_ridge_r1",
+   "children": {}
+  }
+ }
+]
