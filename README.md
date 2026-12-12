@@ -1,3 +1,54 @@
 # Gunsmith
 
-Gun builder game (Godot 4). Work lives in pull requests.
+A 3D gun builder (Godot 4, GDScript). Build guns from data-driven parts, swap anything per slot, inspect the
+internals, and (later) take the build to a firing range. All names are fictional.
+
+This first milestone is the **parts workbench**: 37 hand-modeled, procedurally generated AR-style parts with named slot
+anchors and moving pieces, a data format for them, a compatibility validator, and a viewer to swap and inspect parts.
+
+## Run it
+
+1. Install **Godot 4.4** (standard build, not .NET): https://godotengine.org/download
+2. Open this folder as a project (`project.godot`) and press **F5**, or from a shell: `godot --path .`
+
+Needs a GPU with Vulkan (Forward+ renderer). First launch builds textures and meshes in a few seconds.
+
+### Workbench controls
+
+| Action | How |
+| --- | --- |
+| Orbit / pan / zoom | left drag / right or middle drag / wheel |
+| Frame the build | `F` or the button |
+| Pick a slot | click it in the **Build** tree (left) |
+| Install or swap a part | double-click it in the list below. Red entries cannot fit, hover for the reason. Yellow entries fit but raise a warning (caliber chain) |
+| Remove a part | **Remove part**, or pick another preset |
+| Whole-gun finish | **Finish** dropdown (6 PBR finishes) |
+| Firing-cycle animation | **Animate firing cycle**: trigger, hammer, bolt carrier, dust cover, magazine follower, flip sight, stock slide, selector |
+| See internals | **X-ray shell** makes receivers, guards and lenses transparent |
+| Explode view | **Explode** slider |
+| LODs | **LOD** dropdown forces a level (three levels, auto by distance otherwise) |
+
+Four presets are in the dropdown (carbine, marksman, compact, support) plus a bare receiver to build up from.
+
+## Layout
+
+```
+data/parts/*.json     part records (one file per category), data/finishes.json, data/presets.json
+scripts/core/         PartDB (loader), Build (part tree), Validator (compatibility with reasons)
+scripts/modeling/     MeshBuilder (high-poly geometry), ModelBuilder (zones, anchors, groups, LOD), Mats (PBR), Kit
+scripts/parts/        one builder script per category; each variant draws one part
+scripts/workbench.gd  the workbench scene (UI, camera, assembly, x-ray, explode, animation)
+tools/                lint.sh, shot.sh (headless screenshots), check.gd, test_build.gd
+docs/                 format, art pipeline, design docs
+```
+
+## Checks
+
+```
+godot --headless --path . -s tools/check.gd        # builds every part, verifies anchors, prints triangle counts
+godot --headless --path . -s tools/test_build.gd   # rules: slots, standards, tags, swap keeps children, round trip
+tools/shot.sh /abs/out.png --preset carbine --cam -30,12   # headless screenshot (software Vulkan under xvfb)
+tools/shot.sh /abs/out.png --catalog optic                 # contact sheet of one category
+```
+
+See `docs/parts-format.md` for the part data format and `docs/art-pipeline.md` for the art plan.
