@@ -5,9 +5,9 @@
 - **Done:** parts workbench with 37 procedural AR-style parts, slot anchors, moving pieces, X-ray, explode view,
   LODs, compatibility validator and four presets. Merged into `main` as pull request #1.
 - **Done:** fixed script errors when clicking a slot in the Build tree; added `tools/test_ui.gd`.
-- **In progress elsewhere:** one all-in-one design handoff document for the builder (rules, 16 feature specs,
-  catalog, glossary, decisions with defaults). It was not finished when this was written and will be added under
-  `docs/design/`. The files now in `docs/design/` are earlier drafts.
+- **Done:** the all-in-one design handoff is in [design/HANDOFF.md](design/HANDOFF.md) (decisions with defaults,
+  glossary, feature specs, part catalog, project-knowledge appendix). The other files in `docs/design/` are
+  earlier drafts. The workbench code predates the handoff and has not been reconciled with it.
 - **Not started:** firing range scene, stat calculator, physics and recoil, hold, reload and jam animations,
   more parts and platforms.
 

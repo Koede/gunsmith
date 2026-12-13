@@ -13,6 +13,11 @@ number of parts, inspects them, and takes them to a firing range.
   detail.
 - All names are fictional: parts, makers and calibers.
 
+## Design spec
+
+`docs/design/HANDOFF.md` is the build spec (about 9,600 lines, so read it by section). Where it and another file in
+`docs/design/` disagree, follow the handoff. The current workbench code predates it.
+
 ## Rules the game must keep
 
 - Every part type on a gun can be swapped for any of its alternatives.
