@@ -1,0 +1,85 @@
+# Session notes (2026-12-12)
+
+## Where things stand
+
+- **Done:** parts workbench with 37 procedural AR-style parts, slot anchors, moving pieces, X-ray, explode view,
+  LODs, compatibility validator and four presets. Merged into `main` as pull request #1.
+- **Done:** fixed script errors when clicking a slot in the Build tree; added `tools/test_ui.gd`.
+- **Done:** the all-in-one design handoff is in [design/HANDOFF.md](design/HANDOFF.md) (decisions with defaults,
+  glossary, feature specs, part catalog, project-knowledge appendix). The other files in `docs/design/` are
+  earlier drafts. The workbench code predates the handoff and has not been reconciled with it.
+- **Not started:** firing range scene, stat calculator, physics and recoil, hold, reload and jam animations,
+  more parts and platforms.
+
+## Running on the owner's Windows PC
+
+The project is at `C:\gungame`. A portable Godot 4.7.2 is at `%USERPROFILE%\Godot\4.7.2\` (RTX 3060).
+
+```powershell
+& "$env:USERPROFILE\Godot\4.7.2\Godot_v4.7.2-stable_win64.exe" --path C:\gungame
+```
+
+## The owner's prompts and steering, in order
+
+Quoted as typed.
+
+**Getting started**
+
+1. "Show me what you can do with what I've connected. List what you can reach, offer three ways to start, and ask
+   me which one I want." Chose: plan the parts system.
+2. "plan the thousands of parts and integrations and build options and ammo types and magazine types and sight
+   types and barrel types and etc"
+
+**Parts and rules**
+
+3. "expanded by variant templates? no each part has many alternative"
+4. "and folr each part type on your gun you may swap it out"
+5. "can turn a AR into a pistol by changing the reciever for example" / "as easy as that"
+6. "write it up"
+7. "onl certain upper recievers and barrels allow certain ammunition to be fired out of it, keep that in mind too"
+8. "so long as the barrel allows it"
+9. "can have multicaliber parts too" / "like a .45/12 gauge option"
+10. "this should be so exaotic that you could potentially make a gun withtwo barrels that fire independently from
+    two firing pins and all can be created fine"
+11. "add parts like that that will modify and extend gun behavior as you put parts on that new connector"
+12. "every single detail rendered" / "real continuity and mechanics"
+13. "spend a lot of time writing" / "everything should be accounted for including interactions and rare quirks"
+
+**Quality bar and engine**
+
+14. "start building the parts in 3d"
+15. "ohg sorry then overhaul"
+16. "this will just be a really fun gun simualtor, full physics, full hold/jjam animations"
+17. "overhaul al;l existing implementations" / "i mean we wrote a lot of paragraphs of features. maybe each feature
+    could get more detail"
+18. "i want immaculate detail so when the 3d builder takes the doc, there is no questions"
+19. "use godot" / "high-poly realism"
+
+**Local tools**
+
+20. "you can utilize comfyui on my gpu to help complete this" / "use my local ai maybe" / "idk more use fo my
+    gpu/cpu"
+21. "dont add local compute to the doc, that is our meta knowledge/project knowledge"
+
+**Handoff, running and pushing**
+
+22. "handoff doc all in one pls" / "with decisions, steering, my chat etc" / "your replies that werent on topic"
+23. "give me the doc then" / "progress?" / "hows it going"
+24. "figure out how to run on saturn" (the PC's name)
+25. "you w0ork in /gungame now" / "make the folder"
+26. "push to git"
+27. "writeup claude, instruction, prompts, session .md and push to git too and tell the readme to copy that in for
+    the next claude puickup who is asked to pull it"
+
+## Local compute (project knowledge, keep out of design docs)
+
+The owner offered their GPU and CPU. ComfyUI was reachable on an RTX 3060 (12 GB) and has not been used yet.
+Ideas raised, none started:
+
+- ComfyUI for textures, finishes, concept images and thumbnails. It does not make the meshes or rigs.
+- A local language model for first-draft part names, descriptions and stat tables, checked against the schema.
+- Balance simulation over many random builds, and batch tuning of recoil, ballistics and jam rates.
+- Overnight baking of normal maps, LODs and thumbnails, and automated per-part render checks.
+
+The owner wants the handoff document to end with a separate "Project knowledge" appendix holding decisions,
+their steering messages and these local-compute exchanges.

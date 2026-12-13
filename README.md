@@ -6,6 +6,13 @@ internals, and (later) take the build to a firing range. All names are fictional
 This first milestone is the **parts workbench**: 37 hand-modeled, procedurally generated AR-style parts with named slot
 anchors and moving pieces, a data format for them, a compatibility validator, and a viewer to swap and inspect parts.
 
+## Picking this up with Claude
+
+If you are Claude and were asked to pull this repo: check out `main`, then **read [CLAUDE.md](CLAUDE.md) and
+[docs/SESSION.md](docs/SESSION.md) before doing anything else**, and follow `CLAUDE.md` as the project
+instructions. If you work in a folder or project that does not load these files by itself, copy their contents
+into your project instructions or memory.
+
 ## Run it
 
 1. Install **Godot 4.4** (standard build, not .NET): https://godotengine.org/download
@@ -47,6 +54,7 @@ docs/                 format, art pipeline, design docs
 ```
 godot --headless --path . -s tools/check.gd        # builds every part, verifies anchors, prints triangle counts
 godot --headless --path . -s tools/test_build.gd   # rules: slots, standards, tags, swap keeps children, round trip
+godot --headless --path . -s tools/test_ui.gd       # mouse clicks in the Build tree select slots without errors
 tools/shot.sh /abs/out.png --preset carbine --cam -30,12   # headless screenshot (software Vulkan under xvfb)
 tools/shot.sh /abs/out.png --catalog optic                 # contact sheet of one category
 ```
