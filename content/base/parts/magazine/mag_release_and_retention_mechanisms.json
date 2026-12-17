@@ -1,0 +1,398 @@
+[
+ {
+  "id": "mag_cat_thumb_release",
+  "name": "Thumb Release",
+  "desc": "Press the button",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Thumb Release"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Thumb Release"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "standard reach"
+  ],
+  "fits": {
+   "type": "mag_catch",
+   "standard": "mag_catch_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "special": "Standard reach",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1308,
+  "since": 1,
+  "part_family": "mag_release_and_retention_mechanisms"
+ },
+ {
+  "id": "mag_cat_paddle_release",
+  "name": "Paddle Release",
+  "desc": "Lever behind the guard",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Paddle Release"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Paddle Release"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "works with the trigger finger"
+  ],
+  "fits": {
+   "type": "mag_catch",
+   "standard": "mag_catch_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "special": "Works with the trigger finger",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1309,
+  "since": 1,
+  "part_family": "mag_release_and_retention_mechanisms"
+ },
+ {
+  "id": "mag_cat_heel_release",
+  "name": "Heel Release",
+  "desc": "Slow retention",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 12,
+    "label": "Heel Release"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 20,
+    "label": "Heel Release"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "the magazine cannot drop while the gun is lowered"
+  ],
+  "fits": {
+   "type": "mag_catch",
+   "standard": "mag_catch_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "special": "Mag cannot drop while holstered",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1310,
+  "since": 1,
+  "part_family": "mag_release_and_retention_mechanisms"
+ },
+ {
+  "id": "mag_cat_twin_side",
+  "name": "Twin-Side Catch",
+  "desc": "Both sides",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Twin-Side Catch"
+   }
+  ],
+  "economy": {
+   "cost_step": 1
+  },
+  "tags": [],
+  "deferred": [
+   "works from either hand"
+  ],
+  "fits": {
+   "type": "mag_catch",
+   "standard": "mag_catch_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "special": "Works from either hand",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1311,
+  "since": 1,
+  "part_family": "mag_release_and_retention_mechanisms"
+ },
+ {
+  "id": "mag_cat_auto_drop",
+  "name": "Auto-Drop",
+  "desc": "Mag drops when empty",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Auto-Drop"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Auto-Drop"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "drops when empty without input"
+  ],
+  "fits": {
+   "type": "mag_catch",
+   "standard": "mag_catch_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "special": "Drops on empty without input",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1312,
+  "since": 1,
+  "part_family": "mag_release_and_retention_mechanisms"
+ },
+ {
+  "id": "mag_cat_lock_out_release",
+  "name": "Lock-Out Release",
+  "desc": "Cannot drop accidentally",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Lock-Out Release"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Lock-Out Release"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "needs two actions to release"
+  ],
+  "fits": {
+   "type": "mag_catch",
+   "standard": "mag_catch_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "special": "Needs two actions to release",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1313,
+  "since": 1,
+  "part_family": "mag_release_and_retention_mechanisms"
+ },
+ {
+  "id": "mag_cat_bolt_catch_release",
+  "name": "Bolt-Catch Release",
+  "desc": "Releases bolt and mag together",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Bolt-Catch Release"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Bolt-Catch Release"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "one action drops the magazine and releases the bolt"
+  ],
+  "fits": {
+   "type": "mag_catch",
+   "standard": "mag_catch_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "special": "Single action: drops mag and bolt",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1314,
+  "since": 1,
+  "part_family": "mag_release_and_retention_mechanisms"
+ },
+ {
+  "id": "mag_cat_silent_release",
+  "name": "Silent Release",
+  "desc": "Hush latch",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -8,
+    "label": "Silent Release"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "the release makes no noise event"
+  ],
+  "fits": {
+   "type": "mag_catch",
+   "standard": "mag_catch_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "special": "Release makes no noise",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1315,
+  "since": 1,
+  "part_family": "mag_release_and_retention_mechanisms"
+ },
+ {
+  "id": "mag_cat_staged_latch",
+  "name": "Staged Latch",
+  "desc": "First press loosens, second ejects",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Staged Latch"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Staged Latch"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "the first stage loosens the magazine but holds it"
+  ],
+  "fits": {
+   "type": "mag_catch",
+   "standard": "mag_catch_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "special": "First stage loosens the mag but holds it",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1316,
+  "since": 1,
+  "part_family": "mag_release_and_retention_mechanisms"
+ }
+]

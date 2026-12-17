@@ -1,0 +1,484 @@
+[
+ {
+  "id": "btp_rubber_slab_pad",
+  "name": "Rubber Slab Pad",
+  "desc": "Plain grippy pad",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -3,
+    "label": "Rubber Slab Pad"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -3,
+    "label": "Rubber Slab Pad"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "shoulder_slip"
+   ]
+  },
+  "tags": [],
+  "deferred": [
+   "deferred: shoulder slip is not simulated"
+  ],
+  "fits": {
+   "type": "butt_pad",
+   "standard": "btp_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 25,
+  "complexity": 1,
+  "special": "Non-Slip: no shoulder slip while moving",
+  "category": "butt_pad",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1601,
+  "since": 1,
+  "part_family": "btp_butt_pads_btp"
+ },
+ {
+  "id": "btp_tilt_pivot_pad",
+  "name": "Tilt-Pivot Pad",
+  "desc": "Pad that follows the shoulder",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 0.75,
+    "label": "Tilt-Pivot Pad"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "lean_loss"
+   ]
+  },
+  "tags": [],
+  "deferred": [
+   "deferred: no lean or strafe in v1"
+  ],
+  "fits": {
+   "type": "butt_pad",
+   "standard": "btp_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.2,
+  "rarity": 0,
+  "price": 25,
+  "complexity": 1,
+  "special": "Strafe-Proof: no Stb loss when leaning or strafing",
+  "category": "butt_pad",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1602,
+  "since": 1,
+  "part_family": "btp_butt_pads_btp"
+ },
+ {
+  "id": "btp_spring_cell_pad",
+  "name": "Spring-Cell Pad",
+  "desc": "Cell-spring pad",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 3,
+    "label": "Spring-Cell Pad",
+    "state": {
+     "shot_in_string": {
+      "lte": 1
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 3,
+    "label": "Spring-Cell Pad",
+    "state": {
+     "shot_in_string": {
+      "lte": 1
+     }
+    }
+   }
+  ],
+  "physics": {
+   "recover_mult": 0.9
+  },
+  "tags": [],
+  "fits": {
+   "type": "butt_pad",
+   "standard": "btp_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 25,
+  "complexity": 1,
+  "special": "Recoil Return: recoil recovery time -10%",
+  "category": "butt_pad",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1603,
+  "since": 1,
+  "part_family": "btp_butt_pads_btp"
+ },
+ {
+  "id": "btp_hard_cap_plate",
+  "name": "Hard Cap Plate",
+  "desc": "Hardened cap",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2.25,
+    "label": "Hard Cap Plate"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 4.5,
+    "label": "Hard Cap Plate"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 4.5,
+    "label": "Hard Cap Plate"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: butt-strike Dmg +10 percent (no melee in v1)",
+   "extra.mel` 1"
+  ],
+  "fits": {
+   "type": "butt_pad",
+   "standard": "btp_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 25,
+  "complexity": 1,
+  "special": "Cap Strike: butt-strike Dmg +10%",
+  "category": "butt_pad",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1604,
+  "since": 1,
+  "part_family": "btp_butt_pads_btp"
+ },
+ {
+  "id": "btp_hook_plate",
+  "name": "Hook Plate",
+  "desc": "Hooked upper toe",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 3,
+    "label": "Hook Plate"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 4,
+    "label": "Hook Plate",
+    "state": {
+     "stance": "crouch"
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "butt_pad",
+   "standard": "btp_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 25,
+  "complexity": 1,
+  "special": "Hooked: Stb+4 while crouched or kneeling",
+  "category": "butt_pad",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1605,
+  "since": 1,
+  "part_family": "btp_butt_pads_btp"
+ },
+ {
+  "id": "btp_slick_skid_pad",
+  "name": "Slick Skid Pad",
+  "desc": "Smooth low-friction pad",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 4.5,
+    "label": "Slick Skid Pad"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 4.5,
+    "label": "Slick Skid Pad"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1.5,
+    "label": "Slick Skid Pad"
+   }
+  ],
+  "conditional_blocks": [
+   {
+    "path": "handling.ads_mult",
+    "value": 0.9,
+    "state": {
+     "first_after": "sprint"
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "butt_pad",
+   "standard": "btp_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 25,
+  "complexity": 1,
+  "special": "Fast Mount: ADS time -10% when coming from sprint",
+  "category": "butt_pad",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1606,
+  "since": 1,
+  "part_family": "btp_butt_pads_btp"
+ },
+ {
+  "id": "btp_dense_foam_pad",
+  "name": "Dense Foam Pad",
+  "desc": "Slow-recovery foam",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -4.5,
+    "label": "Dense Foam Pad"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -4.5,
+    "label": "Dense Foam Pad"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: no steadiness decay while held over 10 s (v1 has no decay)",
+   "handling.fatigue_mult` 0"
+  ],
+  "fits": {
+   "type": "butt_pad",
+   "standard": "btp_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 25,
+  "complexity": 1,
+  "special": "Fatigue-Proof: no Stb decay while held over 10s",
+  "category": "butt_pad",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1607,
+  "since": 1,
+  "part_family": "btp_butt_pads_btp"
+ },
+ {
+  "id": "btp_dual_density_pad",
+  "name": "Dual-Density Pad",
+  "desc": "Layered hard-and-soft pad",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -9,
+    "label": "Dual-Density Pad",
+    "state": {
+     "shot_in_string": {
+      "lte": 3
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -9,
+    "label": "Dual-Density Pad",
+    "state": {
+     "shot_in_string": {
+      "lte": 3
+     }
+    }
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -3,
+    "label": "Dual-Density Pad",
+    "state": {
+     "shot_in_string": {
+      "gte": 4
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -3,
+    "label": "Dual-Density Pad",
+    "state": {
+     "shot_in_string": {
+      "gte": 4
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "butt_pad",
+   "standard": "btp_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.2,
+  "rarity": 1,
+  "price": 59,
+  "complexity": 1,
+  "special": "Two-Stage Soak: shots 1-3 Ctl+6, afterwards Ctl+2",
+  "category": "butt_pad",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1608,
+  "since": 1,
+  "part_family": "btp_butt_pads_btp"
+ },
+ {
+  "id": "btp_counterweight_pad",
+  "name": "Counterweight Pad",
+  "desc": "Heavy end-plate",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -7.5,
+    "label": "Counterweight Pad"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -7.5,
+    "label": "Counterweight Pad"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1.5,
+    "label": "Counterweight Pad"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Counterweight Pad",
+    "state": {
+     "shot_in_string": {
+      "gte": 5
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "butt_pad",
+   "standard": "btp_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.3,
+  "rarity": 0,
+  "price": 25,
+  "complexity": 1,
+  "special": "Muzzle Hold: sustained-fire muzzle climb -8%",
+  "category": "butt_pad",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1609,
+  "since": 1,
+  "part_family": "btp_butt_pads_btp"
+ }
+]

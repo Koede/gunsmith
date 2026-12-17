@@ -1,0 +1,61 @@
+[
+ {
+  "id": "ext_lever_extender",
+  "name": "Lever Extender",
+  "desc": "Clip-on longer lever",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2.25,
+    "label": "Lever Extender"
+   }
+  ],
+  "handling": {
+   "clear_time_pct": -25
+  },
+  "tags": [],
+  "deferred": [
+   "the modifiers share `stack_group` `lever_ext",
+   "modifiers carry `stack_group` `lever_ext`"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "charging_handle",
+   "standard": "chg_a",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "charging_handle",
+    "type": "charging_handle",
+    "standard": "chg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_charging_handle",
+    "role": "charging_handle"
+   }
+  ],
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "cat:charging_handle",
+    "scope": "host"
+   }
+  ],
+  "special": "Long Lever: jam-clear time -25%; does not stack",
+  "category": "extender",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1739,
+  "since": 1,
+  "part_family": "ext_charging_handles_chg"
+ }
+]

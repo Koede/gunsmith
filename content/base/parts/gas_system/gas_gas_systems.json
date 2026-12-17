@@ -1,0 +1,585 @@
+[
+ {
+  "id": "gas_mid_length_tap",
+  "name": "Mid-Length Tap",
+  "desc": "Baseline mid",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "baseline part, no modifiers"
+  ],
+  "fits": {
+   "type": "gas_system",
+   "standard": "gas_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "rarity": 0,
+  "price": 70,
+  "complexity": 1,
+  "requires": [
+   "cycle:gas"
+  ],
+  "special": "No special",
+  "category": "gas_system",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1914,
+  "since": 1,
+  "part_family": "gas_gas_systems"
+ },
+ {
+  "id": "gas_short_stroke_piston",
+  "name": "Short-Stroke Piston",
+  "desc": "Cleaner, tougher",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Short-Stroke Piston"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "fouling"
+   ]
+  },
+  "tags": [
+   "piston"
+  ],
+  "deferred": [
+   "Runs Clean: fouling does not matter to this unit"
+  ],
+  "fits": {
+   "type": "gas_system",
+   "standard": "gas_c",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 70,
+  "complexity": 1,
+  "requires": [
+   "cycle:gas"
+  ],
+  "special": "Runs Clean: fouling does not matter",
+  "category": "gas_system",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1915,
+  "since": 1,
+  "part_family": "gas_gas_systems"
+ },
+ {
+  "id": "gas_adjustable_valve",
+  "name": "Adjustable Valve",
+  "desc": "Tune to ammo type",
+  "impl": "S",
+  "modifiers": [],
+  "extra": {
+   "tune": 2
+  },
+  "handling": {
+   "swap_s": 1.5
+  },
+  "tags": [],
+  "deferred": [
+   "settings [{\"id\":\"quiet\",\"modifiers\":[\"fire_rate mul_pct -8\",\"noise add -4\",\"reliability add -4\"]},{\"id\":\"normal\",\"default\":true},{\"id\":\"adverse\",\"modifiers\":[\"fire_rate mul_pct +8\",\"noise add +4\",\"reliability add +4\"]}]",
+   "Setting Dial: the three settings are the entries above, a tool-less dial"
+  ],
+  "fits": {
+   "type": "gas_system",
+   "standard": "gas_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "rarity": 0,
+  "price": 70,
+  "complexity": 1,
+  "requires": [
+   "cycle:gas"
+  ],
+  "special": "Setting Dial: 3 settings (Quiet, Normal, Adverse)",
+  "category": "gas_system",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1916,
+  "since": 1,
+  "part_family": "gas_gas_systems"
+ },
+ {
+  "id": "gas_quiet_port_gas",
+  "name": "Quiet-Port Gas",
+  "desc": "Reduces back-pressure",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -4,
+    "label": "Quiet-Port Gas"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Quiet-Port Gas"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Quiet-Port Gas"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Quiet-Port Gas",
+    "when": {
+     "has": "suppressor",
+     "scope": "subtree"
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Quiet-Port Gas",
+    "when": {
+     "has": "suppressor",
+     "scope": "subtree"
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "Suppressor Pair: the Rec +1 of the Stats column is removed while a part with tag `suppressor` is installed below the receiver"
+  ],
+  "fits": {
+   "type": "gas_system",
+   "standard": "gas_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "rarity": 0,
+  "price": 70,
+  "complexity": 1,
+  "requires": [
+   "muzzle_mount"
+  ],
+  "special": "Suppressor Pair: Rec +1 is removed if a suppressor is fitted",
+  "category": "gas_system",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1917,
+  "since": 1,
+  "part_family": "gas_gas_systems"
+ },
+ {
+  "id": "gas_over_gassed_racer",
+  "name": "Over-Gassed Racer",
+  "desc": "High ROF, heavy recoil",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Over-Gassed Racer"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Over-Gassed Racer"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Over-Gassed Racer"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Over-Gassed Racer",
+    "state": {
+     "string_s": {
+      "gte": 1.0
+     }
+    }
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Over-Gassed Racer",
+    "state": {
+     "string_s": {
+      "gte": 2.0
+     }
+    }
+   }
+  ],
+  "cycle": {
+   "lockout_after_s": 3.0,
+   "lockout_s": 1.0
+  },
+  "tags": [],
+  "deferred": [
+   "Runaway: ROF climbs by one step at 1.0 s and again at 2.0 s of a held string, and the gas cuts off for 1.0 s at 3.0 s"
+  ],
+  "fits": {
+   "type": "gas_system",
+   "standard": "gas_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "rarity": 1,
+  "price": 105,
+  "complexity": 1,
+  "requires": [
+   "mode:auto"
+  ],
+  "special": "Runaway: ROF climbs, gas cuts off after 3s",
+  "category": "gas_system",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1918,
+  "since": 1,
+  "part_family": "gas_gas_systems"
+ },
+ {
+  "id": "gas_under_gassed_match",
+  "name": "Under-Gassed Match",
+  "desc": "Low ROF, gentle",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Under-Gassed Match"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Under-Gassed Match"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Under-Gassed Match"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Under-Gassed Match"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -90,
+    "label": "Under-Gassed Match",
+    "state": {
+     "shot_in_string": {
+      "lte": 1
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "Soft Cycle: the first shot of a string has no muzzle rise (the fold floor of 10 percent remains)"
+  ],
+  "fits": {
+   "type": "gas_system",
+   "standard": "gas_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "rarity": 1,
+  "price": 105,
+  "complexity": 1,
+  "requires": [
+   "class:dmr",
+   "class:bolt"
+  ],
+  "special": "Soft Cycle: no muzzle rise on the first shot",
+  "category": "gas_system",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1919,
+  "since": 1,
+  "part_family": "gas_gas_systems"
+ },
+ {
+  "id": "gas_direct_impingement",
+  "name": "Direct Impingement",
+  "desc": "Light and compact",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Direct Impingement"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Direct Impingement",
+    "state": {
+     "heat": {
+      "gte": 60
+     }
+    }
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Direct Impingement",
+    "state": {
+     "heat": {
+      "gte": 80
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "Heat Soak: one Rel step is lost at heat 60 and another at 80"
+  ],
+  "fits": {
+   "type": "gas_system",
+   "standard": "gas_c",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 70,
+  "complexity": 1,
+  "requires": [
+   "cycle:gas"
+  ],
+  "special": "Heat Soak: Rel drops as Heat rises",
+  "category": "gas_system",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1920,
+  "since": 1,
+  "part_family": "gas_gas_systems"
+ },
+ {
+  "id": "gas_dual_piston",
+  "name": "Dual-Piston",
+  "desc": "Redundant, steady",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 12,
+    "label": "Dual-Piston"
+   }
+  ],
+  "malf": {
+   "part_break_mult": 0.5
+  },
+  "tags": [],
+  "deferred": [
+   "Redundant: a `part_break` stoppage of the gas system is half as likely and does not stop the cycle"
+  ],
+  "fits": {
+   "type": "gas_system",
+   "standard": "gas_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.12,
+  "rarity": 1,
+  "price": 105,
+  "complexity": 1,
+  "requires": [
+   "cycle:gas"
+  ],
+  "special": "Redundant: still cycles if one piston fails",
+  "category": "gas_system",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1921,
+  "since": 1,
+  "part_family": "gas_gas_systems"
+ },
+ {
+  "id": "gas_burst_timer_gas",
+  "name": "Burst-Timer Gas",
+  "desc": "Smooths bursts",
+  "impl": "S",
+  "modifiers": [],
+  "cycle": {
+   "burst_pause_pct": -20
+  },
+  "tags": [],
+  "deferred": [
+   "Timed Cycle: the pause between bursts is 20 percent shorter (Burst recovery +2 of the Stats column)"
+  ],
+  "fits": {
+   "type": "gas_system",
+   "standard": "gas_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "rarity": 1,
+  "price": 105,
+  "complexity": 1,
+  "requires": [
+   "mode:burst"
+  ],
+  "special": "Timed Cycle: shortens delay between bursts",
+  "category": "gas_system",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1922,
+  "since": 1,
+  "part_family": "gas_gas_systems"
+ },
+ {
+  "id": "gas_heat_sink_gas",
+  "name": "Heat-Sink Gas",
+  "desc": "Resists heat",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Heat-Sink Gas"
+   }
+  ],
+  "physics": {
+   "heat_bleed_per_s": 4
+  },
+  "tags": [],
+  "deferred": [
+   "Cool Flow: while the unit fires, 4 heat points per second are removed"
+  ],
+  "fits": {
+   "type": "gas_system",
+   "standard": "gas_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 70,
+  "complexity": 1,
+  "requires": [
+   "cycle:gas"
+  ],
+  "special": "Cool Flow: bleeds heat while firing",
+  "category": "gas_system",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1923,
+  "since": 1,
+  "part_family": "gas_gas_systems"
+ },
+ {
+  "id": "gas_pressure_reg_gas",
+  "name": "Pressure-Reg Gas",
+  "desc": "Auto-tunes",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Pressure-Reg Gas"
+   }
+  ],
+  "economy": {
+   "cost_step": 2
+  },
+  "malf": {
+   "immune": [
+    "hot_load"
+   ]
+  },
+  "tags": [],
+  "deferred": [
+   "Auto-Tune: hot-load penalties are ignored"
+  ],
+  "fits": {
+   "type": "gas_system",
+   "standard": "gas_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "rarity": 1,
+  "price": 164,
+  "complexity": 1,
+  "requires": [
+   "cycle:gas"
+  ],
+  "special": "Auto-Tune: adapts to ammo, ignores hot-load penalties",
+  "category": "gas_system",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1924,
+  "since": 1,
+  "part_family": "gas_gas_systems"
+ }
+]

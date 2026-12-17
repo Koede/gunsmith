@@ -47,17 +47,19 @@ double-tap frames the build. On phones the panels become drawers (**Parts**, **O
 | Explode view | **Explode** slider |
 | LODs | **LOD** dropdown forces a level (three levels, auto by distance otherwise) |
 
-Four presets are in the dropdown (carbine, marksman, compact, support) plus a bare receiver to build up from.
+The dropdown lists all 101 receivers (grouped by class). Picking one seats its default fire-unit bundle and auto-fills the required slots and the common optional ones. Swapping the receiver keeps every part that still fits and shelves the rest.
 
 ## Layout
 
 ```
-data/parts/*.json     part records (one file per category), data/finishes.json, data/presets.json
-scripts/core/         PartDB (loader), Build (part tree), Validator (compatibility with reasons)
+content/base/parts/   part records (about 1,000, one folder per category, at most 40 records per file)
+content/base/data/   calibers, loads, effects, patterns, stats, reasons, ids.lock.json; data/finishes.json
+scripts/core/         PartDB (loader and indexes), Build (part tree), Validator (rules, reasons, caliber chain), Stats (calculator), Autofill
 scripts/modeling/     MeshBuilder (high-poly geometry), ModelBuilder (zones, anchors, groups, LOD), Mats (PBR), Kit
-scripts/parts/        one builder script per category; each variant draws one part
+scripts/parts/        legacy hand-built part models, kept as art stand-ins for later
+scripts/modeling/placeholder.gd  generic box and cylinder model for every part
 scripts/workbench.gd  the workbench scene (UI, camera, assembly, x-ray, explode, animation)
-tools/                lint.sh, shot.sh (headless screenshots), check.gd, test_build.gd
+tools/                import_catalog.py (HANDOFF Part 5 -> content/base), check.gd, test_build.gd, test_ui.gd, shot.sh, build_web.sh
 docs/                 format, art pipeline, design docs
 ```
 

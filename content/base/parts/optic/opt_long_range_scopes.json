@@ -1,0 +1,1002 @@
+[
+ {
+  "id": "opt_longarm_precision",
+  "name": "Longarm Precision",
+  "desc": "Precision glass, big turrets.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 30,
+    "label": "Longarm Precision"
+   }
+  ],
+  "optic": {
+   "zoom_min": 5,
+   "zoom_max": 25,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03,
+   "zero_slots": 3
+  },
+  "tags": [
+   "rk_long",
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "variable_zoom",
+   "rings",
+   "turrets"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 1.4,
+  "rarity": 2,
+  "price": 1170,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Big turrets: store three zeros.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1454,
+  "since": 1,
+  "part_family": "opt_long_range_scopes"
+ },
+ {
+  "id": "opt_grand_stack",
+  "name": "Grand Stack",
+  "desc": "Wide zoom range.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -32,
+    "label": "Grand Stack"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 30,
+    "label": "Grand Stack"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Grand Stack",
+    "state": {
+     "braced": false,
+     "zoom": {
+      "gte": 18
+     }
+    }
+   }
+  ],
+  "optic": {
+   "zoom_min": 6,
+   "zoom_max": 24,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_long",
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "variable_zoom",
+   "rings"
+  ],
+  "deferred": [
+   "deferred: sway grows at max zoom unless braced (steadiness add -8 @braced=false,zoom=gte:18)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 1.3,
+  "rarity": 2,
+  "price": 1170,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Wobble: sway grows at max zoom unless braced.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1455,
+  "since": 1,
+  "part_family": "opt_long_range_scopes"
+ },
+ {
+  "id": "opt_colossus_glass",
+  "name": "Colossus Glass",
+  "desc": "Extreme zoom.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 35,
+    "label": "Colossus Glass"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 32,
+    "label": "Colossus Glass",
+    "state": {
+     "braced": false
+    }
+   }
+  ],
+  "optic": {
+   "zoom_min": 8,
+   "zoom_max": 32,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": -3
+  },
+  "tags": [
+   "rk_long",
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "variable_zoom",
+   "needs_stable_support",
+   "needs_support"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 1.6,
+  "rarity": 3,
+  "price": 1768,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Needs support: Acc -4 when not braced or prone.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1456,
+  "since": 1,
+  "part_family": "opt_long_range_scopes"
+ },
+ {
+  "id": "opt_walk_light_long",
+  "name": "Walk-Light Long",
+  "desc": "Lighter long-range tube.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 20,
+    "label": "Walk-Light Long"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -10,
+    "label": "Walk-Light Long",
+    "when": {
+     "none": [
+      "support_rest"
+     ],
+     "scope": "build"
+    }
+   }
+  ],
+  "optic": {
+   "zoom_min": 4,
+   "zoom_max": 20,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_long",
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "variable_zoom",
+   "rings"
+  ],
+  "deferred": [
+   "lower range cap",
+   "never penalized for being unbraced"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 1.1,
+  "rarity": 1,
+  "price": 780,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "No support needed: lower Rng cap, but never penalized for being unbraced.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1457,
+  "since": 1,
+  "part_family": "opt_long_range_scopes"
+ },
+ {
+  "id": "opt_scaling_mil_scope",
+  "name": "Scaling Mil Scope",
+  "desc": "Reticle scales with zoom.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -32,
+    "label": "Scaling Mil Scope"
+   }
+  ],
+  "optic": {
+   "zoom_min": 5,
+   "zoom_max": 25,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03,
+   "mil_spacing_mrad": 1.0,
+   "reticle_plane": "ffp"
+  },
+  "tags": [
+   "rk_long",
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "variable_zoom",
+   "ffp",
+   "ranging",
+   "ranging_reticle"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 1.0,
+  "rarity": 2,
+  "price": 1170,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "First plane: ranging works at any zoom.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1458,
+  "since": 1,
+  "part_family": "opt_long_range_scopes"
+ },
+ {
+  "id": "opt_fixed_size_hunter",
+  "name": "Fixed-Size Hunter",
+  "desc": "Reticle stays one size.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom_min": 4,
+   "zoom_max": 12,
+   "ads_mult": 1.3,
+   "eye_relief_tol_m": 0.03,
+   "reticle_plane": "sfp"
+  },
+  "tags": [
+   "rk_long",
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "variable_zoom",
+   "sfp"
+  ],
+  "deferred": [
+   "mil ranging is valid only at max zoom (`zoom` equals `zoom_max`)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 1.0,
+  "rarity": 0,
+  "price": 520,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Second plane: ranging is valid only at max zoom.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1459,
+  "since": 1,
+  "part_family": "opt_long_range_scopes"
+ },
+ {
+  "id": "opt_ballistic_computer_scope",
+  "name": "Ballistic Computer Scope",
+  "desc": "Auto elevation.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 25,
+    "label": "Ballistic Computer Scope"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -25,
+    "label": "Ballistic Computer Scope",
+    "state": {
+     "battery": "dead"
+    }
+   }
+  ],
+  "optic": {
+   "zoom_min": 5,
+   "zoom_max": 25,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "high"
+  },
+  "tags": [
+   "rk_long",
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "variable_zoom",
+   "auto_hold"
+  ],
+  "deferred": [
+   "deferred: after a 1 s lock the sight shows the holdover point",
+   "a dead battery loses the bonus"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 1.0,
+  "rarity": 3,
+  "price": 1768,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Auto-hold: computes after a 1 s lock. A dead battery loses the bonus.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1460,
+  "since": 1,
+  "part_family": "opt_long_range_scopes"
+ },
+ {
+  "id": "opt_ultra_wide_long",
+  "name": "Ultra-Wide Long",
+  "desc": "Wide field at high zoom.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom_min": 4,
+   "zoom_max": 16,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": 3,
+   "tunnel_penalty": false
+  },
+  "tags": [
+   "rk_long",
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "variable_zoom"
+  ],
+  "deferred": [
+   "no tunnel vignette at max zoom"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 1.5,
+  "rarity": 2,
+  "price": 1170,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Wide window: no tunnel penalty at max zoom.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1461,
+  "since": 1,
+  "part_family": "opt_long_range_scopes"
+ },
+ {
+  "id": "opt_zero_stop_turret_scope",
+  "name": "Zero-Stop Turret Scope",
+  "desc": "Zero stop, simple.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Zero-Stop Turret Scope"
+   }
+  ],
+  "optic": {
+   "zoom_min": 4,
+   "zoom_max": 16,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03
+  },
+  "malf": {
+   "immune": [
+    "zero_drift"
+   ]
+  },
+  "tags": [
+   "rk_long",
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "variable_zoom",
+   "zero_stop",
+   "immune:zero_drift"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 1.0,
+  "rarity": 1,
+  "price": 780,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Zero stop: instant return to zero, immune to zero drift.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1462,
+  "since": 1,
+  "part_family": "opt_long_range_scopes"
+ },
+ {
+  "id": "opt_illuminated_long",
+  "name": "Illuminated Long",
+  "desc": "Bright etched reticle.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Illuminated Long",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "optic": {
+   "zoom_min": 4,
+   "zoom_max": 20,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "low"
+  },
+  "tags": [
+   "rk_long",
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "variable_zoom",
+   "illum",
+   "illuminated"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 1.0,
+  "rarity": 1,
+  "price": 780,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Illum: reticle readable in dim light.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1463,
+  "since": 1,
+  "part_family": "opt_long_range_scopes"
+ },
+ {
+  "id": "opt_shimmer_reader_scope",
+  "name": "Shimmer Reader Scope",
+  "desc": "Shows mirage patterns.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Shimmer Reader Scope"
+   }
+  ],
+  "optic": {
+   "zoom_min": 6,
+   "zoom_max": 24,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_long",
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "variable_zoom",
+   "rings",
+   "mirage_immune"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 1.2,
+  "rarity": 2,
+  "price": 1170,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Mirage read: ignore the heat-shimmer wind penalty.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1464,
+  "since": 1,
+  "part_family": "opt_long_range_scopes"
+ },
+ {
+  "id": "opt_twin_zero_scope",
+  "name": "Twin-Zero Scope",
+  "desc": "Keeps one zero per fire unit.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom_min": 4,
+   "zoom_max": 16,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03,
+   "zero_per_fire_unit": true
+  },
+  "tags": [
+   "rk_long",
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "variable_zoom",
+   "multi_zero",
+   "rings"
+  ],
+  "deferred": [
+   "switching the active fire unit applies that unit's zero at once"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 1.2,
+  "rarity": 2,
+  "price": 1170,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Fire-unit zero: switching fire units applies the correct zero at once.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1465,
+  "since": 1,
+  "part_family": "opt_long_range_scopes"
+ }
+]

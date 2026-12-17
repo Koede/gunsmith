@@ -1,0 +1,558 @@
+[
+ {
+  "id": "saf_standard_selector",
+  "name": "Standard Selector",
+  "desc": "Baseline lever",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "reference selector, no quirks"
+  ],
+  "fits": {
+   "type": "selector",
+   "standard": "saf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Baseline: no bonus, no penalty",
+  "category": "selector",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1747,
+  "since": 1,
+  "part_family": "saf_safeties_saf"
+ },
+ {
+  "id": "saf_ambi_selector",
+  "name": "Ambi Selector",
+  "desc": "Both sides",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2.25,
+    "label": "Ambi Selector"
+   }
+  ],
+  "tags": [
+   "ambi_controls"
+  ],
+  "fits": {
+   "type": "selector",
+   "standard": "saf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Either Hand: no left-hand penalty",
+  "category": "selector",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1748,
+  "since": 1,
+  "part_family": "saf_safeties_saf"
+ },
+ {
+  "id": "saf_short_throw_selector",
+  "name": "Short-Throw Selector",
+  "desc": "Short throw",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "safe_off_pct": -40
+  },
+  "tags": [],
+  "fits": {
+   "type": "selector",
+   "standard": "saf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Quick Off: safe-off time -40%",
+  "category": "selector",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1749,
+  "since": 1,
+  "part_family": "saf_safeties_saf"
+ },
+ {
+  "id": "saf_paddle_selector",
+  "name": "Paddle Selector",
+  "desc": "Thumb paddle",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "safe_off_pct": -30
+  },
+  "tags": [],
+  "fits": {
+   "type": "selector",
+   "standard": "saf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.07,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Thumb Sweep: safe-off time -30%",
+  "category": "selector",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1751,
+  "since": 1,
+  "part_family": "saf_safeties_saf"
+ },
+ {
+  "id": "saf_crossbolt_push_safe",
+  "name": "Crossbolt Push-Safe",
+  "desc": "Push button",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 2,
+    "label": "Crossbolt Push-Safe"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: silent push (no handling noise in v1)"
+  ],
+  "fits": {
+   "type": "selector",
+   "standard": "saf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Hunter Click: silent push, no movement",
+  "category": "selector",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1752,
+  "since": 1,
+  "part_family": "saf_safeties_saf"
+ },
+ {
+  "id": "saf_tang_safety",
+  "name": "Tang Safety",
+  "desc": "Tang switch",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 0.75,
+    "label": "Tang Safety"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "the reach suits shotguns",
+   "no stat"
+  ],
+  "fits": {
+   "type": "selector",
+   "standard": "saf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "requires": [
+   "shotgun_class"
+  ],
+  "special": "Natural Thumb: shotgun-friendly reach",
+  "category": "selector",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1753,
+  "since": 1,
+  "part_family": "saf_safeties_saf"
+ },
+ {
+  "id": "saf_grip_safety",
+  "name": "Grip Safety",
+  "desc": "Squeeze the grip to arm",
+  "impl": "D",
+  "modifiers": [],
+  "handling": {
+   "safe_off_pct": -100
+  },
+  "tags": [],
+  "deferred": [
+   "deferred: accident resistance (accidental fire is not modeled)"
+  ],
+  "fits": {
+   "type": "selector",
+   "standard": "saf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "requires": [
+   "pistol_class"
+  ],
+  "special": "Auto-Arm: safe-off is automatic when gripped",
+  "category": "selector",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1754,
+  "since": 1,
+  "part_family": "saf_safeties_saf"
+ },
+ {
+  "id": "saf_tri_mode_selector",
+  "name": "Tri-Mode Selector",
+  "desc": "Safe, semi, burst",
+  "impl": "S",
+  "modifiers": [],
+  "cycle": {
+   "modes": [
+    "safe",
+    "semi",
+    "burst"
+   ]
+  },
+  "tags": [
+   "mode_switch",
+   "burst_ok"
+  ],
+  "fits": {
+   "type": "selector",
+   "standard": "saf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Three Modes: switch without leaving the grip",
+  "category": "selector",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1755,
+  "since": 1,
+  "part_family": "saf_safeties_saf"
+ },
+ {
+  "id": "saf_lockout_key_switch",
+  "name": "Lockout Key-Switch",
+  "desc": "Key-locked safe",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "safe_off_pct": 60
+  },
+  "tags": [],
+  "deferred": [
+   "needs the Unlock action to arm"
+  ],
+  "fits": {
+   "type": "selector",
+   "standard": "saf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Locked: needs the Unlock action before it will arm",
+  "category": "selector",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1756,
+  "since": 1,
+  "part_family": "saf_safeties_saf"
+ },
+ {
+  "id": "saf_silent_safe",
+  "name": "Silent Safe",
+  "desc": "Dampened click",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -2,
+    "label": "Silent Safe"
+   }
+  ],
+  "fx": {
+   "click_sound": false
+  },
+  "tags": [],
+  "deferred": [
+   "deferred: no click sound when toggled (audio event only)"
+  ],
+  "fits": {
+   "type": "selector",
+   "standard": "saf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Dead Click: no sound when toggled",
+  "category": "selector",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1757,
+  "since": 1,
+  "part_family": "saf_safeties_saf"
+ },
+ {
+  "id": "saf_illuminated_safe",
+  "name": "Illuminated Safe",
+  "desc": "Glow indicators",
+  "impl": "S",
+  "modifiers": [],
+  "fx": {
+   "safe_glow": true
+  },
+  "tags": [
+   "hud_info"
+  ],
+  "fits": {
+   "type": "selector",
+   "standard": "saf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Night-Visible: shows state in the dark",
+  "category": "selector",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1758,
+  "since": 1,
+  "part_family": "saf_safeties_saf"
+ },
+ {
+  "id": "saf_decocker_lever",
+  "name": "Decocker Lever",
+  "desc": "Safe decock",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 3,
+    "label": "Decocker Lever"
+   }
+  ],
+  "handling": {
+   "decock_s": 0.2
+  },
+  "tags": [],
+  "fits": {
+   "type": "selector",
+   "standard": "saf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "requires": [
+   "hammer_fired"
+  ],
+  "special": "Drop-Hammer: lowers the hammer in 0.2s",
+  "category": "selector",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1759,
+  "since": 1,
+  "part_family": "saf_safeties_saf"
+ },
+ {
+  "id": "saf_owner_tag_safety",
+  "name": "Owner-Tag Safety",
+  "desc": "Fires only for the tagged owner",
+  "impl": "D",
+  "modifiers": [],
+  "handling": {
+   "safe_off_pct": 20
+  },
+  "tags": [
+   "premium"
+  ],
+  "deferred": [
+   "deferred: owner linking (v1 has no other users)"
+  ],
+  "fits": {
+   "type": "selector",
+   "standard": "saf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 2,
+  "price": 105,
+  "complexity": 1,
+  "special": "Owner-Linked: arms only after the Unlock action (no other users exist in v1)",
+  "category": "selector",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1760,
+  "since": 1,
+  "part_family": "saf_safeties_saf"
+ },
+ {
+  "id": "saf_dead_man_safety",
+  "name": "Dead-Man Safety",
+  "desc": "Re-engages when idle",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -0.75,
+    "label": "Dead-Man Safety"
+   }
+  ],
+  "handling": {
+   "auto_safe_s": 5
+  },
+  "tags": [],
+  "fits": {
+   "type": "selector",
+   "standard": "saf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Auto-Safe: safe re-engages after 5s without gripping",
+  "category": "selector",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1761,
+  "since": 1,
+  "part_family": "saf_safeties_saf"
+ },
+ {
+  "id": "saf_sprint_block_safety",
+  "name": "Sprint Block Safety",
+  "desc": "Locks while sprinting",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "safe_off_pct": 10
+  },
+  "cycle": {
+   "fire_blocked_stance": [
+    "sprint"
+   ]
+  },
+  "tags": [],
+  "fits": {
+   "type": "selector",
+   "standard": "saf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Sprint Lock: no accidental fire while sprinting",
+  "category": "selector",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1762,
+  "since": 1,
+  "part_family": "saf_safeties_saf"
+ }
+]

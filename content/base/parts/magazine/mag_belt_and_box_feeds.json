@@ -1,0 +1,573 @@
+[
+ {
+  "id": "mag_cloth_belt",
+  "name": "Cloth Belt",
+  "desc": "Cheap cloth belt, easy to drape",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 50,
+    "label": "Cloth Belt"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Cloth Belt"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -8,
+    "label": "Cloth Belt",
+    "state": {
+     "weather": "wet"
+    }
+   }
+  ],
+  "tags": [
+   "feed:belt"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.2,
+  "requires": [
+   {
+    "tag": "belt_cover",
+    "scope": "host"
+   }
+  ],
+  "special": "Rel -- when wet",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1229,
+  "since": 1,
+  "part_family": "mag_belt_and_box_feeds"
+ },
+ {
+  "id": "mag_disintegrating_link_belt",
+  "name": "Disintegrating Link Belt",
+  "desc": "Standard link belt, sturdy",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 100,
+    "label": "Disintegrating Link Belt"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Disintegrating Link Belt"
+   }
+  ],
+  "tags": [
+   "feed:belt"
+  ],
+  "deferred": [
+   "spent links vanish (no link bodies spawn)",
+   "belts chain end to end (`chainable` true)"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.49,
+  "requires": [
+   {
+    "tag": "belt_cover",
+    "scope": "host"
+   }
+  ],
+  "special": "Spent links vanish; belts can be chained end to end",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1230,
+  "since": 1,
+  "part_family": "mag_belt_and_box_feeds"
+ },
+ {
+  "id": "mag_shoulder_belt",
+  "name": "Shoulder Belt",
+  "desc": "Long belt hung from the shoulder",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 200,
+    "label": "Shoulder Belt"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -6,
+    "label": "Shoulder Belt"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -9,
+    "label": "Shoulder Belt",
+    "state": {
+     "moving": true
+    }
+   }
+  ],
+  "tags": [
+   "feed:belt"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 1.08,
+  "requires": [
+   {
+    "tag": "belt_cover",
+    "scope": "host"
+   }
+  ],
+  "special": "Catches on cover: Hnd --- while sprinting",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1231,
+  "since": 1,
+  "part_family": "mag_belt_and_box_feeds"
+ },
+ {
+  "id": "mag_belt_box",
+  "name": "Belt Box",
+  "desc": "Side box holding the belt neatly",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 100,
+    "label": "Belt Box"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Belt Box"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Belt Box"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "belt_snag"
+   ]
+  },
+  "tags": [
+   "feed:belt"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.56,
+  "requires": [
+   {
+    "tag": "belt_cover",
+    "scope": "host"
+   }
+  ],
+  "special": "Boxed: immune to belt-snag jams",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1232,
+  "since": 1,
+  "part_family": "mag_belt_and_box_feeds"
+ },
+ {
+  "id": "mag_crate_feed",
+  "name": "Crate Feed",
+  "desc": "Large crate, supports sustained fire",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 250,
+    "label": "Crate Feed"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -9,
+    "label": "Crate Feed"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Crate Feed",
+    "when": {
+     "has": "mounted",
+     "scope": "build"
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Crate Feed",
+    "when": {
+     "has": "mounted",
+     "scope": "build"
+    }
+   }
+  ],
+  "tags": [
+   "feed:belt"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 1.49,
+  "requires": [
+   {
+    "tag": "belt_cover",
+    "scope": "host"
+   },
+   "mounted"
+  ],
+  "special": "Rec - when Mounted",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1233,
+  "since": 1,
+  "part_family": "mag_belt_and_box_feeds"
+ },
+ {
+  "id": "mag_pouch_belt",
+  "name": "Pouch Belt",
+  "desc": "Mini pouch for light MGs",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 25,
+    "label": "Pouch Belt"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 6,
+    "label": "Pouch Belt"
+   }
+  ],
+  "tags": [
+   "feed:belt"
+  ],
+  "deferred": [
+   "cannot be chained or extended (`chainable` false)"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.11,
+  "requires": [
+   {
+    "tag": "belt_cover",
+    "scope": "host"
+   }
+  ],
+  "special": "Cannot be chained or extended",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1234,
+  "since": 1,
+  "part_family": "mag_belt_and_box_feeds"
+ },
+ {
+  "id": "mag_tank_chain",
+  "name": "Tank Chain",
+  "desc": "Huge belt for mounted guns",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 500,
+    "label": "Tank Chain"
+   }
+  ],
+  "tags": [
+   "feed:belt"
+  ],
+  "deferred": [
+   "requires `mounted` (usable only on mounted builds)"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.81,
+  "requires": [
+   {
+    "tag": "belt_cover",
+    "scope": "host"
+   },
+   "mounted"
+  ],
+  "special": "Usable only on mounted builds (tag `mounted`)",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1235,
+  "since": 1,
+  "part_family": "mag_belt_and_box_feeds"
+ },
+ {
+  "id": "mag_quiet_link",
+  "name": "Quiet Link",
+  "desc": "Rubber-coated links, quiet",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 100,
+    "label": "Quiet Link"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -8,
+    "label": "Quiet Link"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 8,
+    "label": "Quiet Link",
+    "state": {
+     "part_reloads": {
+      "gte": 4
+     }
+    }
+   }
+  ],
+  "tags": [
+   "feed:belt"
+  ],
+  "deferred": [
+   "after 3 reloads the bonus fades (the counter resets on replacement)"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.43,
+  "requires": [
+   {
+    "tag": "belt_cover",
+    "scope": "host"
+   }
+  ],
+  "special": "Rubber wears: Noi bonus fades after 3 reloads",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1236,
+  "since": 1,
+  "part_family": "mag_belt_and_box_feeds"
+ },
+ {
+  "id": "mag_dual_belt_switcher",
+  "name": "Dual-Belt Switcher",
+  "desc": "Two belts, swap ammo types mid-fire",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 200,
+    "label": "Dual-Belt Switcher"
+   }
+  ],
+  "handling": {
+   "toggle_time_s": 0.5
+  },
+  "tags": [
+   "feed:belt",
+   "dual_ammo"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"belt_a\",\"label\":\"Belt A\",\"default\":true},{\"id\":\"belt_b\",\"label\":\"Belt B\"}]"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.56,
+  "requires": [
+   {
+    "tag": "belt_cover",
+    "scope": "host"
+   }
+  ],
+  "special": "Toggle ammo types in one beat",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1237,
+  "since": 1,
+  "part_family": "mag_belt_and_box_feeds"
+ },
+ {
+  "id": "mag_reinforced_brass_link",
+  "name": "Reinforced Brass Link",
+  "desc": "Slow-loading but never snaps",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 100,
+    "label": "Reinforced Brass Link"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 12,
+    "label": "Reinforced Brass Link"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 20,
+    "label": "Reinforced Brass Link"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "belt_break"
+   ]
+  },
+  "tags": [
+   "feed:belt"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.56,
+  "requires": [
+   {
+    "tag": "belt_cover",
+    "scope": "host"
+   }
+  ],
+  "special": "Ignores belt-break jams",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1238,
+  "since": 1,
+  "part_family": "mag_belt_and_box_feeds"
+ }
+]

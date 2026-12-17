@@ -1,0 +1,400 @@
+[
+ {
+  "id": "trg_glass_break_match",
+  "name": "Glass-Break Match",
+  "desc": "Super crisp break",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 14,
+    "label": "Glass-Break Match"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 6.25,
+    "label": "Glass-Break Match"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Glass-Break Match"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": -10,
+    "label": "Glass-Break Match",
+    "state": {
+     "event": "drop_hard`"
+    }
+   }
+  ],
+  "tags": [
+   "premium"
+  ],
+  "deferred": [
+   "deferred: durability -10 on a `drop_hard` wear event"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 2,
+  "price": 360,
+  "complexity": 1,
+  "special": "Fragile: Dur-10 whenever the weapon is dropped",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1687,
+  "since": 1,
+  "part_family": "trg_c_match_triggers"
+ },
+ {
+  "id": "trg_feather_match",
+  "name": "Feather Match",
+  "desc": "Very light pull",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 10,
+    "label": "Feather Match"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Feather Match"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: thick gloves do not exist in v1"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 160,
+  "complexity": 1,
+  "special": "Bare-Hand: Stb-8 with thick gloves",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1688,
+  "since": 1,
+  "part_family": "trg_c_match_triggers"
+ },
+ {
+  "id": "trg_zero_creep_match",
+  "name": "Zero-Creep Match",
+  "desc": "No take-up",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 12,
+    "label": "Zero-Creep Match"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -0.75,
+    "label": "Zero-Creep Match"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: fatigue is not simulated in v1"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 160,
+  "complexity": 1,
+  "special": "Fatigue-Proof: fatigue does not reduce the Stb bonus",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1689,
+  "since": 1,
+  "part_family": "trg_c_match_triggers"
+ },
+ {
+  "id": "trg_roller_match",
+  "name": "Roller Match",
+  "desc": "Smooth rolling shoe",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 8,
+    "label": "Roller Match"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Roller Match"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: no rapid-fire bonus decay exists in v1"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 160,
+  "complexity": 1,
+  "special": "Roll Through: rapid semi shots lose no Stb bonus",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1690,
+  "since": 1,
+  "part_family": "trg_c_match_triggers"
+ },
+ {
+  "id": "trg_benchrest_match",
+  "name": "Benchrest Match",
+  "desc": "Super-heavy, ultra-refined",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Benchrest Match"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": -14,
+    "label": "Benchrest Match",
+    "state": {
+     "braced": false
+    }
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Benchrest Match",
+    "state": {
+     "braced": true
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "Stb+18 and Rng+8 only when braced or prone",
+   "otherwise Stb+4 (baseline 18, minus 14 unbraced)",
+   "the Rng bonus is applied only braced"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 160,
+  "complexity": 1,
+  "requires": [
+   "bolt_class"
+  ],
+  "special": "Bench-Only: Stb+18 and Rng+8 only when prone or rested, otherwise Stb+4",
+  "category": "trigger_group",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1691,
+  "since": 1,
+  "part_family": "trg_c_match_triggers"
+ },
+ {
+  "id": "trg_field_match",
+  "name": "Field Match",
+  "desc": "Match feel with dirt tolerance",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 8,
+    "label": "Field Match"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Field Match"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "weather"
+   ]
+  },
+  "tags": [],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 160,
+  "complexity": 1,
+  "special": "Field-Ready: bonus unaffected by weather",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1692,
+  "since": 1,
+  "part_family": "trg_c_match_triggers"
+ },
+ {
+  "id": "trg_cadence_match",
+  "name": "Cadence Match",
+  "desc": "Sustained-rate specialist",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 9,
+    "label": "Cadence Match"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 2,
+    "label": "Cadence Match"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: the Stb bonus holds at sustained semi rate (no rapid-fire decay exists in v1)"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 1,
+  "price": 375,
+  "complexity": 1,
+  "special": "Steady Cadence: Stb bonus held at sustained semi-auto rate",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1693,
+  "since": 1,
+  "part_family": "trg_c_match_triggers"
+ },
+ {
+  "id": "trg_custom_tuned_elite",
+  "name": "Custom-Tuned Elite",
+  "desc": "Craftable perfection",
+  "impl": "E",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 16,
+    "label": "Custom-Tuned Elite"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -2,
+    "label": "Custom-Tuned Elite"
+   }
+  ],
+  "tags": [
+   "crafted_only"
+  ],
+  "deferred": [
+   "economy hook: crafting skill is not in v1",
+   "the bonus is fixed at +16 (Stb)"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 3,
+  "price": 1328,
+  "complexity": 1,
+  "special": "Tuned: Stb bonus scales 12-18 with crafting skill",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1694,
+  "since": 1,
+  "part_family": "trg_c_match_triggers"
+ }
+]

@@ -1,0 +1,7235 @@
+{
+ "next_uid": 2205,
+ "ids": [
+  {
+   "id": "chb_series_p_carbine_fit",
+   "kind": "part",
+   "uid": 1000,
+   "added_in": 1
+  },
+  {
+   "id": "chb_series_p_heavy_fit",
+   "kind": "part",
+   "uid": 1001,
+   "added_in": 1
+  },
+  {
+   "id": "chb_twin_rim_chamber",
+   "kind": "part",
+   "uid": 1002,
+   "added_in": 1
+  },
+  {
+   "id": "chb_step_down_chamber",
+   "kind": "part",
+   "uid": 1003,
+   "added_in": 1
+  },
+  {
+   "id": "chb_inter_full_bridge",
+   "kind": "part",
+   "uid": 1004,
+   "added_in": 1
+  },
+  {
+   "id": "chb_any_length_chamber",
+   "kind": "part",
+   "uid": 1005,
+   "added_in": 1
+  },
+  {
+   "id": "chb_triple_fit_gambit",
+   "kind": "part",
+   "uid": 1006,
+   "added_in": 1
+  },
+  {
+   "id": "chb_quartermaster_chamber",
+   "kind": "part",
+   "uid": 1007,
+   "added_in": 1
+  },
+  {
+   "id": "brl_stubfire_tube",
+   "kind": "part",
+   "uid": 1008,
+   "added_in": 1
+  },
+  {
+   "id": "brl_alleycat_short",
+   "kind": "part",
+   "uid": 1009,
+   "added_in": 1
+  },
+  {
+   "id": "brl_rover_carbine",
+   "kind": "part",
+   "uid": 1010,
+   "added_in": 1
+  },
+  {
+   "id": "brl_glidecycle_mid_gas",
+   "kind": "part",
+   "uid": 1011,
+   "added_in": 1
+  },
+  {
+   "id": "brl_longwalk_service",
+   "kind": "part",
+   "uid": 1012,
+   "added_in": 1
+  },
+  {
+   "id": "brl_overwatch_tube",
+   "kind": "part",
+   "uid": 1013,
+   "added_in": 1
+  },
+  {
+   "id": "brl_cannonade_long",
+   "kind": "part",
+   "uid": 1014,
+   "added_in": 1
+  },
+  {
+   "id": "brl_switchback_takedown",
+   "kind": "part",
+   "uid": 1015,
+   "added_in": 1
+  },
+  {
+   "id": "brl_cinderblock_piston",
+   "kind": "part",
+   "uid": 1016,
+   "added_in": 1
+  },
+  {
+   "id": "brl_scorcher_overbore",
+   "kind": "part",
+   "uid": 1017,
+   "added_in": 1
+  },
+  {
+   "id": "brl_hush_tube",
+   "kind": "part",
+   "uid": 1018,
+   "added_in": 1
+  },
+  {
+   "id": "brl_foldline_short",
+   "kind": "part",
+   "uid": 1019,
+   "added_in": 1
+  },
+  {
+   "id": "brl_marksman_match_tube",
+   "kind": "part",
+   "uid": 1020,
+   "added_in": 1
+  },
+  {
+   "id": "brl_tunable_gas_tube",
+   "kind": "part",
+   "uid": 1021,
+   "added_in": 1
+  },
+  {
+   "id": "brl_lancer_tube",
+   "kind": "part",
+   "uid": 1022,
+   "added_in": 1
+  },
+  {
+   "id": "brl_shrouded_heat_sink",
+   "kind": "part",
+   "uid": 1023,
+   "added_in": 1
+  },
+  {
+   "id": "brl_handguard_integrated_barrel",
+   "kind": "part",
+   "uid": 1024,
+   "added_in": 1
+  },
+  {
+   "id": "brl_ported_integral_can",
+   "kind": "part",
+   "uid": 1025,
+   "added_in": 1
+  },
+  {
+   "id": "brl_wrap_around_integral_can",
+   "kind": "part",
+   "uid": 1026,
+   "added_in": 1
+  },
+  {
+   "id": "brl_vented_ported_barrel",
+   "kind": "part",
+   "uid": 1027,
+   "added_in": 1
+  },
+  {
+   "id": "brl_pocket_stub",
+   "kind": "part",
+   "uid": 1028,
+   "added_in": 1
+  },
+  {
+   "id": "brl_duty_standard",
+   "kind": "part",
+   "uid": 1029,
+   "added_in": 1
+  },
+  {
+   "id": "brl_match_bull",
+   "kind": "part",
+   "uid": 1030,
+   "added_in": 1
+  },
+  {
+   "id": "brl_longslide",
+   "kind": "part",
+   "uid": 1031,
+   "added_in": 1
+  },
+  {
+   "id": "brl_threaded_tactical",
+   "kind": "part",
+   "uid": 1032,
+   "added_in": 1
+  },
+  {
+   "id": "brl_compensated_integral",
+   "kind": "part",
+   "uid": 1033,
+   "added_in": 1
+  },
+  {
+   "id": "brl_snubwheel",
+   "kind": "part",
+   "uid": 1034,
+   "added_in": 1
+  },
+  {
+   "id": "brl_hunter_revolver_long",
+   "kind": "part",
+   "uid": 1035,
+   "added_in": 1
+  },
+  {
+   "id": "brl_vent_rib_revolver",
+   "kind": "part",
+   "uid": 1036,
+   "added_in": 1
+  },
+  {
+   "id": "brl_underlug_heavy",
+   "kind": "part",
+   "uid": 1037,
+   "added_in": 1
+  },
+  {
+   "id": "brl_hand_cannon_bore",
+   "kind": "part",
+   "uid": 1038,
+   "added_in": 1
+  },
+  {
+   "id": "brl_pistol_caliber_carbine_tube",
+   "kind": "part",
+   "uid": 1039,
+   "added_in": 1
+  },
+  {
+   "id": "brl_alley_sweeper",
+   "kind": "part",
+   "uid": 1040,
+   "added_in": 1
+  },
+  {
+   "id": "brl_riot_cylinder",
+   "kind": "part",
+   "uid": 1041,
+   "added_in": 1
+  },
+  {
+   "id": "brl_field_barrel",
+   "kind": "part",
+   "uid": 1042,
+   "added_in": 1
+  },
+  {
+   "id": "brl_skeet_vent",
+   "kind": "part",
+   "uid": 1043,
+   "added_in": 1
+  },
+  {
+   "id": "brl_trap_long",
+   "kind": "part",
+   "uid": 1044,
+   "added_in": 1
+  },
+  {
+   "id": "brl_gobbler_tube",
+   "kind": "part",
+   "uid": 1045,
+   "added_in": 1
+  },
+  {
+   "id": "brl_full_rifled_slug",
+   "kind": "part",
+   "uid": 1046,
+   "added_in": 1
+  },
+  {
+   "id": "brl_magnum_chamber",
+   "kind": "part",
+   "uid": 1047,
+   "added_in": 1
+  },
+  {
+   "id": "brl_breacher_standoff",
+   "kind": "part",
+   "uid": 1048,
+   "added_in": 1
+  },
+  {
+   "id": "brl_youth_light",
+   "kind": "part",
+   "uid": 1049,
+   "added_in": 1
+  },
+  {
+   "id": "brl_vent_port_gale",
+   "kind": "part",
+   "uid": 1050,
+   "added_in": 1
+  },
+  {
+   "id": "brl_thumper_gas_bleed",
+   "kind": "part",
+   "uid": 1051,
+   "added_in": 1
+  },
+  {
+   "id": "brl_plinker_thin",
+   "kind": "part",
+   "uid": 1052,
+   "added_in": 1
+  },
+  {
+   "id": "brl_target_bull_rimfire",
+   "kind": "part",
+   "uid": 1053,
+   "added_in": 1
+  },
+  {
+   "id": "brl_thickwall_magnum",
+   "kind": "part",
+   "uid": 1054,
+   "added_in": 1
+  },
+  {
+   "id": "brl_colossus_tube",
+   "kind": "part",
+   "uid": 1055,
+   "added_in": 1
+  },
+  {
+   "id": "brl_lever_bigbore",
+   "kind": "part",
+   "uid": 1056,
+   "added_in": 1
+  },
+  {
+   "id": "brl_gambler_experimental_bore",
+   "kind": "part",
+   "uid": 1057,
+   "added_in": 1
+  },
+  {
+   "id": "brl_needlefire_fine_bore",
+   "kind": "part",
+   "uid": 1058,
+   "added_in": 1
+  },
+  {
+   "id": "brl_cinder_thermal_bore",
+   "kind": "part",
+   "uid": 1059,
+   "added_in": 1
+  },
+  {
+   "id": "brl_pressure_relief_bore",
+   "kind": "part",
+   "uid": 1060,
+   "added_in": 1
+  },
+  {
+   "id": "mz_single_baffle_cap",
+   "kind": "part",
+   "uid": 1061,
+   "added_in": 1
+  },
+  {
+   "id": "mz_two_chamber_klaxon",
+   "kind": "part",
+   "uid": 1062,
+   "added_in": 1
+  },
+  {
+   "id": "mz_slant_cut_ramp",
+   "kind": "part",
+   "uid": 1063,
+   "added_in": 1
+  },
+  {
+   "id": "mz_horizontal_slot",
+   "kind": "part",
+   "uid": 1064,
+   "added_in": 1
+  },
+  {
+   "id": "mz_jetport_dual_axis",
+   "kind": "part",
+   "uid": 1065,
+   "added_in": 1
+  },
+  {
+   "id": "mz_pistol_slide_comp",
+   "kind": "part",
+   "uid": 1066,
+   "added_in": 1
+  },
+  {
+   "id": "mz_bleed_valve_switchable",
+   "kind": "part",
+   "uid": 1067,
+   "added_in": 1
+  },
+  {
+   "id": "mz_mini_flip_pocket",
+   "kind": "part",
+   "uid": 1068,
+   "added_in": 1
+  },
+  {
+   "id": "mz_cyclone_spiral",
+   "kind": "part",
+   "uid": 1069,
+   "added_in": 1
+  },
+  {
+   "id": "mz_heavy_weighted_comp",
+   "kind": "part",
+   "uid": 1070,
+   "added_in": 1
+  },
+  {
+   "id": "mz_raceway_carbon",
+   "kind": "part",
+   "uid": 1071,
+   "added_in": 1
+  },
+  {
+   "id": "mz_reflex_mirror_port",
+   "kind": "part",
+   "uid": 1072,
+   "added_in": 1
+  },
+  {
+   "id": "mz_shell_vent_comp",
+   "kind": "part",
+   "uid": 1073,
+   "added_in": 1
+  },
+  {
+   "id": "mz_pepperpot",
+   "kind": "part",
+   "uid": 1074,
+   "added_in": 1
+  },
+  {
+   "id": "mz_double_baffle_thunder",
+   "kind": "part",
+   "uid": 1075,
+   "added_in": 1
+  },
+  {
+   "id": "mz_cutaway_radial",
+   "kind": "part",
+   "uid": 1076,
+   "added_in": 1
+  },
+  {
+   "id": "mz_rear_port_thunderfin",
+   "kind": "part",
+   "uid": 1077,
+   "added_in": 1
+  },
+  {
+   "id": "mz_dual_direction_crown",
+   "kind": "part",
+   "uid": 1078,
+   "added_in": 1
+  },
+  {
+   "id": "mz_muzzle_anchor",
+   "kind": "part",
+   "uid": 1079,
+   "added_in": 1
+  },
+  {
+   "id": "mz_spiral_vortex",
+   "kind": "part",
+   "uid": 1080,
+   "added_in": 1
+  },
+  {
+   "id": "mz_dragonfly_light",
+   "kind": "part",
+   "uid": 1081,
+   "added_in": 1
+  },
+  {
+   "id": "mz_dust_guard_desert",
+   "kind": "part",
+   "uid": 1082,
+   "added_in": 1
+  },
+  {
+   "id": "mz_magnum_rated_brake",
+   "kind": "part",
+   "uid": 1083,
+   "added_in": 1
+  },
+  {
+   "id": "mz_colossus_jumbo",
+   "kind": "part",
+   "uid": 1084,
+   "added_in": 1
+  },
+  {
+   "id": "mz_brake_mount_integral",
+   "kind": "part",
+   "uid": 1085,
+   "added_in": 1
+  },
+  {
+   "id": "mz_shell_brake_ring",
+   "kind": "part",
+   "uid": 1086,
+   "added_in": 1
+  },
+  {
+   "id": "mz_trident_prong",
+   "kind": "part",
+   "uid": 1087,
+   "added_in": 1
+  },
+  {
+   "id": "mz_aviary_birdcage",
+   "kind": "part",
+   "uid": 1088,
+   "added_in": 1
+  },
+  {
+   "id": "mz_cinder_bladed",
+   "kind": "part",
+   "uid": 1089,
+   "added_in": 1
+  },
+  {
+   "id": "mz_closed_tine_tube",
+   "kind": "part",
+   "uid": 1090,
+   "added_in": 1
+  },
+  {
+   "id": "mz_dusk_ring",
+   "kind": "part",
+   "uid": 1091,
+   "added_in": 1
+  },
+  {
+   "id": "mz_spark_veil",
+   "kind": "part",
+   "uid": 1092,
+   "added_in": 1
+  },
+  {
+   "id": "mz_torch_splitter",
+   "kind": "part",
+   "uid": 1093,
+   "added_in": 1
+  },
+  {
+   "id": "mz_smoke_dispersal_cone",
+   "kind": "part",
+   "uid": 1094,
+   "added_in": 1
+  },
+  {
+   "id": "mz_pistol_mini_tines",
+   "kind": "part",
+   "uid": 1095,
+   "added_in": 1
+  },
+  {
+   "id": "mz_heavy_cage_magnum",
+   "kind": "part",
+   "uid": 1096,
+   "added_in": 1
+  },
+  {
+   "id": "mz_muzzle_shroud_hide",
+   "kind": "part",
+   "uid": 1097,
+   "added_in": 1
+  },
+  {
+   "id": "mz_shell_cup_hider",
+   "kind": "part",
+   "uid": 1098,
+   "added_in": 1
+  },
+  {
+   "id": "mz_mirage_breaker",
+   "kind": "part",
+   "uid": 1099,
+   "added_in": 1
+  },
+  {
+   "id": "mz_pocket_thimble",
+   "kind": "part",
+   "uid": 1100,
+   "added_in": 1
+  },
+  {
+   "id": "mz_piston_assist_pistol_can",
+   "kind": "part",
+   "uid": 1101,
+   "added_in": 1
+  },
+  {
+   "id": "mz_needle_titanium",
+   "kind": "part",
+   "uid": 1102,
+   "added_in": 1
+  },
+  {
+   "id": "mz_carbine_compact_can",
+   "kind": "part",
+   "uid": 1103,
+   "added_in": 1
+  },
+  {
+   "id": "mz_standard_rifle_can",
+   "kind": "part",
+   "uid": 1104,
+   "added_in": 1
+  },
+  {
+   "id": "mz_cathedral_high_cap",
+   "kind": "part",
+   "uid": 1105,
+   "added_in": 1
+  },
+  {
+   "id": "mz_chameleon_modular",
+   "kind": "part",
+   "uid": 1106,
+   "added_in": 1
+  },
+  {
+   "id": "mz_dew_wet_can",
+   "kind": "part",
+   "uid": 1107,
+   "added_in": 1
+  },
+  {
+   "id": "mz_spine_monocore",
+   "kind": "part",
+   "uid": 1108,
+   "added_in": 1
+  },
+  {
+   "id": "mz_chimney_stack",
+   "kind": "part",
+   "uid": 1109,
+   "added_in": 1
+  },
+  {
+   "id": "mz_shell_can",
+   "kind": "part",
+   "uid": 1110,
+   "added_in": 1
+  },
+  {
+   "id": "mz_drumroll_support",
+   "kind": "part",
+   "uid": 1111,
+   "added_in": 1
+  },
+  {
+   "id": "mz_colossus_thunder_can",
+   "kind": "part",
+   "uid": 1112,
+   "added_in": 1
+  },
+  {
+   "id": "mz_shroud_can_handguard",
+   "kind": "part",
+   "uid": 1113,
+   "added_in": 1
+  },
+  {
+   "id": "mz_field_wrap_can",
+   "kind": "part",
+   "uid": 1114,
+   "added_in": 1
+  },
+  {
+   "id": "mz_overwatch_long_silencer",
+   "kind": "part",
+   "uid": 1115,
+   "added_in": 1
+  },
+  {
+   "id": "mz_lantern_glow",
+   "kind": "part",
+   "uid": 1116,
+   "added_in": 1
+  },
+  {
+   "id": "ext_thread_bridge_m_to_s",
+   "kind": "part",
+   "uid": 1117,
+   "added_in": 1
+  },
+  {
+   "id": "ext_thread_bridge_l_to_s",
+   "kind": "part",
+   "uid": 1118,
+   "added_in": 1
+  },
+  {
+   "id": "ext_quick_detach_mount",
+   "kind": "part",
+   "uid": 1119,
+   "added_in": 1
+  },
+  {
+   "id": "ext_piston_lock_booster_mount",
+   "kind": "part",
+   "uid": 1120,
+   "added_in": 1
+  },
+  {
+   "id": "ext_ratchet_dial_mount",
+   "kind": "part",
+   "uid": 1121,
+   "added_in": 1
+  },
+  {
+   "id": "ext_rapid_swap_shuttle",
+   "kind": "part",
+   "uid": 1122,
+   "added_in": 1
+  },
+  {
+   "id": "ext_shim_alignment_ring",
+   "kind": "part",
+   "uid": 1123,
+   "added_in": 1
+  },
+  {
+   "id": "ext_thread_bridge_s_to_s_light",
+   "kind": "part",
+   "uid": 1124,
+   "added_in": 1
+  },
+  {
+   "id": "ext_thread_bridge_chk_to_m",
+   "kind": "part",
+   "uid": 1125,
+   "added_in": 1
+  },
+  {
+   "id": "mz_proof_cap_protector",
+   "kind": "part",
+   "uid": 1126,
+   "added_in": 1
+  },
+  {
+   "id": "ext_pinned_permanent_mount",
+   "kind": "part",
+   "uid": 1127,
+   "added_in": 1
+  },
+  {
+   "id": "ext_torque_lock_ring",
+   "kind": "part",
+   "uid": 1128,
+   "added_in": 1
+  },
+  {
+   "id": "mz_fold_out_spike",
+   "kind": "part",
+   "uid": 1129,
+   "added_in": 1
+  },
+  {
+   "id": "mz_knife_bayonet",
+   "kind": "part",
+   "uid": 1130,
+   "added_in": 1
+  },
+  {
+   "id": "mz_sword_bayonet",
+   "kind": "part",
+   "uid": 1131,
+   "added_in": 1
+  },
+  {
+   "id": "mz_socket_bayonet",
+   "kind": "part",
+   "uid": 1132,
+   "added_in": 1
+  },
+  {
+   "id": "mz_tanto_bayonet",
+   "kind": "part",
+   "uid": 1133,
+   "added_in": 1
+  },
+  {
+   "id": "mz_saw_back_bayonet",
+   "kind": "part",
+   "uid": 1134,
+   "added_in": 1
+  },
+  {
+   "id": "mz_wirecutter_bayonet",
+   "kind": "part",
+   "uid": 1135,
+   "added_in": 1
+  },
+  {
+   "id": "mz_breacher_knocker",
+   "kind": "part",
+   "uid": 1136,
+   "added_in": 1
+  },
+  {
+   "id": "mz_muzzle_hook",
+   "kind": "part",
+   "uid": 1137,
+   "added_in": 1
+  },
+  {
+   "id": "mz_launcher_spigot_ring",
+   "kind": "part",
+   "uid": 1138,
+   "added_in": 1
+  },
+  {
+   "id": "mz_team_pennant",
+   "kind": "part",
+   "uid": 1139,
+   "added_in": 1
+  },
+  {
+   "id": "mz_ceremonial_sabre_lug",
+   "kind": "part",
+   "uid": 1140,
+   "added_in": 1
+  },
+  {
+   "id": "mz_entrenching_blade_lug",
+   "kind": "part",
+   "uid": 1141,
+   "added_in": 1
+  },
+  {
+   "id": "mz_choke_open_bore",
+   "kind": "part",
+   "uid": 1142,
+   "added_in": 1
+  },
+  {
+   "id": "mz_choke_tight_turkey",
+   "kind": "part",
+   "uid": 1143,
+   "added_in": 1
+  },
+  {
+   "id": "mz_choke_adjustable_dial_choke",
+   "kind": "part",
+   "uid": 1144,
+   "added_in": 1
+  },
+  {
+   "id": "mz_choke_steel_safe_waterfowl",
+   "kind": "part",
+   "uid": 1145,
+   "added_in": 1
+  },
+  {
+   "id": "mz_choke_ported_choke",
+   "kind": "part",
+   "uid": 1146,
+   "added_in": 1
+  },
+  {
+   "id": "mz_choke_extended_choke",
+   "kind": "part",
+   "uid": 1147,
+   "added_in": 1
+  },
+  {
+   "id": "mz_choke_rifled_slug_choke",
+   "kind": "part",
+   "uid": 1148,
+   "added_in": 1
+  },
+  {
+   "id": "mz_choke_duckbill_spreader",
+   "kind": "part",
+   "uid": 1149,
+   "added_in": 1
+  },
+  {
+   "id": "mz_choke_cross_cut_diffuser",
+   "kind": "part",
+   "uid": 1150,
+   "added_in": 1
+  },
+  {
+   "id": "mz_choke_hi_vis_tube",
+   "kind": "part",
+   "uid": 1151,
+   "added_in": 1
+  },
+  {
+   "id": "mz_choke_tungsten_rated_heavy_shot",
+   "kind": "part",
+   "uid": 1152,
+   "added_in": 1
+  },
+  {
+   "id": "mz_choke_can_ready_choke",
+   "kind": "part",
+   "uid": 1153,
+   "added_in": 1
+  },
+  {
+   "id": "mz_choke_flash_choke",
+   "kind": "part",
+   "uid": 1154,
+   "added_in": 1
+  },
+  {
+   "id": "mz_choke_breach_standoff_choke",
+   "kind": "part",
+   "uid": 1155,
+   "added_in": 1
+  },
+  {
+   "id": "mz_brake_flash_combo",
+   "kind": "part",
+   "uid": 1156,
+   "added_in": 1
+  },
+  {
+   "id": "mz_comp_can_mount",
+   "kind": "part",
+   "uid": 1157,
+   "added_in": 1
+  },
+  {
+   "id": "mz_training_adapter",
+   "kind": "part",
+   "uid": 1158,
+   "added_in": 1
+  },
+  {
+   "id": "mz_muzzle_dust_cover",
+   "kind": "part",
+   "uid": 1159,
+   "added_in": 1
+  },
+  {
+   "id": "mz_barrel_weight_sleeve",
+   "kind": "part",
+   "uid": 1160,
+   "added_in": 1
+  },
+  {
+   "id": "mz_harmonic_tuner",
+   "kind": "part",
+   "uid": 1161,
+   "added_in": 1
+  },
+  {
+   "id": "mz_barrel_damper_ring",
+   "kind": "part",
+   "uid": 1162,
+   "added_in": 1
+  },
+  {
+   "id": "mz_hydraulic_muzzle_damper",
+   "kind": "part",
+   "uid": 1163,
+   "added_in": 1
+  },
+  {
+   "id": "mz_switch_cap_device",
+   "kind": "part",
+   "uid": 1164,
+   "added_in": 1
+  },
+  {
+   "id": "mz_venturi_gas_assist",
+   "kind": "part",
+   "uid": 1165,
+   "added_in": 1
+  },
+  {
+   "id": "ext_barrel_extension_sleeve",
+   "kind": "part",
+   "uid": 1166,
+   "added_in": 1
+  },
+  {
+   "id": "ext_telescoping_extender",
+   "kind": "part",
+   "uid": 1167,
+   "added_in": 1
+  },
+  {
+   "id": "ext_standoff_extender",
+   "kind": "part",
+   "uid": 1168,
+   "added_in": 1
+  },
+  {
+   "id": "ext_stacked_pair",
+   "kind": "part",
+   "uid": 1169,
+   "added_in": 1
+  },
+  {
+   "id": "ext_parallel_pair",
+   "kind": "part",
+   "uid": 1170,
+   "added_in": 1
+  },
+  {
+   "id": "ext_triple_cluster",
+   "kind": "part",
+   "uid": 1171,
+   "added_in": 1
+  },
+  {
+   "id": "ext_hunter_break_pair",
+   "kind": "part",
+   "uid": 1172,
+   "added_in": 1
+  },
+  {
+   "id": "brl_dual_caliber_swap",
+   "kind": "part",
+   "uid": 1173,
+   "added_in": 1
+  },
+  {
+   "id": "brl_subcaliber_insert_liner",
+   "kind": "part",
+   "uid": 1174,
+   "added_in": 1
+  },
+  {
+   "id": "ext_coach_pair",
+   "kind": "part",
+   "uid": 1175,
+   "added_in": 1
+  },
+  {
+   "id": "ext_pepperbox_cluster",
+   "kind": "part",
+   "uid": 1176,
+   "added_in": 1
+  },
+  {
+   "id": "ext_rimfire_duet",
+   "kind": "part",
+   "uid": 1177,
+   "added_in": 1
+  },
+  {
+   "id": "mag_harrowgate_slimline",
+   "kind": "part",
+   "uid": 1178,
+   "added_in": 1
+  },
+  {
+   "id": "mag_palm_stub",
+   "kind": "part",
+   "uid": 1179,
+   "added_in": 1
+  },
+  {
+   "id": "mag_steelhand_service",
+   "kind": "part",
+   "uid": 1180,
+   "added_in": 1
+  },
+  {
+   "id": "mag_long_throat_heavy_box",
+   "kind": "part",
+   "uid": 1181,
+   "added_in": 1
+  },
+  {
+   "id": "mag_needle_column",
+   "kind": "part",
+   "uid": 1182,
+   "added_in": 1
+  },
+  {
+   "id": "mag_match_lip_single",
+   "kind": "part",
+   "uid": 1183,
+   "added_in": 1
+  },
+  {
+   "id": "mag_bolt_single_stack",
+   "kind": "part",
+   "uid": 1184,
+   "added_in": 1
+  },
+  {
+   "id": "mag_hunter_quiet_box",
+   "kind": "part",
+   "uid": 1185,
+   "added_in": 1
+  },
+  {
+   "id": "mag_rim_guide_mag",
+   "kind": "part",
+   "uid": 1186,
+   "added_in": 1
+  },
+  {
+   "id": "mag_bantam_chamber_ready",
+   "kind": "part",
+   "uid": 1187,
+   "added_in": 1
+  },
+  {
+   "id": "mag_hush_hybrid_single",
+   "kind": "part",
+   "uid": 1188,
+   "added_in": 1
+  },
+  {
+   "id": "mag_sealed_trench_box",
+   "kind": "part",
+   "uid": 1189,
+   "added_in": 1
+  },
+  {
+   "id": "mag_harrowgate_stagger",
+   "kind": "part",
+   "uid": 1190,
+   "added_in": 1
+  },
+  {
+   "id": "mag_wide_body_stack",
+   "kind": "part",
+   "uid": 1191,
+   "added_in": 1
+  },
+  {
+   "id": "mag_smg_curve_stack",
+   "kind": "part",
+   "uid": 1192,
+   "added_in": 1
+  },
+  {
+   "id": "mag_burst_stick",
+   "kind": "part",
+   "uid": 1193,
+   "added_in": 1
+  },
+  {
+   "id": "mag_straight_rifle_stick",
+   "kind": "part",
+   "uid": 1194,
+   "added_in": 1
+  },
+  {
+   "id": "mag_banana_curve",
+   "kind": "part",
+   "uid": 1195,
+   "added_in": 1
+  },
+  {
+   "id": "mag_twin_tier_overstack",
+   "kind": "part",
+   "uid": 1196,
+   "added_in": 1
+  },
+  {
+   "id": "mag_carbine_short_stack",
+   "kind": "part",
+   "uid": 1197,
+   "added_in": 1
+  },
+  {
+   "id": "mag_squad_mid_stack",
+   "kind": "part",
+   "uid": 1198,
+   "added_in": 1
+  },
+  {
+   "id": "mag_heavy_shell_stack",
+   "kind": "part",
+   "uid": 1199,
+   "added_in": 1
+  },
+  {
+   "id": "mag_split_dual_feed",
+   "kind": "part",
+   "uid": 1200,
+   "added_in": 1
+  },
+  {
+   "id": "mag_pan_cassette",
+   "kind": "part",
+   "uid": 1201,
+   "added_in": 1
+  },
+  {
+   "id": "mag_barrel_drum",
+   "kind": "part",
+   "uid": 1202,
+   "added_in": 1
+  },
+  {
+   "id": "mag_twin_pod_drum",
+   "kind": "part",
+   "uid": 1203,
+   "added_in": 1
+  },
+  {
+   "id": "mag_quickwind_drum",
+   "kind": "part",
+   "uid": 1204,
+   "added_in": 1
+  },
+  {
+   "id": "mag_lightdrum",
+   "kind": "part",
+   "uid": 1205,
+   "added_in": 1
+  },
+  {
+   "id": "mag_siege_drum",
+   "kind": "part",
+   "uid": 1206,
+   "added_in": 1
+  },
+  {
+   "id": "mag_spinner_rotary",
+   "kind": "part",
+   "uid": 1207,
+   "added_in": 1
+  },
+  {
+   "id": "mag_tanker_drum",
+   "kind": "part",
+   "uid": 1208,
+   "added_in": 1
+  },
+  {
+   "id": "mag_snail_flat_drum",
+   "kind": "part",
+   "uid": 1209,
+   "added_in": 1
+  },
+  {
+   "id": "mag_hush_pan",
+   "kind": "part",
+   "uid": 1210,
+   "added_in": 1
+  },
+  {
+   "id": "mag_coilspire_tube",
+   "kind": "part",
+   "uid": 1211,
+   "added_in": 1
+  },
+  {
+   "id": "mag_corkscrew_match",
+   "kind": "part",
+   "uid": 1212,
+   "added_in": 1
+  },
+  {
+   "id": "mag_whirlfeed_sidearm",
+   "kind": "part",
+   "uid": 1213,
+   "added_in": 1
+  },
+  {
+   "id": "mag_auger_stack",
+   "kind": "part",
+   "uid": 1214,
+   "added_in": 1
+  },
+  {
+   "id": "mag_hush_helix",
+   "kind": "part",
+   "uid": 1215,
+   "added_in": 1
+  },
+  {
+   "id": "mag_dual_helix_spindle",
+   "kind": "part",
+   "uid": 1216,
+   "added_in": 1
+  },
+  {
+   "id": "mag_ribbon_flat_helix",
+   "kind": "part",
+   "uid": 1217,
+   "added_in": 1
+  },
+  {
+   "id": "mag_bore_wind_sealed",
+   "kind": "part",
+   "uid": 1218,
+   "added_in": 1
+  },
+  {
+   "id": "mag_counter_coil",
+   "kind": "part",
+   "uid": 1219,
+   "added_in": 1
+  },
+  {
+   "id": "mag_buttstock_tube",
+   "kind": "part",
+   "uid": 1220,
+   "added_in": 1
+  },
+  {
+   "id": "mag_buttstock_reservoir",
+   "kind": "part",
+   "uid": 1221,
+   "added_in": 1
+  },
+  {
+   "id": "mag_side_saddle_tube",
+   "kind": "part",
+   "uid": 1222,
+   "added_in": 1
+  },
+  {
+   "id": "mag_speed_load_gate_tube",
+   "kind": "part",
+   "uid": 1223,
+   "added_in": 1
+  },
+  {
+   "id": "mag_pump_rack_tube",
+   "kind": "part",
+   "uid": 1224,
+   "added_in": 1
+  },
+  {
+   "id": "mag_hunter_limit_tube",
+   "kind": "part",
+   "uid": 1225,
+   "added_in": 1
+  },
+  {
+   "id": "mag_lever_loop_tube",
+   "kind": "part",
+   "uid": 1226,
+   "added_in": 1
+  },
+  {
+   "id": "mag_tube_extension_sleeve",
+   "kind": "part",
+   "uid": 1227,
+   "added_in": 1
+  },
+  {
+   "id": "mag_twin_port_tube",
+   "kind": "part",
+   "uid": 1228,
+   "added_in": 1
+  },
+  {
+   "id": "mag_cloth_belt",
+   "kind": "part",
+   "uid": 1229,
+   "added_in": 1
+  },
+  {
+   "id": "mag_disintegrating_link_belt",
+   "kind": "part",
+   "uid": 1230,
+   "added_in": 1
+  },
+  {
+   "id": "mag_shoulder_belt",
+   "kind": "part",
+   "uid": 1231,
+   "added_in": 1
+  },
+  {
+   "id": "mag_belt_box",
+   "kind": "part",
+   "uid": 1232,
+   "added_in": 1
+  },
+  {
+   "id": "mag_crate_feed",
+   "kind": "part",
+   "uid": 1233,
+   "added_in": 1
+  },
+  {
+   "id": "mag_pouch_belt",
+   "kind": "part",
+   "uid": 1234,
+   "added_in": 1
+  },
+  {
+   "id": "mag_tank_chain",
+   "kind": "part",
+   "uid": 1235,
+   "added_in": 1
+  },
+  {
+   "id": "mag_quiet_link",
+   "kind": "part",
+   "uid": 1236,
+   "added_in": 1
+  },
+  {
+   "id": "mag_dual_belt_switcher",
+   "kind": "part",
+   "uid": 1237,
+   "added_in": 1
+  },
+  {
+   "id": "mag_reinforced_brass_link",
+   "kind": "part",
+   "uid": 1238,
+   "added_in": 1
+  },
+  {
+   "id": "mag_fixed_box_mag",
+   "kind": "part",
+   "uid": 1239,
+   "added_in": 1
+  },
+  {
+   "id": "mag_staggered_fixed_box",
+   "kind": "part",
+   "uid": 1240,
+   "added_in": 1
+  },
+  {
+   "id": "mag_hinged_floor_plate_mag",
+   "kind": "part",
+   "uid": 1241,
+   "added_in": 1
+  },
+  {
+   "id": "mag_internal_rotary",
+   "kind": "part",
+   "uid": 1242,
+   "added_in": 1
+  },
+  {
+   "id": "mag_gate_loaded_rotary",
+   "kind": "part",
+   "uid": 1243,
+   "added_in": 1
+  },
+  {
+   "id": "mag_revolving_cylinder",
+   "kind": "part",
+   "uid": 1244,
+   "added_in": 1
+  },
+  {
+   "id": "mag_magnum_cylinder",
+   "kind": "part",
+   "uid": 1245,
+   "added_in": 1
+  },
+  {
+   "id": "mag_feed_cut_off_box",
+   "kind": "part",
+   "uid": 1246,
+   "added_in": 1
+  },
+  {
+   "id": "mag_tilt_block_mag",
+   "kind": "part",
+   "uid": 1247,
+   "added_in": 1
+  },
+  {
+   "id": "mag_stripper_clip",
+   "kind": "part",
+   "uid": 1248,
+   "added_in": 1
+  },
+  {
+   "id": "mag_en_bloc_clip",
+   "kind": "part",
+   "uid": 1249,
+   "added_in": 1
+  },
+  {
+   "id": "mag_chime_clip",
+   "kind": "part",
+   "uid": 1250,
+   "added_in": 1
+  },
+  {
+   "id": "mag_charger_strip",
+   "kind": "part",
+   "uid": 1251,
+   "added_in": 1
+  },
+  {
+   "id": "mag_bandoleer_clips",
+   "kind": "part",
+   "uid": 1252,
+   "added_in": 1
+  },
+  {
+   "id": "mag_paper_packet",
+   "kind": "part",
+   "uid": 1253,
+   "added_in": 1
+  },
+  {
+   "id": "mag_twin_rail_guide",
+   "kind": "part",
+   "uid": 1254,
+   "added_in": 1
+  },
+  {
+   "id": "mag_hopper_charger",
+   "kind": "part",
+   "uid": 1255,
+   "added_in": 1
+  },
+  {
+   "id": "mag_twist_release_speedloader",
+   "kind": "part",
+   "uid": 1256,
+   "added_in": 1
+  },
+  {
+   "id": "mag_moon_clip",
+   "kind": "part",
+   "uid": 1257,
+   "added_in": 1
+  },
+  {
+   "id": "mag_half_moon_clip",
+   "kind": "part",
+   "uid": 1258,
+   "added_in": 1
+  },
+  {
+   "id": "mag_strip_loader",
+   "kind": "part",
+   "uid": 1259,
+   "added_in": 1
+  },
+  {
+   "id": "mag_forearm_shell_sleeve",
+   "kind": "part",
+   "uid": 1260,
+   "added_in": 1
+  },
+  {
+   "id": "mag_mag_fill_tool",
+   "kind": "part",
+   "uid": 1261,
+   "added_in": 1
+  },
+  {
+   "id": "mag_loader_block",
+   "kind": "part",
+   "uid": 1262,
+   "added_in": 1
+  },
+  {
+   "id": "mag_funnel_dump_pouch",
+   "kind": "part",
+   "uid": 1263,
+   "added_in": 1
+  },
+  {
+   "id": "mag_loader_belt",
+   "kind": "part",
+   "uid": 1264,
+   "added_in": 1
+  },
+  {
+   "id": "mag_triple_loader",
+   "kind": "part",
+   "uid": 1265,
+   "added_in": 1
+  },
+  {
+   "id": "mag_flush_plate",
+   "kind": "part",
+   "uid": 1266,
+   "added_in": 1
+  },
+  {
+   "id": "mag_extender_plate",
+   "kind": "part",
+   "uid": 1267,
+   "added_in": 1
+  },
+  {
+   "id": "mag_fold_out_extender",
+   "kind": "part",
+   "uid": 1268,
+   "added_in": 1
+  },
+  {
+   "id": "mag_grip_extension_plate",
+   "kind": "part",
+   "uid": 1269,
+   "added_in": 1
+  },
+  {
+   "id": "mag_rubber_bumper_plate",
+   "kind": "part",
+   "uid": 1270,
+   "added_in": 1
+  },
+  {
+   "id": "mag_quick_release_plate",
+   "kind": "part",
+   "uid": 1271,
+   "added_in": 1
+  },
+  {
+   "id": "mag_spring_ejector_plate",
+   "kind": "part",
+   "uid": 1272,
+   "added_in": 1
+  },
+  {
+   "id": "mag_weighted_tungsten_plate",
+   "kind": "part",
+   "uid": 1273,
+   "added_in": 1
+  },
+  {
+   "id": "mag_pull_tab_plate",
+   "kind": "part",
+   "uid": 1274,
+   "added_in": 1
+  },
+  {
+   "id": "mag_rail_plate",
+   "kind": "part",
+   "uid": 1275,
+   "added_in": 1
+  },
+  {
+   "id": "mag_hex_plate",
+   "kind": "part",
+   "uid": 1276,
+   "added_in": 1
+  },
+  {
+   "id": "mag_magnetic_seat_plate",
+   "kind": "part",
+   "uid": 1277,
+   "added_in": 1
+  },
+  {
+   "id": "ext_parallel_clamp",
+   "kind": "part",
+   "uid": 1278,
+   "added_in": 1
+  },
+  {
+   "id": "ext_strap_link",
+   "kind": "part",
+   "uid": 1279,
+   "added_in": 1
+  },
+  {
+   "id": "ext_swing_coupler",
+   "kind": "part",
+   "uid": 1280,
+   "added_in": 1
+  },
+  {
+   "id": "ext_slide_coupler",
+   "kind": "part",
+   "uid": 1281,
+   "added_in": 1
+  },
+  {
+   "id": "ext_three_mag_rack",
+   "kind": "part",
+   "uid": 1282,
+   "added_in": 1
+  },
+  {
+   "id": "ext_carousel_mount",
+   "kind": "part",
+   "uid": 1283,
+   "added_in": 1
+  },
+  {
+   "id": "ext_auto_cycle_coupler",
+   "kind": "part",
+   "uid": 1284,
+   "added_in": 1
+  },
+  {
+   "id": "ext_end_to_end_pistol_link",
+   "kind": "part",
+   "uid": 1285,
+   "added_in": 1
+  },
+  {
+   "id": "ext_magwell_funnel",
+   "kind": "part",
+   "uid": 1286,
+   "added_in": 1
+  },
+  {
+   "id": "mag_fol_standard",
+   "kind": "part",
+   "uid": 1287,
+   "added_in": 1
+  },
+  {
+   "id": "mag_fol_tilt_resist",
+   "kind": "part",
+   "uid": 1288,
+   "added_in": 1
+  },
+  {
+   "id": "mag_fol_roller",
+   "kind": "part",
+   "uid": 1289,
+   "added_in": 1
+  },
+  {
+   "id": "mag_fol_self_lubricating",
+   "kind": "part",
+   "uid": 1290,
+   "added_in": 1
+  },
+  {
+   "id": "mag_fol_hold_open",
+   "kind": "part",
+   "uid": 1291,
+   "added_in": 1
+  },
+  {
+   "id": "mag_fol_silent",
+   "kind": "part",
+   "uid": 1292,
+   "added_in": 1
+  },
+  {
+   "id": "mag_fol_weighted",
+   "kind": "part",
+   "uid": 1293,
+   "added_in": 1
+  },
+  {
+   "id": "mag_spg_strong_push",
+   "kind": "part",
+   "uid": 1294,
+   "added_in": 1
+  },
+  {
+   "id": "mag_spg_light_load",
+   "kind": "part",
+   "uid": 1295,
+   "added_in": 1
+  },
+  {
+   "id": "mag_spg_variable_rate",
+   "kind": "part",
+   "uid": 1296,
+   "added_in": 1
+  },
+  {
+   "id": "mag_spg_wide_coil",
+   "kind": "part",
+   "uid": 1297,
+   "added_in": 1
+  },
+  {
+   "id": "mag_spg_rest_safe",
+   "kind": "part",
+   "uid": 1298,
+   "added_in": 1
+  },
+  {
+   "id": "mag_spg_coated",
+   "kind": "part",
+   "uid": 1299,
+   "added_in": 1
+  },
+  {
+   "id": "acc_mag_translucent_window",
+   "kind": "part",
+   "uid": 1300,
+   "added_in": 1
+  },
+  {
+   "id": "mag_fol_glow",
+   "kind": "part",
+   "uid": 1301,
+   "added_in": 1
+  },
+  {
+   "id": "acc_mag_click_counter_plate",
+   "kind": "part",
+   "uid": 1302,
+   "added_in": 1
+  },
+  {
+   "id": "acc_mag_digital_counter",
+   "kind": "part",
+   "uid": 1303,
+   "added_in": 1
+  },
+  {
+   "id": "acc_mag_tracer_counter",
+   "kind": "part",
+   "uid": 1304,
+   "added_in": 1
+  },
+  {
+   "id": "acc_mag_notch_gauge",
+   "kind": "part",
+   "uid": 1305,
+   "added_in": 1
+  },
+  {
+   "id": "mag_spg_chime",
+   "kind": "part",
+   "uid": 1306,
+   "added_in": 1
+  },
+  {
+   "id": "acc_mag_colour_band_tab",
+   "kind": "part",
+   "uid": 1307,
+   "added_in": 1
+  },
+  {
+   "id": "mag_cat_thumb_release",
+   "kind": "part",
+   "uid": 1308,
+   "added_in": 1
+  },
+  {
+   "id": "mag_cat_paddle_release",
+   "kind": "part",
+   "uid": 1309,
+   "added_in": 1
+  },
+  {
+   "id": "mag_cat_heel_release",
+   "kind": "part",
+   "uid": 1310,
+   "added_in": 1
+  },
+  {
+   "id": "mag_cat_twin_side",
+   "kind": "part",
+   "uid": 1311,
+   "added_in": 1
+  },
+  {
+   "id": "mag_cat_auto_drop",
+   "kind": "part",
+   "uid": 1312,
+   "added_in": 1
+  },
+  {
+   "id": "mag_cat_lock_out_release",
+   "kind": "part",
+   "uid": 1313,
+   "added_in": 1
+  },
+  {
+   "id": "mag_cat_bolt_catch_release",
+   "kind": "part",
+   "uid": 1314,
+   "added_in": 1
+  },
+  {
+   "id": "mag_cat_silent_release",
+   "kind": "part",
+   "uid": 1315,
+   "added_in": 1
+  },
+  {
+   "id": "mag_cat_staged_latch",
+   "kind": "part",
+   "uid": 1316,
+   "added_in": 1
+  },
+  {
+   "id": "mag_inter_sleeve_adapter",
+   "kind": "part",
+   "uid": 1317,
+   "added_in": 1
+  },
+  {
+   "id": "mag_dual_family_insert",
+   "kind": "part",
+   "uid": 1318,
+   "added_in": 1
+  },
+  {
+   "id": "mag_heavy_crossover_block",
+   "kind": "part",
+   "uid": 1319,
+   "added_in": 1
+  },
+  {
+   "id": "mag_slim_well_adapter",
+   "kind": "part",
+   "uid": 1320,
+   "added_in": 1
+  },
+  {
+   "id": "mag_universal_well_plate",
+   "kind": "part",
+   "uid": 1321,
+   "added_in": 1
+  },
+  {
+   "id": "mag_locking_well_collar",
+   "kind": "part",
+   "uid": 1322,
+   "added_in": 1
+  },
+  {
+   "id": "mag_shell_feed_throat",
+   "kind": "part",
+   "uid": 1323,
+   "added_in": 1
+  },
+  {
+   "id": "mag_rimmed_round_guide",
+   "kind": "part",
+   "uid": 1324,
+   "added_in": 1
+  },
+  {
+   "id": "mag_underslung_shell_feed",
+   "kind": "part",
+   "uid": 1325,
+   "added_in": 1
+  },
+  {
+   "id": "mag_over_under_duo",
+   "kind": "part",
+   "uid": 1326,
+   "added_in": 1
+  },
+  {
+   "id": "mag_break_action_pair",
+   "kind": "part",
+   "uid": 1327,
+   "added_in": 1
+  },
+  {
+   "id": "mag_multi_barrel_cluster",
+   "kind": "part",
+   "uid": 1328,
+   "added_in": 1
+  },
+  {
+   "id": "mag_sidecar_pod",
+   "kind": "part",
+   "uid": 1329,
+   "added_in": 1
+  },
+  {
+   "id": "mag_linked_secondary_feed",
+   "kind": "part",
+   "uid": 1330,
+   "added_in": 1
+  },
+  {
+   "id": "mag_reserve_chamber_unit",
+   "kind": "part",
+   "uid": 1331,
+   "added_in": 1
+  },
+  {
+   "id": "mag_unit_toggle_feed",
+   "kind": "part",
+   "uid": 1332,
+   "added_in": 1
+  },
+  {
+   "id": "mag_cassette_fire_unit_feed",
+   "kind": "part",
+   "uid": 1333,
+   "added_in": 1
+  },
+  {
+   "id": "acc_mag_muffle_sleeve",
+   "kind": "part",
+   "uid": 1334,
+   "added_in": 1
+  },
+  {
+   "id": "acc_mag_armour_sleeve",
+   "kind": "part",
+   "uid": 1335,
+   "added_in": 1
+  },
+  {
+   "id": "acc_mag_tether_lanyard",
+   "kind": "part",
+   "uid": 1336,
+   "added_in": 1
+  },
+  {
+   "id": "acc_mag_dust_cap",
+   "kind": "part",
+   "uid": 1337,
+   "added_in": 1
+  },
+  {
+   "id": "acc_mag_rail_sleeve",
+   "kind": "part",
+   "uid": 1338,
+   "added_in": 1
+  },
+  {
+   "id": "acc_mag_heat_shield_sleeve",
+   "kind": "part",
+   "uid": 1339,
+   "added_in": 1
+  },
+  {
+   "id": "acc_mag_grip_tread_sleeve",
+   "kind": "part",
+   "uid": 1340,
+   "added_in": 1
+  },
+  {
+   "id": "acc_mag_waterproof_sleeve",
+   "kind": "part",
+   "uid": 1341,
+   "added_in": 1
+  },
+  {
+   "id": "opt_blade_post",
+   "kind": "part",
+   "uid": 1342,
+   "added_in": 1
+  },
+  {
+   "id": "opt_fat_hunter_bead",
+   "kind": "part",
+   "uid": 1343,
+   "added_in": 1
+  },
+  {
+   "id": "opt_glowvial_dot_post",
+   "kind": "part",
+   "uid": 1344,
+   "added_in": 1
+  },
+  {
+   "id": "opt_fiber_chaser",
+   "kind": "part",
+   "uid": 1345,
+   "added_in": 1
+  },
+  {
+   "id": "opt_ring_ghost_front",
+   "kind": "part",
+   "uid": 1346,
+   "added_in": 1
+  },
+  {
+   "id": "opt_winged_guard_post",
+   "kind": "part",
+   "uid": 1347,
+   "added_in": 1
+  },
+  {
+   "id": "opt_knife_edge_match",
+   "kind": "part",
+   "uid": 1348,
+   "added_in": 1
+  },
+  {
+   "id": "opt_fused_post",
+   "kind": "part",
+   "uid": 1349,
+   "added_in": 1
+  },
+  {
+   "id": "opt_insert_globe",
+   "kind": "part",
+   "uid": 1350,
+   "added_in": 1
+  },
+  {
+   "id": "opt_square_tower",
+   "kind": "part",
+   "uid": 1351,
+   "added_in": 1
+  },
+  {
+   "id": "opt_band_ramp",
+   "kind": "part",
+   "uid": 1352,
+   "added_in": 1
+  },
+  {
+   "id": "opt_hairline_pin",
+   "kind": "part",
+   "uid": 1353,
+   "added_in": 1
+  },
+  {
+   "id": "opt_folding_tall_front",
+   "kind": "part",
+   "uid": 1354,
+   "added_in": 1
+  },
+  {
+   "id": "opt_shadow_post",
+   "kind": "part",
+   "uid": 1355,
+   "added_in": 1
+  },
+  {
+   "id": "opt_notch_rear",
+   "kind": "part",
+   "uid": 1356,
+   "added_in": 1
+  },
+  {
+   "id": "opt_peep_aperture",
+   "kind": "part",
+   "uid": 1357,
+   "added_in": 1
+  },
+  {
+   "id": "opt_ghost_ring_wide",
+   "kind": "part",
+   "uid": 1358,
+   "added_in": 1
+  },
+  {
+   "id": "opt_buckhorn_classic",
+   "kind": "part",
+   "uid": 1359,
+   "added_in": 1
+  },
+  {
+   "id": "opt_express_leaf",
+   "kind": "part",
+   "uid": 1360,
+   "added_in": 1
+  },
+  {
+   "id": "opt_tangent_ladder",
+   "kind": "part",
+   "uid": 1361,
+   "added_in": 1
+  },
+  {
+   "id": "opt_glowvial_night_notch",
+   "kind": "part",
+   "uid": 1362,
+   "added_in": 1
+  },
+  {
+   "id": "opt_windage_micro_dial",
+   "kind": "part",
+   "uid": 1363,
+   "added_in": 1
+  },
+  {
+   "id": "opt_wedge_cut_fast",
+   "kind": "part",
+   "uid": 1364,
+   "added_in": 1
+  },
+  {
+   "id": "opt_armor_peep_hood",
+   "kind": "part",
+   "uid": 1365,
+   "added_in": 1
+  },
+  {
+   "id": "opt_dual_aperture_flip",
+   "kind": "part",
+   "uid": 1366,
+   "added_in": 1
+  },
+  {
+   "id": "opt_receiver_cheek_sight",
+   "kind": "part",
+   "uid": 1367,
+   "added_in": 1
+  },
+  {
+   "id": "opt_skeleton_notch",
+   "kind": "part",
+   "uid": 1368,
+   "added_in": 1
+  },
+  {
+   "id": "opt_scope_clear_rear",
+   "kind": "part",
+   "uid": 1369,
+   "added_in": 1
+  },
+  {
+   "id": "opt_spring_flip_pair",
+   "kind": "part",
+   "uid": 1370,
+   "added_in": 1
+  },
+  {
+   "id": "opt_glowvial_flip_pair",
+   "kind": "part",
+   "uid": 1371,
+   "added_in": 1
+  },
+  {
+   "id": "opt_ultralite_polymer_flip",
+   "kind": "part",
+   "uid": 1372,
+   "added_in": 1
+  },
+  {
+   "id": "opt_steel_duty_flip",
+   "kind": "part",
+   "uid": 1373,
+   "added_in": 1
+  },
+  {
+   "id": "opt_low_profile_fixed_backup",
+   "kind": "part",
+   "uid": 1374,
+   "added_in": 1
+  },
+  {
+   "id": "opt_dual_height_backup",
+   "kind": "part",
+   "uid": 1375,
+   "added_in": 1
+  },
+  {
+   "id": "opt_auto_pop_release",
+   "kind": "part",
+   "uid": 1376,
+   "added_in": 1
+  },
+  {
+   "id": "opt_silent_latch_flip",
+   "kind": "part",
+   "uid": 1377,
+   "added_in": 1
+  },
+  {
+   "id": "opt_slot_hop_mini_iron",
+   "kind": "part",
+   "uid": 1378,
+   "added_in": 1
+  },
+  {
+   "id": "opt_co_witness_twin",
+   "kind": "part",
+   "uid": 1379,
+   "added_in": 1
+  },
+  {
+   "id": "opt_nibble_micro_dot",
+   "kind": "part",
+   "uid": 1380,
+   "added_in": 1
+  },
+  {
+   "id": "opt_brightview_tube_dot",
+   "kind": "part",
+   "uid": 1381,
+   "added_in": 1
+  },
+  {
+   "id": "opt_husk_enclosed_duty",
+   "kind": "part",
+   "uid": 1382,
+   "added_in": 1
+  },
+  {
+   "id": "opt_wideglass_panorama",
+   "kind": "part",
+   "uid": 1383,
+   "added_in": 1
+  },
+  {
+   "id": "opt_pistol_slip_dot",
+   "kind": "part",
+   "uid": 1384,
+   "added_in": 1
+  },
+  {
+   "id": "opt_solar_sipper",
+   "kind": "part",
+   "uid": 1385,
+   "added_in": 1
+  },
+  {
+   "id": "opt_cat_eye_dimmer",
+   "kind": "part",
+   "uid": 1386,
+   "added_in": 1
+  },
+  {
+   "id": "opt_size_switch_dot",
+   "kind": "part",
+   "uid": 1387,
+   "added_in": 1
+  },
+  {
+   "id": "opt_ring_and_dot_hybrid",
+   "kind": "part",
+   "uid": 1388,
+   "added_in": 1
+  },
+  {
+   "id": "opt_rusted_barn_dot",
+   "kind": "part",
+   "uid": 1389,
+   "added_in": 1
+  },
+  {
+   "id": "opt_shake_awake_motion_dot",
+   "kind": "part",
+   "uid": 1390,
+   "added_in": 1
+  },
+  {
+   "id": "opt_blast_shield_dot",
+   "kind": "part",
+   "uid": 1391,
+   "added_in": 1
+  },
+  {
+   "id": "opt_magnetic_quick_dot",
+   "kind": "part",
+   "uid": 1392,
+   "added_in": 1
+  },
+  {
+   "id": "opt_two_tone_dot",
+   "kind": "part",
+   "uid": 1393,
+   "added_in": 1
+  },
+  {
+   "id": "opt_crown_glass_luxury",
+   "kind": "part",
+   "uid": 1394,
+   "added_in": 1
+  },
+  {
+   "id": "opt_pocket_peek_dot",
+   "kind": "part",
+   "uid": 1395,
+   "added_in": 1
+  },
+  {
+   "id": "opt_sport_pro_dot",
+   "kind": "part",
+   "uid": 1396,
+   "added_in": 1
+  },
+  {
+   "id": "opt_halo_standard",
+   "kind": "part",
+   "uid": 1397,
+   "added_in": 1
+  },
+  {
+   "id": "opt_halo_slim",
+   "kind": "part",
+   "uid": 1398,
+   "added_in": 1
+  },
+  {
+   "id": "opt_bulkhead_sealed_holo",
+   "kind": "part",
+   "uid": 1399,
+   "added_in": 1
+  },
+  {
+   "id": "opt_wide_eye_holo",
+   "kind": "part",
+   "uid": 1400,
+   "added_in": 1
+  },
+  {
+   "id": "opt_crisp_line_holo",
+   "kind": "part",
+   "uid": 1401,
+   "added_in": 1
+  },
+  {
+   "id": "opt_dusk_fade_holo",
+   "kind": "part",
+   "uid": 1402,
+   "added_in": 1
+  },
+  {
+   "id": "opt_long_life_holo",
+   "kind": "part",
+   "uid": 1403,
+   "added_in": 1
+  },
+  {
+   "id": "opt_dual_reticle_holo",
+   "kind": "part",
+   "uid": 1404,
+   "added_in": 1
+  },
+  {
+   "id": "opt_hot_swap_tray_holo",
+   "kind": "part",
+   "uid": 1405,
+   "added_in": 1
+  },
+  {
+   "id": "opt_carbine_mini_holo",
+   "kind": "part",
+   "uid": 1406,
+   "added_in": 1
+  },
+  {
+   "id": "opt_heat_soak_holo",
+   "kind": "part",
+   "uid": 1407,
+   "added_in": 1
+  },
+  {
+   "id": "opt_overdrive_holo",
+   "kind": "part",
+   "uid": 1408,
+   "added_in": 1
+  },
+  {
+   "id": "opt_etched_glass_low",
+   "kind": "part",
+   "uid": 1409,
+   "added_in": 1
+  },
+  {
+   "id": "opt_prism_brick_mid",
+   "kind": "part",
+   "uid": 1410,
+   "added_in": 1
+  },
+  {
+   "id": "opt_slim_near_one",
+   "kind": "part",
+   "uid": 1411,
+   "added_in": 1
+  },
+  {
+   "id": "opt_drop_ladder_prism",
+   "kind": "part",
+   "uid": 1412,
+   "added_in": 1
+  },
+  {
+   "id": "opt_dusk_prism",
+   "kind": "part",
+   "uid": 1413,
+   "added_in": 1
+  },
+  {
+   "id": "opt_tank_prism_high",
+   "kind": "part",
+   "uid": 1414,
+   "added_in": 1
+  },
+  {
+   "id": "opt_carbine_prism",
+   "kind": "part",
+   "uid": 1415,
+   "added_in": 1
+  },
+  {
+   "id": "opt_triple_reticle_prism",
+   "kind": "part",
+   "uid": 1416,
+   "added_in": 1
+  },
+  {
+   "id": "opt_fisheye_prism",
+   "kind": "part",
+   "uid": 1417,
+   "added_in": 1
+  },
+  {
+   "id": "opt_loose_eye_prism",
+   "kind": "part",
+   "uid": 1418,
+   "added_in": 1
+  },
+  {
+   "id": "opt_pinewood_light_scope",
+   "kind": "part",
+   "uid": 1419,
+   "added_in": 1
+  },
+  {
+   "id": "opt_steady_tube",
+   "kind": "part",
+   "uid": 1420,
+   "added_in": 1
+  },
+  {
+   "id": "opt_brickhouse_tube",
+   "kind": "part",
+   "uid": 1421,
+   "added_in": 1
+  },
+  {
+   "id": "opt_forward_scout",
+   "kind": "part",
+   "uid": 1422,
+   "added_in": 1
+  },
+  {
+   "id": "opt_needle_scope",
+   "kind": "part",
+   "uid": 1423,
+   "added_in": 1
+  },
+  {
+   "id": "opt_ranging_fixed_scope",
+   "kind": "part",
+   "uid": 1424,
+   "added_in": 1
+  },
+  {
+   "id": "opt_speed_scope",
+   "kind": "part",
+   "uid": 1425,
+   "added_in": 1
+  },
+  {
+   "id": "opt_handgun_long_relief_scope",
+   "kind": "part",
+   "uid": 1426,
+   "added_in": 1
+  },
+  {
+   "id": "opt_brass_antique_tube",
+   "kind": "part",
+   "uid": 1427,
+   "added_in": 1
+  },
+  {
+   "id": "opt_lead_glass_bullseye",
+   "kind": "part",
+   "uid": 1428,
+   "added_in": 1
+  },
+  {
+   "id": "opt_rimfire_tiny_scope",
+   "kind": "part",
+   "uid": 1429,
+   "added_in": 1
+  },
+  {
+   "id": "opt_dovetail_fixed_hunter",
+   "kind": "part",
+   "uid": 1430,
+   "added_in": 1
+  },
+  {
+   "id": "opt_cam_marked_scope",
+   "kind": "part",
+   "uid": 1431,
+   "added_in": 1
+  },
+  {
+   "id": "opt_true_one_variable",
+   "kind": "part",
+   "uid": 1432,
+   "added_in": 1
+  },
+  {
+   "id": "opt_throw_lever_variable",
+   "kind": "part",
+   "uid": 1433,
+   "added_in": 1
+  },
+  {
+   "id": "opt_wide_range_heavy",
+   "kind": "part",
+   "uid": 1434,
+   "added_in": 1
+  },
+  {
+   "id": "opt_scaling_reticle_variable",
+   "kind": "part",
+   "uid": 1435,
+   "added_in": 1
+  },
+  {
+   "id": "opt_daylight_etch_variable",
+   "kind": "part",
+   "uid": 1436,
+   "added_in": 1
+  },
+  {
+   "id": "opt_hardshell_variable",
+   "kind": "part",
+   "uid": 1437,
+   "added_in": 1
+  },
+  {
+   "id": "opt_handy_short_variable",
+   "kind": "part",
+   "uid": 1438,
+   "added_in": 1
+  },
+  {
+   "id": "opt_wide_eyebox_variable",
+   "kind": "part",
+   "uid": 1439,
+   "added_in": 1
+  },
+  {
+   "id": "opt_match_stretch_variable",
+   "kind": "part",
+   "uid": 1440,
+   "added_in": 1
+  },
+  {
+   "id": "opt_flip_cap_variable",
+   "kind": "part",
+   "uid": 1441,
+   "added_in": 1
+  },
+  {
+   "id": "opt_detent_variable",
+   "kind": "part",
+   "uid": 1442,
+   "added_in": 1
+  },
+  {
+   "id": "opt_woodsman_brush_scope",
+   "kind": "part",
+   "uid": 1443,
+   "added_in": 1
+  },
+  {
+   "id": "opt_quick_ring_hunter",
+   "kind": "part",
+   "uid": 1444,
+   "added_in": 1
+  },
+  {
+   "id": "opt_high_glass_marshal",
+   "kind": "part",
+   "uid": 1445,
+   "added_in": 1
+  },
+  {
+   "id": "opt_side_focus_scope",
+   "kind": "part",
+   "uid": 1446,
+   "added_in": 1
+  },
+  {
+   "id": "opt_rimfire_variable",
+   "kind": "part",
+   "uid": 1447,
+   "added_in": 1
+  },
+  {
+   "id": "opt_wide_low_variable",
+   "kind": "part",
+   "uid": 1448,
+   "added_in": 1
+  },
+  {
+   "id": "opt_turret_variable",
+   "kind": "part",
+   "uid": 1449,
+   "added_in": 1
+  },
+  {
+   "id": "opt_carbine_variable",
+   "kind": "part",
+   "uid": 1450,
+   "added_in": 1
+  },
+  {
+   "id": "opt_dual_cam_variable",
+   "kind": "part",
+   "uid": 1451,
+   "added_in": 1
+  },
+  {
+   "id": "opt_big_bell_low_light",
+   "kind": "part",
+   "uid": 1452,
+   "added_in": 1
+  },
+  {
+   "id": "opt_recoil_reset_variable",
+   "kind": "part",
+   "uid": 1453,
+   "added_in": 1
+  },
+  {
+   "id": "opt_longarm_precision",
+   "kind": "part",
+   "uid": 1454,
+   "added_in": 1
+  },
+  {
+   "id": "opt_grand_stack",
+   "kind": "part",
+   "uid": 1455,
+   "added_in": 1
+  },
+  {
+   "id": "opt_colossus_glass",
+   "kind": "part",
+   "uid": 1456,
+   "added_in": 1
+  },
+  {
+   "id": "opt_walk_light_long",
+   "kind": "part",
+   "uid": 1457,
+   "added_in": 1
+  },
+  {
+   "id": "opt_scaling_mil_scope",
+   "kind": "part",
+   "uid": 1458,
+   "added_in": 1
+  },
+  {
+   "id": "opt_fixed_size_hunter",
+   "kind": "part",
+   "uid": 1459,
+   "added_in": 1
+  },
+  {
+   "id": "opt_ballistic_computer_scope",
+   "kind": "part",
+   "uid": 1460,
+   "added_in": 1
+  },
+  {
+   "id": "opt_ultra_wide_long",
+   "kind": "part",
+   "uid": 1461,
+   "added_in": 1
+  },
+  {
+   "id": "opt_zero_stop_turret_scope",
+   "kind": "part",
+   "uid": 1462,
+   "added_in": 1
+  },
+  {
+   "id": "opt_illuminated_long",
+   "kind": "part",
+   "uid": 1463,
+   "added_in": 1
+  },
+  {
+   "id": "opt_shimmer_reader_scope",
+   "kind": "part",
+   "uid": 1464,
+   "added_in": 1
+  },
+  {
+   "id": "opt_twin_zero_scope",
+   "kind": "part",
+   "uid": 1465,
+   "added_in": 1
+  },
+  {
+   "id": "opt_heat_lens_close",
+   "kind": "part",
+   "uid": 1466,
+   "added_in": 1
+  },
+  {
+   "id": "opt_reach_thermal",
+   "kind": "part",
+   "uid": 1467,
+   "added_in": 1
+  },
+  {
+   "id": "opt_warm_body_thermal",
+   "kind": "part",
+   "uid": 1468,
+   "added_in": 1
+  },
+  {
+   "id": "opt_clip_on_thermal",
+   "kind": "part",
+   "uid": 1469,
+   "added_in": 1
+  },
+  {
+   "id": "opt_pocket_monocular",
+   "kind": "part",
+   "uid": 1470,
+   "added_in": 1
+  },
+  {
+   "id": "opt_fog_cutter",
+   "kind": "part",
+   "uid": 1471,
+   "added_in": 1
+  },
+  {
+   "id": "opt_polarity_thermal",
+   "kind": "part",
+   "uid": 1472,
+   "added_in": 1
+  },
+  {
+   "id": "opt_budget_bolometer",
+   "kind": "part",
+   "uid": 1473,
+   "added_in": 1
+  },
+  {
+   "id": "opt_dual_sensor_thermal",
+   "kind": "part",
+   "uid": 1474,
+   "added_in": 1
+  },
+  {
+   "id": "opt_cold_screen_thermal",
+   "kind": "part",
+   "uid": 1475,
+   "added_in": 1
+  },
+  {
+   "id": "opt_calibration_pulse_thermal",
+   "kind": "part",
+   "uid": 1476,
+   "added_in": 1
+  },
+  {
+   "id": "opt_green_phosphor_scope",
+   "kind": "part",
+   "uid": 1477,
+   "added_in": 1
+  },
+  {
+   "id": "opt_white_phosphor_scope",
+   "kind": "part",
+   "uid": 1478,
+   "added_in": 1
+  },
+  {
+   "id": "opt_clip_on_nv",
+   "kind": "part",
+   "uid": 1479,
+   "added_in": 1
+  },
+  {
+   "id": "opt_dot_assist_nv",
+   "kind": "part",
+   "uid": 1480,
+   "added_in": 1
+  },
+  {
+   "id": "opt_grain_nv",
+   "kind": "part",
+   "uid": 1481,
+   "added_in": 1
+  },
+  {
+   "id": "opt_prime_grade_nv",
+   "kind": "part",
+   "uid": 1482,
+   "added_in": 1
+  },
+  {
+   "id": "opt_wide_fov_nv",
+   "kind": "part",
+   "uid": 1483,
+   "added_in": 1
+  },
+  {
+   "id": "opt_ir_lamp_nv",
+   "kind": "part",
+   "uid": 1484,
+   "added_in": 1
+  },
+  {
+   "id": "opt_daylight_safe_nv",
+   "kind": "part",
+   "uid": 1485,
+   "added_in": 1
+  },
+  {
+   "id": "opt_tube_swap_nv",
+   "kind": "part",
+   "uid": 1486,
+   "added_in": 1
+  },
+  {
+   "id": "opt_sealed_eyecup_nv",
+   "kind": "part",
+   "uid": 1487,
+   "added_in": 1
+  },
+  {
+   "id": "opt_swing_arm_magnifier",
+   "kind": "part",
+   "uid": 1488,
+   "added_in": 1
+  },
+  {
+   "id": "opt_locked_behind_magnifier",
+   "kind": "part",
+   "uid": 1489,
+   "added_in": 1
+  },
+  {
+   "id": "opt_quick_detach_low",
+   "kind": "part",
+   "uid": 1490,
+   "added_in": 1
+  },
+  {
+   "id": "opt_short_body_mid",
+   "kind": "part",
+   "uid": 1491,
+   "added_in": 1
+  },
+  {
+   "id": "opt_reach_magnifier_high",
+   "kind": "part",
+   "uid": 1492,
+   "added_in": 1
+  },
+  {
+   "id": "opt_wide_view_mid",
+   "kind": "part",
+   "uid": 1493,
+   "added_in": 1
+  },
+  {
+   "id": "opt_pivot_magnifier",
+   "kind": "part",
+   "uid": 1494,
+   "added_in": 1
+  },
+  {
+   "id": "opt_night_magnifier",
+   "kind": "part",
+   "uid": 1495,
+   "added_in": 1
+  },
+  {
+   "id": "opt_auto_flip_magnifier",
+   "kind": "part",
+   "uid": 1496,
+   "added_in": 1
+  },
+  {
+   "id": "opt_dial_magnifier",
+   "kind": "part",
+   "uid": 1497,
+   "added_in": 1
+  },
+  {
+   "id": "opt_canted_mini_dot",
+   "kind": "part",
+   "uid": 1498,
+   "added_in": 1
+  },
+  {
+   "id": "opt_canted_iron_pair",
+   "kind": "part",
+   "uid": 1499,
+   "added_in": 1
+  },
+  {
+   "id": "opt_side_rail_micro",
+   "kind": "part",
+   "uid": 1500,
+   "added_in": 1
+  },
+  {
+   "id": "opt_rotating_offset_mount",
+   "kind": "part",
+   "uid": 1501,
+   "added_in": 1
+  },
+  {
+   "id": "opt_fold_down_offset",
+   "kind": "part",
+   "uid": 1502,
+   "added_in": 1
+  },
+  {
+   "id": "opt_risen_offset_dot",
+   "kind": "part",
+   "uid": 1503,
+   "added_in": 1
+  },
+  {
+   "id": "opt_switch_side_offset",
+   "kind": "part",
+   "uid": 1504,
+   "added_in": 1
+  },
+  {
+   "id": "opt_cant_wake_dot",
+   "kind": "part",
+   "uid": 1505,
+   "added_in": 1
+  },
+  {
+   "id": "opt_piggyback_offset",
+   "kind": "part",
+   "uid": 1506,
+   "added_in": 1
+  },
+  {
+   "id": "lsr_red_dot_beam",
+   "kind": "part",
+   "uid": 1507,
+   "added_in": 1
+  },
+  {
+   "id": "lsr_green_beam",
+   "kind": "part",
+   "uid": 1508,
+   "added_in": 1
+  },
+  {
+   "id": "lsr_ir_pointer",
+   "kind": "part",
+   "uid": 1509,
+   "added_in": 1
+  },
+  {
+   "id": "lsr_frame_core_laser",
+   "kind": "part",
+   "uid": 1510,
+   "added_in": 1
+  },
+  {
+   "id": "lsr_clip_guard_laser",
+   "kind": "part",
+   "uid": 1511,
+   "added_in": 1
+  },
+  {
+   "id": "lsr_pulse_beam",
+   "kind": "part",
+   "uid": 1512,
+   "added_in": 1
+  },
+  {
+   "id": "lsr_range_ping_laser",
+   "kind": "part",
+   "uid": 1513,
+   "added_in": 1
+  },
+  {
+   "id": "lsr_dual_spectrum_laser",
+   "kind": "part",
+   "uid": 1514,
+   "added_in": 1
+  },
+  {
+   "id": "lsr_spread_fan_laser",
+   "kind": "part",
+   "uid": 1515,
+   "added_in": 1
+  },
+  {
+   "id": "ret_plain_crosshair",
+   "kind": "part",
+   "uid": 1516,
+   "added_in": 1
+  },
+  {
+   "id": "ret_duplex",
+   "kind": "part",
+   "uid": 1517,
+   "added_in": 1
+  },
+  {
+   "id": "ret_drop_ladder",
+   "kind": "part",
+   "uid": 1518,
+   "added_in": 1
+  },
+  {
+   "id": "ret_dot_ladder",
+   "kind": "part",
+   "uid": 1519,
+   "added_in": 1
+  },
+  {
+   "id": "ret_holdover_tree",
+   "kind": "part",
+   "uid": 1520,
+   "added_in": 1
+  },
+  {
+   "id": "ret_ring_dot",
+   "kind": "part",
+   "uid": 1521,
+   "added_in": 1
+  },
+  {
+   "id": "ret_chevron",
+   "kind": "part",
+   "uid": 1522,
+   "added_in": 1
+  },
+  {
+   "id": "ret_horseshoe",
+   "kind": "part",
+   "uid": 1523,
+   "added_in": 1
+  },
+  {
+   "id": "ret_lead_segments",
+   "kind": "part",
+   "uid": 1524,
+   "added_in": 1
+  },
+  {
+   "id": "ret_hairline_cross",
+   "kind": "part",
+   "uid": 1525,
+   "added_in": 1
+  },
+  {
+   "id": "ret_pin_dot",
+   "kind": "part",
+   "uid": 1526,
+   "added_in": 1
+  },
+  {
+   "id": "ret_post_tip",
+   "kind": "part",
+   "uid": 1527,
+   "added_in": 1
+  },
+  {
+   "id": "ret_heat_overlay",
+   "kind": "part",
+   "uid": 1528,
+   "added_in": 1
+  },
+  {
+   "id": "ret_bracket_box",
+   "kind": "part",
+   "uid": 1529,
+   "added_in": 1
+  },
+  {
+   "id": "ret_wind_grid",
+   "kind": "part",
+   "uid": 1530,
+   "added_in": 1
+  },
+  {
+   "id": "ret_tri_family_marks",
+   "kind": "part",
+   "uid": 1531,
+   "added_in": 1
+  },
+  {
+   "id": "ret_reticle_swap_kit",
+   "kind": "part",
+   "uid": 1532,
+   "added_in": 1
+  },
+  {
+   "id": "mnt_fixed_ring_pair",
+   "kind": "part",
+   "uid": 1533,
+   "added_in": 1
+  },
+  {
+   "id": "mnt_quick_detach_lever",
+   "kind": "part",
+   "uid": 1534,
+   "added_in": 1
+  },
+  {
+   "id": "mnt_one_piece_cantilever",
+   "kind": "part",
+   "uid": 1535,
+   "added_in": 1
+  },
+  {
+   "id": "mnt_low_profile_mount",
+   "kind": "part",
+   "uid": 1536,
+   "added_in": 1
+  },
+  {
+   "id": "mnt_high_riser",
+   "kind": "part",
+   "uid": 1537,
+   "added_in": 1
+  },
+  {
+   "id": "mnt_alloy_light_mount",
+   "kind": "part",
+   "uid": 1538,
+   "added_in": 1
+  },
+  {
+   "id": "mnt_heavy_steel_mount",
+   "kind": "part",
+   "uid": 1539,
+   "added_in": 1
+  },
+  {
+   "id": "mnt_tilt_mount",
+   "kind": "part",
+   "uid": 1540,
+   "added_in": 1
+  },
+  {
+   "id": "mnt_absolute_co_witness_mount",
+   "kind": "part",
+   "uid": 1541,
+   "added_in": 1
+  },
+  {
+   "id": "mnt_lower_third_mount",
+   "kind": "part",
+   "uid": 1542,
+   "added_in": 1
+  },
+  {
+   "id": "ext_pistol_plate_adapter",
+   "kind": "part",
+   "uid": 1543,
+   "added_in": 1
+  },
+  {
+   "id": "ext_direct_cut_adapter",
+   "kind": "part",
+   "uid": 1544,
+   "added_in": 1
+  },
+  {
+   "id": "mnt_magnifier_pivot_mount",
+   "kind": "part",
+   "uid": 1545,
+   "added_in": 1
+  },
+  {
+   "id": "ext_thermal_stack_mount",
+   "kind": "part",
+   "uid": 1546,
+   "added_in": 1
+  },
+  {
+   "id": "ext_forward_rail_extender",
+   "kind": "part",
+   "uid": 1547,
+   "added_in": 1
+  },
+  {
+   "id": "ext_bridge_extender_rail",
+   "kind": "part",
+   "uid": 1548,
+   "added_in": 1
+  },
+  {
+   "id": "mnt_linked_zero_mount",
+   "kind": "part",
+   "uid": 1549,
+   "added_in": 1
+  },
+  {
+   "id": "mnt_shock_isolator_mount",
+   "kind": "part",
+   "uid": 1550,
+   "added_in": 1
+  },
+  {
+   "id": "mnt_slide_adjust_mount",
+   "kind": "part",
+   "uid": 1551,
+   "added_in": 1
+  },
+  {
+   "id": "acc_opt_flip_lens_caps",
+   "kind": "part",
+   "uid": 1552,
+   "added_in": 1
+  },
+  {
+   "id": "acc_opt_shade_hood",
+   "kind": "part",
+   "uid": 1553,
+   "added_in": 1
+  },
+  {
+   "id": "acc_opt_glint_screen",
+   "kind": "part",
+   "uid": 1554,
+   "added_in": 1
+  },
+  {
+   "id": "acc_opt_anti_fog_coat",
+   "kind": "part",
+   "uid": 1555,
+   "added_in": 1
+  },
+  {
+   "id": "acc_opt_rain_skirt",
+   "kind": "part",
+   "uid": 1556,
+   "added_in": 1
+  },
+  {
+   "id": "acc_opt_scratch_shield",
+   "kind": "part",
+   "uid": 1557,
+   "added_in": 1
+  },
+  {
+   "id": "acc_opt_spare_cell_cap",
+   "kind": "part",
+   "uid": 1558,
+   "added_in": 1
+  },
+  {
+   "id": "acc_opt_soft_eyecup",
+   "kind": "part",
+   "uid": 1559,
+   "added_in": 1
+  },
+  {
+   "id": "acc_opt_clear_cloth",
+   "kind": "part",
+   "uid": 1560,
+   "added_in": 1
+  },
+  {
+   "id": "acc_opt_cant_level",
+   "kind": "part",
+   "uid": 1561,
+   "added_in": 1
+  },
+  {
+   "id": "opt_screen_peek_sight",
+   "kind": "part",
+   "uid": 1562,
+   "added_in": 1
+  },
+  {
+   "id": "opt_track_lock_sight",
+   "kind": "part",
+   "uid": 1563,
+   "added_in": 1
+  },
+  {
+   "id": "opt_smart_hold_sight",
+   "kind": "part",
+   "uid": 1564,
+   "added_in": 1
+  },
+  {
+   "id": "opt_range_readout_dot",
+   "kind": "part",
+   "uid": 1565,
+   "added_in": 1
+  },
+  {
+   "id": "opt_wind_meter_scope",
+   "kind": "part",
+   "uid": 1566,
+   "added_in": 1
+  },
+  {
+   "id": "opt_profile_memory_dot",
+   "kind": "part",
+   "uid": 1567,
+   "added_in": 1
+  },
+  {
+   "id": "opt_fire_unit_readout_dot",
+   "kind": "part",
+   "uid": 1568,
+   "added_in": 1
+  },
+  {
+   "id": "opt_lag_cam_scope",
+   "kind": "part",
+   "uid": 1569,
+   "added_in": 1
+  },
+  {
+   "id": "opt_wake_on_grip_sight",
+   "kind": "part",
+   "uid": 1570,
+   "added_in": 1
+  },
+  {
+   "id": "opt_heat_gauge_optic",
+   "kind": "part",
+   "uid": 1571,
+   "added_in": 1
+  },
+  {
+   "id": "stk_ironwood_settle",
+   "kind": "part",
+   "uid": 1572,
+   "added_in": 1
+  },
+  {
+   "id": "stk_sixfold_tube",
+   "kind": "part",
+   "uid": 1573,
+   "added_in": 1
+  },
+  {
+   "id": "stk_wirebone_skeleton",
+   "kind": "part",
+   "uid": 1574,
+   "added_in": 1
+  },
+  {
+   "id": "stk_slabback_block",
+   "kind": "part",
+   "uid": 1575,
+   "added_in": 1
+  },
+  {
+   "id": "stk_sidehinge_fold",
+   "kind": "part",
+   "uid": 1576,
+   "added_in": 1
+  },
+  {
+   "id": "stk_underfold_skeleton",
+   "kind": "part",
+   "uid": 1577,
+   "added_in": 1
+  },
+  {
+   "id": "stk_forearm_cuff",
+   "kind": "part",
+   "uid": 1578,
+   "added_in": 1
+  },
+  {
+   "id": "stk_combmaster",
+   "kind": "part",
+   "uid": 1579,
+   "added_in": 1
+  },
+  {
+   "id": "stk_thumbhole_sporter",
+   "kind": "part",
+   "uid": 1580,
+   "added_in": 1
+  },
+  {
+   "id": "stk_gel_core_stock",
+   "kind": "part",
+   "uid": 1581,
+   "added_in": 1
+  },
+  {
+   "id": "stk_piston_sleeve",
+   "kind": "part",
+   "uid": 1582,
+   "added_in": 1
+  },
+  {
+   "id": "stk_hushpad_cheek",
+   "kind": "part",
+   "uid": 1583,
+   "added_in": 1
+  },
+  {
+   "id": "stk_clubfoot_butt",
+   "kind": "part",
+   "uid": 1584,
+   "added_in": 1
+  },
+  {
+   "id": "stk_rodline_collapse",
+   "kind": "part",
+   "uid": 1585,
+   "added_in": 1
+  },
+  {
+   "id": "stk_cache_stock",
+   "kind": "part",
+   "uid": 1586,
+   "added_in": 1
+  },
+  {
+   "id": "stk_rampart_plate",
+   "kind": "part",
+   "uid": 1587,
+   "added_in": 1
+  },
+  {
+   "id": "stk_pendulum_stock",
+   "kind": "part",
+   "uid": 1588,
+   "added_in": 1
+  },
+  {
+   "id": "stk_adaptive_bladder",
+   "kind": "part",
+   "uid": 1589,
+   "added_in": 1
+  },
+  {
+   "id": "ext_pull_spacer",
+   "kind": "part",
+   "uid": 1590,
+   "added_in": 1
+  },
+  {
+   "id": "chk_foam_riser",
+   "kind": "part",
+   "uid": 1591,
+   "added_in": 1
+  },
+  {
+   "id": "chk_hard_polymer_riser",
+   "kind": "part",
+   "uid": 1592,
+   "added_in": 1
+  },
+  {
+   "id": "chk_ratchet_comb",
+   "kind": "part",
+   "uid": 1593,
+   "added_in": 1
+  },
+  {
+   "id": "chk_wick_leather_wrap",
+   "kind": "part",
+   "uid": 1594,
+   "added_in": 1
+  },
+  {
+   "id": "chk_gel_face_pad",
+   "kind": "part",
+   "uid": 1595,
+   "added_in": 1
+  },
+  {
+   "id": "chk_heated_pad",
+   "kind": "part",
+   "uid": 1596,
+   "added_in": 1
+  },
+  {
+   "id": "chk_swing_cheek_arc",
+   "kind": "part",
+   "uid": 1597,
+   "added_in": 1
+  },
+  {
+   "id": "chk_strap_rest",
+   "kind": "part",
+   "uid": 1598,
+   "added_in": 1
+  },
+  {
+   "id": "chk_weighted_block",
+   "kind": "part",
+   "uid": 1599,
+   "added_in": 1
+  },
+  {
+   "id": "chk_prone_wedge",
+   "kind": "part",
+   "uid": 1600,
+   "added_in": 1
+  },
+  {
+   "id": "btp_rubber_slab_pad",
+   "kind": "part",
+   "uid": 1601,
+   "added_in": 1
+  },
+  {
+   "id": "btp_tilt_pivot_pad",
+   "kind": "part",
+   "uid": 1602,
+   "added_in": 1
+  },
+  {
+   "id": "btp_spring_cell_pad",
+   "kind": "part",
+   "uid": 1603,
+   "added_in": 1
+  },
+  {
+   "id": "btp_hard_cap_plate",
+   "kind": "part",
+   "uid": 1604,
+   "added_in": 1
+  },
+  {
+   "id": "btp_hook_plate",
+   "kind": "part",
+   "uid": 1605,
+   "added_in": 1
+  },
+  {
+   "id": "btp_slick_skid_pad",
+   "kind": "part",
+   "uid": 1606,
+   "added_in": 1
+  },
+  {
+   "id": "btp_dense_foam_pad",
+   "kind": "part",
+   "uid": 1607,
+   "added_in": 1
+  },
+  {
+   "id": "btp_dual_density_pad",
+   "kind": "part",
+   "uid": 1608,
+   "added_in": 1
+  },
+  {
+   "id": "btp_counterweight_pad",
+   "kind": "part",
+   "uid": 1609,
+   "added_in": 1
+  },
+  {
+   "id": "grp_standard_a_grip",
+   "kind": "part",
+   "uid": 1610,
+   "added_in": 1
+  },
+  {
+   "id": "grp_tacky_rubber",
+   "kind": "part",
+   "uid": 1611,
+   "added_in": 1
+  },
+  {
+   "id": "grp_steepback",
+   "kind": "part",
+   "uid": 1612,
+   "added_in": 1
+  },
+  {
+   "id": "grp_palm_swell_match",
+   "kind": "part",
+   "uid": 1613,
+   "added_in": 1
+  },
+  {
+   "id": "grp_pocket_compact",
+   "kind": "part",
+   "uid": 1614,
+   "added_in": 1
+  },
+  {
+   "id": "grp_thumb_shelf",
+   "kind": "part",
+   "uid": 1615,
+   "added_in": 1
+  },
+  {
+   "id": "grp_ambi_switch_grip",
+   "kind": "part",
+   "uid": 1616,
+   "added_in": 1
+  },
+  {
+   "id": "grp_finger_channel",
+   "kind": "part",
+   "uid": 1617,
+   "added_in": 1
+  },
+  {
+   "id": "grp_quiet_foam_grip",
+   "kind": "part",
+   "uid": 1618,
+   "added_in": 1
+  },
+  {
+   "id": "grp_beavertail_backstrap",
+   "kind": "part",
+   "uid": 1619,
+   "added_in": 1
+  },
+  {
+   "id": "grp_dial_backstrap",
+   "kind": "part",
+   "uid": 1620,
+   "added_in": 1
+  },
+  {
+   "id": "grp_light_skeleton",
+   "kind": "part",
+   "uid": 1621,
+   "added_in": 1
+  },
+  {
+   "id": "grp_abrasive_stipple",
+   "kind": "part",
+   "uid": 1622,
+   "added_in": 1
+  },
+  {
+   "id": "grp_counterweight_grip",
+   "kind": "part",
+   "uid": 1623,
+   "added_in": 1
+  },
+  {
+   "id": "ext_heel_extender",
+   "kind": "part",
+   "uid": 1624,
+   "added_in": 1
+  },
+  {
+   "id": "fgp_stubby_vertical",
+   "kind": "part",
+   "uid": 1625,
+   "added_in": 1
+  },
+  {
+   "id": "fgp_angled_forward",
+   "kind": "part",
+   "uid": 1626,
+   "added_in": 1
+  },
+  {
+   "id": "fgp_hand_stop_wedge",
+   "kind": "part",
+   "uid": 1627,
+   "added_in": 1
+  },
+  {
+   "id": "fgp_fold_away_pistol",
+   "kind": "part",
+   "uid": 1628,
+   "added_in": 1
+  },
+  {
+   "id": "fgp_cradle_curve",
+   "kind": "part",
+   "uid": 1629,
+   "added_in": 1
+  },
+  {
+   "id": "fgp_slideway_grip",
+   "kind": "part",
+   "uid": 1630,
+   "added_in": 1
+  },
+  {
+   "id": "fgp_pivot_ball",
+   "kind": "part",
+   "uid": 1631,
+   "added_in": 1
+  },
+  {
+   "id": "fgp_wrist_loop",
+   "kind": "part",
+   "uid": 1632,
+   "added_in": 1
+  },
+  {
+   "id": "fgp_shock_hold",
+   "kind": "part",
+   "uid": 1633,
+   "added_in": 1
+  },
+  {
+   "id": "fgp_heated_hold",
+   "kind": "part",
+   "uid": 1634,
+   "added_in": 1
+  },
+  {
+   "id": "fgp_weighted_fore_block",
+   "kind": "part",
+   "uid": 1635,
+   "added_in": 1
+  },
+  {
+   "id": "fgp_flip_grip",
+   "kind": "part",
+   "uid": 1636,
+   "added_in": 1
+  },
+  {
+   "id": "fgp_fist_cup",
+   "kind": "part",
+   "uid": 1637,
+   "added_in": 1
+  },
+  {
+   "id": "ext_reach_extender",
+   "kind": "part",
+   "uid": 1638,
+   "added_in": 1
+  },
+  {
+   "id": "hg_wood_slab_forend",
+   "kind": "part",
+   "uid": 1639,
+   "added_in": 1
+  },
+  {
+   "id": "hg_slim_round_guard",
+   "kind": "part",
+   "uid": 1640,
+   "added_in": 1
+  },
+  {
+   "id": "hg_free_float_tube",
+   "kind": "part",
+   "uid": 1641,
+   "added_in": 1
+  },
+  {
+   "id": "hg_quad_rail_block",
+   "kind": "part",
+   "uid": 1642,
+   "added_in": 1
+  },
+  {
+   "id": "hg_lattice_slot_l_mod",
+   "kind": "part",
+   "uid": 1643,
+   "added_in": 1
+  },
+  {
+   "id": "hg_vented_heat_shield",
+   "kind": "part",
+   "uid": 1644,
+   "added_in": 1
+  },
+  {
+   "id": "hg_carbine_short_guard",
+   "kind": "part",
+   "uid": 1645,
+   "added_in": 1
+  },
+  {
+   "id": "hg_long_rifle_guard",
+   "kind": "part",
+   "uid": 1646,
+   "added_in": 1
+  },
+  {
+   "id": "hg_armored_ballistic_guard",
+   "kind": "part",
+   "uid": 1647,
+   "added_in": 1
+  },
+  {
+   "id": "hg_insulated_wrap",
+   "kind": "part",
+   "uid": 1648,
+   "added_in": 1
+  },
+  {
+   "id": "hg_skeletal_cutaway",
+   "kind": "part",
+   "uid": 1649,
+   "added_in": 1
+  },
+  {
+   "id": "hg_rail_cam_transformer",
+   "kind": "part",
+   "uid": 1650,
+   "added_in": 1
+  },
+  {
+   "id": "hg_pump_slide_forend",
+   "kind": "part",
+   "uid": 1651,
+   "added_in": 1
+  },
+  {
+   "id": "ext_extension_sleeve",
+   "kind": "part",
+   "uid": 1652,
+   "added_in": 1
+  },
+  {
+   "id": "hg_tool_less_swap_guard",
+   "kind": "part",
+   "uid": 1653,
+   "added_in": 1
+  },
+  {
+   "id": "hg_storm_skirt",
+   "kind": "part",
+   "uid": 1654,
+   "added_in": 1
+  },
+  {
+   "id": "hg_counterweight_guard",
+   "kind": "part",
+   "uid": 1655,
+   "added_in": 1
+  },
+  {
+   "id": "rcov_ribbed_slip_cover",
+   "kind": "part",
+   "uid": 1656,
+   "added_in": 1
+  },
+  {
+   "id": "rcov_foam_hush_panel",
+   "kind": "part",
+   "uid": 1657,
+   "added_in": 1
+  },
+  {
+   "id": "rcov_heat_guard_panel",
+   "kind": "part",
+   "uid": 1658,
+   "added_in": 1
+  },
+  {
+   "id": "rcov_snap_reserve_cover",
+   "kind": "part",
+   "uid": 1659,
+   "added_in": 1
+  },
+  {
+   "id": "rcov_sealed_dust_cover",
+   "kind": "part",
+   "uid": 1660,
+   "added_in": 1
+  },
+  {
+   "id": "rcov_pocket_cover",
+   "kind": "part",
+   "uid": 1661,
+   "added_in": 1
+  },
+  {
+   "id": "rcov_stipple_cover",
+   "kind": "part",
+   "uid": 1662,
+   "added_in": 1
+  },
+  {
+   "id": "rcov_low_anti_snag_cover",
+   "kind": "part",
+   "uid": 1663,
+   "added_in": 1
+  },
+  {
+   "id": "rcov_glow_index_cover",
+   "kind": "part",
+   "uid": 1664,
+   "added_in": 1
+  },
+  {
+   "id": "rcov_armor_plate_cover",
+   "kind": "part",
+   "uid": 1665,
+   "added_in": 1
+  },
+  {
+   "id": "trg_stock_single",
+   "kind": "part",
+   "uid": 1666,
+   "added_in": 1
+  },
+  {
+   "id": "trg_crisp_cut",
+   "kind": "part",
+   "uid": 1667,
+   "added_in": 1
+  },
+  {
+   "id": "trg_heavy_duty",
+   "kind": "part",
+   "uid": 1668,
+   "added_in": 1
+  },
+  {
+   "id": "trg_flat_face_racer",
+   "kind": "part",
+   "uid": 1669,
+   "added_in": 1
+  },
+  {
+   "id": "trg_curved_comfort",
+   "kind": "part",
+   "uid": 1670,
+   "added_in": 1
+  },
+  {
+   "id": "trg_dirt_proof_sealed",
+   "kind": "part",
+   "uid": 1671,
+   "added_in": 1
+  },
+  {
+   "id": "trg_hair_pull_competition",
+   "kind": "part",
+   "uid": 1672,
+   "added_in": 1
+  },
+  {
+   "id": "trg_shielded_guard_trigger",
+   "kind": "part",
+   "uid": 1673,
+   "added_in": 1
+  },
+  {
+   "id": "trg_rolling_pull",
+   "kind": "part",
+   "uid": 1674,
+   "added_in": 1
+  },
+  {
+   "id": "trg_glove_shoe",
+   "kind": "part",
+   "uid": 1675,
+   "added_in": 1
+  },
+  {
+   "id": "trg_reset_click_tactile",
+   "kind": "part",
+   "uid": 1676,
+   "added_in": 1
+  },
+  {
+   "id": "ext_shoe_extender",
+   "kind": "part",
+   "uid": 1677,
+   "added_in": 1
+  },
+  {
+   "id": "trg_duo_step_standard",
+   "kind": "part",
+   "uid": 1678,
+   "added_in": 1
+  },
+  {
+   "id": "trg_marksman_two_step",
+   "kind": "part",
+   "uid": 1679,
+   "added_in": 1
+  },
+  {
+   "id": "trg_hunter_soft_wall",
+   "kind": "part",
+   "uid": 1680,
+   "added_in": 1
+  },
+  {
+   "id": "trg_battle_two_stage",
+   "kind": "part",
+   "uid": 1681,
+   "added_in": 1
+  },
+  {
+   "id": "trg_adjustable_staging",
+   "kind": "part",
+   "uid": 1682,
+   "added_in": 1
+  },
+  {
+   "id": "trg_sniper_hair_wall",
+   "kind": "part",
+   "uid": 1683,
+   "added_in": 1
+  },
+  {
+   "id": "trg_competition_tandem",
+   "kind": "part",
+   "uid": 1684,
+   "added_in": 1
+  },
+  {
+   "id": "trg_silent_break",
+   "kind": "part",
+   "uid": 1685,
+   "added_in": 1
+  },
+  {
+   "id": "trg_rangefinder_wall",
+   "kind": "part",
+   "uid": 1686,
+   "added_in": 1
+  },
+  {
+   "id": "trg_glass_break_match",
+   "kind": "part",
+   "uid": 1687,
+   "added_in": 1
+  },
+  {
+   "id": "trg_feather_match",
+   "kind": "part",
+   "uid": 1688,
+   "added_in": 1
+  },
+  {
+   "id": "trg_zero_creep_match",
+   "kind": "part",
+   "uid": 1689,
+   "added_in": 1
+  },
+  {
+   "id": "trg_roller_match",
+   "kind": "part",
+   "uid": 1690,
+   "added_in": 1
+  },
+  {
+   "id": "trg_benchrest_match",
+   "kind": "part",
+   "uid": 1691,
+   "added_in": 1
+  },
+  {
+   "id": "trg_field_match",
+   "kind": "part",
+   "uid": 1692,
+   "added_in": 1
+  },
+  {
+   "id": "trg_cadence_match",
+   "kind": "part",
+   "uid": 1693,
+   "added_in": 1
+  },
+  {
+   "id": "trg_custom_tuned_elite",
+   "kind": "part",
+   "uid": 1694,
+   "added_in": 1
+  },
+  {
+   "id": "trg_thrift_burst",
+   "kind": "part",
+   "uid": 1695,
+   "added_in": 1
+  },
+  {
+   "id": "trg_falling_cadence_burst",
+   "kind": "part",
+   "uid": 1696,
+   "added_in": 1
+  },
+  {
+   "id": "trg_pause_reset_burst",
+   "kind": "part",
+   "uid": 1697,
+   "added_in": 1
+  },
+  {
+   "id": "trg_variable_burst_dial",
+   "kind": "part",
+   "uid": 1698,
+   "added_in": 1
+  },
+  {
+   "id": "trg_quick_reset_burst",
+   "kind": "part",
+   "uid": 1699,
+   "added_in": 1
+  },
+  {
+   "id": "trg_hybrid_burst_semi",
+   "kind": "part",
+   "uid": 1700,
+   "added_in": 1
+  },
+  {
+   "id": "trg_heat_gate_burst",
+   "kind": "part",
+   "uid": 1701,
+   "added_in": 1
+  },
+  {
+   "id": "trg_charge_burst",
+   "kind": "part",
+   "uid": 1702,
+   "added_in": 1
+  },
+  {
+   "id": "trg_crescendo_burst",
+   "kind": "part",
+   "uid": 1703,
+   "added_in": 1
+  },
+  {
+   "id": "trg_rhythm_chain",
+   "kind": "part",
+   "uid": 1704,
+   "added_in": 1
+  },
+  {
+   "id": "trg_charge_release",
+   "kind": "part",
+   "uid": 1705,
+   "added_in": 1
+  },
+  {
+   "id": "trg_metronome_pull",
+   "kind": "part",
+   "uid": 1706,
+   "added_in": 1
+  },
+  {
+   "id": "trg_streak_pull",
+   "kind": "part",
+   "uid": 1707,
+   "added_in": 1
+  },
+  {
+   "id": "trg_mode_flip_trigger",
+   "kind": "part",
+   "uid": 1708,
+   "added_in": 1
+  },
+  {
+   "id": "trg_pressure_pull",
+   "kind": "part",
+   "uid": 1709,
+   "added_in": 1
+  },
+  {
+   "id": "trg_overdrive_trigger",
+   "kind": "part",
+   "uid": 1710,
+   "added_in": 1
+  },
+  {
+   "id": "trg_anchor_pull",
+   "kind": "part",
+   "uid": 1711,
+   "added_in": 1
+  },
+  {
+   "id": "trg_reload_sync",
+   "kind": "part",
+   "uid": 1712,
+   "added_in": 1
+  },
+  {
+   "id": "ext_plug_cassette",
+   "kind": "part",
+   "uid": 1713,
+   "added_in": 1
+  },
+  {
+   "id": "ext_match_cassette",
+   "kind": "part",
+   "uid": 1714,
+   "added_in": 1
+  },
+  {
+   "id": "ext_sealed_rugged_cassette",
+   "kind": "part",
+   "uid": 1715,
+   "added_in": 1
+  },
+  {
+   "id": "ext_poly_lite_cassette",
+   "kind": "part",
+   "uid": 1716,
+   "added_in": 1
+  },
+  {
+   "id": "ext_dual_mode_cassette",
+   "kind": "part",
+   "uid": 1717,
+   "added_in": 1
+  },
+  {
+   "id": "ext_smart_cassette",
+   "kind": "part",
+   "uid": 1718,
+   "added_in": 1
+  },
+  {
+   "id": "ext_hot_swap_cassette",
+   "kind": "part",
+   "uid": 1719,
+   "added_in": 1
+  },
+  {
+   "id": "ext_magnum_cassette",
+   "kind": "part",
+   "uid": 1720,
+   "added_in": 1
+  },
+  {
+   "id": "ext_multi_frame_cassette",
+   "kind": "part",
+   "uid": 1721,
+   "added_in": 1
+  },
+  {
+   "id": "ext_cadence_governor",
+   "kind": "part",
+   "uid": 1722,
+   "added_in": 1
+  },
+  {
+   "id": "pin_standard_hammer",
+   "kind": "part",
+   "uid": 1723,
+   "added_in": 1
+  },
+  {
+   "id": "pin_weighted_hammer",
+   "kind": "part",
+   "uid": 1724,
+   "added_in": 1
+  },
+  {
+   "id": "pin_dead_blow_hammer",
+   "kind": "part",
+   "uid": 1725,
+   "added_in": 1
+  },
+  {
+   "id": "pin_cock_and_fire_hammer",
+   "kind": "part",
+   "uid": 1726,
+   "added_in": 1
+  },
+  {
+   "id": "pin_double_action_pull",
+   "kind": "part",
+   "uid": 1727,
+   "added_in": 1
+  },
+  {
+   "id": "pin_spurless_hammer",
+   "kind": "part",
+   "uid": 1728,
+   "added_in": 1
+  },
+  {
+   "id": "pin_floating_striker",
+   "kind": "part",
+   "uid": 1729,
+   "added_in": 1
+  },
+  {
+   "id": "pin_striker_block",
+   "kind": "part",
+   "uid": 1730,
+   "added_in": 1
+  },
+  {
+   "id": "ext_spur_extender",
+   "kind": "part",
+   "uid": 1731,
+   "added_in": 1
+  },
+  {
+   "id": "chg_standard_t_latch",
+   "kind": "part",
+   "uid": 1732,
+   "added_in": 1
+  },
+  {
+   "id": "chg_ambi_dual_latch",
+   "kind": "part",
+   "uid": 1733,
+   "added_in": 1
+  },
+  {
+   "id": "chg_oversized_gripper",
+   "kind": "part",
+   "uid": 1734,
+   "added_in": 1
+  },
+  {
+   "id": "chg_compact_nub",
+   "kind": "part",
+   "uid": 1735,
+   "added_in": 1
+  },
+  {
+   "id": "chg_side_charge",
+   "kind": "part",
+   "uid": 1736,
+   "added_in": 1
+  },
+  {
+   "id": "chg_fixed_fold_handle",
+   "kind": "part",
+   "uid": 1737,
+   "added_in": 1
+  },
+  {
+   "id": "chg_seat_press_handle",
+   "kind": "part",
+   "uid": 1738,
+   "added_in": 1
+  },
+  {
+   "id": "ext_lever_extender",
+   "kind": "part",
+   "uid": 1739,
+   "added_in": 1
+  },
+  {
+   "id": "chg_hold_open_latch",
+   "kind": "part",
+   "uid": 1740,
+   "added_in": 1
+  },
+  {
+   "id": "chg_quiet_charge",
+   "kind": "part",
+   "uid": 1741,
+   "added_in": 1
+  },
+  {
+   "id": "chg_weighted_knob",
+   "kind": "part",
+   "uid": 1742,
+   "added_in": 1
+  },
+  {
+   "id": "chg_mirror_lever",
+   "kind": "part",
+   "uid": 1743,
+   "added_in": 1
+  },
+  {
+   "id": "chg_pump_cycle_handle",
+   "kind": "part",
+   "uid": 1744,
+   "added_in": 1
+  },
+  {
+   "id": "chg_bolt_knob_match",
+   "kind": "part",
+   "uid": 1745,
+   "added_in": 1
+  },
+  {
+   "id": "chg_ratchet_handle",
+   "kind": "part",
+   "uid": 1746,
+   "added_in": 1
+  },
+  {
+   "id": "saf_standard_selector",
+   "kind": "part",
+   "uid": 1747,
+   "added_in": 1
+  },
+  {
+   "id": "saf_ambi_selector",
+   "kind": "part",
+   "uid": 1748,
+   "added_in": 1
+  },
+  {
+   "id": "saf_short_throw_selector",
+   "kind": "part",
+   "uid": 1749,
+   "added_in": 1
+  },
+  {
+   "id": "ext_selector_tab_extender",
+   "kind": "part",
+   "uid": 1750,
+   "added_in": 1
+  },
+  {
+   "id": "saf_paddle_selector",
+   "kind": "part",
+   "uid": 1751,
+   "added_in": 1
+  },
+  {
+   "id": "saf_crossbolt_push_safe",
+   "kind": "part",
+   "uid": 1752,
+   "added_in": 1
+  },
+  {
+   "id": "saf_tang_safety",
+   "kind": "part",
+   "uid": 1753,
+   "added_in": 1
+  },
+  {
+   "id": "saf_grip_safety",
+   "kind": "part",
+   "uid": 1754,
+   "added_in": 1
+  },
+  {
+   "id": "saf_tri_mode_selector",
+   "kind": "part",
+   "uid": 1755,
+   "added_in": 1
+  },
+  {
+   "id": "saf_lockout_key_switch",
+   "kind": "part",
+   "uid": 1756,
+   "added_in": 1
+  },
+  {
+   "id": "saf_silent_safe",
+   "kind": "part",
+   "uid": 1757,
+   "added_in": 1
+  },
+  {
+   "id": "saf_illuminated_safe",
+   "kind": "part",
+   "uid": 1758,
+   "added_in": 1
+  },
+  {
+   "id": "saf_decocker_lever",
+   "kind": "part",
+   "uid": 1759,
+   "added_in": 1
+  },
+  {
+   "id": "saf_owner_tag_safety",
+   "kind": "part",
+   "uid": 1760,
+   "added_in": 1
+  },
+  {
+   "id": "saf_dead_man_safety",
+   "kind": "part",
+   "uid": 1761,
+   "added_in": 1
+  },
+  {
+   "id": "saf_sprint_block_safety",
+   "kind": "part",
+   "uid": 1762,
+   "added_in": 1
+  },
+  {
+   "id": "rel_standard_release",
+   "kind": "part",
+   "uid": 1763,
+   "added_in": 1
+  },
+  {
+   "id": "rel_extended_paddle",
+   "kind": "part",
+   "uid": 1764,
+   "added_in": 1
+  },
+  {
+   "id": "rel_ambi_release",
+   "kind": "part",
+   "uid": 1765,
+   "added_in": 1
+  },
+  {
+   "id": "rel_auto_drop_release",
+   "kind": "part",
+   "uid": 1766,
+   "added_in": 1
+  },
+  {
+   "id": "rel_hold_open_plus",
+   "kind": "part",
+   "uid": 1767,
+   "added_in": 1
+  },
+  {
+   "id": "rel_slim_flush_release",
+   "kind": "part",
+   "uid": 1768,
+   "added_in": 1
+  },
+  {
+   "id": "rel_triangle_pad",
+   "kind": "part",
+   "uid": 1769,
+   "added_in": 1
+  },
+  {
+   "id": "rel_wide_speed_pad",
+   "kind": "part",
+   "uid": 1770,
+   "added_in": 1
+  },
+  {
+   "id": "rel_quiet_release",
+   "kind": "part",
+   "uid": 1771,
+   "added_in": 1
+  },
+  {
+   "id": "ext_slide_catch_extender",
+   "kind": "part",
+   "uid": 1772,
+   "added_in": 1
+  },
+  {
+   "id": "rel_bolt_stop_lever",
+   "kind": "part",
+   "uid": 1773,
+   "added_in": 1
+  },
+  {
+   "id": "rel_fail_safe_latch",
+   "kind": "part",
+   "uid": 1774,
+   "added_in": 1
+  },
+  {
+   "id": "rel_two_stage_release",
+   "kind": "part",
+   "uid": 1775,
+   "added_in": 1
+  },
+  {
+   "id": "buf_standard_buffer",
+   "kind": "part",
+   "uid": 1776,
+   "added_in": 1
+  },
+  {
+   "id": "buf_flywheel_buffer",
+   "kind": "part",
+   "uid": 1777,
+   "added_in": 1
+  },
+  {
+   "id": "buf_snap_buffer",
+   "kind": "part",
+   "uid": 1778,
+   "added_in": 1
+  },
+  {
+   "id": "buf_weight_stack_buffer",
+   "kind": "part",
+   "uid": 1779,
+   "added_in": 1
+  },
+  {
+   "id": "buf_hydraulic_buffer",
+   "kind": "part",
+   "uid": 1780,
+   "added_in": 1
+  },
+  {
+   "id": "buf_tungsten_core_buffer",
+   "kind": "part",
+   "uid": 1781,
+   "added_in": 1
+  },
+  {
+   "id": "buf_dual_mass_buffer",
+   "kind": "part",
+   "uid": 1782,
+   "added_in": 1
+  },
+  {
+   "id": "buf_silent_buffer",
+   "kind": "part",
+   "uid": 1783,
+   "added_in": 1
+  },
+  {
+   "id": "buf_carbon_eater_buffer",
+   "kind": "part",
+   "uid": 1784,
+   "added_in": 1
+  },
+  {
+   "id": "buf_adaptive_sleeve_buffer",
+   "kind": "part",
+   "uid": 1785,
+   "added_in": 1
+  },
+  {
+   "id": "buf_stack_buffer",
+   "kind": "part",
+   "uid": 1786,
+   "added_in": 1
+  },
+  {
+   "id": "buf_burst_tuned_buffer",
+   "kind": "part",
+   "uid": 1787,
+   "added_in": 1
+  },
+  {
+   "id": "ext_tube_extender",
+   "kind": "part",
+   "uid": 1788,
+   "added_in": 1
+  },
+  {
+   "id": "spr_standard_spring",
+   "kind": "part",
+   "uid": 1789,
+   "added_in": 1
+  },
+  {
+   "id": "spr_stout_coil",
+   "kind": "part",
+   "uid": 1790,
+   "added_in": 1
+  },
+  {
+   "id": "spr_light_cycle_spring",
+   "kind": "part",
+   "uid": 1791,
+   "added_in": 1
+  },
+  {
+   "id": "spr_progressive_spring",
+   "kind": "part",
+   "uid": 1792,
+   "added_in": 1
+  },
+  {
+   "id": "spr_dual_rate_spring",
+   "kind": "part",
+   "uid": 1793,
+   "added_in": 1
+  },
+  {
+   "id": "spr_cold_weather_spring",
+   "kind": "part",
+   "uid": 1794,
+   "added_in": 1
+  },
+  {
+   "id": "spr_match_spring",
+   "kind": "part",
+   "uid": 1795,
+   "added_in": 1
+  },
+  {
+   "id": "spr_wear_tolerant_spring",
+   "kind": "part",
+   "uid": 1796,
+   "added_in": 1
+  },
+  {
+   "id": "spr_silent_return_spring",
+   "kind": "part",
+   "uid": 1797,
+   "added_in": 1
+  },
+  {
+   "id": "spr_overcharge_spring",
+   "kind": "part",
+   "uid": 1798,
+   "added_in": 1
+  },
+  {
+   "id": "spr_fill_aware_spring",
+   "kind": "part",
+   "uid": 1799,
+   "added_in": 1
+  },
+  {
+   "id": "spr_heat_tempered_spring",
+   "kind": "part",
+   "uid": 1800,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_harrow_standard",
+   "kind": "part",
+   "uid": 1801,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_voss_finch",
+   "kind": "part",
+   "uid": 1802,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_stalwart_plate",
+   "kind": "part",
+   "uid": 1803,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_halcyon_bullpup",
+   "kind": "part",
+   "uid": 1804,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_dustwalker",
+   "kind": "part",
+   "uid": 1805,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_meridian_sabre",
+   "kind": "part",
+   "uid": 1806,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_cadence_triple",
+   "kind": "part",
+   "uid": 1807,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_raider_chassis",
+   "kind": "part",
+   "uid": 1808,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_nimbus_sport",
+   "kind": "part",
+   "uid": 1809,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_quill_compact",
+   "kind": "part",
+   "uid": 1810,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_swing_receiver",
+   "kind": "part",
+   "uid": 1811,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_fleet_sidearm",
+   "kind": "part",
+   "uid": 1812,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_hammerhand",
+   "kind": "part",
+   "uid": 1813,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_lumen_duty",
+   "kind": "part",
+   "uid": 1814,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_spool_sidearm",
+   "kind": "part",
+   "uid": 1815,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_pocket_twin",
+   "kind": "part",
+   "uid": 1816,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_phalanx_competition",
+   "kind": "part",
+   "uid": 1817,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_gale_dual_barrel",
+   "kind": "part",
+   "uid": 1818,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_ember_signal_pistol",
+   "kind": "part",
+   "uid": 1819,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_morrow_brace_pistol",
+   "kind": "part",
+   "uid": 1820,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_reflex_slide",
+   "kind": "part",
+   "uid": 1821,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_marshal_wheelgun",
+   "kind": "part",
+   "uid": 1822,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_snub_wheel",
+   "kind": "part",
+   "uid": 1823,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_long_wheel",
+   "kind": "part",
+   "uid": 1824,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_fan_hammer_duelist",
+   "kind": "part",
+   "uid": 1825,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_top_break_quickload",
+   "kind": "part",
+   "uid": 1826,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_thunder_wheel",
+   "kind": "part",
+   "uid": 1827,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_carousel_revolver",
+   "kind": "part",
+   "uid": 1828,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_convertible_wheel",
+   "kind": "part",
+   "uid": 1829,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_nettle_rush",
+   "kind": "part",
+   "uid": 1830,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_karst_folding",
+   "kind": "part",
+   "uid": 1831,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_rook_brawler",
+   "kind": "part",
+   "uid": 1832,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_silken_pdw",
+   "kind": "part",
+   "uid": 1833,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_stacker_frame",
+   "kind": "part",
+   "uid": 1834,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_dune_rattler",
+   "kind": "part",
+   "uid": 1835,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_hush_low_sig",
+   "kind": "part",
+   "uid": 1836,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_tumbler_drum_smg",
+   "kind": "part",
+   "uid": 1837,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_whisk_skirmisher",
+   "kind": "part",
+   "uid": 1838,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_barrow_pump",
+   "kind": "part",
+   "uid": 1839,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_hammerfall_auto",
+   "kind": "part",
+   "uid": 1840,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_twin_gorge",
+   "kind": "part",
+   "uid": 1841,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_scatterbox_drum",
+   "kind": "part",
+   "uid": 1842,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_close_quarters_blaster",
+   "kind": "part",
+   "uid": 1843,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_breacher_pump",
+   "kind": "part",
+   "uid": 1844,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_basalt_slug",
+   "kind": "part",
+   "uid": 1845,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_choir_cylinder",
+   "kind": "part",
+   "uid": 1846,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_gambler_lever_scatter",
+   "kind": "part",
+   "uid": 1847,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_longwatch_sniper",
+   "kind": "part",
+   "uid": 1848,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_hollow_ridge_scout",
+   "kind": "part",
+   "uid": 1849,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_titan_anvil",
+   "kind": "part",
+   "uid": 1850,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_willow_hunter",
+   "kind": "part",
+   "uid": 1851,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_obelisk_heavy_rifle",
+   "kind": "part",
+   "uid": 1852,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_split_frame_packer",
+   "kind": "part",
+   "uid": 1853,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_ledger_target",
+   "kind": "part",
+   "uid": 1854,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_frontier_short_bolt",
+   "kind": "part",
+   "uid": 1855,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_hush_bolt",
+   "kind": "part",
+   "uid": 1856,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_heirloom_bolt",
+   "kind": "part",
+   "uid": 1857,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_twin_barrel_bolt",
+   "kind": "part",
+   "uid": 1858,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_dry_creek_lever",
+   "kind": "part",
+   "uid": 1859,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_copperhead_short",
+   "kind": "part",
+   "uid": 1860,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_highland_long_lever",
+   "kind": "part",
+   "uid": 1861,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_brimstone_magnum_lever",
+   "kind": "part",
+   "uid": 1862,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_gunslinger_twin_action",
+   "kind": "part",
+   "uid": 1863,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_sidewinder_rail_lever",
+   "kind": "part",
+   "uid": 1864,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_dustdevil_pistol_lever",
+   "kind": "part",
+   "uid": 1865,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_saltlick_ladder_sight",
+   "kind": "part",
+   "uid": 1866,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_twin_tube_lever",
+   "kind": "part",
+   "uid": 1867,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_arbiter_marksman",
+   "kind": "part",
+   "uid": 1868,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_citadel_heavy",
+   "kind": "part",
+   "uid": 1869,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_fenrow_lite_dmr",
+   "kind": "part",
+   "uid": 1870,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_harbinger_burst_dmr",
+   "kind": "part",
+   "uid": 1871,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_lancet_match",
+   "kind": "part",
+   "uid": 1872,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_mule_battle_rifle",
+   "kind": "part",
+   "uid": 1873,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_tallgrass_low_profile",
+   "kind": "part",
+   "uid": 1874,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_toggle_marksman",
+   "kind": "part",
+   "uid": 1875,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_sprint_carbine",
+   "kind": "part",
+   "uid": 1876,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_bolt_hawk_pistol_carbine",
+   "kind": "part",
+   "uid": 1877,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_riverbend_trapper",
+   "kind": "part",
+   "uid": 1878,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_banner_fold_carbine",
+   "kind": "part",
+   "uid": 1879,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_whisperwood_carbine",
+   "kind": "part",
+   "uid": 1880,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_smokestack_auto_carbine",
+   "kind": "part",
+   "uid": 1881,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_cedar_hunter",
+   "kind": "part",
+   "uid": 1882,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_paladin_kit_carbine",
+   "kind": "part",
+   "uid": 1883,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_siege_belt_rifle",
+   "kind": "part",
+   "uid": 1884,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_boxhold_light_support",
+   "kind": "part",
+   "uid": 1885,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_whirlwind_rotary",
+   "kind": "part",
+   "uid": 1886,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_tripod_heavy",
+   "kind": "part",
+   "uid": 1887,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_linked_pair",
+   "kind": "part",
+   "uid": 1888,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_water_jacket_gun",
+   "kind": "part",
+   "uid": 1889,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_bastion_gun",
+   "kind": "part",
+   "uid": 1890,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_pack_fed_gun",
+   "kind": "part",
+   "uid": 1891,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_pacer_light_support",
+   "kind": "part",
+   "uid": 1892,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_solstice_arc",
+   "kind": "part",
+   "uid": 1893,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_coilrail_prototype",
+   "kind": "part",
+   "uid": 1894,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_ricochet_gun",
+   "kind": "part",
+   "uid": 1895,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_seeker_pistol",
+   "kind": "part",
+   "uid": 1896,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_morph_chassis",
+   "kind": "part",
+   "uid": 1897,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_split_fire_rig",
+   "kind": "part",
+   "uid": 1898,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_scrap_rig",
+   "kind": "part",
+   "uid": 1899,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_tag_dart_gun",
+   "kind": "part",
+   "uid": 1900,
+   "added_in": 1
+  },
+  {
+   "id": "rcv_gravity_lobber",
+   "kind": "part",
+   "uid": 1901,
+   "added_in": 1
+  },
+  {
+   "id": "bolt_standard_carrier",
+   "kind": "part",
+   "uid": 1902,
+   "added_in": 1
+  },
+  {
+   "id": "bolt_skeleton_carrier",
+   "kind": "part",
+   "uid": 1903,
+   "added_in": 1
+  },
+  {
+   "id": "bolt_tungsten_carrier",
+   "kind": "part",
+   "uid": 1904,
+   "added_in": 1
+  },
+  {
+   "id": "bolt_glaze_lined_sleeve",
+   "kind": "part",
+   "uid": 1905,
+   "added_in": 1
+  },
+  {
+   "id": "bolt_hush_slider",
+   "kind": "part",
+   "uid": 1906,
+   "added_in": 1
+  },
+  {
+   "id": "bolt_rotating_cam_bolt",
+   "kind": "part",
+   "uid": 1907,
+   "added_in": 1
+  },
+  {
+   "id": "bolt_quick_throw_bolt",
+   "kind": "part",
+   "uid": 1908,
+   "added_in": 1
+  },
+  {
+   "id": "bolt_rapid_strip_bolt",
+   "kind": "part",
+   "uid": 1909,
+   "added_in": 1
+  },
+  {
+   "id": "bolt_floating_carrier",
+   "kind": "part",
+   "uid": 1910,
+   "added_in": 1
+  },
+  {
+   "id": "bolt_overclock_bolt",
+   "kind": "part",
+   "uid": 1911,
+   "added_in": 1
+  },
+  {
+   "id": "bolt_match_bolt",
+   "kind": "part",
+   "uid": 1912,
+   "added_in": 1
+  },
+  {
+   "id": "bolt_dual_mass_carrier",
+   "kind": "part",
+   "uid": 1913,
+   "added_in": 1
+  },
+  {
+   "id": "gas_mid_length_tap",
+   "kind": "part",
+   "uid": 1914,
+   "added_in": 1
+  },
+  {
+   "id": "gas_short_stroke_piston",
+   "kind": "part",
+   "uid": 1915,
+   "added_in": 1
+  },
+  {
+   "id": "gas_adjustable_valve",
+   "kind": "part",
+   "uid": 1916,
+   "added_in": 1
+  },
+  {
+   "id": "gas_quiet_port_gas",
+   "kind": "part",
+   "uid": 1917,
+   "added_in": 1
+  },
+  {
+   "id": "gas_over_gassed_racer",
+   "kind": "part",
+   "uid": 1918,
+   "added_in": 1
+  },
+  {
+   "id": "gas_under_gassed_match",
+   "kind": "part",
+   "uid": 1919,
+   "added_in": 1
+  },
+  {
+   "id": "gas_direct_impingement",
+   "kind": "part",
+   "uid": 1920,
+   "added_in": 1
+  },
+  {
+   "id": "gas_dual_piston",
+   "kind": "part",
+   "uid": 1921,
+   "added_in": 1
+  },
+  {
+   "id": "gas_burst_timer_gas",
+   "kind": "part",
+   "uid": 1922,
+   "added_in": 1
+  },
+  {
+   "id": "gas_heat_sink_gas",
+   "kind": "part",
+   "uid": 1923,
+   "added_in": 1
+  },
+  {
+   "id": "gas_pressure_reg_gas",
+   "kind": "part",
+   "uid": 1924,
+   "added_in": 1
+  },
+  {
+   "id": "spr_stock_coil",
+   "kind": "part",
+   "uid": 1925,
+   "added_in": 1
+  },
+  {
+   "id": "spr_tunable_coil",
+   "kind": "part",
+   "uid": 1926,
+   "added_in": 1
+  },
+  {
+   "id": "spr_progressive_coil",
+   "kind": "part",
+   "uid": 1927,
+   "added_in": 1
+  },
+  {
+   "id": "spr_dual_rate_coil",
+   "kind": "part",
+   "uid": 1928,
+   "added_in": 1
+  },
+  {
+   "id": "spr_competition_coil",
+   "kind": "part",
+   "uid": 1929,
+   "added_in": 1
+  },
+  {
+   "id": "spr_overbuilt_coil",
+   "kind": "part",
+   "uid": 1930,
+   "added_in": 1
+  },
+  {
+   "id": "spr_glass_smooth_coil",
+   "kind": "part",
+   "uid": 1931,
+   "added_in": 1
+  },
+  {
+   "id": "spr_impulse_coil",
+   "kind": "part",
+   "uid": 1932,
+   "added_in": 1
+  },
+  {
+   "id": "ejp_standard_port",
+   "kind": "part",
+   "uid": 1933,
+   "added_in": 1
+  },
+  {
+   "id": "ejp_forward_eject",
+   "kind": "part",
+   "uid": 1934,
+   "added_in": 1
+  },
+  {
+   "id": "ejp_case_catcher",
+   "kind": "part",
+   "uid": 1935,
+   "added_in": 1
+  },
+  {
+   "id": "ejp_sealed_dust_port",
+   "kind": "part",
+   "uid": 1936,
+   "added_in": 1
+  },
+  {
+   "id": "ejp_heat_vent_port",
+   "kind": "part",
+   "uid": 1937,
+   "added_in": 1
+  },
+  {
+   "id": "ejp_top_eject_port",
+   "kind": "part",
+   "uid": 1938,
+   "added_in": 1
+  },
+  {
+   "id": "ejp_hold_back_ejector",
+   "kind": "part",
+   "uid": 1939,
+   "added_in": 1
+  },
+  {
+   "id": "ejp_scrap_magnet_port",
+   "kind": "part",
+   "uid": 1940,
+   "added_in": 1
+  },
+  {
+   "id": "ejp_kicker_ejector",
+   "kind": "part",
+   "uid": 1941,
+   "added_in": 1
+  },
+  {
+   "id": "lgt_pinpoint_torch",
+   "kind": "part",
+   "uid": 1942,
+   "added_in": 1
+  },
+  {
+   "id": "lgt_floodlamp",
+   "kind": "part",
+   "uid": 1943,
+   "added_in": 1
+  },
+  {
+   "id": "lgt_strobe_light",
+   "kind": "part",
+   "uid": 1944,
+   "added_in": 1
+  },
+  {
+   "id": "lgt_ir_illuminator",
+   "kind": "part",
+   "uid": 1945,
+   "added_in": 1
+  },
+  {
+   "id": "lgt_micro_light",
+   "kind": "part",
+   "uid": 1946,
+   "added_in": 1
+  },
+  {
+   "id": "lgt_red_filter_light",
+   "kind": "part",
+   "uid": 1947,
+   "added_in": 1
+  },
+  {
+   "id": "lgt_pressure_switch_light",
+   "kind": "part",
+   "uid": 1948,
+   "added_in": 1
+  },
+  {
+   "id": "lgt_beacon_light",
+   "kind": "part",
+   "uid": 1949,
+   "added_in": 1
+  },
+  {
+   "id": "lgt_solar_lamp",
+   "kind": "part",
+   "uid": 1950,
+   "added_in": 1
+  },
+  {
+   "id": "lgt_muzzle_lamp",
+   "kind": "part",
+   "uid": 1951,
+   "added_in": 1
+  },
+  {
+   "id": "lgt_combo_light_laser",
+   "kind": "part",
+   "uid": 1952,
+   "added_in": 1
+  },
+  {
+   "id": "lsr_grip_laser",
+   "kind": "part",
+   "uid": 1953,
+   "added_in": 1
+  },
+  {
+   "id": "lsr_rainbow_laser",
+   "kind": "part",
+   "uid": 1954,
+   "added_in": 1
+  },
+  {
+   "id": "bpd_folding_bipod",
+   "kind": "part",
+   "uid": 1955,
+   "added_in": 1
+  },
+  {
+   "id": "bpd_spring_legs",
+   "kind": "part",
+   "uid": 1956,
+   "added_in": 1
+  },
+  {
+   "id": "bpd_tall_reach_bipod",
+   "kind": "part",
+   "uid": 1957,
+   "added_in": 1
+  },
+  {
+   "id": "bpd_stub_stand",
+   "kind": "part",
+   "uid": 1958,
+   "added_in": 1
+  },
+  {
+   "id": "bpd_tripod_mount",
+   "kind": "part",
+   "uid": 1959,
+   "added_in": 1
+  },
+  {
+   "id": "bpd_swivel_bipod",
+   "kind": "part",
+   "uid": 1960,
+   "added_in": 1
+  },
+  {
+   "id": "bpd_shield_bipod",
+   "kind": "part",
+   "uid": 1961,
+   "added_in": 1
+  },
+  {
+   "id": "bpd_canted_bipod",
+   "kind": "part",
+   "uid": 1962,
+   "added_in": 1
+  },
+  {
+   "id": "sln_single_point_sling",
+   "kind": "part",
+   "uid": 1963,
+   "added_in": 1
+  },
+  {
+   "id": "sln_two_point_sling",
+   "kind": "part",
+   "uid": 1964,
+   "added_in": 1
+  },
+  {
+   "id": "sln_haul_sling",
+   "kind": "part",
+   "uid": 1965,
+   "added_in": 1
+  },
+  {
+   "id": "sln_bungee_sling",
+   "kind": "part",
+   "uid": 1966,
+   "added_in": 1
+  },
+  {
+   "id": "sln_battle_sling",
+   "kind": "part",
+   "uid": 1967,
+   "added_in": 1
+  },
+  {
+   "id": "sln_competition_sling",
+   "kind": "part",
+   "uid": 1968,
+   "added_in": 1
+  },
+  {
+   "id": "sln_silent_sling",
+   "kind": "part",
+   "uid": 1969,
+   "added_in": 1
+  },
+  {
+   "id": "sln_pack_link_sling",
+   "kind": "part",
+   "uid": 1970,
+   "added_in": 1
+  },
+  {
+   "id": "fgp_vertical_grip",
+   "kind": "part",
+   "uid": 1971,
+   "added_in": 1
+  },
+  {
+   "id": "fgp_angled_grip",
+   "kind": "part",
+   "uid": 1972,
+   "added_in": 1
+  },
+  {
+   "id": "fgp_stub_grip",
+   "kind": "part",
+   "uid": 1973,
+   "added_in": 1
+  },
+  {
+   "id": "fgp_thumb_rest_stop",
+   "kind": "part",
+   "uid": 1974,
+   "added_in": 1
+  },
+  {
+   "id": "fgp_folding_grip",
+   "kind": "part",
+   "uid": 1975,
+   "added_in": 1
+  },
+  {
+   "id": "fgp_insulated_grip",
+   "kind": "part",
+   "uid": 1976,
+   "added_in": 1
+  },
+  {
+   "id": "fgp_pivot_grip",
+   "kind": "part",
+   "uid": 1977,
+   "added_in": 1
+  },
+  {
+   "id": "fgp_barricade_grip",
+   "kind": "part",
+   "uid": 1978,
+   "added_in": 1
+  },
+  {
+   "id": "acc_confetti_launcher",
+   "kind": "part",
+   "uid": 1979,
+   "added_in": 1
+  },
+  {
+   "id": "acc_foam_rocket_tube",
+   "kind": "part",
+   "uid": 1980,
+   "added_in": 1
+  },
+  {
+   "id": "acc_smoke_puff_mortar",
+   "kind": "part",
+   "uid": 1981,
+   "added_in": 1
+  },
+  {
+   "id": "acc_glitter_grenade_pod",
+   "kind": "part",
+   "uid": 1982,
+   "added_in": 1
+  },
+  {
+   "id": "acc_gel_blob_launcher",
+   "kind": "part",
+   "uid": 1983,
+   "added_in": 1
+  },
+  {
+   "id": "acc_bubble_cannon",
+   "kind": "part",
+   "uid": 1984,
+   "added_in": 1
+  },
+  {
+   "id": "acc_sound_whistle_pod",
+   "kind": "part",
+   "uid": 1985,
+   "added_in": 1
+  },
+  {
+   "id": "acc_paint_splat_gun",
+   "kind": "part",
+   "uid": 1986,
+   "added_in": 1
+  },
+  {
+   "id": "ext_side_rail_adapter",
+   "kind": "part",
+   "uid": 1987,
+   "added_in": 1
+  },
+  {
+   "id": "ext_under_rail_spur",
+   "kind": "part",
+   "uid": 1988,
+   "added_in": 1
+  },
+  {
+   "id": "ext_offset_rail",
+   "kind": "part",
+   "uid": 1989,
+   "added_in": 1
+  },
+  {
+   "id": "ext_quad_sleeve",
+   "kind": "part",
+   "uid": 1990,
+   "added_in": 1
+  },
+  {
+   "id": "ext_pistol_rail_clip",
+   "kind": "part",
+   "uid": 1991,
+   "added_in": 1
+  },
+  {
+   "id": "ext_quick_detach_riser",
+   "kind": "part",
+   "uid": 1992,
+   "added_in": 1
+  },
+  {
+   "id": "ext_stacked_bridge",
+   "kind": "part",
+   "uid": 1993,
+   "added_in": 1
+  },
+  {
+   "id": "ext_folding_rail",
+   "kind": "part",
+   "uid": 1994,
+   "added_in": 1
+  },
+  {
+   "id": "ext_heat_safe_rail",
+   "kind": "part",
+   "uid": 1995,
+   "added_in": 1
+  },
+  {
+   "id": "acc_ammo_counter",
+   "kind": "part",
+   "uid": 1996,
+   "added_in": 1
+  },
+  {
+   "id": "acc_cleaning_pod",
+   "kind": "part",
+   "uid": 1997,
+   "added_in": 1
+  },
+  {
+   "id": "acc_wind_flag",
+   "kind": "part",
+   "uid": 1998,
+   "added_in": 1
+  },
+  {
+   "id": "acc_combo_tracker",
+   "kind": "part",
+   "uid": 1999,
+   "added_in": 1
+  },
+  {
+   "id": "acc_recoil_gyro",
+   "kind": "part",
+   "uid": 2000,
+   "added_in": 1
+  },
+  {
+   "id": "acc_cooler_pack",
+   "kind": "part",
+   "uid": 2001,
+   "added_in": 1
+  },
+  {
+   "id": "acc_ping_scanner",
+   "kind": "part",
+   "uid": 2002,
+   "added_in": 1
+  },
+  {
+   "id": "acc_owner_lock",
+   "kind": "part",
+   "uid": 2003,
+   "added_in": 1
+  },
+  {
+   "id": "ext_bundle_std",
+   "kind": "part",
+   "uid": 2004,
+   "added_in": 1
+  },
+  {
+   "id": "ext_bundle_breech",
+   "kind": "part",
+   "uid": 2005,
+   "added_in": 1
+  },
+  {
+   "id": "ext_bundle_tube",
+   "kind": "part",
+   "uid": 2006,
+   "added_in": 1
+  },
+  {
+   "id": "ext_bundle_belt",
+   "kind": "part",
+   "uid": 2007,
+   "added_in": 1
+  },
+  {
+   "id": "ext_bundle_revolver",
+   "kind": "part",
+   "uid": 2008,
+   "added_in": 1
+  },
+  {
+   "id": "cal_serp",
+   "kind": "caliber",
+   "uid": 2009,
+   "added_in": 1
+  },
+  {
+   "id": "cal_wren",
+   "kind": "caliber",
+   "uid": 2010,
+   "added_in": 1
+  },
+  {
+   "id": "cal_dray",
+   "kind": "caliber",
+   "uid": 2011,
+   "added_in": 1
+  },
+  {
+   "id": "cal_needle",
+   "kind": "caliber",
+   "uid": 2012,
+   "added_in": 1
+  },
+  {
+   "id": "cal_sable",
+   "kind": "caliber",
+   "uid": 2013,
+   "added_in": 1
+  },
+  {
+   "id": "cal_pocketw",
+   "kind": "caliber",
+   "uid": 2014,
+   "added_in": 1
+  },
+  {
+   "id": "cal_lancer",
+   "kind": "caliber",
+   "uid": 2015,
+   "added_in": 1
+  },
+  {
+   "id": "cal_tumbler",
+   "kind": "caliber",
+   "uid": 2016,
+   "added_in": 1
+  },
+  {
+   "id": "cal_quill",
+   "kind": "caliber",
+   "uid": 2017,
+   "added_in": 1
+  },
+  {
+   "id": "cal_dusk",
+   "kind": "caliber",
+   "uid": 2018,
+   "added_in": 1
+  },
+  {
+   "id": "cal_brawler",
+   "kind": "caliber",
+   "uid": 2019,
+   "added_in": 1
+  },
+  {
+   "id": "cal_fleet",
+   "kind": "caliber",
+   "uid": 2020,
+   "added_in": 1
+  },
+  {
+   "id": "cal_mallet",
+   "kind": "caliber",
+   "uid": 2021,
+   "added_in": 1
+  },
+  {
+   "id": "cal_speck",
+   "kind": "caliber",
+   "uid": 2022,
+   "added_in": 1
+  },
+  {
+   "id": "cal_bramble",
+   "kind": "caliber",
+   "uid": 2023,
+   "added_in": 1
+  },
+  {
+   "id": "cal_mote",
+   "kind": "caliber",
+   "uid": 2024,
+   "added_in": 1
+  },
+  {
+   "id": "cal_drift",
+   "kind": "caliber",
+   "uid": 2025,
+   "added_in": 1
+  },
+  {
+   "id": "cal_hush",
+   "kind": "caliber",
+   "uid": 2026,
+   "added_in": 1
+  },
+  {
+   "id": "cal_rattler",
+   "kind": "caliber",
+   "uid": 2027,
+   "added_in": 1
+  },
+  {
+   "id": "cal_fennel",
+   "kind": "caliber",
+   "uid": 2028,
+   "added_in": 1
+  },
+  {
+   "id": "cal_hammer",
+   "kind": "caliber",
+   "uid": 2029,
+   "added_in": 1
+  },
+  {
+   "id": "cal_skiff",
+   "kind": "caliber",
+   "uid": 2030,
+   "added_in": 1
+  },
+  {
+   "id": "cal_whelk",
+   "kind": "caliber",
+   "uid": 2031,
+   "added_in": 1
+  },
+  {
+   "id": "cal_tern",
+   "kind": "caliber",
+   "uid": 2032,
+   "added_in": 1
+  },
+  {
+   "id": "cal_loom",
+   "kind": "caliber",
+   "uid": 2033,
+   "added_in": 1
+  },
+  {
+   "id": "cal_cinder",
+   "kind": "caliber",
+   "uid": 2034,
+   "added_in": 1
+  },
+  {
+   "id": "cal_ridge",
+   "kind": "caliber",
+   "uid": 2035,
+   "added_in": 1
+  },
+  {
+   "id": "cal_marrow",
+   "kind": "caliber",
+   "uid": 2036,
+   "added_in": 1
+  },
+  {
+   "id": "cal_strake",
+   "kind": "caliber",
+   "uid": 2037,
+   "added_in": 1
+  },
+  {
+   "id": "cal_tarn",
+   "kind": "caliber",
+   "uid": 2038,
+   "added_in": 1
+  },
+  {
+   "id": "cal_gimlet",
+   "kind": "caliber",
+   "uid": 2039,
+   "added_in": 1
+  },
+  {
+   "id": "cal_plover",
+   "kind": "caliber",
+   "uid": 2040,
+   "added_in": 1
+  },
+  {
+   "id": "cal_arden",
+   "kind": "caliber",
+   "uid": 2041,
+   "added_in": 1
+  },
+  {
+   "id": "cal_bellow",
+   "kind": "caliber",
+   "uid": 2042,
+   "added_in": 1
+  },
+  {
+   "id": "cal_crake",
+   "kind": "caliber",
+   "uid": 2043,
+   "added_in": 1
+  },
+  {
+   "id": "cal_precisa",
+   "kind": "caliber",
+   "uid": 2044,
+   "added_in": 1
+  },
+  {
+   "id": "cal_dune",
+   "kind": "caliber",
+   "uid": 2045,
+   "added_in": 1
+  },
+  {
+   "id": "cal_fable",
+   "kind": "caliber",
+   "uid": 2046,
+   "added_in": 1
+  },
+  {
+   "id": "cal_thorn",
+   "kind": "caliber",
+   "uid": 2047,
+   "added_in": 1
+  },
+  {
+   "id": "cal_bastion",
+   "kind": "caliber",
+   "uid": 2048,
+   "added_in": 1
+  },
+  {
+   "id": "cal_longshank",
+   "kind": "caliber",
+   "uid": 2049,
+   "added_in": 1
+  },
+  {
+   "id": "cal_gravel",
+   "kind": "caliber",
+   "uid": 2050,
+   "added_in": 1
+  },
+  {
+   "id": "cal_glide",
+   "kind": "caliber",
+   "uid": 2051,
+   "added_in": 1
+  },
+  {
+   "id": "cal_rampart",
+   "kind": "caliber",
+   "uid": 2052,
+   "added_in": 1
+  },
+  {
+   "id": "cal_gale",
+   "kind": "caliber",
+   "uid": 2053,
+   "added_in": 1
+  },
+  {
+   "id": "cal_cairn",
+   "kind": "caliber",
+   "uid": 2054,
+   "added_in": 1
+  },
+  {
+   "id": "cal_veil",
+   "kind": "caliber",
+   "uid": 2055,
+   "added_in": 1
+  },
+  {
+   "id": "cal_hallow",
+   "kind": "caliber",
+   "uid": 2056,
+   "added_in": 1
+  },
+  {
+   "id": "cal_titan",
+   "kind": "caliber",
+   "uid": 2057,
+   "added_in": 1
+  },
+  {
+   "id": "cal_fallow",
+   "kind": "caliber",
+   "uid": 2058,
+   "added_in": 1
+  },
+  {
+   "id": "cal_ember",
+   "kind": "caliber",
+   "uid": 2059,
+   "added_in": 1
+  },
+  {
+   "id": "cal_oak",
+   "kind": "caliber",
+   "uid": 2060,
+   "added_in": 1
+  },
+  {
+   "id": "cal_ironside",
+   "kind": "caliber",
+   "uid": 2061,
+   "added_in": 1
+  },
+  {
+   "id": "cal_hearth",
+   "kind": "caliber",
+   "uid": 2062,
+   "added_in": 1
+  },
+  {
+   "id": "cal_tusk",
+   "kind": "caliber",
+   "uid": 2063,
+   "added_in": 1
+  },
+  {
+   "id": "cal_pelt",
+   "kind": "caliber",
+   "uid": 2064,
+   "added_in": 1
+  },
+  {
+   "id": "cal_cobalt",
+   "kind": "caliber",
+   "uid": 2065,
+   "added_in": 1
+  },
+  {
+   "id": "cal_riven",
+   "kind": "caliber",
+   "uid": 2066,
+   "added_in": 1
+  },
+  {
+   "id": "cal_gust",
+   "kind": "caliber",
+   "uid": 2067,
+   "added_in": 1
+  },
+  {
+   "id": "cal_halcyon",
+   "kind": "caliber",
+   "uid": 2068,
+   "added_in": 1
+  },
+  {
+   "id": "cal_dirge",
+   "kind": "caliber",
+   "uid": 2069,
+   "added_in": 1
+  },
+  {
+   "id": "cal_spire",
+   "kind": "caliber",
+   "uid": 2070,
+   "added_in": 1
+  },
+  {
+   "id": "cal_sparrow",
+   "kind": "caliber",
+   "uid": 2071,
+   "added_in": 1
+  },
+  {
+   "id": "cal_finch",
+   "kind": "caliber",
+   "uid": 2072,
+   "added_in": 1
+  },
+  {
+   "id": "cal_sliver",
+   "kind": "caliber",
+   "uid": 2073,
+   "added_in": 1
+  },
+  {
+   "id": "cal_linnet",
+   "kind": "caliber",
+   "uid": 2074,
+   "added_in": 1
+  },
+  {
+   "id": "cal_thrush",
+   "kind": "caliber",
+   "uid": 2075,
+   "added_in": 1
+  },
+  {
+   "id": "cal_bantam",
+   "kind": "caliber",
+   "uid": 2076,
+   "added_in": 1
+  },
+  {
+   "id": "cal_wick",
+   "kind": "caliber",
+   "uid": 2077,
+   "added_in": 1
+  },
+  {
+   "id": "cal_raven",
+   "kind": "caliber",
+   "uid": 2078,
+   "added_in": 1
+  },
+  {
+   "id": "cal_rook",
+   "kind": "caliber",
+   "uid": 2079,
+   "added_in": 1
+  },
+  {
+   "id": "cal_stdbore",
+   "kind": "caliber",
+   "uid": 2080,
+   "added_in": 1
+  },
+  {
+   "id": "cal_heavybore",
+   "kind": "caliber",
+   "uid": 2081,
+   "added_in": 1
+  },
+  {
+   "id": "cal_lightbore",
+   "kind": "caliber",
+   "uid": 2082,
+   "added_in": 1
+  },
+  {
+   "id": "cal_pocketbore",
+   "kind": "caliber",
+   "uid": 2083,
+   "added_in": 1
+  },
+  {
+   "id": "cal_stoutbore",
+   "kind": "caliber",
+   "uid": 2084,
+   "added_in": 1
+  },
+  {
+   "id": "cal_siegebore",
+   "kind": "caliber",
+   "uid": 2085,
+   "added_in": 1
+  },
+  {
+   "id": "cal_magnumbore",
+   "kind": "caliber",
+   "uid": 2086,
+   "added_in": 1
+  },
+  {
+   "id": "cal_selfbore",
+   "kind": "caliber",
+   "uid": 2087,
+   "added_in": 1
+  },
+  {
+   "id": "cal_rifledbore",
+   "kind": "caliber",
+   "uid": 2088,
+   "added_in": 1
+  },
+  {
+   "id": "cal_oddbore",
+   "kind": "caliber",
+   "uid": 2089,
+   "added_in": 1
+  },
+  {
+   "id": "cal_dartbore",
+   "kind": "caliber",
+   "uid": 2090,
+   "added_in": 1
+  },
+  {
+   "id": "cal_flarebore",
+   "kind": "caliber",
+   "uid": 2091,
+   "added_in": 1
+  },
+  {
+   "id": "cal_twinbore",
+   "kind": "caliber",
+   "uid": 2092,
+   "added_in": 1
+  },
+  {
+   "id": "cal_cell",
+   "kind": "caliber",
+   "uid": 2093,
+   "added_in": 1
+  },
+  {
+   "id": "cal_caseless",
+   "kind": "caliber",
+   "uid": 2094,
+   "added_in": 1
+  },
+  {
+   "id": "cal_dartcap",
+   "kind": "caliber",
+   "uid": 2095,
+   "added_in": 1
+  },
+  {
+   "id": "cal_flarecart",
+   "kind": "caliber",
+   "uid": 2096,
+   "added_in": 1
+  },
+  {
+   "id": "cal_marker",
+   "kind": "caliber",
+   "uid": 2097,
+   "added_in": 1
+  },
+  {
+   "id": "cal_coil",
+   "kind": "caliber",
+   "uid": 2098,
+   "added_in": 1
+  },
+  {
+   "id": "cal_tether",
+   "kind": "caliber",
+   "uid": 2099,
+   "added_in": 1
+  },
+  {
+   "id": "cal_salvage",
+   "kind": "caliber",
+   "uid": 2100,
+   "added_in": 1
+  },
+  {
+   "id": "load_native",
+   "kind": "ammo",
+   "uid": 2101,
+   "added_in": 1
+  },
+  {
+   "id": "load_ball",
+   "kind": "ammo",
+   "uid": 2102,
+   "added_in": 1
+  },
+  {
+   "id": "load_hp",
+   "kind": "ammo",
+   "uid": 2103,
+   "added_in": 1
+  },
+  {
+   "id": "load_sp",
+   "kind": "ammo",
+   "uid": 2104,
+   "added_in": 1
+  },
+  {
+   "id": "load_ap",
+   "kind": "ammo",
+   "uid": 2105,
+   "added_in": 1
+  },
+  {
+   "id": "load_plate",
+   "kind": "ammo",
+   "uid": 2106,
+   "added_in": 1
+  },
+  {
+   "id": "load_match",
+   "kind": "ammo",
+   "uid": 2107,
+   "added_in": 1
+  },
+  {
+   "id": "load_subsonic",
+   "kind": "ammo",
+   "uid": 2108,
+   "added_in": 1
+  },
+  {
+   "id": "load_hot",
+   "kind": "ammo",
+   "uid": 2109,
+   "added_in": 1
+  },
+  {
+   "id": "load_frangible",
+   "kind": "ammo",
+   "uid": 2110,
+   "added_in": 1
+  },
+  {
+   "id": "load_tracer",
+   "kind": "ammo",
+   "uid": 2111,
+   "added_in": 1
+  },
+  {
+   "id": "load_low",
+   "kind": "ammo",
+   "uid": 2112,
+   "added_in": 1
+  },
+  {
+   "id": "load_impact",
+   "kind": "ammo",
+   "uid": 2113,
+   "added_in": 1
+  },
+  {
+   "id": "load_frag",
+   "kind": "ammo",
+   "uid": 2114,
+   "added_in": 1
+  },
+  {
+   "id": "load_barrier",
+   "kind": "ammo",
+   "uid": 2115,
+   "added_in": 1
+  },
+  {
+   "id": "load_train",
+   "kind": "ammo",
+   "uid": 2116,
+   "added_in": 1
+  },
+  {
+   "id": "load_flat",
+   "kind": "ammo",
+   "uid": 2117,
+   "added_in": 1
+  },
+  {
+   "id": "load_straight",
+   "kind": "ammo",
+   "uid": 2118,
+   "added_in": 1
+  },
+  {
+   "id": "load_cavity",
+   "kind": "ammo",
+   "uid": 2119,
+   "added_in": 1
+  },
+  {
+   "id": "load_snake",
+   "kind": "ammo",
+   "uid": 2120,
+   "added_in": 1
+  },
+  {
+   "id": "load_slap",
+   "kind": "ammo",
+   "uid": 2121,
+   "added_in": 1
+  },
+  {
+   "id": "load_cycle",
+   "kind": "ammo",
+   "uid": 2122,
+   "added_in": 1
+  },
+  {
+   "id": "load_cold",
+   "kind": "ammo",
+   "uid": 2123,
+   "added_in": 1
+  },
+  {
+   "id": "load_duel",
+   "kind": "ammo",
+   "uid": 2124,
+   "added_in": 1
+  },
+  {
+   "id": "load_otm",
+   "kind": "ammo",
+   "uid": 2125,
+   "added_in": 1
+  },
+  {
+   "id": "load_longrod",
+   "kind": "ammo",
+   "uid": 2126,
+   "added_in": 1
+  },
+  {
+   "id": "load_tumble",
+   "kind": "ammo",
+   "uid": 2127,
+   "added_in": 1
+  },
+  {
+   "id": "load_boattail",
+   "kind": "ammo",
+   "uid": 2128,
+   "added_in": 1
+  },
+  {
+   "id": "load_beltrated",
+   "kind": "ammo",
+   "uid": 2129,
+   "added_in": 1
+  },
+  {
+   "id": "load_wedge",
+   "kind": "ammo",
+   "uid": 2130,
+   "added_in": 1
+  },
+  {
+   "id": "load_lowglare",
+   "kind": "ammo",
+   "uid": 2131,
+   "added_in": 1
+  },
+  {
+   "id": "load_shock",
+   "kind": "ammo",
+   "uid": 2132,
+   "added_in": 1
+  },
+  {
+   "id": "load_splinter",
+   "kind": "ammo",
+   "uid": 2133,
+   "added_in": 1
+  },
+  {
+   "id": "load_cast",
+   "kind": "ammo",
+   "uid": 2134,
+   "added_in": 1
+  },
+  {
+   "id": "load_jhp",
+   "kind": "ammo",
+   "uid": 2135,
+   "added_in": 1
+  },
+  {
+   "id": "load_special",
+   "kind": "ammo",
+   "uid": 2136,
+   "added_in": 1
+  },
+  {
+   "id": "load_brush",
+   "kind": "ammo",
+   "uid": 2137,
+   "added_in": 1
+  },
+  {
+   "id": "load_capsule",
+   "kind": "ammo",
+   "uid": 2138,
+   "added_in": 1
+  },
+  {
+   "id": "load_flatpt",
+   "kind": "ammo",
+   "uid": 2139,
+   "added_in": 1
+  },
+  {
+   "id": "load_bear",
+   "kind": "ammo",
+   "uid": 2140,
+   "added_in": 1
+  },
+  {
+   "id": "load_rebound",
+   "kind": "ammo",
+   "uid": 2141,
+   "added_in": 1
+  },
+  {
+   "id": "load_stopper",
+   "kind": "ammo",
+   "uid": 2142,
+   "added_in": 1
+  },
+  {
+   "id": "load_rn",
+   "kind": "ammo",
+   "uid": 2143,
+   "added_in": 1
+  },
+  {
+   "id": "load_hvhp",
+   "kind": "ammo",
+   "uid": 2144,
+   "added_in": 1
+  },
+  {
+   "id": "load_qcap",
+   "kind": "ammo",
+   "uid": 2145,
+   "added_in": 1
+  },
+  {
+   "id": "load_target",
+   "kind": "ammo",
+   "uid": 2146,
+   "added_in": 1
+  },
+  {
+   "id": "load_seg",
+   "kind": "ammo",
+   "uid": 2147,
+   "added_in": 1
+  },
+  {
+   "id": "load_mouse",
+   "kind": "ammo",
+   "uid": 2148,
+   "added_in": 1
+  },
+  {
+   "id": "load_poly",
+   "kind": "ammo",
+   "uid": 2149,
+   "added_in": 1
+  },
+  {
+   "id": "load_bulk",
+   "kind": "ammo",
+   "uid": 2150,
+   "added_in": 1
+  },
+  {
+   "id": "load_waxed",
+   "kind": "ammo",
+   "uid": 2151,
+   "added_in": 1
+  },
+  {
+   "id": "load_needletip",
+   "kind": "ammo",
+   "uid": 2152,
+   "added_in": 1
+  },
+  {
+   "id": "load_bird",
+   "kind": "ammo",
+   "uid": 2153,
+   "added_in": 1
+  },
+  {
+   "id": "load_buck",
+   "kind": "ammo",
+   "uid": 2154,
+   "added_in": 1
+  },
+  {
+   "id": "load_hbuck",
+   "kind": "ammo",
+   "uid": 2155,
+   "added_in": 1
+  },
+  {
+   "id": "load_tamed",
+   "kind": "ammo",
+   "uid": 2156,
+   "added_in": 1
+  },
+  {
+   "id": "load_slug",
+   "kind": "ammo",
+   "uid": 2157,
+   "added_in": 1
+  },
+  {
+   "id": "load_sleeve",
+   "kind": "ammo",
+   "uid": 2158,
+   "added_in": 1
+  },
+  {
+   "id": "load_flech",
+   "kind": "ammo",
+   "uid": 2159,
+   "added_in": 1
+  },
+  {
+   "id": "load_flamejet",
+   "kind": "ammo",
+   "uid": 2160,
+   "added_in": 1
+  },
+  {
+   "id": "load_doorbreak",
+   "kind": "ammo",
+   "uid": 2161,
+   "added_in": 1
+  },
+  {
+   "id": "load_beanbag",
+   "kind": "ammo",
+   "uid": 2162,
+   "added_in": 1
+  },
+  {
+   "id": "load_rbuck",
+   "kind": "ammo",
+   "uid": 2163,
+   "added_in": 1
+  },
+  {
+   "id": "load_net",
+   "kind": "ammo",
+   "uid": 2164,
+   "added_in": 1
+  },
+  {
+   "id": "load_gas",
+   "kind": "ammo",
+   "uid": 2165,
+   "added_in": 1
+  },
+  {
+   "id": "load_magbird",
+   "kind": "ammo",
+   "uid": 2166,
+   "added_in": 1
+  },
+  {
+   "id": "load_sting",
+   "kind": "ammo",
+   "uid": 2167,
+   "added_in": 1
+  },
+  {
+   "id": "load_scatrico",
+   "kind": "ammo",
+   "uid": 2168,
+   "added_in": 1
+  },
+  {
+   "id": "fx_burn",
+   "kind": "ammo",
+   "uid": 2169,
+   "added_in": 1
+  },
+  {
+   "id": "fx_bleed",
+   "kind": "ammo",
+   "uid": 2170,
+   "added_in": 1
+  },
+  {
+   "id": "fx_poison",
+   "kind": "ammo",
+   "uid": 2171,
+   "added_in": 1
+  },
+  {
+   "id": "fx_shock_arc",
+   "kind": "ammo",
+   "uid": 2172,
+   "added_in": 1
+  },
+  {
+   "id": "fx_cryo",
+   "kind": "ammo",
+   "uid": 2173,
+   "added_in": 1
+  },
+  {
+   "id": "fx_acid",
+   "kind": "ammo",
+   "uid": 2174,
+   "added_in": 1
+  },
+  {
+   "id": "fx_explosive",
+   "kind": "ammo",
+   "uid": 2175,
+   "added_in": 1
+  },
+  {
+   "id": "fx_ricochet",
+   "kind": "ammo",
+   "uid": 2176,
+   "added_in": 1
+  },
+  {
+   "id": "fx_homing",
+   "kind": "ammo",
+   "uid": 2177,
+   "added_in": 1
+  },
+  {
+   "id": "fx_smoke_trail",
+   "kind": "ammo",
+   "uid": 2178,
+   "added_in": 1
+  },
+  {
+   "id": "fx_flash_mark",
+   "kind": "ammo",
+   "uid": 2179,
+   "added_in": 1
+  },
+  {
+   "id": "fx_sticky",
+   "kind": "ammo",
+   "uid": 2180,
+   "added_in": 1
+  },
+  {
+   "id": "fx_gravity_well",
+   "kind": "ammo",
+   "uid": 2181,
+   "added_in": 1
+  },
+  {
+   "id": "fx_phase",
+   "kind": "ammo",
+   "uid": 2182,
+   "added_in": 1
+  },
+  {
+   "id": "fx_echo",
+   "kind": "ammo",
+   "uid": 2183,
+   "added_in": 1
+  },
+  {
+   "id": "fx_lumen_beam",
+   "kind": "ammo",
+   "uid": 2184,
+   "added_in": 1
+  },
+  {
+   "id": "fx_concussive",
+   "kind": "ammo",
+   "uid": 2185,
+   "added_in": 1
+  },
+  {
+   "id": "fx_scrambler",
+   "kind": "ammo",
+   "uid": 2186,
+   "added_in": 1
+  },
+  {
+   "id": "fx_lifesteal",
+   "kind": "ammo",
+   "uid": 2187,
+   "added_in": 1
+  },
+  {
+   "id": "fxe_linger",
+   "kind": "ammo",
+   "uid": 2188,
+   "added_in": 1
+  },
+  {
+   "id": "fxe_chain",
+   "kind": "ammo",
+   "uid": 2189,
+   "added_in": 1
+  },
+  {
+   "id": "fxe_over",
+   "kind": "ammo",
+   "uid": 2190,
+   "added_in": 1
+  },
+  {
+   "id": "fxe_halo",
+   "kind": "ammo",
+   "uid": 2191,
+   "added_in": 1
+  },
+  {
+   "id": "fxe_slow",
+   "kind": "ammo",
+   "uid": 2192,
+   "added_in": 1
+  },
+  {
+   "id": "fxe_seek",
+   "kind": "ammo",
+   "uid": 2193,
+   "added_in": 1
+  },
+  {
+   "id": "fxe_stack",
+   "kind": "ammo",
+   "uid": 2194,
+   "added_in": 1
+  },
+  {
+   "id": "fxe_sink",
+   "kind": "ammo",
+   "uid": 2195,
+   "added_in": 1
+  },
+  {
+   "id": "fxe_carry",
+   "kind": "ammo",
+   "uid": 2196,
+   "added_in": 1
+  },
+  {
+   "id": "pp_twin",
+   "kind": "ammo",
+   "uid": 2197,
+   "added_in": 1
+  },
+  {
+   "id": "pp_triple",
+   "kind": "ammo",
+   "uid": 2198,
+   "added_in": 1
+  },
+  {
+   "id": "pp_cluster",
+   "kind": "ammo",
+   "uid": 2199,
+   "added_in": 1
+  },
+  {
+   "id": "pp_linked",
+   "kind": "ammo",
+   "uid": 2200,
+   "added_in": 1
+  },
+  {
+   "id": "pp_delay",
+   "kind": "ammo",
+   "uid": 2201,
+   "added_in": 1
+  },
+  {
+   "id": "pp_pulse",
+   "kind": "ammo",
+   "uid": 2202,
+   "added_in": 1
+  },
+  {
+   "id": "pp_lob",
+   "kind": "ammo",
+   "uid": 2203,
+   "added_in": 1
+  },
+  {
+   "id": "pp_ladder",
+   "kind": "ammo",
+   "uid": 2204,
+   "added_in": 1
+  }
+ ]
+}

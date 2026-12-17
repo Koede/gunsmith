@@ -1,0 +1,341 @@
+[
+ {
+  "id": "acc_confetti_launcher",
+  "name": "Confetti Launcher",
+  "desc": "Party blast, no damage",
+  "impl": "S",
+  "modifiers": [],
+  "extra": {
+   "style": 3
+  },
+  "novelty": {
+   "action": "confetti",
+   "cooldown_s": 2
+  },
+  "tags": [
+   "novelty_item",
+   "novelty_pack"
+  ],
+  "deferred": [
+   "Party Pop: the aux input fires a confetti burst (GPUParticles3D) and does no damage"
+  ],
+  "fits": {
+   "type": "novelty",
+   "standard": "aux_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "rarity": 0,
+  "price": 120,
+  "complexity": 1,
+  "special": "Party Pop: celebratory burst",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1979,
+  "since": 1,
+  "part_family": "acc_novelty_slot_attachments_non_realistic_game_"
+ },
+ {
+  "id": "acc_foam_rocket_tube",
+  "name": "Foam Rocket Tube",
+  "desc": "Slow soft projectile",
+  "impl": "D",
+  "modifiers": [],
+  "fx": {
+   "stun": 1,
+   "stagger": 1
+  },
+  "novelty": {
+   "action": "foam_rocket",
+   "cooldown_s": 3
+  },
+  "tags": [
+   "novelty_item",
+   "novelty_pack"
+  ],
+  "deferred": [
+   "deferred: Soft Hit: briefly dazes (no target states in v1)",
+   "the prop impulse (stagger 1) is simulated"
+  ],
+  "fits": {
+   "type": "novelty",
+   "standard": "aux_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "rarity": 0,
+  "price": 120,
+  "complexity": 1,
+  "special": "Soft Hit: briefly dazes",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1980,
+  "since": 1,
+  "part_family": "acc_novelty_slot_attachments_non_realistic_game_"
+ },
+ {
+  "id": "acc_smoke_puff_mortar",
+  "name": "Smoke Puff Mortar",
+  "desc": "Cover cloud",
+  "impl": "S",
+  "modifiers": [],
+  "novelty": {
+   "action": "smoke",
+   "cooldown_s": 8,
+   "cloud_radius_m": 3,
+   "cloud_s": 8
+  },
+  "fx": {
+   "cloud": 2
+  },
+  "tags": [
+   "novelty_item",
+   "novelty_pack"
+  ],
+  "deferred": [
+   "Smoke Cloud: a particle volume that blocks the view of optics for 8 s"
+  ],
+  "fits": {
+   "type": "novelty",
+   "standard": "aux_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "rarity": 0,
+  "price": 120,
+  "complexity": 1,
+  "special": "Smoke Cloud: blocks line of sight",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1981,
+  "since": 1,
+  "part_family": "acc_novelty_slot_attachments_non_realistic_game_"
+ },
+ {
+  "id": "acc_glitter_grenade_pod",
+  "name": "Glitter Grenade Pod",
+  "desc": "Distracts",
+  "impl": "D",
+  "modifiers": [],
+  "novelty": {
+   "action": "glitter",
+   "cooldown_s": 6
+  },
+  "extra": {
+   "distract": 2
+  },
+  "tags": [
+   "novelty_item",
+   "novelty_pack"
+  ],
+  "deferred": [
+   "deferred: Sparkle: enemies look toward it (no enemies in v1)"
+  ],
+  "fits": {
+   "type": "novelty",
+   "standard": "aux_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "rarity": 0,
+  "price": 120,
+  "complexity": 1,
+  "special": "Sparkle: targets look toward it",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1982,
+  "since": 1,
+  "part_family": "acc_novelty_slot_attachments_non_realistic_game_"
+ },
+ {
+  "id": "acc_gel_blob_launcher",
+  "name": "Gel Blob Launcher",
+  "desc": "Slows targets",
+  "impl": "D",
+  "modifiers": [],
+  "fx": {
+   "slow": 2
+  },
+  "novelty": {
+   "action": "gel",
+   "cooldown_s": 4
+  },
+  "tags": [
+   "novelty_item",
+   "novelty_pack"
+  ],
+  "deferred": [
+   "deferred: Sticky Gel: slows a target on hit (no target movement in v1)"
+  ],
+  "fits": {
+   "type": "novelty",
+   "standard": "aux_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "rarity": 0,
+  "price": 120,
+  "complexity": 1,
+  "special": "Sticky Gel: slows on hit",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1983,
+  "since": 1,
+  "part_family": "acc_novelty_slot_attachments_non_realistic_game_"
+ },
+ {
+  "id": "acc_bubble_cannon",
+  "name": "Bubble Cannon",
+  "desc": "Floating bubbles",
+  "impl": "S",
+  "modifiers": [],
+  "extra": {
+   "style": 2
+  },
+  "novelty": {
+   "action": "bubble",
+   "cooldown_s": 3
+  },
+  "tags": [
+   "novelty_item",
+   "novelty_pack"
+  ],
+  "deferred": [
+   "Bubble Block: the bubble is a prop on collision layer 5 that pops on one projectile ray and absorbs it"
+  ],
+  "fits": {
+   "type": "novelty",
+   "standard": "aux_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "rarity": 0,
+  "price": 120,
+  "complexity": 1,
+  "special": "Bubble Block: a bubble absorbs one shot",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1984,
+  "since": 1,
+  "part_family": "acc_novelty_slot_attachments_non_realistic_game_"
+ },
+ {
+  "id": "acc_sound_whistle_pod",
+  "name": "Sound Whistle Pod",
+  "desc": "Lures",
+  "impl": "S",
+  "modifiers": [],
+  "novelty": {
+   "action": "whistle",
+   "cooldown_s": 5,
+   "noise_event": 40
+  },
+  "tags": [
+   "novelty_item",
+   "novelty_pack"
+  ],
+  "deferred": [
+   "Lure: the whistle emits a sound event of 40 noise points to the `sound_listeners` group (decision D-411)",
+   "drawing enemies is deferred"
+  ],
+  "fits": {
+   "type": "novelty",
+   "standard": "aux_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "rarity": 0,
+  "price": 120,
+  "complexity": 1,
+  "special": "Lure: draws nearby targets (a sound event)",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1985,
+  "since": 1,
+  "part_family": "acc_novelty_slot_attachments_non_realistic_game_"
+ },
+ {
+  "id": "acc_paint_splat_gun",
+  "name": "Paint Splat Gun",
+  "desc": "Marks",
+  "impl": "S",
+  "modifiers": [],
+  "fx": {
+   "mark": 2
+  },
+  "novelty": {
+   "action": "splat",
+   "cooldown_s": 1
+  },
+  "tags": [
+   "novelty_item",
+   "novelty_pack"
+  ],
+  "deferred": [
+   "Splat: a hit spawns a paint `Decal` on the surface (layer 2) and stores `mark` 2"
+  ],
+  "fits": {
+   "type": "novelty",
+   "standard": "aux_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "rarity": 0,
+  "price": 120,
+  "complexity": 1,
+  "special": "Splat: leaves a mark",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1986,
+  "since": 1,
+  "part_family": "acc_novelty_slot_attachments_non_realistic_game_"
+ }
+]

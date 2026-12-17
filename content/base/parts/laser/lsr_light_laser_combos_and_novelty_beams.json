@@ -1,0 +1,104 @@
+[
+ {
+  "id": "lsr_grip_laser",
+  "name": "Grip Laser",
+  "desc": "Squeeze-switch dot built into the grip",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 4,
+    "label": "Grip Laser",
+    "state": {
+     "hip": true
+    }
+   }
+  ],
+  "extra": {
+   "sig": 1
+  },
+  "power": {
+   "draw": "low"
+  },
+  "tags": [
+   "aim_laser"
+  ],
+  "deferred": [
+   "deferred: extra.sig 1 (the dot is visible to everyone)",
+   "Squeeze On: the dot is on only while the support hand holds the grip, so it needs no switch and no extra slot"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_under",
+    "light_socket"
+   ]
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "special": "Squeeze On: the dot shows only while the grip is held",
+  "category": "laser",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1953,
+  "since": 1,
+  "part_family": "lsr_light_laser_combos_and_novelty_beams"
+ },
+ {
+  "id": "lsr_rainbow_laser",
+  "name": "Rainbow Laser",
+  "desc": "Cosmetic beam",
+  "impl": "D",
+  "modifiers": [],
+  "extra": {
+   "style": 2
+  },
+  "fx": {
+   "color_cycle": true
+  },
+  "tags": [
+   "light",
+   "novelty_pack",
+   "aim_laser"
+  ],
+  "deferred": [
+   "deferred: Disco Beam: draws attention (Distract +1, no targets in v1)",
+   "the colour cycle is cosmetic"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_side",
+    "light_socket"
+   ]
+  },
+  "mass_kg": 0.14,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "special": "Disco Beam: draws attention (Distract +1)",
+  "category": "laser",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1954,
+  "since": 1,
+  "part_family": "lsr_light_laser_combos_and_novelty_beams"
+ }
+]

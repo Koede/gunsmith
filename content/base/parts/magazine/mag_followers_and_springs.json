@@ -1,0 +1,580 @@
+[
+ {
+  "id": "mag_fol_standard",
+  "name": "Standard Follower",
+  "desc": "Baseline, nothing special",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "reference part"
+  ],
+  "fits": {
+   "type": "mag_follower",
+   "standard": "mag_fol_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "special": "Reference part",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1287,
+  "since": 1,
+  "part_family": "mag_followers_and_springs"
+ },
+ {
+  "id": "mag_fol_tilt_resist",
+  "name": "Tilt-Resist Follower",
+  "desc": "Fixes tilting",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Tilt-Resist Follower"
+   }
+  ],
+  "conditional_blocks": [
+   {
+    "path": "malf.immune",
+    "value": [
+     "tilt_jam"
+    ],
+    "when": {
+     "has": "curved",
+     "scope": "host"
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "mag_follower",
+   "standard": "mag_fol_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "special": "Immune to tilt jams on Curved mags",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1288,
+  "since": 1,
+  "part_family": "mag_followers_and_springs"
+ },
+ {
+  "id": "mag_fol_roller",
+  "name": "Roller Follower",
+  "desc": "Roller spring track",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 12,
+    "label": "Roller Follower",
+    "state": {
+     "mag_fill": {
+      "gte": 0.5
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "below half full the bonus reverts to the baseline"
+  ],
+  "fits": {
+   "type": "mag_follower",
+   "standard": "mag_fol_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "special": "Reverts to baseline Rel below half",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1289,
+  "since": 1,
+  "part_family": "mag_followers_and_springs"
+ },
+ {
+  "id": "mag_fol_self_lubricating",
+  "name": "Self-Lubricating Follower",
+  "desc": "Smooth, low wear",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Self-Lubricating Follower"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -4,
+    "label": "Self-Lubricating Follower"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "dirt_wear"
+   ]
+  },
+  "tags": [],
+  "fits": {
+   "type": "mag_follower",
+   "standard": "mag_fol_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "special": "Ignores Dur loss from dirt",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1290,
+  "since": 1,
+  "part_family": "mag_followers_and_springs"
+ },
+ {
+  "id": "mag_fol_hold_open",
+  "name": "Hold-Open Follower",
+  "desc": "Bolt locks back when empty",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Hold-Open Follower"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Hold-Open Follower"
+   }
+  ],
+  "tags": [
+   "bolt_hold"
+  ],
+  "deferred": [
+   "locks the bolt open when empty (provides `bolt_hold`)"
+  ],
+  "fits": {
+   "type": "mag_follower",
+   "standard": "mag_fol_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "special": "Locks the bolt open when empty",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1291,
+  "since": 1,
+  "part_family": "mag_followers_and_springs"
+ },
+ {
+  "id": "mag_fol_silent",
+  "name": "Silent Follower",
+  "desc": "Rubber-tipped",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -8,
+    "label": "Silent Follower"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": -5,
+    "label": "Silent Follower"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 8,
+    "label": "Silent Follower",
+    "state": {
+     "part_reloads": {
+      "gte": 5
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "wears out after 4 reloads until replaced"
+  ],
+  "fits": {
+   "type": "mag_follower",
+   "standard": "mag_fol_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "special": "Wears out after 4 reloads until replaced",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1292,
+  "since": 1,
+  "part_family": "mag_followers_and_springs"
+ },
+ {
+  "id": "mag_fol_weighted",
+  "name": "Weighted Follower",
+  "desc": "Heavy, steady feed",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Weighted Follower"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "wet"
+   ]
+  },
+  "tags": [],
+  "fits": {
+   "type": "mag_follower",
+   "standard": "mag_fol_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "special": "Ignores the Wet Rel penalty",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1293,
+  "since": 1,
+  "part_family": "mag_followers_and_springs"
+ },
+ {
+  "id": "mag_spg_strong_push",
+  "name": "Strong-Push Spring",
+  "desc": "Strong push, harder to load",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Strong-Push Spring"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Strong-Push Spring"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "halves the Rel loss from tall magazines"
+  ],
+  "fits": {
+   "type": "mag_spring",
+   "standard": "mag_spg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "special": "Halves the Rel loss from tall mags",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1294,
+  "since": 1,
+  "part_family": "mag_followers_and_springs"
+ },
+ {
+  "id": "mag_spg_light_load",
+  "name": "Light-Load Spring",
+  "desc": "Easy to load",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Light-Load Spring"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Light-Load Spring",
+    "state": {
+     "weather": "dirt"
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "mag_spring",
+   "standard": "mag_spg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "special": "Rel - in dirt",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1295,
+  "since": 1,
+  "part_family": "mag_followers_and_springs"
+ },
+ {
+  "id": "mag_spg_variable_rate",
+  "name": "Variable-Rate Spring",
+  "desc": "Smooth through the whole mag",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Variable-Rate Spring"
+   }
+  ],
+  "economy": {
+   "cost_step": 1
+  },
+  "tags": [],
+  "deferred": [
+   "no reliability loss as the magazine empties"
+  ],
+  "fits": {
+   "type": "mag_spring",
+   "standard": "mag_spg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "special": "No Rel loss as the mag empties",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1296,
+  "since": 1,
+  "part_family": "mag_followers_and_springs"
+ },
+ {
+  "id": "mag_spg_wide_coil",
+  "name": "Wide-Coil Spring",
+  "desc": "Long life, bulky",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 10,
+    "label": "Wide-Coil Spring"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "spring_fatigue"
+   ]
+  },
+  "tags": [],
+  "fits": {
+   "type": "mag_spring",
+   "standard": "mag_spg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "special": "Ignores spring fatigue",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1297,
+  "since": 1,
+  "part_family": "mag_followers_and_springs"
+ },
+ {
+  "id": "mag_spg_rest_safe",
+  "name": "Rest-Safe Spring",
+  "desc": "Safe to leave loaded",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 5,
+    "label": "Rest-Safe Spring"
+   }
+  ],
+  "economy": {
+   "cost_step": 1
+  },
+  "tags": [],
+  "deferred": [
+   "a loaded magazine can sit stored without reliability loss"
+  ],
+  "fits": {
+   "type": "mag_spring",
+   "standard": "mag_spg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "special": "A loaded mag can sit stored without Rel loss",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1298,
+  "since": 1,
+  "part_family": "mag_followers_and_springs"
+ },
+ {
+  "id": "mag_spg_coated",
+  "name": "Coated Spring",
+  "desc": "Dirt-shedding finish",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Coated Spring"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Coated Spring",
+    "state": {
+     "weather": "dirt"
+    }
+   }
+  ],
+  "economy": {
+   "cost_step": 1
+  },
+  "tags": [],
+  "fits": {
+   "type": "mag_spring",
+   "standard": "mag_spg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "special": "Rel + in dirt only",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1299,
+  "since": 1,
+  "part_family": "mag_followers_and_springs"
+ }
+]

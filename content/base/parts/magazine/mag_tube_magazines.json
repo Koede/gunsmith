@@ -1,0 +1,628 @@
+[
+ {
+  "id": "mag_buttstock_tube",
+  "name": "Buttstock Tube",
+  "desc": "Tube hidden in the stock",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 8,
+    "label": "Buttstock Tube"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Buttstock Tube"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Buttstock Tube"
+   }
+  ],
+  "extra": {
+   "stealth": 1
+  },
+  "tags": [
+   "feed:tube",
+   "speedloader_slot"
+  ],
+  "deferred": [
+   "counts as stock weight (its mass adds to the stock's in `com`)",
+   "recoil on shell loads -6% via `recoil_v mul_pct -6 ?fam:shot@fire_unit"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.09,
+  "requires": [
+   {
+    "tag": "tube_stock",
+    "scope": "host"
+   }
+  ],
+  "offers": [
+   {
+    "id": "loader",
+    "type": "loader",
+    "standard": "loader_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_loader",
+    "role": "loader"
+   }
+  ],
+  "special": "Counts as stock weight: Rec - on shells",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1220,
+  "since": 1,
+  "part_family": "mag_tube_magazines"
+ },
+ {
+  "id": "mag_buttstock_reservoir",
+  "name": "Buttstock Reservoir",
+  "desc": "Long stock tube, rod-feed",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 12,
+    "label": "Buttstock Reservoir"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Buttstock Reservoir",
+    "state": {
+     "stance": "prone"
+    }
+   }
+  ],
+  "tags": [
+   "feed:tube",
+   "speedloader_slot"
+  ],
+  "deferred": [
+   "refills the main tube one round per beat while not firing (`cycle.refill_per_beat` 1)"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.12,
+  "requires": [
+   {
+    "tag": "tube_stock",
+    "scope": "host"
+   }
+  ],
+  "offers": [
+   {
+    "id": "loader",
+    "type": "loader",
+    "standard": "loader_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_loader",
+    "role": "loader"
+   }
+  ],
+  "special": "Refills the main tube one round per beat while not firing",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1221,
+  "since": 1,
+  "part_family": "mag_tube_magazines"
+ },
+ {
+  "id": "mag_side_saddle_tube",
+  "name": "Side-Saddle Tube",
+  "desc": "Short side tube, quick cheek access",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 4,
+    "label": "Side-Saddle Tube"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Side-Saddle Tube"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Side-Saddle Tube"
+   }
+  ],
+  "tags": [
+   "feed:tube",
+   "speedloader_slot"
+  ],
+  "deferred": [
+   "reload without breaking aim (the `ads` state stays on during reload)"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.07,
+  "requires": [
+   {
+    "tag": "tube_side",
+    "scope": "host"
+   }
+  ],
+  "offers": [
+   {
+    "id": "loader",
+    "type": "loader",
+    "standard": "loader_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_loader",
+    "role": "loader"
+   }
+  ],
+  "special": "Reload without breaking aim",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1222,
+  "since": 1,
+  "part_family": "mag_tube_magazines"
+ },
+ {
+  "id": "mag_speed_load_gate_tube",
+  "name": "Speed-Load Gate Tube",
+  "desc": "Open gate, fast reload",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 6,
+    "label": "Speed-Load Gate Tube"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -30,
+    "label": "Speed-Load Gate Tube"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -8,
+    "label": "Speed-Load Gate Tube",
+    "state": {
+     "weather": "dirt"
+    }
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -8,
+    "label": "Speed-Load Gate Tube",
+    "state": {
+     "weather": "wet"
+    }
+   }
+  ],
+  "tags": [
+   "feed:tube",
+   "speedloader_slot"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "requires": [
+   {
+    "tag": "tube_under",
+    "scope": "host"
+   }
+  ],
+  "offers": [
+   {
+    "id": "loader",
+    "type": "loader",
+    "standard": "loader_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_loader",
+    "role": "loader"
+   }
+  ],
+  "special": "Rel -- in dirt or rain",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1223,
+  "since": 1,
+  "part_family": "mag_tube_magazines"
+ },
+ {
+  "id": "mag_pump_rack_tube",
+  "name": "Pump Rack Tube",
+  "desc": "Pump-optimised, extra smooth cycle",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 6,
+    "label": "Pump Rack Tube"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Pump Rack Tube"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Pump Rack Tube",
+    "state": {
+     "first_after": "pump"
+    }
+   }
+  ],
+  "tags": [
+   "feed:tube",
+   "speedloader_slot"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "requires": [
+   {
+    "tag": "tube_under",
+    "scope": "host"
+   },
+   "cycle:pump"
+  ],
+  "offers": [
+   {
+    "id": "loader",
+    "type": "loader",
+    "standard": "loader_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_loader",
+    "role": "loader"
+   }
+  ],
+  "special": "Each manual pump gives Rec - on the next shot",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1224,
+  "since": 1,
+  "part_family": "mag_tube_magazines"
+ },
+ {
+  "id": "mag_hunter_limit_tube",
+  "name": "Hunter Limit Tube",
+  "desc": "Limited-capacity sporting tube",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 3,
+    "label": "Hunter Limit Tube"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 6,
+    "label": "Hunter Limit Tube"
+   }
+  ],
+  "tags": [
+   "feed:tube",
+   "speedloader_slot"
+  ],
+  "deferred": [
+   "forbids `mag_ext` children (no tube extension fits)"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "requires": [
+   {
+    "tag": "tube_under",
+    "scope": "host"
+   }
+  ],
+  "offers": [
+   {
+    "id": "loader",
+    "type": "loader",
+    "standard": "loader_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_loader",
+    "role": "loader"
+   }
+  ],
+  "special": "Cannot take an Ext part",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1225,
+  "since": 1,
+  "part_family": "mag_tube_magazines"
+ },
+ {
+  "id": "mag_lever_loop_tube",
+  "name": "Lever Loop Tube",
+  "desc": "Lever-action tube, slim and long",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 10,
+    "label": "Lever Loop Tube"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Lever Loop Tube"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Lever Loop Tube"
+   }
+  ],
+  "extra": {
+   "stealth": -1
+  },
+  "tags": [
+   "feed:tube",
+   "speedloader_slot"
+  ],
+  "deferred": [
+   "no recoil penalty from the lever recycle (`cycle.recoil_after` 0)"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "requires": [
+   {
+    "tag": "tube_under",
+    "scope": "host"
+   },
+   "cycle:lever"
+  ],
+  "offers": [
+   {
+    "id": "loader",
+    "type": "loader",
+    "standard": "loader_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_loader",
+    "role": "loader"
+   }
+  ],
+  "special": "Cycles with the lever: no Rec penalty from recycling",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1226,
+  "since": 1,
+  "part_family": "mag_tube_magazines"
+ },
+ {
+  "id": "mag_tube_extension_sleeve",
+  "name": "Tube Extension Sleeve",
+  "desc": "Extra tube length bolted on the end",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "add",
+    "value": 3,
+    "label": "Tube Extension Sleeve"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Tube Extension Sleeve"
+   }
+  ],
+  "tags": [
+   "feed:tube",
+   "mag_ext",
+   "speedloader_slot"
+  ],
+  "deferred": [
+   "tag `mag_ext",
+   "the bonus is lost if the tube is a `Hunter Limit Tube` (forbids `mag_ext`)"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "requires": [
+   {
+    "tag": "feed:tube",
+    "scope": "host"
+   }
+  ],
+  "offers": [
+   {
+    "id": "loader",
+    "type": "loader",
+    "standard": "loader_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_loader",
+    "role": "loader"
+   }
+  ],
+  "special": "Ext: bonus lost if the tube is also Hunter Limit",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1227,
+  "since": 1,
+  "part_family": "mag_tube_magazines"
+ },
+ {
+  "id": "mag_twin_port_tube",
+  "name": "Twin-Port Tube",
+  "desc": "Loads from both ends",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 5,
+    "label": "Twin-Port Tube"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Twin-Port Tube"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Twin-Port Tube"
+   }
+  ],
+  "tags": [
+   "feed:tube",
+   "speedloader_slot"
+  ],
+  "deferred": [
+   "reload from either end (two `loader` slots)"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "requires": [
+   {
+    "tag": "tube_under",
+    "scope": "host"
+   }
+  ],
+  "offers": [
+   {
+    "id": "loader",
+    "type": "loader",
+    "standard": "loader_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_loader",
+    "role": "loader"
+   }
+  ],
+  "special": "Reload from either end, whichever is clear",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1228,
+  "since": 1,
+  "part_family": "mag_tube_magazines"
+ }
+]

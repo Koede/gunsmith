@@ -1,0 +1,19 @@
+{
+ "type_mismatch": "Wrong kind of part for this slot (needs {need}, this is {have})",
+ "std_mismatch": "Does not fit this connector (slot is {need}, part is {have})",
+ "requires_missing": "Needs {tag} ({scope})",
+ "forbidden_tag": "Blocked by {by_part} ({tag})",
+ "exclusive_blocked": "Blocked by {by_part}",
+ "caliber_blocked": "Caliber does not match the barrel",
+ "caliber_narrowed": "Narrows usable ammo",
+ "caliber_empty": "No ammo fits the whole chain, the gun cannot fire",
+ "capacity_full": "Slot is full",
+ "span_overlap": "Overlaps another part",
+ "complexity_over": "Complexity {total} is over the budget of {budget}",
+ "fireunit_over": "More fire units than the receiver supports",
+ "role_mismatch": "This slot is for a different mounting position",
+ "missing_part": "Part data is missing",
+ "unit_empty": "Fire unit is missing a required part",
+ "unit_unlinked": "No trigger linked",
+ "no_barrel": "No barrel in the unit"
+}

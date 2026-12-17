@@ -1,0 +1,82 @@
+[
+ {
+  "id": "ext_pull_spacer",
+  "name": "Pull Spacer",
+  "desc": "Spacer ring between stock and pad adds length of pull",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -4.5,
+    "label": "Pull Spacer"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -4.5,
+    "label": "Pull Spacer"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -2.25,
+    "label": "Pull Spacer"
+   }
+  ],
+  "handling": {
+   "pull_cm": 1.5
+  },
+  "tags": [],
+  "deferred": [
+   "adds one length-of-pull step (1.5 cm) to the host stock",
+   "modifiers carry `stack_group` `pull_ext`"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "stock",
+   "standard": "stk_a",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "stock",
+    "type": "stock",
+    "standard": "stk_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_stock",
+    "role": "stock"
+   },
+   {
+    "id": "butt_pad",
+    "type": "butt_pad",
+    "standard": "btp_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_butt_pad",
+    "role": "butt_pad"
+   }
+  ],
+  "mass_kg": 0.5,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "cat:stock",
+    "scope": "host"
+   }
+  ],
+  "special": "Adds one length step to the host stock; does not stack",
+  "category": "extender",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1590,
+  "since": 1,
+  "part_family": "ext_stocks_stk"
+ }
+]

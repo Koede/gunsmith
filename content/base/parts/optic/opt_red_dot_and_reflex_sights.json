@@ -1,0 +1,1240 @@
+[
+ {
+  "id": "opt_nibble_micro_dot",
+  "name": "Nibble Micro-Dot",
+  "desc": "Tiny open emitter, ultra light.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Nibble Micro-Dot"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 0.92,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": 3
+  },
+  "power": {
+   "draw": "low"
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "open",
+   "open_emitter"
+  ],
+  "deferred": [
+   "deferred: open emitter: weather `dirt` or `wet` blanks the dot for 2 s (optic event `blank`)"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "cut_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Open emitter: a dust or rain event blanks the dot for 2 s.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1380,
+  "since": 1,
+  "part_family": "opt_red_dot_and_reflex_sights"
+ },
+ {
+  "id": "opt_brightview_tube_dot",
+  "name": "Brightview Tube Dot",
+  "desc": "Classic unity-zoom tube body.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Brightview Tube Dot"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 0.96,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "very_low"
+  },
+  "malf": {
+   "immune": [
+    "battery_fade"
+   ]
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "enclosed",
+   "immune:battery_fade"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.2,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Marathon cell: battery fade events never hit it.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1381,
+  "since": 1,
+  "part_family": "opt_red_dot_and_reflex_sights"
+ },
+ {
+  "id": "opt_husk_enclosed_duty",
+  "name": "Husk Enclosed Duty",
+  "desc": "Sealed duty reflex.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 16,
+    "label": "Husk Enclosed Duty"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": 1
+  },
+  "malf": {
+   "immune": [
+    "dust",
+    "mud",
+    "rain"
+   ]
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "sealed",
+   "weatherproof",
+   "immune:dust",
+   "immune:mud",
+   "immune:rain"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "cut_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 1,
+  "price": 135,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Sealed: immune to dust, mud and rain blanking.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1382,
+  "since": 1,
+  "part_family": "opt_red_dot_and_reflex_sights"
+ },
+ {
+  "id": "opt_wideglass_panorama",
+  "name": "Wideglass Panorama",
+  "desc": "Huge window, fast pickup.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Wideglass Panorama"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 0.88,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": 4
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "open_emitter"
+  ],
+  "deferred": [
+   "deferred: exposed glass: fog and wet events start earlier and last twice as long"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "cut_l",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 1,
+  "price": 135,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Exposed glass: fog and rain events hit it first and last longer.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1383,
+  "since": 1,
+  "part_family": "opt_red_dot_and_reflex_sights"
+ },
+ {
+  "id": "opt_pistol_slip_dot",
+  "name": "Pistol Slip Dot",
+  "desc": "Slide-mounted pistol reflex.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Pistol Slip Dot"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 0.92,
+   "eye_relief_tol_m": 0.03,
+   "prof_mm": 5
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "slide_mount"
+  ],
+  "deferred": [
+   "deferred: slide shock: the dot jumps after each shot, `handling add -2 @shot_in_string=gte:2"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "cut_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Slide shock: the dot jumps after each shot, costing follow-up ADS.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1384,
+  "since": 1,
+  "part_family": "opt_red_dot_and_reflex_sights"
+ },
+ {
+  "id": "opt_solar_sipper",
+  "name": "Solar Sipper",
+  "desc": "Solar-assisted, ignores battery drain.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 4,
+    "label": "Solar Sipper",
+    "state": {
+     "light_level": "dim"
+    }
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 4,
+    "label": "Solar Sipper",
+    "state": {
+     "light_level": "night"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "none"
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "solar"
+  ],
+  "deferred": [
+   "needs no cell (`power.draw` none)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "rarity": 1,
+  "price": 135,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Daylight charge: free power in light, dimmer dot in the dark.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1385,
+  "since": 1,
+  "part_family": "opt_red_dot_and_reflex_sights"
+ },
+ {
+  "id": "opt_cat_eye_dimmer",
+  "name": "Cat-Eye Dimmer",
+  "desc": "Auto-dims for night-vision gear.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Cat-Eye Dimmer",
+    "state": {
+     "nv": true
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw_delta": 1
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "nv_compatible"
+  ],
+  "deferred": [
+   "deferred: nv: lowest brightness is NV-safe, and the dot flares (Vis -1) in bright light"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "rarity": 1,
+  "price": 135,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Gear-aware: lowest brightness is NV-safe, and it flares in bright light.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1386,
+  "since": 1,
+  "part_family": "opt_red_dot_and_reflex_sights"
+ },
+ {
+  "id": "opt_size_switch_dot",
+  "name": "Size-Switch Dot",
+  "desc": "Toggle between a small and a large dot.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "switch"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"small\",\"default\":true,\"modifiers\":[\"spread mul_pct -8\"]},{\"id\":\"large\",\"modifiers\":[\"handling add +2\"]}]",
+   "switching takes 1 action"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "rarity": 1,
+  "price": 135,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Toggle: small dot Acc +1, large dot ADS +1.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1387,
+  "since": 1,
+  "part_family": "opt_red_dot_and_reflex_sights"
+ },
+ {
+  "id": "opt_ring_and_dot_hybrid",
+  "name": "Ring-And-Dot Hybrid",
+  "desc": "Ring for close, dot for precision.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Ring-And-Dot Hybrid"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 0.92,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "hybrid_reticle"
+  ],
+  "deferred": [
+   "the reticle shows the ring at `range_band` close and the dot at mid and long (the reticle shader swaps by range band, no stat)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "rarity": 1,
+  "price": 135,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Range reading: the ring dominates at close range and the dot at distance, automatically.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1388,
+  "since": 1,
+  "part_family": "opt_red_dot_and_reflex_sights"
+ },
+ {
+  "id": "opt_rusted_barn_dot",
+  "name": "Rusted Barn Dot",
+  "desc": "Cheap, flickers when hot.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -12,
+    "label": "Rusted Barn Dot"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Rusted Barn Dot",
+    "state": {
+     "heat": {
+      "gte": 40
+     }
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "medium"
+  },
+  "economy": {
+   "cost_step": -2
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "junk_tier"
+  ],
+  "deferred": [
+   "deferred: heat flicker: with `heat` 40 or more the dot flickers, cleared by cooling",
+   "20 quick shots reach that heat"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "rarity": 0,
+  "price": 58,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Heat flicker: after 20 quick shots the dot flickers (Acc -2) until it cools.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1389,
+  "since": 1,
+  "part_family": "opt_red_dot_and_reflex_sights"
+ },
+ {
+  "id": "opt_shake_awake_motion_dot",
+  "name": "Shake-Awake Motion Dot",
+  "desc": "Auto-on with motion.",
+  "impl": "D",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw_delta": -3
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "motion_sensor",
+   "motion_wake"
+  ],
+  "deferred": [
+   "deferred: wakes on gun motion with a 0.5 s dark delay after a long idle (battery model is deferred, D-248)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "rarity": 1,
+  "price": 135,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Auto-on: wakes on motion, with a 0.5 s dark delay after a long idle.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1390,
+  "since": 1,
+  "part_family": "opt_red_dot_and_reflex_sights"
+ },
+ {
+  "id": "opt_blast_shield_dot",
+  "name": "Blast Shield Dot",
+  "desc": "Hooded window against sand and spray.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 12,
+    "label": "Blast Shield Dot"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": -1
+  },
+  "malf": {
+   "immune": [
+    "dirt",
+    "wet",
+    "glare"
+   ]
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "hooded",
+   "immune:dirt",
+   "immune:wet",
+   "immune:glare"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 1,
+  "price": 135,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Hooded: ignores sand and spray blanking and gets Glare -2.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1391,
+  "since": 1,
+  "part_family": "opt_red_dot_and_reflex_sights"
+ },
+ {
+  "id": "opt_magnetic_quick_dot",
+  "name": "Magnetic Quick-Dot",
+  "desc": "Detach mount, stows in a pocket.",
+  "impl": "D",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 0.96,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "quick_detach"
+  ],
+  "deferred": [
+   "deferred: pocket carry: attach or detach in 1 action",
+   "each reattach has a 10 percent chance to shift zero (rolled on the unit RNG)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 1,
+  "price": 135,
+  "complexity": 2,
+  "span": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Pocket carry: attach or detach in 1 action. Each reattach has a 10 percent chance to shift zero.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "uid": 1392,
+  "since": 1,
+  "part_family": "opt_red_dot_and_reflex_sights"
+ },
+ {
+  "id": "opt_two_tone_dot",
+  "name": "Two-Tone Dot",
+  "desc": "Switches red or green for the background.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Two-Tone Dot"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Two-Tone Dot",
+    "when": {
+     "has": "varied_background",
+     "scope": "build"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "color_toggle"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"red\",\"default\":true},{\"id\":\"green\"}]",
+   "the contrasting color adds +1 Acc against the target backdrop"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 1,
+  "price": 135,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Background match: picking the contrasting color adds +1 Acc.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1393,
+  "since": 1,
+  "part_family": "opt_red_dot_and_reflex_sights"
+ },
+ {
+  "id": "opt_crown_glass_luxury",
+  "name": "Crown Glass Luxury",
+  "desc": "Premium glass, no distortion.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Crown Glass Luxury"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Crown Glass Luxury"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "prlx_step": 0
+  },
+  "economy": {
+   "cost_step": 3
+  },
+  "malf": {
+   "immune": [
+    "prlx",
+    "distortion"
+   ]
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "immune:prlx",
+   "immune:distortion"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "cut_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "rarity": 3,
+  "price": 598,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Perfect glass: no parallax drift and no distortion events.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1394,
+  "since": 1,
+  "part_family": "opt_red_dot_and_reflex_sights"
+ },
+ {
+  "id": "opt_pocket_peek_dot",
+  "name": "Pocket Peek Dot",
+  "desc": "Ultra-tiny emitter, shallow window.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 0.96,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": -2
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "low_profile"
+  ],
+  "deferred": [
+   "cannot snag on cover (no snag events exist in v1)"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "cut_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Low-profile: cannot snag on cover or gear events.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1395,
+  "since": 1,
+  "part_family": "opt_red_dot_and_reflex_sights"
+ },
+ {
+  "id": "opt_sport_pro_dot",
+  "name": "Sport Pro Dot",
+  "desc": "Huge window for sport shooting.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Sport Pro Dot"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 4,
+    "label": "Sport Pro Dot",
+    "state": {
+     "target_switch": true
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 0.92,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": 4
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot"
+  ],
+  "deferred": [
+   "switching between targets costs no ADS"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "cut_l",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "rarity": 2,
+  "price": 202,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Transition bonus: switching between targets costs no ADS.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1396,
+  "since": 1,
+  "part_family": "opt_red_dot_and_reflex_sights"
+ }
+]

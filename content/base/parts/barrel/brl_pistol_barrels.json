@@ -1,0 +1,946 @@
+[
+ {
+  "id": "brl_pocket_stub",
+  "name": "Pocket Stub",
+  "desc": "Tiny, loud and fast",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": -22,
+    "label": "Pocket Stub"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 9,
+    "label": "Pocket Stub"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -15,
+    "label": "Pocket Stub"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Pocket Stub"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 4,
+    "label": "Pocket Stub"
+   }
+  ],
+  "handling": {
+   "draw_time_pct": -30
+  },
+  "tags": [],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ],
+   "length_mm": 55,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "special": "Draw time -0.3s",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1028,
+  "since": 1,
+  "part_family": "brl_pistol_barrels"
+ },
+ {
+  "id": "brl_duty_standard",
+  "name": "Duty Standard",
+  "desc": "Balanced service barrel",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 5,
+    "label": "Duty Standard"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "accepts every pistol slide part: no `requires`, no `forbids"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ],
+   "length_mm": 110,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.07,
+  "special": "Accepts every pistol slide part",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1029,
+  "since": 1,
+  "part_family": "brl_pistol_barrels"
+ },
+ {
+  "id": "brl_match_bull",
+  "name": "Match Bull",
+  "desc": "Heavy and accurate",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 15,
+    "label": "Match Bull"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Match Bull"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Match Bull"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Match Bull",
+    "state": {
+     "shot_in_string": {
+      "gte": 3
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ],
+   "length_mm": 130,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.09,
+  "special": "Acc bonus lost in rapid fire",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1030,
+  "since": 1,
+  "part_family": "brl_pistol_barrels"
+ },
+ {
+  "id": "brl_longslide",
+  "name": "Longslide",
+  "desc": "Long sight radius",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 25,
+    "label": "Longslide"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Longslide"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Longslide"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Longslide"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Longslide",
+    "state": {
+     "sight": "iron"
+    }
+   }
+  ],
+  "tags": [],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ],
+   "length_mm": 150,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.09,
+  "special": "Iron sights: Zm+1",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1031,
+  "since": 1,
+  "part_family": "brl_pistol_barrels"
+ },
+ {
+  "id": "brl_threaded_tactical",
+  "name": "Threaded Tactical",
+  "desc": "Pre-threaded for a can or comp",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 8,
+    "label": "Threaded Tactical"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Threaded Tactical",
+    "when": {
+     "has": "suppressor",
+     "scope": "children"
+    }
+   }
+  ],
+  "tags": [
+   "standard"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ],
+   "length_mm": 115,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.07,
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   },
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "special": "Unlocks THR-S; Hnd-1 while a device is mounted",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1032,
+  "since": 1,
+  "part_family": "brl_pistol_barrels"
+ },
+ {
+  "id": "brl_compensated_integral",
+  "name": "Compensated Integral",
+  "desc": "Ported barrel with built-in comp",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 0,
+    "label": "Compensated Integral"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Compensated Integral"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Compensated Integral"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 4,
+    "label": "Compensated Integral"
+   }
+  ],
+  "physics": {
+   "flash_scale": 1.69
+  },
+  "tags": [],
+  "deferred": [
+   "permanent integral comp",
+   "offers no `muzzle` slot",
+   "forbids `thr_s"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ],
+   "length_mm": 100,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "forbids": [
+   "thr_s",
+   "thr_m"
+  ],
+  "special": "Permanent; no thread",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1033,
+  "since": 1,
+  "part_family": "brl_pistol_barrels"
+ },
+ {
+  "id": "brl_snubwheel",
+  "name": "Snubwheel",
+  "desc": "Short revolver tube",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": -25,
+    "label": "Snubwheel"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 9,
+    "label": "Snubwheel"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -15,
+    "label": "Snubwheel"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 4,
+    "label": "Snubwheel"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "no ejected casings (no case body spawns for a revolver unit)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ],
+   "length_mm": 50,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "special": "No ejected casings",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1034,
+  "since": 1,
+  "part_family": "brl_pistol_barrels"
+ },
+ {
+  "id": "brl_hunter_revolver_long",
+  "name": "Hunter Revolver Long",
+  "desc": "Long magnum-revolver barrel",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": -50,
+    "label": "Hunter Revolver Long"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Hunter Revolver Long"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Hunter Revolver Long"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -6,
+    "label": "Hunter Revolver Long"
+   }
+  ],
+  "tags": [
+   "tag"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "mag"
+   ],
+   "length_mm": 200,
+   "pressure_rating": "plus_p",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.52,
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   },
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "special": "Scope slot fits Mid-zoom and stronger optics",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1035,
+  "since": 1,
+  "part_family": "brl_pistol_barrels"
+ },
+ {
+  "id": "brl_vent_rib_revolver",
+  "name": "Vent-Rib Revolver",
+  "desc": "Ribbed barrel that kills glare",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 15,
+    "label": "Vent-Rib Revolver"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Vent-Rib Revolver",
+    "state": {
+     "sight": "iron"
+    }
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Vent-Rib Revolver",
+    "state": {
+     "light_level": "day"
+    }
+   }
+  ],
+  "tags": [],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ],
+   "length_mm": 130,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.09,
+  "special": "Acc+1 in bright light",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1036,
+  "since": 1,
+  "part_family": "brl_pistol_barrels"
+ },
+ {
+  "id": "brl_underlug_heavy",
+  "name": "Underlug Heavy",
+  "desc": "Weighted lug that dampens flip",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 0,
+    "label": "Underlug Heavy"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Underlug Heavy"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Underlug Heavy"
+   }
+  ],
+  "conditional_blocks": [
+   {
+    "path": "physics.recover_mult",
+    "value": 1.25,
+    "state": {
+     "shot_in_string": {
+      "gte": 2
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ],
+   "length_mm": 100,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.07,
+  "special": "Second shot recovers aim faster",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1037,
+  "since": 1,
+  "part_family": "brl_pistol_barrels"
+ },
+ {
+  "id": "brl_hand_cannon_bore",
+  "name": "Hand-Cannon Bore",
+  "desc": "Heavy-walled magnum pistol barrel",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": -54,
+    "label": "Hand-Cannon Bore"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Hand-Cannon Bore"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Hand-Cannon Bore"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Hand-Cannon Bore"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Hand-Cannon Bore"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "ammo.accepts` is exactly `cal_mallet` and `cal_ironside"
+  ],
+  "ammo": {
+   "accepts": [
+    "cal_mallet",
+    "cal_ironside"
+   ],
+   "length_mm": 180,
+   "pressure_rating": "plus_p",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.36,
+  "special": "Hand-Cannon rounds only (`cal_mallet`, `cal_ironside`)",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1038,
+  "since": 1,
+  "part_family": "brl_pistol_barrels"
+ },
+ {
+  "id": "brl_pistol_caliber_carbine_tube",
+  "name": "Pistol-Caliber Carbine Tube",
+  "desc": "Pistol rounds on a carbine-length tube",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 150,
+    "label": "Pistol-Caliber Carbine Tube"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Pistol-Caliber Carbine Tube"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Pistol-Caliber Carbine Tube"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Pistol-Caliber Carbine Tube"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Pistol-Caliber Carbine Tube",
+    "state": {
+     "hands": "shouldered"
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Pistol-Caliber Carbine Tube",
+    "state": {
+     "hands": "shouldered"
+    }
+   }
+  ],
+  "tags": [
+   "rifle_pistol"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ],
+   "length_mm": 400,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.24,
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   },
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "special": "Rcl-1 when shouldered",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1039,
+  "since": 1,
+  "part_family": "brl_pistol_barrels"
+ }
+]

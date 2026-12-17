@@ -1,0 +1,625 @@
+[
+ {
+  "id": "bolt_standard_carrier",
+  "name": "Standard Carrier",
+  "desc": "Baseline",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "baseline part, no modifiers"
+  ],
+  "fits": {
+   "type": "bolt",
+   "standard": "bolt_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "requires": [
+   "cycle:gas"
+  ],
+  "special": "No special",
+  "category": "bolt",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1902,
+  "since": 1,
+  "part_family": "bolt_bolts_bolt_carriers"
+ },
+ {
+  "id": "bolt_skeleton_carrier",
+  "name": "Skeleton Carrier",
+  "desc": "Fast cycling, rougher feel",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Skeleton Carrier"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Skeleton Carrier"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Skeleton Carrier"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Skeleton Carrier"
+   }
+  ],
+  "conditional_blocks": [
+   {
+    "path": "cycle.cycle_time_pct",
+    "value": -20,
+    "state": {
+     "first_after": "pause"
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "Light Mass: the first cycle after a pause is 20 percent faster"
+  ],
+  "fits": {
+   "type": "bolt",
+   "standard": "bolt_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.135,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "requires": [
+   "cycle:gas"
+  ],
+  "special": "Light Mass: faster first shot",
+  "category": "bolt",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1903,
+  "since": 1,
+  "part_family": "bolt_bolts_bolt_carriers"
+ },
+ {
+  "id": "bolt_tungsten_carrier",
+  "name": "Tungsten Carrier",
+  "desc": "Slows cycling, steadies muzzle",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Tungsten Carrier"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Tungsten Carrier"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Tungsten Carrier"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Tungsten Carrier",
+    "state": {
+     "shot_in_string": {
+      "gte": 6
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Tungsten Carrier",
+    "state": {
+     "shot_in_string": {
+      "gte": 6
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "Momentum: one more Rec step from the 6th shot of a string"
+  ],
+  "fits": {
+   "type": "bolt",
+   "standard": "bolt_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.225,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "requires": [
+   "cycle:gas"
+  ],
+  "special": "Momentum: Rec improves further after 5 shots",
+  "category": "bolt",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1904,
+  "since": 1,
+  "part_family": "bolt_bolts_bolt_carriers"
+ },
+ {
+  "id": "bolt_glaze_lined_sleeve",
+  "name": "Glaze-Lined Sleeve",
+  "desc": "Resists fouling",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Glaze-Lined Sleeve"
+   }
+  ],
+  "economy": {
+   "cost_step": 1
+  },
+  "malf": {
+   "immune": [
+    "fouling",
+    "dust",
+    "mud"
+   ]
+  },
+  "tags": [],
+  "deferred": [
+   "Fouling Immunity: the dirt and mud penalties of the fire unit are ignored"
+  ],
+  "fits": {
+   "type": "bolt",
+   "standard": "bolt_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "rarity": 1,
+  "price": 169,
+  "complexity": 1,
+  "special": "Fouling Immunity: ignores dirt and mud penalties",
+  "category": "bolt",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1905,
+  "since": 1,
+  "part_family": "bolt_bolts_bolt_carriers"
+ },
+ {
+  "id": "bolt_hush_slider",
+  "name": "Hush Slider",
+  "desc": "Dampened cycling",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -8,
+    "label": "Hush Slider"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Hush Slider"
+   }
+  ],
+  "cycle": {
+   "noise_cycle_pct": -90
+  },
+  "tags": [],
+  "deferred": [
+   "Cycle Hush: the noise of the cycle itself is cut by 90 percent (the shot noise stays)"
+  ],
+  "fits": {
+   "type": "bolt",
+   "standard": "bolt_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "special": "Cycle Hush: cycling noise nearly gone",
+  "category": "bolt",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1906,
+  "since": 1,
+  "part_family": "bolt_bolts_bolt_carriers"
+ },
+ {
+  "id": "bolt_rotating_cam_bolt",
+  "name": "Rotating Cam Bolt",
+  "desc": "Slow and sturdy",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Rotating Cam Bolt"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Rotating Cam Bolt"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "hot_load"
+   ]
+  },
+  "tags": [],
+  "deferred": [
+   "Locked Breech: a `hot` load (state `load_power` `hot`) adds no Rel penalty"
+  ],
+  "fits": {
+   "type": "bolt",
+   "standard": "bolt_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "requires": [
+   "cycle:manual"
+  ],
+  "special": "Locked Breech: hot loads cause no Rel penalty",
+  "category": "bolt",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1907,
+  "since": 1,
+  "part_family": "bolt_bolts_bolt_carriers"
+ },
+ {
+  "id": "bolt_quick_throw_bolt",
+  "name": "Quick-Throw Bolt",
+  "desc": "Faster cycling for bolt guns",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Quick-Throw Bolt"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Quick-Throw Bolt"
+   }
+  ],
+  "cycle": {
+   "cancel_on_ads": true
+  },
+  "tags": [],
+  "deferred": [
+   "Fast Cycle: pressing ADS cancels the remaining bolt-cycle animation and completes the cycle"
+  ],
+  "fits": {
+   "type": "bolt",
+   "standard": "bolt_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "requires": [
+   "class:bolt"
+  ],
+  "special": "Fast Cycle: bolt-cycle cancels on ADS",
+  "category": "bolt",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1908,
+  "since": 1,
+  "part_family": "bolt_bolts_bolt_carriers"
+ },
+ {
+  "id": "bolt_rapid_strip_bolt",
+  "name": "Rapid-Strip Bolt",
+  "desc": "Clears jams fast",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Rapid-Strip Bolt"
+   }
+  ],
+  "handling": {
+   "clear_time_s": 0.5
+  },
+  "tags": [],
+  "deferred": [
+   "Clear In Half A Second: the stoppage clear action takes 0.5 s (the Jam-clear +2 of the Stats column is replaced by this absolute time)"
+  ],
+  "fits": {
+   "type": "bolt",
+   "standard": "bolt_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "special": "Clear In Half A Second",
+  "category": "bolt",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1909,
+  "since": 1,
+  "part_family": "bolt_bolts_bolt_carriers"
+ },
+ {
+  "id": "bolt_floating_carrier",
+  "name": "Floating Carrier",
+  "desc": "Steadies shots",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Floating Carrier"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Floating Carrier",
+    "state": {
+     "first_after": "pause"
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "Settled: one more Acc step for the first shot after 1.0 s idle"
+  ],
+  "fits": {
+   "type": "bolt",
+   "standard": "bolt_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.225,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "requires": [
+   "cycle:gas"
+  ],
+  "special": "Settled: first shot after 1s idle gets Acc +1 more",
+  "category": "bolt",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1910,
+  "since": 1,
+  "part_family": "bolt_bolts_bolt_carriers"
+ },
+ {
+  "id": "bolt_overclock_bolt",
+  "name": "Overclock Bolt",
+  "desc": "Boosts ROF at a heat risk",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Overclock Bolt"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -8,
+    "label": "Overclock Bolt"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": 20,
+    "label": "Overclock Bolt"
+   }
+  ],
+  "cycle": {
+   "lockout_at_heat": 100,
+   "lockout_s": 3.0
+  },
+  "tags": [],
+  "deferred": [
+   "Burn-Out: when `heat` reaches 100 the unit locks for 3.0 s"
+  ],
+  "fits": {
+   "type": "bolt",
+   "standard": "bolt_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "rarity": 1,
+  "price": 135,
+  "complexity": 1,
+  "requires": [
+   "mode:auto"
+  ],
+  "special": "Burn-Out: at full heat it jams for 3s",
+  "category": "bolt",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1911,
+  "since": 1,
+  "part_family": "bolt_bolts_bolt_carriers"
+ },
+ {
+  "id": "bolt_match_bolt",
+  "name": "Match Bolt",
+  "desc": "Precise but picky",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Match Bolt"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Match Bolt"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -8,
+    "label": "Match Bolt",
+    "when": {
+     "has": "cheap",
+     "scope": "fire_unit"
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "Picky Ammo: a load with tag `cheap` costs two more Rel steps"
+  ],
+  "fits": {
+   "type": "bolt",
+   "standard": "bolt_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "rarity": 1,
+  "price": 135,
+  "complexity": 1,
+  "requires": [
+   "mode:semi"
+  ],
+  "special": "Picky Ammo: low-tier ammo costs extra Rel",
+  "category": "bolt",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1912,
+  "since": 1,
+  "part_family": "bolt_bolts_bolt_carriers"
+ },
+ {
+  "id": "bolt_dual_mass_carrier",
+  "name": "Dual-Mass Carrier",
+  "desc": "Two settings",
+  "impl": "S",
+  "modifiers": [],
+  "extra": {
+   "tune": 1
+  },
+  "handling": {
+   "swap_s": 1.0
+  },
+  "tags": [],
+  "deferred": [
+   "settings [{\"id\":\"light\",\"default\":true,\"modifiers\":[\"fire_rate mul_pct +8\"]},{\"id\":\"heavy\",\"modifiers\":[\"recoil_v mul_pct -6\",\"recoil_h mul_pct -6\"]}]",
+   "Mass Toggle: the setting changes at the workbench or at the range in 1.0 s"
+  ],
+  "fits": {
+   "type": "bolt",
+   "standard": "bolt_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "rarity": 1,
+  "price": 135,
+  "complexity": 1,
+  "requires": [
+   "cycle:gas"
+  ],
+  "special": "Mass Toggle: Light (ROF +1) or Heavy (Rec -1)",
+  "category": "bolt",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1913,
+  "since": 1,
+  "part_family": "bolt_bolts_bolt_carriers"
+ }
+]

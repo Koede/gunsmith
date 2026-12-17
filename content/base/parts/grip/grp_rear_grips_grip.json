@@ -1,0 +1,682 @@
+[
+ {
+  "id": "grp_standard_a_grip",
+  "name": "Standard A-Grip",
+  "desc": "Neutral baseline, rounded",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "reference grip, no quirks"
+  ],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Baseline: no bonus, no penalty",
+  "category": "grip",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1610,
+  "since": 1,
+  "part_family": "grp_rear_grips_grip"
+ },
+ {
+  "id": "grp_tacky_rubber",
+  "name": "Tacky Rubber",
+  "desc": "Textured, high-friction",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -7.5,
+    "label": "Tacky Rubber"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -7.5,
+    "label": "Tacky Rubber"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1.5,
+    "label": "Tacky Rubber"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "wet"
+   ]
+  },
+  "tags": [],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Wet-Proof: no Ctl loss from rain or sweat",
+  "category": "grip",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1611,
+  "since": 1,
+  "part_family": "grp_rear_grips_grip"
+ },
+ {
+  "id": "grp_steepback",
+  "name": "Steepback",
+  "desc": "Near-vertical, fast transitions",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 8.5,
+    "label": "Steepback"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 4.5,
+    "label": "Steepback"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 4.5,
+    "label": "Steepback"
+   }
+  ],
+  "handling": {
+   "target_switch_pct": -15
+  },
+  "tags": [],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Snap-Aim: target switch time -15%",
+  "category": "grip",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1612,
+  "since": 1,
+  "part_family": "grp_rear_grips_grip"
+ },
+ {
+  "id": "grp_palm_swell_match",
+  "name": "Palm-Swell Match",
+  "desc": "Ergonomic swelled hand-filler",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 10,
+    "label": "Palm-Swell Match"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Palm-Swell Match"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1.5,
+    "label": "Palm-Swell Match"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 3,
+    "label": "Palm-Swell Match",
+    "when": {
+     "has": "match_trigger",
+     "scope": "build"
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Trigger Align: extra Stb+3 with match triggers",
+  "category": "grip",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1613,
+  "since": 1,
+  "part_family": "grp_rear_grips_grip"
+ },
+ {
+  "id": "grp_pocket_compact",
+  "name": "Pocket Compact",
+  "desc": "Tiny and single-hand friendly",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 7.5,
+    "label": "Pocket Compact"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": -6,
+    "label": "Pocket Compact"
+   }
+  ],
+  "handling": {
+   "raise_time_pct": -12
+  },
+  "tags": [],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_p",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "requires": [
+   "pistol_class"
+  ],
+  "special": "Pocket Draw: draw time -12%",
+  "category": "grip",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1614,
+  "since": 1,
+  "part_family": "grp_rear_grips_grip"
+ },
+ {
+  "id": "grp_thumb_shelf",
+  "name": "Thumb Shelf",
+  "desc": "Shelf for the thumb on fixed holds",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 12,
+    "label": "Thumb Shelf"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1.5,
+    "label": "Thumb Shelf"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: handedness is not modeled in v1",
+   "settings` hand `right` assumed"
+  ],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "forbids": [
+   "ambi_controls"
+  ],
+  "special": "Right-Hand Only: bonus halves when the weapon is swapped to the left hand",
+  "category": "grip",
+  "kind": "part",
+  "requires": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1615,
+  "since": 1,
+  "part_family": "grp_rear_grips_grip"
+ },
+ {
+  "id": "grp_ambi_switch_grip",
+  "name": "Ambi Switch Grip",
+  "desc": "Left/right symmetric, quick swap",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2.25,
+    "label": "Ambi Switch Grip"
+   }
+  ],
+  "handling": {
+   "hand_swap_pct": -30
+  },
+  "tags": [
+   "ambi_controls"
+  ],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Swap time -30%",
+  "category": "grip",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1616,
+  "since": 1,
+  "part_family": "grp_rear_grips_grip"
+ },
+ {
+  "id": "grp_finger_channel",
+  "name": "Finger-Channel",
+  "desc": "Cut channels for each finger",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 6,
+    "label": "Finger-Channel"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 4,
+    "label": "Finger-Channel",
+    "state": {
+     "first_after": "pause"
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Locked Finger: Rate+2 on the first shot after a pause",
+  "category": "grip",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1617,
+  "since": 1,
+  "part_family": "grp_rear_grips_grip"
+ },
+ {
+  "id": "grp_quiet_foam_grip",
+  "name": "Quiet Foam Grip",
+  "desc": "Foam sleeve cuts rustling",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -3,
+    "label": "Quiet Foam Grip"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -3,
+    "label": "Quiet Foam Grip"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -3,
+    "label": "Quiet Foam Grip"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -2,
+    "label": "Quiet Foam Grip",
+    "when": {
+     "has": "suppressor",
+     "scope": "build"
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: no handling noise while aiming (no handling noise in v1)"
+  ],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Hush Hold: no handling noise while aiming",
+  "category": "grip",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1618,
+  "since": 1,
+  "part_family": "grp_rear_grips_grip"
+ },
+ {
+  "id": "grp_beavertail_backstrap",
+  "name": "Beavertail Backstrap",
+  "desc": "High backstrap sits the hand near the bore axis",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -9,
+    "label": "Beavertail Backstrap"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -9,
+    "label": "Beavertail Backstrap"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -0.75,
+    "label": "Beavertail Backstrap"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Beavertail Backstrap",
+    "state": {
+     "shot_in_string": {
+      "lte": 1
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_p",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "requires": [
+   "pistol_class"
+  ],
+  "special": "High Hold: first-shot muzzle rise -8%",
+  "category": "grip",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1619,
+  "since": 1,
+  "part_family": "grp_rear_grips_grip"
+ },
+ {
+  "id": "grp_dial_backstrap",
+  "name": "Dial Backstrap",
+  "desc": "Adjustable backstrap",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "settings [{\"id\":\"small_hand\",\"default\":true,\"modifiers\":[\"handling add +3\"]},{\"id\":\"large_hand\",\"modifiers\":[\"recoil_v mul_pct -6\",\"recoil_h mul_pct -6\"]}]",
+   "set at the workbench, not in the field"
+  ],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 1,
+  "price": 94,
+  "complexity": 1,
+  "special": "Hand Dial: small-hand Hnd+4, large-hand Ctl+4, set at the bench",
+  "category": "grip",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1620,
+  "since": 1,
+  "part_family": "grp_rear_grips_grip"
+ },
+ {
+  "id": "grp_light_skeleton",
+  "name": "Light Skeleton",
+  "desc": "Cut-out grip",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 4.5,
+    "label": "Light Skeleton"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 4.5,
+    "label": "Light Skeleton"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2,
+    "label": "Light Skeleton"
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Light Hand: ADS+4",
+  "category": "grip",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1621,
+  "since": 1,
+  "part_family": "grp_rear_grips_grip"
+ },
+ {
+  "id": "grp_abrasive_stipple",
+  "name": "Abrasive Stipple",
+  "desc": "Rough-cut texture",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -9,
+    "label": "Abrasive Stipple"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -9,
+    "label": "Abrasive Stipple"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1.5,
+    "label": "Abrasive Stipple"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: gloves wear out twice as fast (no gloves in v1)"
+  ],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Rough Grip: no slip, but gloves wear out twice as fast",
+  "category": "grip",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1622,
+  "since": 1,
+  "part_family": "grp_rear_grips_grip"
+ },
+ {
+  "id": "grp_counterweight_grip",
+  "name": "Counterweight Grip",
+  "desc": "Weighted core",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -4.5,
+    "label": "Counterweight Grip"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -4.5,
+    "label": "Counterweight Grip"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Counterweight Grip",
+    "state": {
+     "mode": "auto"
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.4,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Anchor Mass: full-auto muzzle climb -10%",
+  "category": "grip",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1623,
+  "since": 1,
+  "part_family": "grp_rear_grips_grip"
+ }
+]

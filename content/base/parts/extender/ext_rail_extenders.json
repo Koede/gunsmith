@@ -1,0 +1,463 @@
+[
+ {
+  "id": "ext_side_rail_adapter",
+  "name": "Side Rail Adapter",
+  "desc": "Adds a side slot",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "Side Add: the part takes one top rail position and offers one side-role slot"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": [],
+   "roles": [
+    "rail_top"
+   ]
+  },
+  "mass_kg": 0.075,
+  "rarity": 0,
+  "price": 55,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "rail_side_ext",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_ext",
+    "role": "rail_side"
+   }
+  ],
+  "special": "Side Add: grants a rail-side slot",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1987,
+  "since": 1,
+  "part_family": "ext_rail_extenders"
+ },
+ {
+  "id": "ext_under_rail_spur",
+  "name": "Under Rail Spur",
+  "desc": "Adds an underside slot",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "Spur: grants a second under-role slot below the host slot"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_under"
+   ]
+  },
+  "mass_kg": 0.075,
+  "rarity": 0,
+  "price": 55,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "rail_under2",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_under2",
+    "role": "rail_under"
+   }
+  ],
+  "special": "Spur: grants a second rail-under slot",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1988,
+  "since": 1,
+  "part_family": "ext_rail_extenders"
+ },
+ {
+  "id": "ext_offset_rail",
+  "name": "Offset Rail",
+  "desc": "Angled slot",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "Angle Mount: holds a small accessory of at most 0.3 kg"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": [],
+   "roles": [
+    "rail_top"
+   ]
+  },
+  "mass_kg": 0.075,
+  "rarity": 0,
+  "price": 55,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "rail_offset",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_offset",
+    "role": "rail_side"
+   }
+  ],
+  "special": "Angle Mount: holds a small accessory",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1989,
+  "since": 1,
+  "part_family": "ext_rail_extenders"
+ },
+ {
+  "id": "ext_quad_sleeve",
+  "name": "Quad Sleeve",
+  "desc": "Slots all around",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Quad Sleeve"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "Full Sleeve: three added rail faces (Slots +3) around the muzzle end",
+   "the `muzzle` slot is offered again so a muzzle device still fits"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": [
+    "thr_s",
+    "thr_l"
+   ]
+  },
+  "mass_kg": 0.06,
+  "rarity": 1,
+  "price": 82,
+  "complexity": 1,
+  "requires": [
+   "muzzle_mount"
+  ],
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   },
+   {
+    "id": "rail_top",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_top",
+    "role": "rail_top"
+   },
+   {
+    "id": "rail_side",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side",
+    "role": "rail_side"
+   },
+   {
+    "id": "rail_under",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_under",
+    "role": "rail_under"
+   }
+  ],
+  "special": "Full Sleeve: adds slots on three sides",
+  "category": "extender",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1990,
+  "since": 1,
+  "part_family": "ext_rail_extenders"
+ },
+ {
+  "id": "ext_pistol_rail_clip",
+  "name": "Pistol Rail Clip",
+  "desc": "Rail for pistols",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "Clip-On: gives a rail-less pistol one under-role rail slot (Slots +1)"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "aux",
+   "standard": "aux_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 55,
+  "complexity": 1,
+  "requires": [
+   "class:pistol",
+   "class:pistol"
+  ],
+  "offers": [
+   {
+    "id": "rail_clip",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_clip",
+    "role": "rail_under"
+   }
+  ],
+  "special": "Clip-On: gives rail to rail-less pistols",
+  "category": "extender",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1991,
+  "since": 1,
+  "part_family": "ext_rail_extenders"
+ },
+ {
+  "id": "ext_quick_detach_riser",
+  "name": "Quick-Detach Riser",
+  "desc": "Fast swap mount",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "swap_s": 0.5
+  },
+  "tags": [],
+  "deferred": [
+   "QD: the part on the riser can be swapped in 0.5 s"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 55,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "rail_qd",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_qd",
+    "role": "rail_qd"
+   }
+  ],
+  "special": "QD: swap accessory in 0.5s",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1992,
+  "since": 1,
+  "part_family": "ext_rail_extenders"
+ },
+ {
+  "id": "ext_stacked_bridge",
+  "name": "Stacked Bridge",
+  "desc": "Stack slots",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Stacked Bridge"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "Bridge: adds a second under-role slot"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": [],
+   "roles": [
+    "rail_top"
+   ]
+  },
+  "mass_kg": 0.075,
+  "rarity": 0,
+  "price": 55,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "rail_bridge",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_bridge",
+    "role": "rail_under"
+   }
+  ],
+  "special": "Bridge: adds a bottom-two slot",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1993,
+  "since": 1,
+  "part_family": "ext_rail_extenders"
+ },
+ {
+  "id": "ext_folding_rail",
+  "name": "Folding Rail",
+  "desc": "Folds away",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "settings [{\"id\":\"deployed\",\"default\":true},{\"id\":\"folded\",\"span\":0}]",
+   "Flat: while `folded` the part has `span` 0 and holds no position"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 55,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "rail_fold",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_fold",
+    "role": "rail_fold"
+   }
+  ],
+  "special": "Flat: no slot when folded",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1994,
+  "since": 1,
+  "part_family": "ext_rail_extenders"
+ },
+ {
+  "id": "ext_heat_safe_rail",
+  "name": "Heat-Safe Rail",
+  "desc": "Cool mount",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Heat-Safe Rail"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: Cool Mount: accessories run cooler (accessories have no heat in v1)",
+   "the Heat -1 of the Stats column stays on the unit"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 55,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "rail_cool",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_cool",
+    "role": "rail_cool"
+   }
+  ],
+  "special": "Cool Mount: accessories run cooler",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1995,
+  "since": 1,
+  "part_family": "ext_rail_extenders"
+ }
+]

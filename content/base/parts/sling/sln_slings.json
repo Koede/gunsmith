@@ -1,0 +1,335 @@
+[
+ {
+  "id": "sln_single_point_sling",
+  "name": "Single-Point Sling",
+  "desc": "Fast swap",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "draw_time_pct": -100
+  },
+  "tags": [
+   "sling"
+  ],
+  "deferred": [
+   "Quick Swap: the draw takes the minimum action time (0.25 s, decision D-412)"
+  ],
+  "fits": {
+   "type": "aux",
+   "standard": "aux_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 35,
+  "complexity": 1,
+  "requires": [
+   "stock_mount"
+  ],
+  "special": "Quick Swap: draw is instant",
+  "category": "sling",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1963,
+  "since": 1,
+  "part_family": "sln_slings"
+ },
+ {
+  "id": "sln_two_point_sling",
+  "name": "Two-Point Sling",
+  "desc": "Steady",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 4,
+    "label": "Two-Point Sling"
+   }
+  ],
+  "tags": [
+   "sling"
+  ],
+  "deferred": [
+   "Braced Hold: the Sway -1 of the Stats column is steadiness +4"
+  ],
+  "fits": {
+   "type": "aux",
+   "standard": "aux_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 35,
+  "complexity": 1,
+  "requires": [
+   "stock_mount"
+  ],
+  "special": "Braced Hold: reduces sway",
+  "category": "sling",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1964,
+  "since": 1,
+  "part_family": "sln_slings"
+ },
+ {
+  "id": "sln_haul_sling",
+  "name": "Haul Sling",
+  "desc": "Padded for heavy weapons",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "weight_offset_kg": -0.5
+  },
+  "tags": [
+   "sling"
+  ],
+  "deferred": [
+   "Padding: 0.5 kg is subtracted from the weight in the handling formula"
+  ],
+  "fits": {
+   "type": "aux",
+   "standard": "aux_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 35,
+  "complexity": 1,
+  "requires": [
+   "stock_mount"
+  ],
+  "special": "Padding: heavy weapons feel lighter",
+  "category": "sling",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1965,
+  "since": 1,
+  "part_family": "sln_slings"
+ },
+ {
+  "id": "sln_bungee_sling",
+  "name": "Bungee Sling",
+  "desc": "Quick",
+  "impl": "D",
+  "modifiers": [],
+  "handling": {
+   "draw_time_pct": -10
+  },
+  "tags": [
+   "sling"
+  ],
+  "deferred": [
+   "deferred: Spring-Back: the weapon lowers itself after 3 s without input (a cosmetic pose)",
+   "the draw bonus of the Stats column applies"
+  ],
+  "fits": {
+   "type": "aux",
+   "standard": "aux_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 35,
+  "complexity": 1,
+  "requires": [
+   "stock_mount"
+  ],
+  "special": "Spring-Back: weapon lowers automatically",
+  "category": "sling",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1966,
+  "since": 1,
+  "part_family": "sln_slings"
+ },
+ {
+  "id": "sln_battle_sling",
+  "name": "Battle Sling",
+  "desc": "Rugged",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Battle Sling"
+   }
+  ],
+  "tags": [
+   "sling"
+  ],
+  "deferred": [
+   "deferred: Anchor: the weapon is not dropped when hit (no incoming hits in v1)"
+  ],
+  "fits": {
+   "type": "aux",
+   "standard": "aux_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 35,
+  "complexity": 1,
+  "requires": [
+   "stock_mount"
+  ],
+  "special": "Anchor: weapon is not dropped when hit",
+  "category": "sling",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1967,
+  "since": 1,
+  "part_family": "sln_slings"
+ },
+ {
+  "id": "sln_competition_sling",
+  "name": "Competition Sling",
+  "desc": "Aim stable",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 8,
+    "label": "Competition Sling"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 4,
+    "label": "Competition Sling",
+    "state": {
+     "stance": "crouch"
+    }
+   }
+  ],
+  "tags": [
+   "sling"
+  ],
+  "deferred": [
+   "Kneel Boost: one more Stb step while crouched or kneeling"
+  ],
+  "fits": {
+   "type": "aux",
+   "standard": "aux_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 35,
+  "complexity": 1,
+  "requires": [
+   "stock_mount"
+  ],
+  "special": "Kneel Boost: extra bonus when kneeling",
+  "category": "sling",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1968,
+  "since": 1,
+  "part_family": "sln_slings"
+ },
+ {
+  "id": "sln_silent_sling",
+  "name": "Silent Sling",
+  "desc": "Quiet",
+  "impl": "D",
+  "modifiers": [],
+  "tags": [
+   "sling"
+  ],
+  "deferred": [
+   "deferred: No Jingle: movement noise is reduced (no movement noise in v1)",
+   "extra.move_noise` -1 is stored"
+  ],
+  "fits": {
+   "type": "aux",
+   "standard": "aux_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 35,
+  "complexity": 1,
+  "requires": [
+   "stock_mount"
+  ],
+  "special": "No Jingle: sprint noise reduced",
+  "category": "sling",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1969,
+  "since": 1,
+  "part_family": "sln_slings"
+ },
+ {
+  "id": "sln_pack_link_sling",
+  "name": "Pack-Link Sling",
+  "desc": "Stows on the back",
+  "impl": "D",
+  "modifiers": [],
+  "extra": {
+   "carry": 2
+  },
+  "tags": [
+   "sling"
+  ],
+  "deferred": [
+   "deferred: Back Stow: the weapon packs against the back (no inventory in v1)",
+   "extra.carry` 2 is stored"
+  ],
+  "fits": {
+   "type": "aux",
+   "standard": "aux_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 35,
+  "complexity": 1,
+  "requires": [
+   "stock_mount"
+  ],
+  "special": "Back Stow: weapon packs against the back",
+  "category": "sling",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1970,
+  "since": 1,
+  "part_family": "sln_slings"
+ }
+]

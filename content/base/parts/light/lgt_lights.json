@@ -1,0 +1,456 @@
+[
+ {
+  "id": "lgt_pinpoint_torch",
+  "name": "Pinpoint Torch",
+  "desc": "Tight beam",
+  "impl": "S",
+  "modifiers": [],
+  "light": {
+   "range_m": 30,
+   "cone_deg": 8
+  },
+  "extra": {
+   "blind": -1
+  },
+  "tags": [
+   "light"
+  ],
+  "deferred": [
+   "Spot Beam: a long narrow cone (30 m, 8 degrees)"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_side",
+    "rail_under",
+    "light_socket"
+   ]
+  },
+  "mass_kg": 0.12,
+  "rarity": 0,
+  "price": 60,
+  "complexity": 1,
+  "special": "Spot Beam: long, narrow cone",
+  "category": "light",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1942,
+  "since": 1,
+  "part_family": "lgt_lights"
+ },
+ {
+  "id": "lgt_floodlamp",
+  "name": "Floodlamp",
+  "desc": "Wide beam",
+  "impl": "S",
+  "modifiers": [],
+  "light": {
+   "range_m": 25,
+   "cone_deg": 70
+  },
+  "tags": [
+   "light"
+  ],
+  "deferred": [
+   "Wide Wash: a wide arc (25 m, 70 degrees)"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_side",
+    "rail_under",
+    "light_socket"
+   ]
+  },
+  "mass_kg": 0.12,
+  "rarity": 0,
+  "price": 60,
+  "complexity": 1,
+  "special": "Wide Wash: lights a wide arc",
+  "category": "light",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1943,
+  "since": 1,
+  "part_family": "lgt_lights"
+ },
+ {
+  "id": "lgt_strobe_light",
+  "name": "Strobe Light",
+  "desc": "Disorients",
+  "impl": "D",
+  "modifiers": [],
+  "light": {
+   "range_m": 20,
+   "cone_deg": 30,
+   "strobe_hz": 10
+  },
+  "power": {
+   "draw": "high"
+  },
+  "tags": [
+   "light"
+  ],
+  "deferred": [
+   "deferred: Flicker: the pulsing light blinds nearby targets (no targets with sight in v1)",
+   "extra.blind` 2 is stored"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_side",
+    "light_socket"
+   ]
+  },
+  "mass_kg": 0.12,
+  "rarity": 0,
+  "price": 60,
+  "complexity": 1,
+  "special": "Flicker: pulsing light blinds nearby targets",
+  "category": "light",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1944,
+  "since": 1,
+  "part_family": "lgt_lights"
+ },
+ {
+  "id": "lgt_ir_illuminator",
+  "name": "IR Illuminator",
+  "desc": "Night-vision aid",
+  "impl": "S",
+  "modifiers": [],
+  "light": {
+   "range_m": 30,
+   "cone_deg": 25,
+   "ir": true
+  },
+  "tags": [
+   "light"
+  ],
+  "deferred": [
+   "Dark Glow: the beam is visible only through a night-vision optic (state `nv`)",
+   "it adds no light to the normal view"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_side",
+    "light_socket"
+   ]
+  },
+  "mass_kg": 0.12,
+  "rarity": 0,
+  "price": 60,
+  "complexity": 1,
+  "special": "Dark Glow: visible only to night-vision wearers",
+  "category": "light",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1945,
+  "since": 1,
+  "part_family": "lgt_lights"
+ },
+ {
+  "id": "lgt_micro_light",
+  "name": "Micro-Light",
+  "desc": "Tiny pistol light",
+  "impl": "S",
+  "modifiers": [],
+  "light": {
+   "range_m": 25,
+   "cone_deg": 30
+  },
+  "tags": [
+   "light"
+  ],
+  "deferred": [
+   "Small Frame: the mass is half of a standard light, so a pistol rail takes it with no extra Wt"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_under",
+    "light_socket"
+   ]
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 60,
+  "complexity": 1,
+  "special": "Small Frame: fits pistols with no extra Wt",
+  "category": "light",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1946,
+  "since": 1,
+  "part_family": "lgt_lights"
+ },
+ {
+  "id": "lgt_red_filter_light",
+  "name": "Red-Filter Light",
+  "desc": "Low glare",
+  "impl": "D",
+  "modifiers": [],
+  "light": {
+   "range_m": 15,
+   "cone_deg": 30,
+   "color": "red"
+  },
+  "tags": [
+   "light"
+  ],
+  "deferred": [
+   "deferred: Soft Glow: reduced detection radius (no detection system in v1)",
+   "extra.stealth` 1 is stored"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_side",
+    "light_socket"
+   ]
+  },
+  "mass_kg": 0.12,
+  "rarity": 0,
+  "price": 60,
+  "complexity": 1,
+  "special": "Soft Glow: reduced detection radius",
+  "category": "light",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1947,
+  "since": 1,
+  "part_family": "lgt_lights"
+ },
+ {
+  "id": "lgt_pressure_switch_light",
+  "name": "Pressure-Switch Light",
+  "desc": "On-demand",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Pressure-Switch Light"
+   }
+  ],
+  "light": {
+   "range_m": 20,
+   "cone_deg": 30,
+   "momentary": true
+  },
+  "tags": [
+   "light"
+  ],
+  "deferred": [
+   "Hold-On: the light is on only while the light input is held"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_under",
+    "light_socket"
+   ]
+  },
+  "mass_kg": 0.12,
+  "rarity": 0,
+  "price": 60,
+  "complexity": 1,
+  "special": "Hold-On: light on only while held",
+  "category": "light",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1948,
+  "since": 1,
+  "part_family": "lgt_lights"
+ },
+ {
+  "id": "lgt_beacon_light",
+  "name": "Beacon Light",
+  "desc": "Marks a target",
+  "impl": "D",
+  "modifiers": [],
+  "light": {
+   "range_m": 20,
+   "cone_deg": 30
+  },
+  "fx": {
+   "mark": 1
+  },
+  "tags": [
+   "light"
+  ],
+  "deferred": [
+   "deferred: Painted Target: ally damage bonus on a marked target (no allies in v1)"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_side",
+    "light_socket"
+   ]
+  },
+  "mass_kg": 0.12,
+  "rarity": 0,
+  "price": 60,
+  "complexity": 1,
+  "special": "Painted Target: ally damage bonus on marked",
+  "category": "light",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1949,
+  "since": 1,
+  "part_family": "lgt_lights"
+ },
+ {
+  "id": "lgt_solar_lamp",
+  "name": "Solar Lamp",
+  "desc": "Recharges outdoors",
+  "impl": "D",
+  "modifiers": [],
+  "power": {
+   "battery_steps": 2,
+   "recharge": "daylight"
+  },
+  "light": {
+   "range_m": 20,
+   "cone_deg": 30
+  },
+  "tags": [
+   "light"
+  ],
+  "deferred": [
+   "deferred: Daylight Recharge: the battery model is deferred (decision D-248)",
+   "the data is stored"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_side",
+    "light_socket"
+   ]
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 60,
+  "complexity": 1,
+  "special": "Daylight Recharge: recharges in daylight",
+  "category": "light",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1950,
+  "since": 1,
+  "part_family": "lgt_lights"
+ },
+ {
+  "id": "lgt_muzzle_lamp",
+  "name": "Muzzle Lamp",
+  "desc": "Lights up when you fire",
+  "impl": "S",
+  "modifiers": [],
+  "light": {
+   "muzzle_flash_range_m": 12,
+   "muzzle_flash_s": 0.15
+  },
+  "extra": {
+   "stealth": -1
+  },
+  "tags": [
+   "light"
+  ],
+  "deferred": [
+   "Muzzle Illumination: each shot lights the area for 0.15 s within 12 m",
+   "it takes the muzzle slot, so no brake or suppressor can share it"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": [
+    "thr_s"
+   ]
+  },
+  "mass_kg": 0.12,
+  "rarity": 0,
+  "price": 60,
+  "complexity": 1,
+  "requires": [
+   "muzzle_mount"
+  ],
+  "special": "Muzzle Illumination: shots light the area briefly, Stealth -1",
+  "category": "light",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1951,
+  "since": 1,
+  "part_family": "lgt_lights"
+ }
+]

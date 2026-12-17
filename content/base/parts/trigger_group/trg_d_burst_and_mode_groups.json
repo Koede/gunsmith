@@ -1,0 +1,541 @@
+[
+ {
+  "id": "trg_thrift_burst",
+  "name": "Thrift Burst",
+  "desc": "Burst group that saves ammo",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Thrift Burst"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Thrift Burst",
+    "state": {
+     "mode": "burst"
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Thrift Burst",
+    "state": {
+     "mode": "burst"
+    }
+   }
+  ],
+  "cycle": {
+   "modes_add": [
+    "semi",
+    "burst"
+   ],
+   "ammo_per_burst_mult": 0.9
+  },
+  "tags": [
+   "restricted",
+   "burst_ok",
+   "mode_switch"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.07,
+  "rarity": 2,
+  "price": 270,
+  "complexity": 2,
+  "special": "Ammo-Efficient: ammo use per burst -10%",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1695,
+  "since": 1,
+  "part_family": "trg_d_burst_and_mode_groups"
+ },
+ {
+  "id": "trg_falling_cadence_burst",
+  "name": "Falling-Cadence Burst",
+  "desc": "Burst slows with each shot",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -9,
+    "label": "Falling-Cadence Burst"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -9,
+    "label": "Falling-Cadence Burst"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Falling-Cadence Burst",
+    "state": {
+     "mode": "burst",
+     "shot_in_string": {
+      "eq": 1
+     }
+    }
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Falling-Cadence Burst",
+    "state": {
+     "mode": "burst",
+     "shot_in_string": {
+      "eq": 3
+     }
+    }
+   }
+  ],
+  "cycle": {
+   "modes_add": [
+    "semi",
+    "burst"
+   ]
+  },
+  "tags": [
+   "burst_ok"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.07,
+  "rarity": 0,
+  "price": 120,
+  "complexity": 2,
+  "special": "Slowing Rhythm: shot 1 Rate+4, shot 3 Rate-4",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1696,
+  "since": 1,
+  "part_family": "trg_d_burst_and_mode_groups"
+ },
+ {
+  "id": "trg_pause_reset_burst",
+  "name": "Pause-Reset Burst",
+  "desc": "Pause between bursts",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -21,
+    "label": "Pause-Reset Burst"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -21,
+    "label": "Pause-Reset Burst"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Pause-Reset Burst"
+   }
+  ],
+  "cycle": {
+   "modes_add": [
+    "semi",
+    "burst"
+   ],
+   "burst_reset_recoil": true
+  },
+  "tags": [
+   "burst_ok"
+  ],
+  "deferred": [
+   "recoil fully resets between bursts"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.07,
+  "rarity": 0,
+  "price": 120,
+  "complexity": 2,
+  "special": "Reset: recoil fully resets between bursts",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1697,
+  "since": 1,
+  "part_family": "trg_d_burst_and_mode_groups"
+ },
+ {
+  "id": "trg_variable_burst_dial",
+  "name": "Variable Burst Dial",
+  "desc": "Choose 2, 3 or 4 rounds",
+  "impl": "S",
+  "modifiers": [],
+  "cycle": {
+   "modes_add": [
+    "semi",
+    "burst"
+   ]
+  },
+  "tags": [
+   "mode_switch"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"b2\",\"modifiers\":[\"cycle.burst_count 2\"]},{\"id\":\"b3\",\"default\":true,\"modifiers\":[\"cycle.burst_count 3\"]},{\"id\":\"b4\",\"modifiers\":[\"cycle.burst_count 4\"]}]"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.17,
+  "rarity": 0,
+  "price": 120,
+  "complexity": 2,
+  "special": "Dial: burst length 2, 3 or 4",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1698,
+  "since": 1,
+  "part_family": "trg_d_burst_and_mode_groups"
+ },
+ {
+  "id": "trg_quick_reset_burst",
+  "name": "Quick-Reset Burst",
+  "desc": "Instant reset",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Quick-Reset Burst"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 3,
+    "label": "Quick-Reset Burst"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 3,
+    "label": "Quick-Reset Burst"
+   }
+  ],
+  "cycle": {
+   "modes_add": [
+    "semi",
+    "burst"
+   ],
+   "burst_pause_s": 0
+  },
+  "tags": [
+   "burst_ok"
+  ],
+  "deferred": [
+   "the next burst can start with no wait"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.07,
+  "rarity": 0,
+  "price": 120,
+  "complexity": 2,
+  "special": "Re-Arm: next burst can start with no wait",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1699,
+  "since": 1,
+  "part_family": "trg_d_burst_and_mode_groups"
+ },
+ {
+  "id": "trg_hybrid_burst_semi",
+  "name": "Hybrid Burst-Semi",
+  "desc": "Switch between burst and semi",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "swap_s": 0.4
+  },
+  "cycle": {
+   "modes_add": [
+    "semi",
+    "burst"
+   ]
+  },
+  "tags": [
+   "mode_switch"
+  ],
+  "deferred": [
+   "switching modes does not lower the weapon (no mode-switch animation lock)"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.07,
+  "rarity": 0,
+  "price": 120,
+  "complexity": 2,
+  "special": "Versatile: swap modes without lowering the weapon",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1700,
+  "since": 1,
+  "part_family": "trg_d_burst_and_mode_groups"
+ },
+ {
+  "id": "trg_heat_gate_burst",
+  "name": "Heat-Gate Burst",
+  "desc": "Throttles on overheating",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -30,
+    "label": "Heat-Gate Burst"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Heat-Gate Burst"
+   }
+  ],
+  "cycle": {
+   "modes_add": [
+    "semi",
+    "burst"
+   ],
+   "burst_count_by_heat": {
+    "gte": 70,
+    "count": 2
+   }
+  },
+  "tags": [
+   "burst_ok"
+  ],
+  "deferred": [
+   "bursts shorten as `heat` nears the limit (`heat` gte 70 gives 2)"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.07,
+  "rarity": 0,
+  "price": 120,
+  "complexity": 2,
+  "special": "Auto-Throttle: bursts shorten as Hat nears the limit",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1701,
+  "since": 1,
+  "part_family": "trg_d_burst_and_mode_groups"
+ },
+ {
+  "id": "trg_charge_burst",
+  "name": "Charge Burst",
+  "desc": "Hold to charge burst length",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 4.5,
+    "label": "Charge Burst"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 4.5,
+    "label": "Charge Burst"
+   }
+  ],
+  "cycle": {
+   "modes_add": [
+    "semi",
+    "burst"
+   ],
+   "charge_burst": {
+    "hold_s": 1.5,
+    "rounds": 5
+   }
+  },
+  "tags": [
+   "burst_ok"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.07,
+  "rarity": 1,
+  "price": 281,
+  "complexity": 2,
+  "special": "Charge-Up: hold up to 1.5s, the longer the hold the longer the burst, release fires",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1702,
+  "since": 1,
+  "part_family": "trg_d_burst_and_mode_groups"
+ },
+ {
+  "id": "trg_crescendo_burst",
+  "name": "Crescendo Burst",
+  "desc": "Bursts reward continuity",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 3,
+    "label": "Crescendo Burst"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 3,
+    "label": "Crescendo Burst"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 4,
+    "label": "Crescendo Burst",
+    "state": {
+     "burst_chain": {
+      "gte": 1
+     }
+    }
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 4,
+    "label": "Crescendo Burst",
+    "state": {
+     "burst_chain": {
+      "gte": 2
+     }
+    }
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 4,
+    "label": "Crescendo Burst",
+    "state": {
+     "burst_chain": {
+      "gte": 3
+     }
+    }
+   }
+  ],
+  "cycle": {
+   "modes_add": [
+    "semi",
+    "burst"
+   ]
+  },
+  "tags": [
+   "burst_ok"
+  ],
+  "deferred": [
+   "burst_chain` counts bursts started within 2 s of the previous one"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.07,
+  "rarity": 0,
+  "price": 120,
+  "complexity": 2,
+  "special": "Crescendo: each burst within 2s adds Dmg +4% up to +12%",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1703,
+  "since": 1,
+  "part_family": "trg_d_burst_and_mode_groups"
+ }
+]

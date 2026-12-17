@@ -1,0 +1,24 @@
+{
+ "weight_ref": {
+  "rifle": 3.0,
+  "carbine": 2.8,
+  "pistol": 1.0,
+  "revolver": 1.1,
+  "smg": 2.2,
+  "shotgun": 3.4,
+  "bolt": 3.8,
+  "lever": 3.0,
+  "dmr": 4.2,
+  "support": 8.0,
+  "exotic": 3.0
+ },
+ "class_limits_enabled": false,
+ "limits": {
+  "pistol": {
+   "barrel_max_m": 0.3,
+   "forbids": [
+    "stk_a"
+   ]
+  }
+ }
+}

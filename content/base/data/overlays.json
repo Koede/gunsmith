@@ -1,0 +1,1616 @@
+[
+ {
+  "id": "_mat_plainsteel",
+  "name": "Plainsteel",
+  "desc": "Cheap baseline",
+  "impl": "S",
+  "modifiers": [],
+  "economy": {
+   "cost_step": -1
+  },
+  "tags": [],
+  "deferred": [
+   "reference material, `price` x0.80 (Cost-1). Every other material row is a delta to this one"
+  ],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `plainsteel`",
+   "id = `<base part id>_mat_plainsteel`",
+   "on base barrels in the same `part_family`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "special": "None; the reference point for every other material",
+  "overlay": true,
+  "section": "2. Barrel Materials and Finishes"
+ },
+ {
+  "id": "_mat_bluebolt_chromelined",
+  "name": "Bluebolt Chromelined",
+  "desc": "Long-life bore for dirty fights",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 10,
+    "label": "Bluebolt Chromelined"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Bluebolt Chromelined"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Bluebolt Chromelined"
+   }
+  ],
+  "malf": {
+   "wear_env_mult": 0.5
+  },
+  "tags": [],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `bluebolt_chromelined`",
+   "id = `<base part id>_mat_bluebolt_chromelined`",
+   "on base barrels in the same `part_family`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "special": "Wear from wet and mud accrues at half speed",
+  "overlay": true,
+  "section": "2. Barrel Materials and Finishes"
+ },
+ {
+  "id": "_mat_froststeel",
+  "name": "Froststeel",
+  "desc": "Stainless, rust-proof and accurate",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Froststeel"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 5,
+    "label": "Froststeel"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "weather"
+   ]
+  },
+  "tags": [],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `froststeel`",
+   "id = `<base part id>_mat_froststeel`",
+   "on base barrels in the same `part_family`",
+   "mass x1.15"
+  ],
+  "mass_mult": 1.15,
+  "special": "Immune to weather degradation",
+  "overlay": true,
+  "section": "2. Barrel Materials and Finishes"
+ },
+ {
+  "id": "_mat_ironbark_forged",
+  "name": "Ironbark Forged",
+  "desc": "Rugged cold-hammered steel",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 15,
+    "label": "Ironbark Forged"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Ironbark Forged"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "impact"
+   ]
+  },
+  "tags": [],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `ironbark_forged`",
+   "id = `<base part id>_mat_ironbark_forged`",
+   "on base barrels in the same `part_family`",
+   "mass x1.15"
+  ],
+  "mass_mult": 1.15,
+  "special": "Cannot be bent or damaged by impacts",
+  "overlay": true,
+  "section": "2. Barrel Materials and Finishes"
+ },
+ {
+  "id": "_mat_carbon_sleeve",
+  "name": "Carbon Sleeve",
+  "desc": "Carbon-wrap, very light and cool-running",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Carbon Sleeve"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": -5,
+    "label": "Carbon Sleeve"
+   }
+  ],
+  "economy": {
+   "cost_step": 2
+  },
+  "physics": {
+   "heat_decay": 2.0
+  },
+  "tags": [],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `carbon_sleeve`",
+   "id = `<base part id>_mat_carbon_sleeve`",
+   "on base barrels in the same `part_family`",
+   "mass x0.70"
+  ],
+  "mass_mult": 0.7,
+  "deferred": [
+   "base barrel must provide `free_float`"
+  ],
+  "special": "Cools twice as fast when not firing",
+  "overlay": true,
+  "section": "2. Barrel Materials and Finishes"
+ },
+ {
+  "id": "_mat_featherwall_titanium",
+  "name": "Featherwall Titanium",
+  "desc": "Ultra-light, ideal for cans; loud and brittle",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": -10,
+    "label": "Featherwall Titanium"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 4,
+    "label": "Featherwall Titanium"
+   }
+  ],
+  "malf": {
+   "drop_wear_mult": 2.0
+  },
+  "tags": [],
+  "deferred": [
+   "sets `ammo.suppressor_ready` true and provides tag `suppressor_ready",
+   "sets `ammo.suppressor_ready` true"
+  ],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `featherwall_titanium`",
+   "id = `<base part id>_mat_featherwall_titanium`",
+   "on base barrels in the same `part_family`",
+   "mass x0.55"
+  ],
+  "mass_mult": 0.55,
+  "special": "Dur loss doubled when the weapon is dropped",
+  "overlay": true,
+  "section": "2. Barrel Materials and Finishes"
+ },
+ {
+  "id": "_mat_cryo_tempered",
+  "name": "Cryo-Tempered",
+  "desc": "Slow heat buildup",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Cryo-Tempered"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Cryo-Tempered"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -100,
+    "label": "Cryo-Tempered",
+    "state": {
+     "rest_shots": {
+      "lte": 20
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `cryo_tempered`",
+   "id = `<base part id>_mat_cryo_tempered`",
+   "on base barrels in the same `part_family`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "special": "First 20 shots after a rest add no heat",
+  "overlay": true,
+  "section": "2. Barrel Materials and Finishes"
+ },
+ {
+  "id": "_mat_ceramic_glaze_liner",
+  "name": "Ceramic-Glaze Liner",
+  "desc": "Super-hard bore with a very long life",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 15,
+    "label": "Ceramic-Glaze Liner"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Ceramic-Glaze Liner"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Ceramic-Glaze Liner",
+    "state": {
+     "weather": "cold"
+    }
+   }
+  ],
+  "economy": {
+   "cost_step": 3
+  },
+  "tags": [],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `ceramic_glaze_liner`",
+   "id = `<base part id>_mat_ceramic_glaze_liner`",
+   "on base barrels in the same `part_family`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "special": "Rel-1 in cold weather",
+  "overlay": true,
+  "section": "2. Barrel Materials and Finishes"
+ },
+ {
+  "id": "_mat_tungsten_lined_throat",
+  "name": "Tungsten-Lined Throat",
+  "desc": "Survives overbore loads",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 10,
+    "label": "Tungsten-Lined Throat"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Tungsten-Lined Throat"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 15,
+    "label": "Tungsten-Lined Throat",
+    "when": {
+     "has": "overbore",
+     "scope": "self"
+    }
+   }
+  ],
+  "tags": [],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `tungsten_lined_throat`",
+   "id = `<base part id>_mat_tungsten_lined_throat`",
+   "on base barrels in the same `part_family`",
+   "mass x1.15"
+  ],
+  "mass_mult": 1.15,
+  "deferred": [
+   "base barrel accepts family `mag`, or lists `cal_rampart` or `cal_titan`"
+  ],
+  "special": "Cancels the durability penalty of overbore parts",
+  "overlay": true,
+  "section": "2. Barrel Materials and Finishes"
+ },
+ {
+  "id": "_mat_brightwater_marine",
+  "name": "Brightwater Marine",
+  "desc": "Marine finish that never corrodes",
+  "impl": "D",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "deferred: malf.immune [\"water\"]",
+   "v1 has no submerged lane"
+  ],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `brightwater_marine`",
+   "id = `<base part id>_mat_brightwater_marine`",
+   "on base barrels in the same `part_family`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "special": "Fires normally when submerged",
+  "overlay": true,
+  "section": "2. Barrel Materials and Finishes"
+ },
+ {
+  "id": "_mat_pattern_folded_showpiece",
+  "name": "Pattern-Folded Showpiece",
+  "desc": "Cosmetic folded-steel barrel",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": -5,
+    "label": "Pattern-Folded Showpiece"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: extra.prestige 1"
+  ],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `pattern_folded_showpiece`",
+   "id = `<base part id>_mat_pattern_folded_showpiece`",
+   "on base barrels in the same `part_family`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "special": "Cosmetic value stored in `extra.prestige` (deferred)",
+  "overlay": true,
+  "section": "2. Barrel Materials and Finishes"
+ },
+ {
+  "id": "_mat_bronze_bore_heritage",
+  "name": "Bronze-Bore Heritage",
+  "desc": "Antique barrel with slow lead fouling",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Bronze-Bore Heritage"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": -5,
+    "label": "Bronze-Bore Heritage"
+   }
+  ],
+  "tags": [
+   "tag"
+  ],
+  "deferred": [
+   "sets `ammo.load_tags_only` [\"heritage_ok\"]: only loads whose tags include `heritage_ok` (`load_ball`, `load_cast`, `load_low`) may be selected on this barrel"
+  ],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `bronze_bore_heritage`",
+   "id = `<base part id>_mat_bronze_bore_heritage`",
+   "on base barrels in the same `part_family`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "special": "Heritage ammo only; adds heritage tags",
+  "overlay": true,
+  "section": "2. Barrel Materials and Finishes"
+ },
+ {
+  "id": "_mat_glareless_matte",
+  "name": "Glareless Matte",
+  "desc": "Matte finish with no glint",
+  "impl": "D",
+  "modifiers": [],
+  "physics": {
+   "flash_scale": 0.77,
+   "glint_mult": 0.0
+  },
+  "extra": {
+   "detect": -1
+  },
+  "tags": [],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `glareless_matte`",
+   "id = `<base part id>_mat_glareless_matte`",
+   "on base barrels in the same `part_family`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "special": "No sun-flare reveal at range",
+  "overlay": true,
+  "section": "2. Barrel Materials and Finishes"
+ },
+ {
+  "id": "_mat_cold_lapped_match",
+  "name": "Cold-Lapped Match",
+  "desc": "Competition bore, finished by hand",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": -5,
+    "label": "Cold-Lapped Match"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Cold-Lapped Match"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Cold-Lapped Match",
+    "when": {
+     "has": "load:match",
+     "scope": "fire_unit"
+    }
+   }
+  ],
+  "economy": {
+   "cost_step": 3
+  },
+  "tags": [],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `cold_lapped_match`",
+   "id = `<base part id>_mat_cold_lapped_match`",
+   "on base barrels in the same `part_family`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "special": "Full Acc bonus only with match ammo; Acc+1 otherwise",
+  "overlay": true,
+  "section": "2. Barrel Materials and Finishes"
+ },
+ {
+  "id": "_mat_salvage_mixed_alloy",
+  "name": "Salvage Mixed-Alloy",
+  "desc": "Reclaimed metal of uncertain quality",
+  "impl": "S",
+  "modifiers": [],
+  "economy": {
+   "cost_step": -3
+  },
+  "tags": [],
+  "deferred": [
+   "two fixed variants: `_a` (durability add +5, spread mul_pct +8) and `_b` (durability add -5, spread mul_pct -8). The shop sells one or the other by `uid` parity"
+  ],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `salvage_mixed_alloy`",
+   "id = `<base part id>_mat_salvage_mixed_alloy`",
+   "on base barrels in the same `part_family`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "special": "Two fixed variants, sold by `uid` parity",
+  "overlay": true,
+  "section": "2. Barrel Materials and Finishes"
+ },
+ {
+  "id": "_prof_slimline_pencil",
+  "name": "Slimline Pencil",
+  "desc": "Featherweight skinny tube for long carries",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 6,
+    "label": "Slimline Pencil"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": 20,
+    "label": "Slimline Pencil"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Slimline Pencil"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Slimline Pencil",
+    "state": {
+     "heat": {
+      "gte": 40
+     }
+    }
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Slimline Pencil",
+    "state": {
+     "heat": {
+      "gte": 70
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "overlay_notes": [
+   "overlay: `variant_axes.profile` = `slimline_pencil`",
+   "id = `<base part id>_prof_slimline_pencil`",
+   "on base barrels in the same `part_family`",
+   "mass x0.70"
+  ],
+  "mass_mult": 0.7,
+  "special": "Acc loss grows with heat",
+  "overlay": true,
+  "section": "3. Barrel Profiles and Special Types"
+ },
+ {
+  "id": "_prof_sporter_taper",
+  "name": "Sporter Taper",
+  "desc": "Classic hunting profile",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Sporter Taper"
+   }
+  ],
+  "handling": {
+   "ads_walk_penalty_mult": 0.0
+  },
+  "tags": [],
+  "overlay_notes": [
+   "overlay: `variant_axes.profile` = `sporter_taper`",
+   "id = `<base part id>_prof_sporter_taper`",
+   "on base barrels in the same `part_family`",
+   "mass x0.85"
+  ],
+  "mass_mult": 0.85,
+  "special": "No aim-down-sights penalty while walking",
+  "overlay": true,
+  "section": "3. Barrel Profiles and Special Types"
+ },
+ {
+  "id": "_prof_stepwise_contour",
+  "name": "Stepwise Contour",
+  "desc": "Thick under the handguard, thin at the muzzle",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Stepwise Contour"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Stepwise Contour"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 5,
+    "label": "Stepwise Contour"
+   }
+  ],
+  "tags": [
+   "tags"
+  ],
+  "deferred": [
+   "Balanced: this barrel's `handling` modifier is replaced by 0 on every host (`handling add 0`)"
+  ],
+  "overlay_notes": [
+   "overlay: `variant_axes.profile` = `stepwise_contour`",
+   "id = `<base part id>_prof_stepwise_contour`",
+   "on base barrels in the same `part_family`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "special": "Balanced: neutral Hnd on any host",
+  "overlay": true,
+  "section": "3. Barrel Profiles and Special Types"
+ },
+ {
+  "id": "_prof_bull_barrel",
+  "name": "Bull Barrel",
+  "desc": "Fat constant-diameter tube for precision",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Bull Barrel"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -30,
+    "label": "Bull Barrel"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -6,
+    "label": "Bull Barrel"
+   }
+  ],
+  "conditional_blocks": [
+   {
+    "path": "physics.sway_mult",
+    "value": 0.5,
+    "state": {
+     "still_s": {
+      "gte": 0.5
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "overlay_notes": [
+   "overlay: `variant_axes.profile` = `bull_barrel`",
+   "id = `<base part id>_prof_bull_barrel`",
+   "on base barrels in the same `part_family`",
+   "mass x1.45"
+  ],
+  "mass_mult": 1.45,
+  "special": "Steady: sway halved when stationary",
+  "overlay": true,
+  "section": "3. Barrel Profiles and Special Types"
+ },
+ {
+  "id": "_prof_fluted_bull",
+  "name": "Fluted Bull",
+  "desc": "Grooved heavy barrel that is lighter and cooler",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Fluted Bull"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Fluted Bull"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Fluted Bull"
+   }
+  ],
+  "physics": {
+   "heat_decay": 1.25
+  },
+  "tags": [],
+  "overlay_notes": [
+   "overlay: `variant_axes.profile` = `fluted_bull`",
+   "id = `<base part id>_prof_fluted_bull`",
+   "on base barrels in the same `part_family`",
+   "mass x1.15"
+  ],
+  "mass_mult": 1.15,
+  "special": "Cools 25% faster when not firing",
+  "overlay": true,
+  "section": "3. Barrel Profiles and Special Types"
+ },
+ {
+  "id": "_prof_forge_heavy",
+  "name": "Forge Heavy",
+  "desc": "Thick barrel built for sustained fire",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -30,
+    "label": "Forge Heavy"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Forge Heavy"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Forge Heavy"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Forge Heavy"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -6,
+    "label": "Forge Heavy"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "heat never degrades accuracy: the heat-band spread penalty (feature 09) is skipped for this barrel (`physics.heat_spread_mult` 0.0)"
+  ],
+  "overlay_notes": [
+   "overlay: `variant_axes.profile` = `forge_heavy`",
+   "id = `<base part id>_prof_forge_heavy`",
+   "on base barrels in the same `part_family`",
+   "mass x1.30"
+  ],
+  "mass_mult": 1.3,
+  "special": "Heat never degrades Acc",
+  "overlay": true,
+  "section": "3. Barrel Profiles and Special Types"
+ },
+ {
+  "id": "_prof_varmint_wedge",
+  "name": "Varmint Wedge",
+  "desc": "Thick at the chamber with a fine muzzle",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Varmint Wedge"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Varmint Wedge",
+    "state": {
+     "sight": "iron"
+    }
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Varmint Wedge",
+    "state": {
+     "range_band": "long"
+    }
+   }
+  ],
+  "tags": [],
+  "overlay_notes": [
+   "overlay: `variant_axes.profile` = `varmint_wedge`",
+   "id = `<base part id>_prof_varmint_wedge`",
+   "on base barrels in the same `part_family`",
+   "mass x1.15"
+  ],
+  "mass_mult": 1.15,
+  "special": "Acc bonus applies at long range only",
+  "overlay": true,
+  "section": "3. Barrel Profiles and Special Types"
+ },
+ {
+  "id": "_prof_octagon_heritage",
+  "name": "Octagon Heritage",
+  "desc": "Old-fashioned eight-sided barrel",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Octagon Heritage"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: extra.prestige 1"
+  ],
+  "overlay_notes": [
+   "overlay: `variant_axes.profile` = `octagon_heritage`",
+   "id = `<base part id>_prof_octagon_heritage`",
+   "on base barrels in the same `part_family`",
+   "mass x1.15"
+  ],
+  "mass_mult": 1.15,
+  "special": "Cosmetic value stored in `extra.prestige` (deferred)",
+  "overlay": true,
+  "section": "3. Barrel Profiles and Special Types"
+ },
+ {
+  "id": "_rif_land_and_groove",
+  "name": "Land-and-Groove",
+  "desc": "Old reliable standard",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "baseline rifling",
+   "no modifiers",
+   "works with every ammo"
+  ],
+  "overlay_notes": [
+   "overlay: `variant_axes.rifling` = `land_and_groove`",
+   "id = `<base part id>_rif_land_and_groove`",
+   "on base barrels in the same `part_family`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "special": "Baseline; works with every ammo",
+  "overlay": true,
+  "section": "4. Rifling Styles"
+ },
+ {
+  "id": "_rif_rounded_bore",
+  "name": "Rounded-Bore",
+  "desc": "Rounded-profile bore with high velocity",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Rounded-Bore"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 5,
+    "label": "Rounded-Bore"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Rounded-Bore"
+   }
+  ],
+  "physics": {
+   "foul_rate_mult": 0.5
+  },
+  "tags": [],
+  "deferred": [
+   "forbids tag `cast_bullet` at fire_unit scope (load `load_cast`)"
+  ],
+  "overlay_notes": [
+   "overlay: `variant_axes.rifling` = `rounded_bore`",
+   "id = `<base part id>_rif_rounded_bore`",
+   "on base barrels in the same `part_family`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "forbids": [],
+  "special": "Fouling builds at half rate",
+  "overlay": true,
+  "section": "4. Rifling Styles"
+ },
+ {
+  "id": "_rif_fast_twist",
+  "name": "Fast-Twist",
+  "desc": "Spins long, heavy bullets",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Fast-Twist"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Fast-Twist"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Fast-Twist",
+    "when": {
+     "has": "heavy_bullet",
+     "scope": "fire_unit"
+    }
+   }
+  ],
+  "tags": [],
+  "overlay_notes": [
+   "overlay: `variant_axes.rifling` = `fast_twist`",
+   "id = `<base part id>_rif_fast_twist`",
+   "on base barrels in the same `part_family`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "special": "Needs heavy-bullet ammo",
+  "overlay": true,
+  "section": "4. Rifling Styles"
+ },
+ {
+  "id": "_rif_slow_twist",
+  "name": "Slow-Twist",
+  "desc": "Light-bullet specialist",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Slow-Twist"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Slow-Twist",
+    "when": {
+     "has": "light_bullet",
+     "scope": "fire_unit"
+    }
+   }
+  ],
+  "tags": [],
+  "overlay_notes": [
+   "overlay: `variant_axes.rifling` = `slow_twist`",
+   "id = `<base part id>_rif_slow_twist`",
+   "on base barrels in the same `part_family`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "special": "Needs light ammo",
+  "overlay": true,
+  "section": "4. Rifling Styles"
+ },
+ {
+  "id": "_rif_tightening_twist",
+  "name": "Tightening Twist",
+  "desc": "Rifling that tightens toward the muzzle",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Tightening Twist"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Tightening Twist"
+   }
+  ],
+  "economy": {
+   "cost_step": 2
+  },
+  "malf": {
+   "immune": [
+    "heat_spread"
+   ]
+  },
+  "tags": [],
+  "overlay_notes": [
+   "overlay: `variant_axes.rifling` = `tightening_twist`",
+   "id = `<base part id>_rif_tightening_twist`",
+   "on base barrels in the same `part_family`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "special": "Acc bonus is kept at all temperatures",
+  "overlay": true,
+  "section": "4. Rifling Styles"
+ },
+ {
+  "id": "_rif_micro_groove",
+  "name": "Micro-Groove",
+  "desc": "Many shallow grooves, gentle on bullets",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Micro-Groove"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 5,
+    "label": "Micro-Groove"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Micro-Groove"
+   }
+  ],
+  "malf": {
+   "jacket_wear_mult": 0.5
+  },
+  "tags": [],
+  "overlay_notes": [
+   "overlay: `variant_axes.rifling` = `micro_groove`",
+   "id = `<base part id>_rif_micro_groove`",
+   "on base barrels in the same `part_family`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "special": "Jacketed-ammo wear halved",
+  "overlay": true,
+  "section": "4. Rifling Styles"
+ },
+ {
+  "id": "_rif_dual_twist_sleeve",
+  "name": "Dual-Twist Sleeve",
+  "desc": "Swappable twist sleeve",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "toggle_time_s": 2
+  },
+  "tags": [],
+  "deferred": [
+   "settings [{\"id\":\"fast\",\"label\":\"Fast-Twist\",\"default\":true,\"modifiers\":[\"damage mul_pct +8\",\"range add +5\",\"spread mul_pct +8\"]},{\"id\":\"slow\",\"label\":\"Slow-Twist\",\"modifiers\":[\"spread mul_pct -8\",\"range add -5\"]}]"
+  ],
+  "overlay_notes": [
+   "overlay: `variant_axes.rifling` = `dual_twist_sleeve`",
+   "id = `<base part id>_rif_dual_twist_sleeve`",
+   "on base barrels in the same `part_family`",
+   "mass x1.15"
+  ],
+  "mass_mult": 1.15,
+  "special": "Switch 2s: Fast-Twist profile or Slow-Twist profile",
+  "overlay": true,
+  "section": "4. Rifling Styles"
+ },
+ {
+  "id": "_rif_tumble_rifling",
+  "name": "Tumble Rifling",
+  "desc": "Destabilizes the round on impact",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Tumble Rifling",
+    "state": {
+     "target": "unarmored"
+    }
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Tumble Rifling",
+    "state": {
+     "target": "armored"
+    }
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Tumble Rifling"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: wound bonus"
+  ],
+  "overlay_notes": [
+   "overlay: `variant_axes.rifling` = `tumble_rifling`",
+   "id = `<base part id>_rif_tumble_rifling`",
+   "on base barrels in the same `part_family`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "special": "Wound bonus on unarmored targets",
+  "overlay": true,
+  "section": "4. Rifling Styles"
+ },
+ {
+  "id": "_rif_smoothbore",
+  "name": "Smoothbore",
+  "desc": "No spin, built for shot or darts",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Smoothbore"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -15,
+    "label": "Smoothbore"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "sets `ammo.bore` \"smooth\"",
+   "accepts shell and dart loads only (tag `fam:shot`)",
+   "base barrel must be family `shot`",
+   "sets `ammo.bore` smooth"
+  ],
+  "overlay_notes": [
+   "overlay: `variant_axes.rifling` = `smoothbore`",
+   "id = `<base part id>_rif_smoothbore`",
+   "on base barrels in the same `part_family`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "special": "Accepts shell and dart loads",
+  "overlay": true,
+  "section": "4. Rifling Styles"
+ },
+ {
+  "id": "_rif_smoothbore_dart",
+  "name": "Smoothbore Dart",
+  "desc": "Tight dart pattern",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Smoothbore Dart"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Smoothbore Dart"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Smoothbore Dart"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "dart loads (`load_flech`) cut through light cover: when `load:flech` is active the unit adds `fx.over_pen +1` to the shot (`when {\"has\":\"load:flech\",\"scope\":\"fire_unit\"}`)",
+   "gated by load `flech` (see Modifiers)"
+  ],
+  "overlay_notes": [
+   "overlay: `variant_axes.rifling` = `smoothbore_dart`",
+   "id = `<base part id>_rif_smoothbore_dart`",
+   "on base barrels in the same `part_family`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "special": "Dart rounds cut through light cover",
+  "overlay": true,
+  "section": "4. Rifling Styles"
+ },
+ {
+  "id": "_rif_slug_rifled_partial",
+  "name": "Slug-Rifled Partial",
+  "desc": "Twist only near the muzzle",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Slug-Rifled Partial"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "no slug accuracy penalty: slug loads ignore the rifled-bore pellet spread rule",
+   "ammo.bore` \"partial\""
+  ],
+  "overlay_notes": [
+   "overlay: `variant_axes.rifling` = `slug_rifled_partial`",
+   "id = `<base part id>_rif_slug_rifled_partial`",
+   "on base barrels in the same `part_family`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "special": "Fires both shot and slugs without penalty",
+  "overlay": true,
+  "section": "4. Rifling Styles"
+ },
+ {
+  "id": "_rif_throat_rifled_scatter",
+  "name": "Throat-Rifled Scatter",
+  "desc": "Shotgun with a rifled throat",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Throat-Rifled Scatter"
+   }
+  ],
+  "fx": {
+   "spread_pattern": 1
+  },
+  "tags": [
+   "tag"
+  ],
+  "deferred": [
+   "pellets get a ring pattern (wider, even)",
+   "base barrel must be family `shot`",
+   "sets `ammo.bore` smooth"
+  ],
+  "overlay_notes": [
+   "overlay: `variant_axes.rifling` = `throat_rifled_scatter`",
+   "id = `<base part id>_rif_throat_rifled_scatter`",
+   "on base barrels in the same `part_family`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "special": "Pellets spin for a wider, even pattern",
+  "overlay": true,
+  "section": "4. Rifling Styles"
+ },
+ {
+  "id": "_rif_budget_stamped_bore",
+  "name": "Budget Stamped Bore",
+  "desc": "Cheap and uniform",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Budget Stamped Bore"
+   }
+  ],
+  "economy": {
+   "cost_step": -2
+  },
+  "tags": [],
+  "overlay_notes": [
+   "overlay: `variant_axes.rifling` = `budget_stamped_bore`",
+   "id = `<base part id>_rif_budget_stamped_bore`",
+   "on base barrels in the same `part_family`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "special": "Fixed one step worse accuracy",
+  "overlay": true,
+  "section": "4. Rifling Styles"
+ },
+ {
+  "id": "_mat_stamped_steel",
+  "name": "Stamped Steel",
+  "desc": "Tough, cheap",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 10,
+    "label": "Stamped Steel"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "dents but keeps feeding (no durability effect on reliability)",
+   "on any base magazine of sections 1 to 4 (box, drum, helical) in the same `part_family`"
+  ],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `stamped_steel`",
+   "id = `<base magazine id>_mat_stamped_steel`",
+   "mass x1.15"
+  ],
+  "mass_mult": 1.15,
+  "special": "Dents but keeps feeding",
+  "overlay": true,
+  "section": "14. Magazine Body Materials"
+ },
+ {
+  "id": "_mat_aluminium",
+  "name": "Aluminium",
+  "desc": "Light",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": -5,
+    "label": "Aluminium"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Aluminium",
+    "state": {
+     "drop": true
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "after a drop the part reliability is -1 step until swapped",
+   "on any base magazine of sections 1 to 4 (box, drum, helical) in the same `part_family`"
+  ],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `aluminium`",
+   "id = `<base magazine id>_mat_aluminium`",
+   "mass x0.85"
+  ],
+  "mass_mult": 0.85,
+  "special": "After a drop, Rel - until swapped",
+  "overlay": true,
+  "section": "14. Magazine Body Materials"
+ },
+ {
+  "id": "_mat_polymer",
+  "name": "Polymer",
+  "desc": "Light, tough, quiet",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -4,
+    "label": "Polymer"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": -10,
+    "label": "Polymer",
+    "state": {
+     "weather": "cold"
+    }
+   }
+  ],
+  "tags": [],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `polymer`",
+   "id = `<base magazine id>_mat_polymer`",
+   "mass x0.70"
+  ],
+  "deferred": [
+   "on any base magazine of sections 1 to 4 (box, drum, helical) in the same `part_family`"
+  ],
+  "mass_mult": 0.7,
+  "special": "Dur -- in freezing conditions",
+  "overlay": true,
+  "section": "14. Magazine Body Materials"
+ },
+ {
+  "id": "_mat_reinforced_polymer",
+  "name": "Reinforced Polymer",
+  "desc": "Steel-reinforced",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 10,
+    "label": "Reinforced Polymer"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "ignores the first crack (`malf.absorb_first_wear` true)",
+   "on any base magazine of sections 1 to 4 (box, drum, helical) in the same `part_family`"
+  ],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `reinforced_polymer`",
+   "id = `<base magazine id>_mat_reinforced_polymer`",
+   "mass x0.85"
+  ],
+  "mass_mult": 0.85,
+  "special": "Ignores the first crack",
+  "overlay": true,
+  "section": "14. Magazine Body Materials"
+ },
+ {
+  "id": "_mat_carbon_fibre",
+  "name": "Carbon-Fibre",
+  "desc": "Ultralight, expensive",
+  "impl": "S",
+  "modifiers": [],
+  "economy": {
+   "cost_step": 3
+  },
+  "tags": [],
+  "deferred": [
+   "shatters on a heavy hit (the magazine is emptied and marked broken)",
+   "on any base magazine of sections 1 to 4 (box, drum, helical) in the same `part_family`"
+  ],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `carbon_fibre`",
+   "id = `<base magazine id>_mat_carbon_fibre`",
+   "mass x0.55"
+  ],
+  "mass_mult": 0.55,
+  "special": "Shatters on a heavy hit",
+  "overlay": true,
+  "section": "14. Magazine Body Materials"
+ },
+ {
+  "id": "_mat_titanium",
+  "name": "Titanium",
+  "desc": "Premium",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 15,
+    "label": "Titanium"
+   }
+  ],
+  "economy": {
+   "cost_step": 4
+  },
+  "malf": {
+   "immune": [
+    "heat_wear"
+   ]
+  },
+  "tags": [],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `titanium`",
+   "id = `<base magazine id>_mat_titanium`",
+   "mass x0.85"
+  ],
+  "deferred": [
+   "on any base magazine of sections 1 to 4 (box, drum, helical) in the same `part_family`"
+  ],
+  "mass_mult": 0.85,
+  "special": "Ignores heat damage",
+  "overlay": true,
+  "section": "14. Magazine Body Materials"
+ },
+ {
+  "id": "_mat_brass_plated",
+  "name": "Brass Plated",
+  "desc": "Classic look, heavy",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 5,
+    "label": "Brass Plated"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "wet"
+   ]
+  },
+  "tags": [],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `brass_plated`",
+   "id = `<base magazine id>_mat_brass_plated`",
+   "mass x1.30"
+  ],
+  "deferred": [
+   "on any base magazine of sections 1 to 4 (box, drum, helical) in the same `part_family`"
+  ],
+  "mass_mult": 1.3,
+  "special": "Ignores Wet penalties",
+  "overlay": true,
+  "section": "14. Magazine Body Materials"
+ },
+ {
+  "id": "_mat_ceramic_coated",
+  "name": "Ceramic Coated",
+  "desc": "Dirt shedding",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Ceramic Coated"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Ceramic Coated",
+    "state": {
+     "weather": "dirt"
+    }
+   }
+  ],
+  "tags": [],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `ceramic_coated`",
+   "id = `<base magazine id>_mat_ceramic_coated`",
+   "mass x1.00"
+  ],
+  "deferred": [
+   "on any base magazine of sections 1 to 4 (box, drum, helical) in the same `part_family`"
+  ],
+  "mass_mult": 1.0,
+  "special": "Rel + in dirt only",
+  "overlay": true,
+  "section": "14. Magazine Body Materials"
+ },
+ {
+  "id": "_mat_fabric_composite",
+  "name": "Fabric Composite",
+  "desc": "Soft, silent",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -12,
+    "label": "Fabric Composite"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": -10,
+    "label": "Fabric Composite"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "burns and soaks easily: durability add -10 in rain or fire",
+   "on any base magazine of sections 1 to 4 (box, drum, helical) in the same `part_family`"
+  ],
+  "overlay_notes": [
+   "overlay: `variant_axes.material` = `fabric_composite`",
+   "id = `<base magazine id>_mat_fabric_composite`",
+   "mass x1.00"
+  ],
+  "mass_mult": 1.0,
+  "special": "Burns and soaks easily",
+  "overlay": true,
+  "section": "14. Magazine Body Materials"
+ }
+]

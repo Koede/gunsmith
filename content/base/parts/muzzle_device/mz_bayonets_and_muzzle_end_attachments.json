@@ -1,0 +1,496 @@
+[
+ {
+  "id": "mz_fold_out_spike",
+  "name": "Fold-Out Spike",
+  "desc": "Folding spike under the barrel",
+  "impl": "D",
+  "modifiers": [],
+  "extra": {
+   "mel": 1
+  },
+  "handling": {
+   "toggle_time_s": 1
+  },
+  "tags": [],
+  "deferred": [
+   "settings [{\"id\":\"folded\",\"label\":\"Folded\",\"default\":true},{\"id\":\"deployed\",\"label\":\"Deployed\",\"modifiers\":[\"handling add -3\"]}]"
+  ],
+  "fits": {
+   "type": "bayonet_mount",
+   "standard": "bayo_lug",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "special": "Folded: no Hnd penalty. Deployed: Hnd-1 and Draw 1s",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1129,
+  "since": 1,
+  "part_family": "mz_bayonets_and_muzzle_end_attachments"
+ },
+ {
+  "id": "mz_knife_bayonet",
+  "name": "Knife Bayonet",
+  "desc": "Classic blade",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Knife Bayonet"
+   }
+  ],
+  "extra": {
+   "mel": 2
+  },
+  "tags": [],
+  "deferred": [
+   "deferred: melee",
+   "detaches into a hand knife prop (cosmetic)"
+  ],
+  "fits": {
+   "type": "bayonet_mount",
+   "standard": "bayo_lug",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "special": "Detaches into a hand knife",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1130,
+  "since": 1,
+  "part_family": "mz_bayonets_and_muzzle_end_attachments"
+ },
+ {
+  "id": "mz_sword_bayonet",
+  "name": "Sword Bayonet",
+  "desc": "Long, heavy blade",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -6,
+    "label": "Sword Bayonet"
+   }
+  ],
+  "extra": {
+   "mel": 3
+  },
+  "tags": [],
+  "deferred": [
+   "deferred: melee sweep"
+  ],
+  "fits": {
+   "type": "bayonet_mount",
+   "standard": "bayo_lug",
+   "also_fits": []
+  },
+  "mass_kg": 0.56,
+  "special": "Sweep hits two adjacent targets",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1131,
+  "since": 1,
+  "part_family": "mz_bayonets_and_muzzle_end_attachments"
+ },
+ {
+  "id": "mz_socket_bayonet",
+  "name": "Socket Bayonet",
+  "desc": "Fits around the muzzle",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Socket Bayonet"
+   }
+  ],
+  "extra": {
+   "mel": 2
+  },
+  "tags": [],
+  "deferred": [
+   "the weapon fires with the blade fixed"
+  ],
+  "fits": {
+   "type": "bayonet_mount",
+   "standard": "bayo_lug",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "special": "Extra reach; fires with blade fixed",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1132,
+  "since": 1,
+  "part_family": "mz_bayonets_and_muzzle_end_attachments"
+ },
+ {
+  "id": "mz_tanto_bayonet",
+  "name": "Tanto Bayonet",
+  "desc": "Thick, armor-piercing tip",
+  "impl": "D",
+  "modifiers": [],
+  "extra": {
+   "mel": 2
+  },
+  "tags": [],
+  "deferred": [
+   "deferred: melee armor piercing"
+  ],
+  "fits": {
+   "type": "bayonet_mount",
+   "standard": "bayo_lug",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "special": "Armor-piercing +1 in melee",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1133,
+  "since": 1,
+  "part_family": "mz_bayonets_and_muzzle_end_attachments"
+ },
+ {
+  "id": "mz_saw_back_bayonet",
+  "name": "Saw-Back Bayonet",
+  "desc": "Sawback blade for utility",
+  "impl": "D",
+  "modifiers": [],
+  "extra": {
+   "mel": 1,
+   "util": 1
+  },
+  "tags": [],
+  "deferred": [
+   "deferred: utility"
+  ],
+  "fits": {
+   "type": "bayonet_mount",
+   "standard": "bayo_lug",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "special": "Cuts rope and branches",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1134,
+  "since": 1,
+  "part_family": "mz_bayonets_and_muzzle_end_attachments"
+ },
+ {
+  "id": "mz_wirecutter_bayonet",
+  "name": "Wirecutter Bayonet",
+  "desc": "Doubles as a wirecutter",
+  "impl": "D",
+  "modifiers": [],
+  "extra": {
+   "mel": 1,
+   "util": 2
+  },
+  "tags": [],
+  "deferred": [
+   "deferred: utility"
+  ],
+  "fits": {
+   "type": "bayonet_mount",
+   "standard": "bayo_lug",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "special": "Cuts fences and wire",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1135,
+  "since": 1,
+  "part_family": "mz_bayonets_and_muzzle_end_attachments"
+ },
+ {
+  "id": "mz_breacher_knocker",
+  "name": "Breacher Knocker",
+  "desc": "Muzzle spike for doors",
+  "impl": "D",
+  "modifiers": [],
+  "extra": {
+   "mel": 1,
+   "breach": 2
+  },
+  "tags": [],
+  "deferred": [
+   "deferred: breach"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "special": "Forces doors and weak locks",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1136,
+  "since": 1,
+  "part_family": "mz_bayonets_and_muzzle_end_attachments"
+ },
+ {
+  "id": "mz_muzzle_hook",
+  "name": "Muzzle Hook",
+  "desc": "Lets you climb or pull",
+  "impl": "D",
+  "modifiers": [],
+  "extra": {
+   "util": 2
+  },
+  "tags": [],
+  "deferred": [
+   "deferred: climb and drag actions"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.31,
+  "special": "Climb and drag actions unlock",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1137,
+  "since": 1,
+  "part_family": "mz_bayonets_and_muzzle_end_attachments"
+ },
+ {
+  "id": "mz_launcher_spigot_ring",
+  "name": "Launcher Spigot Ring",
+  "desc": "Spigot for rifle grenades",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Launcher Spigot Ring"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Launcher Spigot Ring"
+   }
+  ],
+  "tags": [
+   "tag",
+   "grenade"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "special": "Unlocks the muzzle-launcher slot",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1138,
+  "since": 1,
+  "part_family": "mz_bayonets_and_muzzle_end_attachments"
+ },
+ {
+  "id": "mz_team_pennant",
+  "name": "Team Pennant",
+  "desc": "Visible team marker",
+  "impl": "D",
+  "modifiers": [],
+  "extra": {
+   "detect": 1
+  },
+  "tags": [],
+  "deferred": [
+   "deferred: no teams"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "special": "Cosmetic marker, no gameplay effect (deferred)",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1139,
+  "since": 1,
+  "part_family": "mz_bayonets_and_muzzle_end_attachments"
+ },
+ {
+  "id": "mz_ceremonial_sabre_lug",
+  "name": "Ceremonial Sabre Lug",
+  "desc": "Show piece",
+  "impl": "D",
+  "modifiers": [],
+  "extra": {
+   "mel": 1
+  },
+  "tags": [],
+  "deferred": [
+   "deferred: prestige"
+  ],
+  "fits": {
+   "type": "bayonet_mount",
+   "standard": "bayo_lug",
+   "also_fits": []
+  },
+  "mass_kg": 0.2,
+  "special": "Cosmetic value stored in `extra.prestige` (deferred)",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1140,
+  "since": 1,
+  "part_family": "mz_bayonets_and_muzzle_end_attachments"
+ },
+ {
+  "id": "mz_entrenching_blade_lug",
+  "name": "Entrenching Blade Lug",
+  "desc": "Digging blade",
+  "impl": "D",
+  "modifiers": [],
+  "extra": {
+   "mel": 1,
+   "util": 1
+  },
+  "tags": [],
+  "deferred": [
+   "deferred: cover building"
+  ],
+  "fits": {
+   "type": "bayonet_mount",
+   "standard": "bayo_lug",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "special": "Builds cover faster",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1141,
+  "since": 1,
+  "part_family": "mz_bayonets_and_muzzle_end_attachments"
+ }
+]

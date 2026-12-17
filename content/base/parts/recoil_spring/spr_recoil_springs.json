@@ -1,0 +1,382 @@
+[
+ {
+  "id": "spr_stock_coil",
+  "name": "Stock Coil",
+  "desc": "Baseline",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "baseline part, no modifiers"
+  ],
+  "fits": {
+   "type": "recoil_spring",
+   "standard": "spr_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "No special",
+  "category": "recoil_spring",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1925,
+  "since": 1,
+  "part_family": "spr_recoil_springs"
+ },
+ {
+  "id": "spr_tunable_coil",
+  "name": "Tunable Coil",
+  "desc": "Return strength set by a dial",
+  "impl": "S",
+  "modifiers": [],
+  "extra": {
+   "tune": 2
+  },
+  "handling": {
+   "swap_s": 1.0
+  },
+  "tags": [],
+  "deferred": [
+   "settings [{\"id\":\"neutral\",\"default\":true},{\"id\":\"firm\",\"modifiers\":[\"recoil_v mul_pct -6\",\"recoil_h mul_pct -6\",\"fire_rate mul_pct -8\"]},{\"id\":\"snappy\",\"modifiers\":[\"fire_rate mul_pct +8\",\"recoil_v mul_pct +6\",\"recoil_h mul_pct +6\"]}]",
+   "Return Dial: one spring with three settings that replace the former separate heavy and light coils",
+   "the setting changes in 1.0 s"
+  ],
+  "fits": {
+   "type": "recoil_spring",
+   "standard": "spr_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 1,
+  "price": 45,
+  "complexity": 1,
+  "special": "Return Dial: Firm (Rec -1, ROF -1), Neutral (no change) or Snappy (ROF +1, Rec +1); changed at the workbench or at the range",
+  "category": "recoil_spring",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1926,
+  "since": 1,
+  "part_family": "spr_recoil_springs"
+ },
+ {
+  "id": "spr_progressive_coil",
+  "name": "Progressive Coil",
+  "desc": "Tailored feel",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Progressive Coil"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Progressive Coil"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Progressive Coil",
+    "state": {
+     "mode": "burst"
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "Flat Climb: one more Rec step on the vertical axis in burst mode"
+  ],
+  "fits": {
+   "type": "recoil_spring",
+   "standard": "spr_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Flat Climb: recoil climb curve is flatter in bursts",
+  "category": "recoil_spring",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1927,
+  "since": 1,
+  "part_family": "spr_recoil_springs"
+ },
+ {
+  "id": "spr_dual_rate_coil",
+  "name": "Dual-Rate Coil",
+  "desc": "Switches by ammo",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Dual-Rate Coil"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Dual-Rate Coil"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Dual-Rate Coil",
+    "when": {
+     "has": "heavy_bullet",
+     "scope": "fire_unit"
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Dual-Rate Coil",
+    "when": {
+     "has": "heavy_bullet",
+     "scope": "fire_unit"
+    }
+   }
+  ],
+  "economy": {
+   "cost_step": 1
+  },
+  "tags": [],
+  "deferred": [
+   "Auto-Match: one more Rec step with a load tagged `heavy_bullet"
+  ],
+  "fits": {
+   "type": "recoil_spring",
+   "standard": "spr_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 38,
+  "complexity": 1,
+  "special": "Auto-Match: adjusts to ammo weight",
+  "category": "recoil_spring",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1928,
+  "since": 1,
+  "part_family": "spr_recoil_springs"
+ },
+ {
+  "id": "spr_competition_coil",
+  "name": "Competition Coil",
+  "desc": "Fast, fragile",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Competition Coil"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -8,
+    "label": "Competition Coil"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -12,
+    "label": "Competition Coil",
+    "state": {
+     "part_shots": {
+      "gte": 200
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "life_rounds 200",
+   "Needs Swap: after 200 shots on this part the unit loses three Rel steps until the spring is replaced"
+  ],
+  "fits": {
+   "type": "recoil_spring",
+   "standard": "spr_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 1,
+  "price": 45,
+  "complexity": 1,
+  "special": "Needs Swap: wears out after 200 shots",
+  "category": "recoil_spring",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1929,
+  "since": 1,
+  "part_family": "spr_recoil_springs"
+ },
+ {
+  "id": "spr_overbuilt_coil",
+  "name": "Overbuilt Coil",
+  "desc": "Doubles life",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Overbuilt Coil"
+   },
+   {
+    "stat": "durability",
+    "op": "mul_pct",
+    "value": 100,
+    "label": "Overbuilt Coil"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "Service Life: the part durability is doubled"
+  ],
+  "fits": {
+   "type": "recoil_spring",
+   "standard": "spr_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.062,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Service Life: part durability doubled",
+  "category": "recoil_spring",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1930,
+  "since": 1,
+  "part_family": "spr_recoil_springs"
+ },
+ {
+  "id": "spr_glass_smooth_coil",
+  "name": "Glass-Smooth Coil",
+  "desc": "Quiet cycle",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -4,
+    "label": "Glass-Smooth Coil"
+   }
+  ],
+  "cycle": {
+   "noise_cycle_pct": -100
+  },
+  "tags": [],
+  "deferred": [
+   "Silent Cycle: the cycle makes no noise of its own"
+  ],
+  "fits": {
+   "type": "recoil_spring",
+   "standard": "spr_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Silent Cycle: no mechanical noise",
+  "category": "recoil_spring",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1931,
+  "since": 1,
+  "part_family": "spr_recoil_springs"
+ },
+ {
+  "id": "spr_impulse_coil",
+  "name": "Impulse Coil",
+  "desc": "Stores recoil energy",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Impulse Coil",
+    "state": {
+     "shot_even": true
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "Rebound: every even-numbered shot of a string is one ROF step faster"
+  ],
+  "fits": {
+   "type": "recoil_spring",
+   "standard": "spr_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Rebound: every second shot comes out faster",
+  "category": "recoil_spring",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1932,
+  "since": 1,
+  "part_family": "spr_recoil_springs"
+ }
+]

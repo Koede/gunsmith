@@ -1,0 +1,636 @@
+[
+ {
+  "id": "mag_flush_plate",
+  "name": "Flush Plate",
+  "desc": "Standard, hides in the grip",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Flush Plate"
+   }
+  ],
+  "extra": {
+   "stealth": 2
+  },
+  "tags": [],
+  "deferred": [
+   "reference plate, no quirks"
+  ],
+  "fits": {
+   "type": "magazine_base",
+   "standard": "mag_base_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   {
+    "tag": "feed:box",
+    "scope": "host"
+   }
+  ],
+  "special": "None: the reference plate",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1266,
+  "since": 1,
+  "part_family": "mag_base_plates_and_extenders"
+ },
+ {
+  "id": "mag_extender_plate",
+  "name": "Extender Plate",
+  "desc": "Adds rounds to a box mag",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Extender Plate"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "add",
+    "value": 2,
+    "label": "Extender Plate",
+    "when": {
+     "has": "well_s",
+     "scope": "host"
+    }
+   },
+   {
+    "stat": "magazine_size",
+    "op": "add",
+    "value": 4,
+    "label": "Extender Plate",
+    "when": {
+     "has": "well_r",
+     "scope": "host"
+    }
+   }
+  ],
+  "extra": {
+   "stealth": -1
+  },
+  "tags": [
+   "tag",
+   "mag_ext"
+  ],
+  "fits": {
+   "type": "magazine_base",
+   "standard": "mag_base_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   {
+    "tag": "feed:box",
+    "scope": "host"
+   }
+  ],
+  "special": "Ext: +2 Cap on Well-S, +4 on Well-R",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1267,
+  "since": 1,
+  "part_family": "mag_base_plates_and_extenders"
+ },
+ {
+  "id": "mag_fold_out_extender",
+  "name": "Fold-Out Extender",
+  "desc": "Folds flat when stowed",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "add",
+    "value": 2,
+    "label": "Fold-Out Extender"
+   }
+  ],
+  "extra": {
+   "stealth": 1
+  },
+  "handling": {
+   "toggle_time_s": 0.5
+  },
+  "tags": [
+   "tag",
+   "mag_ext"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"folded\",\"label\":\"Folded\",\"default\":true,\"modifiers\":[\"magazine_size add -2\"]},{\"id\":\"open\",\"label\":\"Unfolded\"}]"
+  ],
+  "fits": {
+   "type": "magazine_base",
+   "standard": "mag_base_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   {
+    "tag": "feed:box",
+    "scope": "host"
+   }
+  ],
+  "special": "Ext: unfolds for Cap +2 in one beat; folded gives no bonus",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1268,
+  "since": 1,
+  "part_family": "mag_base_plates_and_extenders"
+ },
+ {
+  "id": "mag_grip_extension_plate",
+  "name": "Grip Extension Plate",
+  "desc": "Longer grip surface",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Grip Extension Plate"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Grip Extension Plate"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Grip Extension Plate"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Grip Extension Plate",
+    "state": {
+     "hands": "one"
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Grip Extension Plate",
+    "state": {
+     "hands": "one"
+    }
+   }
+  ],
+  "extra": {
+   "stealth": -1
+  },
+  "tags": [],
+  "fits": {
+   "type": "magazine_base",
+   "standard": "mag_base_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   {
+    "tag": "feed:box",
+    "scope": "host"
+   }
+  ],
+  "special": "Rec - when fired one-handed",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1269,
+  "since": 1,
+  "part_family": "mag_base_plates_and_extenders"
+ },
+ {
+  "id": "mag_rubber_bumper_plate",
+  "name": "Rubber Bumper Plate",
+  "desc": "Soft, drop-safe",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 5,
+    "label": "Rubber Bumper Plate"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -4,
+    "label": "Rubber Bumper Plate"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "drop"
+   ]
+  },
+  "tags": [],
+  "fits": {
+   "type": "magazine_base",
+   "standard": "mag_base_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   {
+    "tag": "feed:box",
+    "scope": "host"
+   }
+  ],
+  "special": "Mag ignores drop damage",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1270,
+  "since": 1,
+  "part_family": "mag_base_plates_and_extenders"
+ },
+ {
+  "id": "mag_quick_release_plate",
+  "name": "Quick-Release Plate",
+  "desc": "Pop out the mag fast",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Quick-Release Plate"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Quick-Release Plate"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Quick-Release Plate",
+    "state": {
+     "seated": "partial"
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "magazine_base",
+   "standard": "mag_base_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   {
+    "tag": "feed:box",
+    "scope": "host"
+   }
+  ],
+  "special": "Rel - only if the mag is not fully seated",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1271,
+  "since": 1,
+  "part_family": "mag_base_plates_and_extenders"
+ },
+ {
+  "id": "mag_spring_ejector_plate",
+  "name": "Spring-Ejector Plate",
+  "desc": "Mag drops free instantly",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -30,
+    "label": "Spring-Ejector Plate"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "the magazine drops free instantly",
+   "a dropped magazine is lost for one reload (E: economy hook; with `ammo_supply` off nothing is lost)"
+  ],
+  "fits": {
+   "type": "magazine_base",
+   "standard": "mag_base_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   {
+    "tag": "feed:box",
+    "scope": "host"
+   }
+  ],
+  "special": "Dropped mags can be lost for one reload",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1272,
+  "since": 1,
+  "part_family": "mag_base_plates_and_extenders"
+ },
+ {
+  "id": "mag_weighted_tungsten_plate",
+  "name": "Weighted Tungsten Plate",
+  "desc": "Heavy, damps recoil",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Weighted Tungsten Plate"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Weighted Tungsten Plate"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Weighted Tungsten Plate",
+    "state": {
+     "moving": true
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "magazine_base",
+   "standard": "mag_base_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "requires": [
+   {
+    "tag": "feed:box",
+    "scope": "host"
+   }
+  ],
+  "special": "Hnd - when swinging or turning",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1273,
+  "since": 1,
+  "part_family": "mag_base_plates_and_extenders"
+ },
+ {
+  "id": "mag_pull_tab_plate",
+  "name": "Pull-Tab Plate",
+  "desc": "Handle for gloved hands",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Pull-Tab Plate"
+   }
+  ],
+  "extra": {
+   "stealth": -1
+  },
+  "tags": [],
+  "deferred": [
+   "removes glove and wet-hand penalties (`malf.immune [\"glove\",\"wet_hands\"]`)"
+  ],
+  "fits": {
+   "type": "magazine_base",
+   "standard": "mag_base_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   {
+    "tag": "feed:box",
+    "scope": "host"
+   }
+  ],
+  "special": "Removes glove and wet-hand penalties",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1274,
+  "since": 1,
+  "part_family": "mag_base_plates_and_extenders"
+ },
+ {
+  "id": "mag_rail_plate",
+  "name": "Rail Plate",
+  "desc": "Mounts to rail, accessories fit",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [
+   "mag_rail_slot"
+  ],
+  "fits": {
+   "type": "magazine_base",
+   "standard": "mag_base_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   {
+    "tag": "feed:box",
+    "scope": "host"
+   }
+  ],
+  "offers": [
+   {
+    "id": "rail_mag",
+    "type": "accessory",
+    "standard": "rail_k",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_mag",
+    "role": "rail_mag"
+   }
+  ],
+  "special": "Provides an accessory slot (`mag_rail_slot`)",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1275,
+  "since": 1,
+  "part_family": "mag_base_plates_and_extenders"
+ },
+ {
+  "id": "mag_hex_plate",
+  "name": "Hex Plate",
+  "desc": "Pocket-proof, doesn't snag",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Hex Plate"
+   }
+  ],
+  "extra": {
+   "stealth": 1
+  },
+  "tags": [],
+  "deferred": [
+   "never snags on gear (cosmetic, no effect in v1)"
+  ],
+  "fits": {
+   "type": "magazine_base",
+   "standard": "mag_base_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   {
+    "tag": "feed:box",
+    "scope": "host"
+   }
+  ],
+  "special": "Never snags on gear",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1276,
+  "since": 1,
+  "part_family": "mag_base_plates_and_extenders"
+ },
+ {
+  "id": "mag_magnetic_seat_plate",
+  "name": "Magnetic Seat Plate",
+  "desc": "Clings to belts and metal",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Magnetic Seat Plate"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "stows on a belt or metal surface and draws faster (`handling.draw_time_pct -10`)"
+  ],
+  "fits": {
+   "type": "magazine_base",
+   "standard": "mag_base_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   {
+    "tag": "feed:box",
+    "scope": "host"
+   }
+  ],
+  "special": "Stows on a belt or metal surface and draws faster",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1277,
+  "since": 1,
+  "part_family": "mag_base_plates_and_extenders"
+ }
+]

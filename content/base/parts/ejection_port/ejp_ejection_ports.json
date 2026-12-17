@@ -1,0 +1,379 @@
+[
+ {
+  "id": "ejp_standard_port",
+  "name": "Standard Port",
+  "desc": "Baseline side ejection",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "baseline part, no modifiers"
+  ],
+  "fits": {
+   "type": "ejection_port",
+   "standard": "port_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "No special",
+  "category": "ejection_port",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1933,
+  "since": 1,
+  "part_family": "ejp_ejection_ports"
+ },
+ {
+  "id": "ejp_forward_eject",
+  "name": "Forward Eject",
+  "desc": "Casing clears the face on bullpups",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Forward Eject"
+   }
+  ],
+  "handling": {
+   "eject_side": "forward"
+  },
+  "tags": [],
+  "deferred": [
+   "Bullpup-Safe: cases leave forward, so the left-handed case-slap warning (decision D-405) never shows"
+  ],
+  "fits": {
+   "type": "ejection_port",
+   "standard": "port_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "requires": [
+   "layout:bullpup"
+  ],
+  "special": "Bullpup-Safe: no left-handed penalty",
+  "category": "ejection_port",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1934,
+  "since": 1,
+  "part_family": "ejp_ejection_ports"
+ },
+ {
+  "id": "ejp_case_catcher",
+  "name": "Case Catcher",
+  "desc": "Collects spent casings",
+  "impl": "E",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "economy hook: Brass Recycler: one round is refunded for every 10 shots fired (a supply drop in the optional economy)"
+  ],
+  "fits": {
+   "type": "ejection_port",
+   "standard": "port_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Brass Recycler: regain 1 ammo for every 10 shots fired",
+  "category": "ejection_port",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1935,
+  "since": 1,
+  "part_family": "ejp_ejection_ports"
+ },
+ {
+  "id": "ejp_sealed_dust_port",
+  "name": "Sealed Dust Port",
+  "desc": "Closed port, dust safe",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Sealed Dust Port"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "dust",
+    "sand"
+   ]
+  },
+  "tags": [],
+  "deferred": [
+   "Closed Port: dust and sand do not affect this unit"
+  ],
+  "fits": {
+   "type": "ejection_port",
+   "standard": "port_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Closed Port: ignores dust and sand",
+  "category": "ejection_port",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1936,
+  "since": 1,
+  "part_family": "ejp_ejection_ports"
+ },
+ {
+  "id": "ejp_heat_vent_port",
+  "name": "Heat-Vent Port",
+  "desc": "Vents hot gas",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Heat-Vent Port"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 4,
+    "label": "Heat-Vent Port"
+   }
+  ],
+  "physics": {
+   "heat_bleed_per_shot": 1.0
+  },
+  "tags": [],
+  "deferred": [
+   "Vent Burst: each ejection removes 1 heat point"
+  ],
+  "fits": {
+   "type": "ejection_port",
+   "standard": "port_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "requires": [
+   "heat_gauge"
+  ],
+  "special": "Vent Burst: each eject bleeds a little heat",
+  "category": "ejection_port",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1937,
+  "since": 1,
+  "part_family": "ejp_ejection_ports"
+ },
+ {
+  "id": "ejp_top_eject_port",
+  "name": "Top-Eject Port",
+  "desc": "Ejects over the rail",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "eject_side": "up"
+  },
+  "tags": [],
+  "deferred": [
+   "Clear Side: cases leave upward, which frees one extra side rail position (Slots +1)"
+  ],
+  "fits": {
+   "type": "ejection_port",
+   "standard": "port_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "port_rail",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_port_rail",
+    "role": "rail_side"
+   }
+  ],
+  "special": "Clear Side: leaves rail-side free",
+  "category": "ejection_port",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1938,
+  "since": 1,
+  "part_family": "ejp_ejection_ports"
+ },
+ {
+  "id": "ejp_hold_back_ejector",
+  "name": "Hold-Back Ejector",
+  "desc": "Keeps casings until reload",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -4,
+    "label": "Hold-Back Ejector"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Hold-Back Ejector"
+   }
+  ],
+  "physics": {
+   "hold_cases": true
+  },
+  "tags": [],
+  "deferred": [
+   "Brass Hold: spent cases stay in the gun until the reload, so no case body spawns and no casing sound plays before the reload"
+  ],
+  "fits": {
+   "type": "ejection_port",
+   "standard": "port_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Brass Hold: no casing noise until reload",
+  "category": "ejection_port",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1939,
+  "since": 1,
+  "part_family": "ejp_ejection_ports"
+ },
+ {
+  "id": "ejp_scrap_magnet_port",
+  "name": "Scrap Magnet Port",
+  "desc": "Pulls casings to the player",
+  "impl": "E",
+  "modifiers": [],
+  "extra": {
+   "util": 1
+  },
+  "tags": [],
+  "deferred": [
+   "economy hook: Auto Collect: spent brass is collected for crafting (an economy hook)",
+   "extra.util` 1 is stored"
+  ],
+  "fits": {
+   "type": "ejection_port",
+   "standard": "port_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Auto Collect: spent brass is collected for crafting",
+  "category": "ejection_port",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1940,
+  "since": 1,
+  "part_family": "ejp_ejection_ports"
+ },
+ {
+  "id": "ejp_kicker_ejector",
+  "name": "Kicker Ejector",
+  "desc": "Aggressive ejector",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Kicker Ejector"
+   }
+  ],
+  "handling": {
+   "clear_time_pct": -15
+  },
+  "malf": {
+   "auto_clear_stovepipe": true
+  },
+  "tags": [],
+  "deferred": [
+   "Kick Clear: a `stovepipe` stoppage clears itself after 0.3 s"
+  ],
+  "fits": {
+   "type": "ejection_port",
+   "standard": "port_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Kick Clear: clears a stuck casing automatically",
+  "category": "ejection_port",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1941,
+  "since": 1,
+  "part_family": "ejp_ejection_ports"
+ }
+]

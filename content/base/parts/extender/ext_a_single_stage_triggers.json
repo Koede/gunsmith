@@ -1,0 +1,70 @@
+[
+ {
+  "id": "ext_shoe_extender",
+  "name": "Shoe Extender",
+  "desc": "Clip-on trigger-shoe extension",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1.5,
+    "label": "Shoe Extender"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 2,
+    "label": "Shoe Extender"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -2,
+    "label": "Shoe Extender"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "reach for small hands, and the modifiers share `stack_group` `shoe_ext",
+   "modifiers carry `stack_group` `shoe_ext`"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger_group"
+   }
+  ],
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 70,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "cat:trigger_group",
+    "scope": "host"
+   }
+  ],
+  "special": "Reach Shoe: works for small hands; does not stack",
+  "category": "extender",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1677,
+  "since": 1,
+  "part_family": "ext_a_single_stage_triggers"
+ }
+]

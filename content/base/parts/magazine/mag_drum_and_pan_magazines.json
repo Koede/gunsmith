@@ -1,0 +1,1033 @@
+[
+ {
+  "id": "mag_pan_cassette",
+  "name": "Pan Cassette",
+  "desc": "Flat pan for light guns, low profile",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 50,
+    "label": "Pan Cassette"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Pan Cassette"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Pan Cassette",
+    "state": {
+     "stance": "prone"
+    }
+   }
+  ],
+  "tags": [
+   "feed:drum",
+   "well_p"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "smg",
+    "pistol"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_p",
+   "also_fits": []
+  },
+  "mass_kg": 0.37,
+  "requires": [
+   {
+    "tag": "top_cover",
+    "scope": "host"
+   }
+  ],
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Prone + from the low profile",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1201,
+  "since": 1,
+  "part_family": "mag_drum_and_pan_magazines"
+ },
+ {
+  "id": "mag_barrel_drum",
+  "name": "Barrel Drum",
+  "desc": "Classic round drum, big and loud",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 100,
+    "label": "Barrel Drum"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 4,
+    "label": "Barrel Drum"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -9,
+    "label": "Barrel Drum"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -9,
+    "label": "Barrel Drum",
+    "state": {
+     "moving": true
+    }
+   }
+  ],
+  "tags": [
+   "feed:drum",
+   "well_r"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.87,
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Hnd penalty doubles while moving",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1202,
+  "since": 1,
+  "part_family": "mag_drum_and_pan_magazines"
+ },
+ {
+  "id": "mag_twin_pod_drum",
+  "name": "Twin-Pod Drum",
+  "desc": "Two connected drums, ambidextrous feed",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 120,
+    "label": "Twin-Pod Drum"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -9,
+    "label": "Twin-Pod Drum"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 20,
+    "label": "Twin-Pod Drum"
+   }
+  ],
+  "tags": [
+   "feed:drum",
+   "well_r"
+  ],
+  "deferred": [
+   "feeds from either side",
+   "no left or right penalty (`malf.immune [\"side_penalty\"]`)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "mass_kg": 1.03,
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Feeds from either side; no left or right penalty",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1203,
+  "since": 1,
+  "part_family": "mag_drum_and_pan_magazines"
+ },
+ {
+  "id": "mag_quickwind_drum",
+  "name": "Quickwind Drum",
+  "desc": "Spring wound fast",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 60,
+    "label": "Quickwind Drum"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Quickwind Drum"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Quickwind Drum"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Quickwind Drum",
+    "state": {
+     "part_reloads": {
+      "gte": 3
+     }
+    }
+   }
+  ],
+  "tags": [
+   "feed:drum",
+   "well_p"
+  ],
+  "deferred": [
+   "starts wound",
+   "after 3 reloads the Rld bonus is lost until the wind action (1 beat, out of combat) resets `part_reloads"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "smg",
+    "pistol"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_p",
+   "also_fits": []
+  },
+  "mass_kg": 0.44,
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Starts fully wound; loses the Rld bonus after 3 reloads until rewound",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1204,
+  "since": 1,
+  "part_family": "mag_drum_and_pan_magazines"
+ },
+ {
+  "id": "mag_lightdrum",
+  "name": "Lightdrum",
+  "desc": "Polymer drum, cheap and brittle",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 45,
+    "label": "Lightdrum"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Lightdrum"
+   }
+  ],
+  "tags": [
+   "feed:drum",
+   "well_s"
+  ],
+  "deferred": [
+   "a hit on the gun body (a `hit_class` impact with force over 3 on the `GunBody`) cracks it: the magazine drops to 0 rounds"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "A hit to the gun cracks it and loses the remaining rounds",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1205,
+  "since": 1,
+  "part_family": "mag_drum_and_pan_magazines"
+ },
+ {
+  "id": "mag_siege_drum",
+  "name": "Siege Drum",
+  "desc": "Heavy drum for sustained fire",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 150,
+    "label": "Siege Drum"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -12,
+    "label": "Siege Drum",
+    "when": {
+     "none": [
+      "mounted"
+     ],
+     "scope": "build"
+    }
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Siege Drum",
+    "when": {
+     "has": "mounted",
+     "scope": "build"
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Siege Drum",
+    "when": {
+     "has": "mounted",
+     "scope": "build"
+    }
+   }
+  ],
+  "tags": [
+   "feed:drum",
+   "well_r"
+  ],
+  "deferred": [
+   "the handling penalty applies only when the build does not provide `mounted",
+   "this row has no hard `requires mounted"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "mass_kg": 1.4,
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Hnd ---- unless Mounted, then no penalty; Rec - when Mounted",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1206,
+  "since": 1,
+  "part_family": "mag_drum_and_pan_magazines"
+ },
+ {
+  "id": "mag_spinner_rotary",
+  "name": "Spinner Rotary",
+  "desc": "Spring-driven revolving drum, rattles",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 70,
+    "label": "Spinner Rotary"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 8,
+    "label": "Spinner Rotary"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Spinner Rotary"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Spinner Rotary",
+    "state": {
+     "part_shots": {
+      "lte": 10
+     }
+    }
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Spinner Rotary",
+    "state": {
+     "part_shots": {
+      "gte": 11
+     }
+    }
+   }
+  ],
+  "tags": [
+   "feed:drum",
+   "well_p"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "smg",
+    "pistol"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_p",
+   "also_fits": []
+  },
+  "mass_kg": 0.43,
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Rel + for the first 10 rounds after loading, Rel - afterward",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1207,
+  "since": 1,
+  "part_family": "mag_drum_and_pan_magazines"
+ },
+ {
+  "id": "mag_tanker_drum",
+  "name": "Tanker Drum",
+  "desc": "Armoured drum, takes a hit",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 100,
+    "label": "Tanker Drum"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 15,
+    "label": "Tanker Drum"
+   }
+  ],
+  "tags": [
+   "feed:drum",
+   "well_r"
+  ],
+  "deferred": [
+   "absorbs the first drop or impact wear event (`malf.absorb_first_wear` true)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.87,
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Absorbs the first drop or impact wear event",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1208,
+  "since": 1,
+  "part_family": "mag_drum_and_pan_magazines"
+ },
+ {
+  "id": "mag_snail_flat_drum",
+  "name": "Snail Flat Drum",
+  "desc": "Wide-shallow drum, tight to the body",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 90,
+    "label": "Snail Flat Drum"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Snail Flat Drum"
+   }
+  ],
+  "tags": [
+   "feed:drum",
+   "well_p"
+  ],
+  "deferred": [
+   "deferred: extra.stealth +1 while slung (no sling state in v1)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "smg",
+    "pistol"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_p",
+   "also_fits": []
+  },
+  "mass_kg": 0.55,
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Con + while slung, none in hand",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1209,
+  "since": 1,
+  "part_family": "mag_drum_and_pan_magazines"
+ },
+ {
+  "id": "mag_hush_pan",
+  "name": "Hush Pan",
+  "desc": "Cloth-lined pan for quiet feeding",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 40,
+    "label": "Hush Pan"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -8,
+    "label": "Hush Pan"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": -5,
+    "label": "Hush Pan"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 8,
+    "label": "Hush Pan",
+    "state": {
+     "part_reloads": {
+      "gte": 6
+     }
+    }
+   }
+  ],
+  "tags": [
+   "feed:drum",
+   "well_p"
+  ],
+  "deferred": [
+   "after 5 reloads the noise bonus is lost until serviced (Clean action 3 s resets `part_reloads`)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "smg",
+    "pistol"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_p",
+   "also_fits": []
+  },
+  "mass_kg": 0.27,
+  "requires": [
+   {
+    "tag": "top_cover",
+    "scope": "host"
+   }
+  ],
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Wears out after 5 reloads until serviced",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1210,
+  "since": 1,
+  "part_family": "mag_drum_and_pan_magazines"
+ }
+]

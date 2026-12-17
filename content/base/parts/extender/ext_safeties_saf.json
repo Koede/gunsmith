@@ -1,0 +1,52 @@
+[
+ {
+  "id": "ext_selector_tab_extender",
+  "name": "Selector Tab Extender",
+  "desc": "Clip-on longer tab",
+  "impl": "D",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "deferred: no gloves in v1",
+   "the modifiers share `stack_group` `tab_ext",
+   "modifiers carry `stack_group` `selector_tab_ext`"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "selector",
+   "standard": "saf_a",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   }
+  ],
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "cat:safety",
+    "scope": "host"
+   }
+  ],
+  "special": "Glove Tab: easy to use with gloves; snag risk +10%; does not stack",
+  "category": "extender",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1750,
+  "since": 1,
+  "part_family": "ext_safeties_saf"
+ }
+]
