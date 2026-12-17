@@ -28,6 +28,28 @@ var _anchor_gizmos: Node3D
 var _shot_path := ""
 var _frames := 0
 
+# touch / camera feel
+var _touches := {}                     # finger index -> logical position (viewport fingers only)
+var _ui_fingers := {}                  # fingers that started on a panel; the GUI owns them
+var _tap := {}                         # finger index -> {pos, t, moved}
+var _orbit_vel := Vector2.ZERO         # deg/s fling after a one-finger orbit
+var _last_drag_ms := 0
+var _last_tap_ms := 0
+var _last_tap_pos := Vector2.ZERO
+var _mouse_down_pos := Vector2.ZERO
+var _mouse_dragged := false
+var _tri_cache := {}                   # mesh id -> TriangleMesh
+var ui_scale := 1.0
+var compact := false
+var _left_panel: PanelContainer
+var _right_panel: PanelContainer
+var _topbar: HBoxContainer
+var _left_open := false
+var _pair: BoxContainer
+var _l2: Label
+var _title: Label
+var _right_open := false
+
 # UI
 var tree: Tree
 var cand_list: ItemList
@@ -183,52 +205,81 @@ func _build_ui() -> void:
 	var layer := CanvasLayer.new()
 	layer.name = "UI"
 	add_child(layer)
+	_setup_scale()
+	var theme := Theme.new()
+	theme.default_font_size = 16
+	theme.set_constant("v_separation", "Tree", 14)
+	theme.set_constant("v_separation", "ItemList", 14)
+	theme.set_constant("h_separation", "CheckBox", 10)
+	theme.set_constant("separation", "VBoxContainer", 6)
 	var left := PanelContainer.new()
-	left.position = Vector2(8, 8)
-	left.size = Vector2(340, 880)
+	left.theme = theme
+	_left_panel = left
 	layer.add_child(left)
 	var lv := VBoxContainer.new()
 	left.add_child(lv)
 	var title := Label.new()
 	title.text = "GUNSMITH  /  Workbench"
-	title.add_theme_font_size_override("font_size", 16)
+	title.add_theme_font_size_override("font_size", 18)
 	lv.add_child(title)
 	preset_opt = OptionButton.new()
+	preset_opt.custom_minimum_size.y = 44
 	for p in presets:
 		preset_opt.add_item(p["name"])
 	preset_opt.item_selected.connect(func(i): _apply_preset(presets[i]["id"]); _rebuild())
 	lv.add_child(preset_opt)
 	var l1 := Label.new()
-	l1.text = "Build (click a slot)"
+	l1.text = "Build (tap a slot or a part)"
 	lv.add_child(l1)
+	_pair = BoxContainer.new()
+	_pair.vertical = true
+	_pair.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	lv.add_child(_pair)
 	tree = Tree.new()
-	tree.custom_minimum_size = Vector2(320, 330)
+	tree.custom_minimum_size = Vector2(0, 90)
+	tree.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	tree.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tree.hide_root = true
 	tree.item_selected.connect(_on_tree_selected)
-	lv.add_child(tree)
+	_pair.add_child(tree)
+	var cv := VBoxContainer.new()
+	cv.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	cv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_pair.add_child(cv)
+	var l2 := Label.new()
+	l2.text = "Parts that fit this slot (tap to preview, double-tap to install)"
+	l2.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l2.custom_minimum_size.x = 200   # an autowrap label with no width asks for a huge height
+	_l2 = l2
+	cv.add_child(l2)
+	cand_list = ItemList.new()
+	cand_list.custom_minimum_size = Vector2(0, 90)
+	cand_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	cand_list.item_selected.connect(_on_cand_clicked)
+	cand_list.item_activated.connect(_on_cand_install)
+	cv.add_child(cand_list)
 	var row := HBoxContainer.new()
 	lv.add_child(row)
 	var rem := Button.new()
 	rem.text = "Remove part"
+	rem.custom_minimum_size.y = 44
+	rem.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rem.pressed.connect(_on_remove)
 	row.add_child(rem)
-	var l2 := Label.new()
-	l2.text = "Parts that fit this slot (double-click to install)"
-	lv.add_child(l2)
-	cand_list = ItemList.new()
-	cand_list.custom_minimum_size = Vector2(320, 300)
-	cand_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	cand_list.item_selected.connect(_on_cand_clicked)
-	cand_list.item_activated.connect(_on_cand_install)
-	lv.add_child(cand_list)
+	var inst_btn := Button.new()
+	inst_btn.text = "Install selected"
+	inst_btn.custom_minimum_size.y = 44
+	inst_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	inst_btn.pressed.connect(func():
+		var sel_i := cand_list.get_selected_items()
+		if sel_i.size() > 0:
+			_on_cand_install(sel_i[0]))
+	row.add_child(inst_btn)
+	_title = title
 
 	var right := PanelContainer.new()
-	right.anchor_left = 1.0
-	right.anchor_right = 1.0
-	right.offset_left = -340
-	right.offset_right = -8
-	right.offset_top = 8
-	right.offset_bottom = 888
+	right.theme = theme
+	_right_panel = right
 	layer.add_child(right)
 	var rv := VBoxContainer.new()
 	right.add_child(rv)
@@ -236,6 +287,7 @@ func _build_ui() -> void:
 	fl.text = "Finish (applies to whole gun)"
 	rv.add_child(fl)
 	finish_opt = OptionButton.new()
+	finish_opt.custom_minimum_size.y = 44
 	var fids := Mats.finishes.keys()
 	for fid in fids:
 		finish_opt.add_item(Mats.finishes[fid]["name"])
@@ -254,36 +306,116 @@ func _build_ui() -> void:
 	es.min_value = 0.0
 	es.max_value = 1.0
 	es.step = 0.01
+	es.custom_minimum_size.y = 40
 	es.value_changed.connect(func(v): explode = v; _rebuild(false))
 	rv.add_child(es)
 	var ll := Label.new()
 	ll.text = "LOD"
 	rv.add_child(ll)
 	var lo := OptionButton.new()
+	lo.custom_minimum_size.y = 44
 	for t in ["Auto (by distance)", "Force LOD 0 (full)", "Force LOD 1", "Force LOD 2"]:
 		lo.add_item(t)
 	lo.item_selected.connect(func(i): force_lod = i - 1)
 	rv.add_child(lo)
 	var fr := Button.new()
 	fr.text = "Frame build (F)"
+	fr.custom_minimum_size.y = 44
 	fr.pressed.connect(_frame_build)
 	rv.add_child(fr)
 	info = RichTextLabel.new()
 	info.bbcode_enabled = true
 	info.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	info.custom_minimum_size = Vector2(300, 400)
+	info.custom_minimum_size = Vector2(0, 120)
 	rv.add_child(info)
+
+	_topbar = HBoxContainer.new()
+	_topbar.theme = theme
+	_topbar.add_theme_constant_override("separation", 8)
+	layer.add_child(_topbar)
+	var bb := Button.new()
+	bb.text = "Parts"
+	bb.custom_minimum_size = Vector2(96, 48)
+	bb.pressed.connect(func(): _toggle_drawer(true))
+	_topbar.add_child(bb)
+	var ob := Button.new()
+	ob.text = "Options"
+	ob.custom_minimum_size = Vector2(96, 48)
+	ob.pressed.connect(func(): _toggle_drawer(false))
+	_topbar.add_child(ob)
+	var fb := Button.new()
+	fb.text = "Frame"
+	fb.custom_minimum_size = Vector2(80, 48)
+	fb.pressed.connect(_frame_build)
+	_topbar.add_child(fb)
+
 	status = Label.new()
-	status.anchor_top = 1.0
-	status.anchor_bottom = 1.0
-	status.offset_left = 360
-	status.offset_top = -52
-	status.offset_right = 1400
-	status.offset_bottom = -8
+	status.theme = theme
+	status.add_theme_font_size_override("font_size", 14)
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status.custom_minimum_size.x = 200
 	layer.add_child(status)
+	get_viewport().size_changed.connect(_layout)
+	_layout()
+
+func _setup_scale() -> void:
+	# On a phone the canvas is in device pixels; scale the UI so text and buttons are CSS-pixel sized.
+	var sc := 1.0
+	if OS.has_feature("web") or DisplayServer.is_touchscreen_available():
+		sc = clampf(DisplayServer.screen_get_scale(), 1.0, 4.0)
+	ui_scale = sc
+	get_window().content_scale_factor = sc
+
+func _toggle_drawer(left: bool) -> void:
+	if left:
+		_left_open = not _left_open
+		if _left_open and compact:
+			_right_open = false
+	else:
+		_right_open = not _right_open
+		if _right_open and compact:
+			_left_open = false
+	_layout()
+
+func _logical_size() -> Vector2:
+	# Window size in UI units; reading the window directly avoids a stale value right after the scale changes.
+	return Vector2(get_window().size) / maxf(ui_scale, 0.01)
+
+func _layout() -> void:
+	if _left_panel == null:
+		return
+	var vs := _logical_size()
+	compact = vs.x < 900.0
+	var pw := 340.0
+	if compact:
+		pw = minf(360.0, vs.x - 64.0)
+	_topbar.visible = compact
+	_topbar.position = Vector2(8, 8)
+	_left_panel.visible = (not compact) or _left_open
+	_right_panel.visible = (not compact) or _right_open
+	var short := vs.y < 520.0           # landscape phone: put the slot tree and the part list side by side
+	if compact and short:
+		pw = minf(vs.x - 80.0, 620.0)
+	_pair.vertical = not (compact and short)
+	_title.visible = not (compact and short)
+	_l2.visible = not (compact and short)
+	var top := 8.0 if not compact else 64.0
+	_left_panel.position = Vector2(8, top)
+	_left_panel.size = Vector2(pw, vs.y - top - 8.0)
+	_right_panel.size = Vector2(pw, vs.y - top - 8.0)
+	_right_panel.position = Vector2(vs.x - pw - 8.0, top)
+	if compact:
+		status.position = Vector2(8, vs.y - 44.0)
+		status.size = Vector2(vs.x - 16.0, 40.0)
+		status.visible = not (_left_open or _right_open)
+	else:
+		status.position = Vector2(360, vs.y - 52.0)
+		status.size = Vector2(maxf(100.0, vs.x - 720.0), 44.0)
+		status.visible = true
 
 func _add_check(parent: Control, text: String, val: bool, cb: Callable) -> void:
 	var c := CheckBox.new()
+	c.custom_minimum_size.y = 40
 	c.text = text
 	c.button_pressed = val
 	c.toggled.connect(cb)
@@ -414,6 +546,7 @@ func _add_gizmo(parent: Node3D, xf: Transform3D, path: Array, offer: Dictionary)
 	mi.transform = xf
 	mi.visible = show_anchors
 	mi.set_meta("gizmo", true)
+	mi.set_meta("path", path)
 	if sel:
 		mi.scale = Vector3.ONE * 1.5
 	parent.add_child(mi)
@@ -560,7 +693,8 @@ func _on_tree_selected() -> void:
 	_rebuild_selection_only()
 
 func _rebuild_selection_only() -> void:
-	_rebuild()
+	# The tree is locked while it emits item_selected, so rebuild it after the signal returns.
+	_rebuild.call_deferred()
 
 func _slot_of_selection() -> Dictionary:
 	# returns {parent, offer, node} for the selected path; for the root, parent is empty
@@ -715,27 +849,235 @@ func _frame_build() -> void:
 			cam_target.y -= 0.1
 		else:
 			dist = clampf(aabb.size.length() * 1.15, 0.3, 4.0)
+			var vs := _logical_size()
+			var aspect := vs.x / maxf(vs.y, 1.0)
+			if aspect < 1.4:     # portrait phone: the gun is wide, fit its length to the narrow side
+				dist = clampf(maxf(dist, aabb.size.x * 0.58 / (tan(deg_to_rad(cam.fov * 0.5)) * aspect) + 0.05), 0.3, 4.0)
+
+const ORBIT_DEG_PER_PX := 0.16         # per physical pixel, so a swipe feels the same on every screen
+const TAP_SLOP := 12.0                 # logical px a finger may wander and still count as a tap
+const TAP_MS := 700
+
+func _over_ui(pos: Vector2) -> bool:
+	for c in [_left_panel, _right_panel, _topbar]:
+		if c != null and c.visible and c.get_global_rect().has_point(pos):
+			return true
+	return false
+
+func _input(ev: InputEvent) -> void:
+	# Real touches are handled here (the GUI also gets them as emulated mouse). A finger that lands on a panel
+	# belongs to the GUI, a finger that lands on the model belongs to the camera.
+	if ev is InputEventScreenTouch:
+		var idx: int = ev.index
+		if ev.pressed:
+			if _over_ui(ev.position):
+				_ui_fingers[idx] = true
+				return
+			_touches[idx] = ev.position
+			_tap[idx] = {"pos": ev.position, "t": Time.get_ticks_msec(), "moved": false}
+			_orbit_vel = Vector2.ZERO
+			if _touches.size() > 1:
+				for k in _tap:
+					_tap[k]["moved"] = true
+		else:
+			if _ui_fingers.has(idx):
+				_ui_fingers.erase(idx)
+				return
+			if _tap.has(idx):
+				var t: Dictionary = _tap[idx]
+				var held := Time.get_ticks_msec() - int(t["t"])
+				if not t["moved"] and held < TAP_MS and _touches.size() == 1:
+					_on_tap(ev.position)
+			if Time.get_ticks_msec() - _last_drag_ms > 90:
+				_orbit_vel = Vector2.ZERO      # finger rested before lifting: no fling
+			_touches.erase(idx)
+			_tap.erase(idx)
+			if _touches.size() == 1:
+				for k in _tap:
+					_tap[k]["moved"] = true
+	elif ev is InputEventScreenDrag:
+		var idx2: int = ev.index
+		if _ui_fingers.has(idx2) or not _touches.has(idx2):
+			return
+		var prev: Dictionary = {}
+		for k in _touches:
+			prev[k] = _touches[k]
+		_touches[idx2] = ev.position
+		if _tap.has(idx2) and (ev.position - Vector2(_tap[idx2]["pos"])).length() > TAP_SLOP:
+			_tap[idx2]["moved"] = true
+		var now := Time.get_ticks_msec()
+		if _touches.size() == 1:
+			if not _tap[idx2]["moved"]:
+				return
+			var rel: Vector2 = ev.relative * ui_scale * ORBIT_DEG_PER_PX
+			yaw -= rel.x
+			pitch = clampf(pitch + rel.y, -85.0, 85.0)
+			var dt := maxf(0.008, float(now - _last_drag_ms) / 1000.0)
+			_orbit_vel = _orbit_vel.lerp(Vector2(-rel.x, rel.y) / dt, 0.5)
+			_orbit_vel = _orbit_vel.limit_length(400.0)
+		elif _touches.size() >= 2:
+			var ks := _touches.keys()
+			var a0: Vector2 = prev[ks[0]]
+			var a1: Vector2 = prev[ks[1]]
+			var b0: Vector2 = _touches[ks[0]]
+			var b1: Vector2 = _touches[ks[1]]
+			var d0 := a0.distance_to(a1)
+			var d1 := b0.distance_to(b1)
+			if d0 > 8.0 and d1 > 8.0:
+				dist = clampf(dist * d0 / d1, 0.08, 6.0)
+			var mid_rel := ((b0 + b1) - (a0 + a1)) * 0.5
+			var vh := _logical_size().y
+			var per_px := 2.0 * dist * tan(deg_to_rad(cam.fov * 0.5)) / maxf(vh, 1.0)
+			var right := cam.global_transform.basis.x
+			var up := cam.global_transform.basis.y
+			cam_target += (-right * mid_rel.x + up * mid_rel.y) * per_px
+			_orbit_vel = Vector2.ZERO
+		_last_drag_ms = now
 
 func _unhandled_input(ev: InputEvent) -> void:
+	if ev is InputEventMouseMotion or ev is InputEventMouseButton:
+		if ev.device == InputEvent.DEVICE_ID_EMULATION:
+			return          # touches are handled in _input
 	if ev is InputEventMouseMotion:
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			if (ev.position - _mouse_down_pos).length() > TAP_SLOP:
+				_mouse_dragged = true
 			yaw -= ev.relative.x * 0.35
 			pitch = clampf(pitch + ev.relative.y * 0.35, -85.0, 85.0)
 		elif Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) or Input.is_mouse_button_pressed(MOUSE_BUTTON_MIDDLE):
 			var right := cam.global_transform.basis.x
 			var up := cam.global_transform.basis.y
 			cam_target += (-right * ev.relative.x + up * ev.relative.y) * dist * 0.0014
-	elif ev is InputEventMouseButton and ev.pressed:
-		if ev.button_index == MOUSE_BUTTON_WHEEL_UP:
+	elif ev is InputEventMouseButton:
+		if ev.button_index == MOUSE_BUTTON_LEFT:
+			if ev.pressed:
+				_mouse_down_pos = ev.position
+				_mouse_dragged = false
+			elif not _mouse_dragged:
+				_on_tap(ev.position)
+		elif ev.pressed and ev.button_index == MOUSE_BUTTON_WHEEL_UP:
 			dist = maxf(0.08, dist * 0.9)
-		elif ev.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+		elif ev.pressed and ev.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			dist = minf(6.0, dist * 1.1)
 	elif ev is InputEventKey and ev.pressed and ev.keycode == KEY_F:
 		_frame_build()
 
+# --- tap to select ----------------------------------------------------------------------------
+
+func _on_tap(pos: Vector2) -> void:
+	var now := Time.get_ticks_msec()
+	if now - _last_tap_ms < 320 and pos.distance_to(_last_tap_pos) < 40.0:
+		_last_tap_ms = 0
+		_frame_build()       # double-tap frames the build
+		return
+	_last_tap_ms = now
+	_last_tap_pos = pos
+	var path = _pick(pos)
+	if path == null:
+		return
+	selected_path = path
+	_rebuild.call_deferred()
+	if compact:
+		_left_open = true
+		_right_open = false
+		_layout()
+
+func _pick(pos: Vector2):
+	# Empty slot markers first: they are tiny, so accept a generous finger radius around each one.
+	var best_slot = null
+	var best_d := 34.0
+	for g in _anchor_gizmos_all():
+		if not g.visible:
+			continue
+		var wp: Vector3 = g.global_transform.origin
+		if cam.is_position_behind(wp):
+			continue
+		var d := cam.unproject_position(wp).distance_to(pos)
+		if d < best_d:
+			best_d = d
+			best_slot = g.get_meta("path")
+	if best_slot != null:
+		return best_slot
+	# Otherwise the nearest surface under the finger: AABB cull, then exact triangles.
+	var from := cam.project_ray_origin(pos)
+	var dir := cam.project_ray_normal(pos)
+	var best_t := INF
+	var best_path = null
+	for key in _part_nodes:
+		var inst: Node3D = _part_nodes[key]
+		for mi in _meshes_of(inst):
+			if mi.mesh == null or not mi.is_visible_in_tree() or mi.visibility_range_begin > 0.0:
+				continue
+			var inv: Transform3D = mi.global_transform.affine_inverse()
+			var lf := inv * from
+			var ld := (inv.basis * dir).normalized()
+			if mi.mesh.get_aabb().intersects_ray(lf, ld) == null:
+				continue
+			var tris: Array = _tri_cache.get(mi.mesh, [])
+			if tris.is_empty() and not _tri_cache.has(mi.mesh):
+				var arr: Array = mi.mesh.surface_get_arrays(0)
+				var vs: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+				var ix: PackedInt32Array = arr[Mesh.ARRAY_INDEX] if arr[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+				tris = [vs, ix]
+				_tri_cache[mi.mesh] = tris
+			if tris.is_empty():
+				continue
+			var th := _ray_tris(lf, ld, tris[0], tris[1])
+			if th < 0.0:
+				continue
+			var hit := {"position": lf + ld * th}
+			var wh: Vector3 = mi.global_transform * Vector3(hit["position"])
+			var t := from.distance_to(wh)
+			if t < best_t:
+				best_t = t
+				best_path = inst.get_meta("path")
+	return best_path
+
+func _ray_tris(o: Vector3, d: Vector3, vs: PackedVector3Array, ix: PackedInt32Array) -> float:
+	# Moller-Trumbore over every triangle; returns the nearest hit distance along d, or -1.
+	var best := -1.0
+	var n := ix.size() if ix.size() > 0 else vs.size()
+	var i := 0
+	while i + 2 < n:
+		var a: Vector3 = vs[ix[i]] if ix.size() > 0 else vs[i]
+		var b: Vector3 = vs[ix[i + 1]] if ix.size() > 0 else vs[i + 1]
+		var c: Vector3 = vs[ix[i + 2]] if ix.size() > 0 else vs[i + 2]
+		i += 3
+		var e1 := b - a
+		var e2 := c - a
+		var p := d.cross(e2)
+		var det := e1.dot(p)
+		if absf(det) < 1e-12:
+			continue
+		var inv := 1.0 / det
+		var tv := o - a
+		var u := tv.dot(p) * inv
+		if u < 0.0 or u > 1.0:
+			continue
+		var q := tv.cross(e1)
+		var v := d.dot(q) * inv
+		if v < 0.0 or u + v > 1.0:
+			continue
+		var t := e2.dot(q) * inv
+		if t > 0.0 and (best < 0.0 or t < best):
+			best = t
+	return best
+
+func _anchor_gizmos_all() -> Array:
+	var out := []
+	for inst in _part_nodes.values():
+		for c in inst.get_children():
+			if c is MeshInstance3D and c.has_meta("gizmo"):
+				out.append(c)
+	return out
+
 func _process(delta: float) -> void:
 	if turntable:
 		yaw += delta * 14.0
+	if _touches.is_empty() and _orbit_vel.length() > 2.0:
+		yaw += _orbit_vel.x * delta
+		pitch = clampf(pitch + _orbit_vel.y * delta, -85.0, 85.0)
+		_orbit_vel *= exp(-delta * 4.5)
 	var yr := deg_to_rad(yaw)
 	var pr := deg_to_rad(pitch)
 	cam.position = cam_target + Vector3(sin(yr) * cos(pr), sin(pr), cos(yr) * cos(pr)) * dist

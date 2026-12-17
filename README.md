@@ -13,6 +13,18 @@ anchors and moving pieces, a data format for them, a compatibility validator, an
 
 Needs a GPU with Vulkan (Forward+ renderer). First launch builds textures and meshes in a few seconds.
 
+### Web build / artifact
+
+`GODOT=/path/to/godot tools/build_web.sh` exports the single-thread Web build (Compatibility renderer, needs the 4.4.x
+web export templates) and packages it into `build/artifact/` for a claude.ai artifact: the engine wasm is gzipped
+(`engine.bin.wasm`, unpacked in the page) and the pck is base64 text, because artifact files are size-capped and typed.
+Publish every file in `build/artifact/` with `index.html` as the entry.
+
+### Touch controls
+
+One finger orbits (with a short fling), two fingers pinch to zoom and pan, tap a part or slot marker to select it,
+double-tap frames the build. On phones the panels become drawers (**Parts**, **Options**) and the UI scales to the screen.
+
 ### Workbench controls
 
 | Action | How |
