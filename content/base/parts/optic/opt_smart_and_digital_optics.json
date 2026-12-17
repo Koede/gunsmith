@@ -1,0 +1,599 @@
+[
+ {
+  "id": "opt_screen_peek_sight",
+  "name": "Screen Peek Sight",
+  "desc": "Camera sight.",
+  "impl": "D",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.08,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "high"
+  },
+  "tags": [
+   "electronic",
+   "smart_optic",
+   "camera"
+  ],
+  "deferred": [
+   "deferred: screen feed lets the player aim around corners with 0.1 s of screen lag"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.4,
+  "rarity": 2,
+  "price": 1080,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Screen feed: aims around corners, with screen lag.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1562,
+  "since": 1,
+  "part_family": "opt_smart_and_digital_optics"
+ },
+ {
+  "id": "opt_track_lock_sight",
+  "name": "Track-Lock Sight",
+  "desc": "Tags a target.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 15,
+    "label": "Track-Lock Sight"
+   }
+  ],
+  "optic": {
+   "zoom_min": 1,
+   "zoom_max": 4,
+   "ads_mult": 1.15,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "high"
+  },
+  "tags": [
+   "electronic",
+   "smart_optic",
+   "target_lock"
+  ],
+  "deferred": [
+   "deferred: lock a target for 3 s, the reticle follows it (state `lock_s`)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.4,
+  "rarity": 3,
+  "price": 1632,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Track lock: reticle follows a tagged target for 3 s.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1563,
+  "since": 1,
+  "part_family": "opt_smart_and_digital_optics"
+ },
+ {
+  "id": "opt_smart_hold_sight",
+  "name": "Smart Hold Sight",
+  "desc": "Auto holdover display.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 15,
+    "label": "Smart Hold Sight"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -15,
+    "label": "Smart Hold Sight",
+    "state": {
+     "battery": "dead"
+    }
+   }
+  ],
+  "optic": {
+   "zoom_min": 1,
+   "zoom_max": 6,
+   "ads_mult": 1.25,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "high"
+  },
+  "tags": [
+   "electronic",
+   "smart_optic"
+  ],
+  "deferred": [
+   "deferred: displays a holdover point from the ballistic solver (feature 10 `solve_zero`)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.4,
+  "rarity": 2,
+  "price": 1080,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Smart hold: displays holdover, and a dead battery loses it.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1564,
+  "since": 1,
+  "part_family": "opt_smart_and_digital_optics"
+ },
+ {
+  "id": "opt_range_readout_dot",
+  "name": "Range-Readout Dot",
+  "desc": "Dot with range readout.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Range-Readout Dot"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "range_read_hold_s": 1.0
+  },
+  "power": {
+   "draw": "medium"
+  },
+  "tags": [
+   "electronic",
+   "smart_optic",
+   "range_readout"
+  ],
+  "deferred": [
+   "shows range after a 1 s hold"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.4,
+  "rarity": 1,
+  "price": 720,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Readout: shows range after 1 s.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1565,
+  "since": 1,
+  "part_family": "opt_smart_and_digital_optics"
+ },
+ {
+  "id": "opt_wind_meter_scope",
+  "name": "Wind Meter Scope",
+  "desc": "Scope with a wind sensor.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Wind Meter Scope"
+   }
+  ],
+  "optic": {
+   "zoom_min": 4,
+   "zoom_max": 12,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03,
+   "wind_comp_pct": 20
+  },
+  "power": {
+   "draw": "medium"
+  },
+  "tags": [
+   "electronic",
+   "smart_optic",
+   "fragile"
+  ],
+  "deferred": [
+   "deferred: the sensor reads wind and the displayed wind hold is 20 percent more accurate",
+   "fragile: a hard drop breaks the sensor"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.3,
+  "rarity": 2,
+  "price": 1080,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Wind meter: reduces wind effect, but the sensor can break.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1566,
+  "since": 1,
+  "part_family": "opt_smart_and_digital_optics"
+ },
+ {
+  "id": "opt_profile_memory_dot",
+  "name": "Profile Memory Dot",
+  "desc": "Stored settings for three families.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "zero_slots": 3,
+   "zero_by_family": true
+  },
+  "power": {
+   "draw": "medium"
+  },
+  "tags": [
+   "electronic",
+   "smart_optic",
+   "multi_cal"
+  ],
+  "deferred": [
+   "stores one zero per caliber family"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 2,
+  "price": 1080,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Multi-caliber: stores three zeros, one per caliber family.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1567,
+  "since": 1,
+  "part_family": "opt_smart_and_digital_optics"
+ },
+ {
+  "id": "opt_fire_unit_readout_dot",
+  "name": "Fire-Unit Readout Dot",
+  "desc": "Shows each fire unit's state.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "unit_readout": true
+  },
+  "power": {
+   "draw": "medium"
+  },
+  "tags": [
+   "electronic",
+   "smart_optic",
+   "multi_zero"
+  ],
+  "deferred": [
+   "the HUD shows the loaded and ready state of each fire unit"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 2,
+  "price": 1080,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Fire-unit readout: shows the loaded and ready state of each fire unit.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1568,
+  "since": 1,
+  "part_family": "opt_smart_and_digital_optics"
+ },
+ {
+  "id": "opt_lag_cam_scope",
+  "name": "Lag-Cam Scope",
+  "desc": "Cheap digital scope.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -4,
+    "label": "Lag-Cam Scope",
+    "state": {
+     "turning_fast": true
+    }
+   }
+  ],
+  "optic": {
+   "zoom_min": 2,
+   "zoom_max": 8,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "high"
+  },
+  "economy": {
+   "cost_step": -2
+  },
+  "tags": [
+   "electronic",
+   "smart_optic",
+   "camera"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.4,
+  "rarity": 0,
+  "price": 307,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Reticle lag: ADS -2 on fast turns.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1569,
+  "since": 1,
+  "part_family": "opt_smart_and_digital_optics"
+ },
+ {
+  "id": "opt_wake_on_grip_sight",
+  "name": "Wake-On-Grip Sight",
+  "desc": "Sleeps until held.",
+  "impl": "D",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "low"
+  },
+  "tags": [
+   "electronic",
+   "smart_optic",
+   "motion_sensor",
+   "motion_wake"
+  ],
+  "deferred": [
+   "deferred: wakes when held, with a 0.3 s delay"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.4,
+  "rarity": 1,
+  "price": 720,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Wake on grip: wakes when held, with a 0.3 s delay.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1570,
+  "since": 1,
+  "part_family": "opt_smart_and_digital_optics"
+ },
+ {
+  "id": "opt_heat_gauge_optic",
+  "name": "Heat Gauge Optic",
+  "desc": "Display shows barrel heat.",
+  "impl": "D",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "medium"
+  },
+  "tags": [
+   "electronic",
+   "smart_optic",
+   "heat_gauge"
+  ],
+  "deferred": [
+   "deferred: warns on the HUD before an overheat event"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 1,
+  "price": 720,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Heat gauge: warns before overheat events.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1571,
+  "since": 1,
+  "part_family": "opt_smart_and_digital_optics"
+ }
+]

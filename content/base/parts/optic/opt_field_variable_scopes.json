@@ -1,0 +1,903 @@
+[
+ {
+  "id": "opt_woodsman_brush_scope",
+  "name": "Woodsman Brush Scope",
+  "desc": "Light brush scope.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom_min": 2,
+   "zoom_max": 7,
+   "ads_mult": 1.25,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": 2
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "variable_zoom",
+   "rings"
+  ],
+  "deferred": [
+   "the FOV bonus applies at the lowest zoom only (`fov_step` is scaled by 1 at zoom_min and 0 above)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.4,
+  "rarity": 0,
+  "price": 260,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Brush window: FOV bonus at low power.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1443,
+  "since": 1,
+  "part_family": "opt_field_variable_scopes"
+ },
+ {
+  "id": "opt_quick_ring_hunter",
+  "name": "Quick-Ring Hunter",
+  "desc": "Classic hunting scope.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 15,
+    "label": "Quick-Ring Hunter"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2,
+    "label": "Quick-Ring Hunter",
+    "state": {
+     "zoom_changed": true
+    }
+   }
+  ],
+  "optic": {
+   "zoom_min": 3,
+   "zoom_max": 9,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "variable_zoom",
+   "rings"
+  ],
+  "deferred": [
+   "a zoom change costs no ADS time"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.6,
+  "rarity": 0,
+  "price": 260,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Quick ring: changing zoom costs no ADS.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1444,
+  "since": 1,
+  "part_family": "opt_field_variable_scopes"
+ },
+ {
+  "id": "opt_high_glass_marshal",
+  "name": "High-Glass Marshal",
+  "desc": "Heavier, better glass.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 20,
+    "label": "High-Glass Marshal"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "High-Glass Marshal",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "optic": {
+   "zoom_min": 4,
+   "zoom_max": 12,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "variable_zoom",
+   "rings"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.8,
+  "rarity": 1,
+  "price": 390,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Superior glass: Vis +1 at dusk.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1445,
+  "since": 1,
+  "part_family": "opt_field_variable_scopes"
+ },
+ {
+  "id": "opt_side_focus_scope",
+  "name": "Side-Focus Scope",
+  "desc": "Side parallax dial.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Side-Focus Scope"
+   }
+  ],
+  "optic": {
+   "zoom_min": 3,
+   "zoom_max": 12,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "variable_zoom",
+   "parallax",
+   "parallax_dial"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"tuned\",\"default\":true,\"modifiers\":[\"spread mul_pct -16\"]},{\"id\":\"off\",\"modifiers\":[\"spread mul_pct +16\"]}]",
+   "the dial is tuned to the target range band",
+   "a mis-set dial gives Acc -2 (the `off` setting)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.7,
+  "rarity": 1,
+  "price": 390,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Side focus: dial out parallax in 1 action. A mis-set dial gives Acc -2.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1446,
+  "since": 1,
+  "part_family": "opt_field_variable_scopes"
+ },
+ {
+  "id": "opt_rimfire_variable",
+  "name": "Rimfire Variable",
+  "desc": "Cheap and light.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Rimfire Variable"
+   }
+  ],
+  "optic": {
+   "zoom_min": 3,
+   "zoom_max": 9,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "variable_zoom"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.3,
+  "rarity": 0,
+  "price": 260,
+  "complexity": 2,
+  "requires": [
+   {
+    "tag": "fam:rim",
+    "scope": "fire_unit"
+   }
+  ],
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Rim match: marks tuned to rimfire drop.",
+  "category": "optic",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1447,
+  "since": 1,
+  "part_family": "opt_field_variable_scopes"
+ },
+ {
+  "id": "opt_wide_low_variable",
+  "name": "Wide-Low Variable",
+  "desc": "Wide FOV at low power.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 15,
+    "label": "Wide-Low Variable"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Wide-Low Variable",
+    "state": {
+     "zoom": {
+      "lt": 4
+     }
+    }
+   }
+  ],
+  "optic": {
+   "zoom_min": 2,
+   "zoom_max": 10,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": 2
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "variable_zoom",
+   "rings"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.6,
+  "rarity": 1,
+  "price": 390,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Low-power sweep: fast target acquisition at low zoom.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1448,
+  "since": 1,
+  "part_family": "opt_field_variable_scopes"
+ },
+ {
+  "id": "opt_turret_variable",
+  "name": "Turret Variable",
+  "desc": "Bigger turret set.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Turret Variable"
+   }
+  ],
+  "optic": {
+   "zoom_min": 4,
+   "zoom_max": 16,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03,
+   "zero_slots": 2
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "variable_zoom",
+   "turrets"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 1.0,
+  "rarity": 2,
+  "price": 585,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Capped turrets: store two zeros and switch between them.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1449,
+  "since": 1,
+  "part_family": "opt_field_variable_scopes"
+ },
+ {
+  "id": "opt_carbine_variable",
+  "name": "Carbine Variable",
+  "desc": "For handgun-caliber carbines.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Carbine Variable",
+    "when": {
+     "has": "fam:pistol",
+     "scope": "fire_unit"
+    }
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Carbine Variable",
+    "when": {
+     "none": [
+      "fam:pistol"
+     ],
+     "scope": "fire_unit"
+    }
+   }
+  ],
+  "optic": {
+   "zoom_min": 1.5,
+   "zoom_max": 5,
+   "ads_mult": 1.25,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "variable_zoom",
+   "tuned:pistol"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.6,
+  "rarity": 0,
+  "price": 260,
+  "complexity": 2,
+  "deferred": [
+   "tuned to `fam:pistol`: provides `tuned:pistol`",
+   "wrong-family penalty `spread mul_pct +8 when {\"none\":[\"fam:pistol\"],\"scope\":\"fire_unit\"}`"
+  ],
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Short-range match: +1 Rng when paired with FAM:pist.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1450,
+  "since": 1,
+  "part_family": "opt_field_variable_scopes"
+ },
+ {
+  "id": "opt_dual_cam_variable",
+  "name": "Dual-Cam Variable",
+  "desc": "Drop cams for two families.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom_min": 3,
+   "zoom_max": 9,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03,
+   "zero_profiles": [
+    "pistol",
+    "inter"
+   ]
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "variable_zoom",
+   "multi_cal",
+   "rings"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"cam_inter\",\"default\":true},{\"id\":\"cam_pistol\"}]",
+   "each setting is the active zero profile"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.5,
+  "rarity": 2,
+  "price": 585,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Multi-caliber: carries two cams (intermediate, pistol) and swaps in 1 action.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1451,
+  "since": 1,
+  "part_family": "opt_field_variable_scopes"
+ },
+ {
+  "id": "opt_big_bell_low_light",
+  "name": "Big-Bell Low-Light",
+  "desc": "Large objective for dusk.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Big-Bell Low-Light",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "optic": {
+   "zoom_min": 3,
+   "zoom_max": 12,
+   "ads_mult": 1.4,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "variable_zoom",
+   "rings"
+  ],
+  "deferred": [
+   "deferred: extra.sig 1 glint when no shade add-on is fitted (`none:acc_opt_shade_hood@children`)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.9,
+  "rarity": 1,
+  "price": 390,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Big bell: reduced dusk penalties but a Sig +1 glint risk without a shade.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1452,
+  "since": 1,
+  "part_family": "opt_field_variable_scopes"
+ },
+ {
+  "id": "opt_recoil_reset_variable",
+  "name": "Recoil-Reset Variable",
+  "desc": "Resets to low power after each shot.",
+  "impl": "D",
+  "modifiers": [],
+  "optic": {
+   "zoom_min": 2,
+   "zoom_max": 8,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "variable_zoom",
+   "rings"
+  ],
+  "deferred": [
+   "deferred: after each shot the active zoom drops to `zoom_min` (`zoom_reset_on_shot` true)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.6,
+  "rarity": 1,
+  "price": 390,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Recoil reset: drops to min zoom after each shot. Good for close work, bad for long.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1453,
+  "since": 1,
+  "part_family": "opt_field_variable_scopes"
+ }
+]

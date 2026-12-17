@@ -28,11 +28,17 @@ func _click(pos: Vector2) -> void:
 func _run() -> void:
 	root.size = Vector2i(1600, 900)
 	var bench: Node = load("res://scenes/workbench.tscn").instantiate()
+	bench.force_size = Vector2(1600, 900)
 	root.add_child(bench)
 	await _frames(5)
 	var tree: Tree = bench.tree
-	for index in [1, 0]:
-		var item := tree.get_root().get_first_child().get_child(index)
+	var visible_items: Array = []
+	for it in tree.get_root().get_first_child().get_children():
+		if tree.get_item_area_rect(it, 0).end.y < tree.size.y and visible_items.size() < 2:
+			visible_items.append(it)
+	visible_items.reverse()
+	_check(visible_items.size() >= 1, "a slot is visible in the tree")
+	for item: TreeItem in visible_items:
 		var path: Array = item.get_metadata(0)
 		var label := item.get_text(0)
 		_click(tree.global_position + tree.get_item_area_rect(item, 0).get_center())

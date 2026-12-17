@@ -1,0 +1,683 @@
+[
+ {
+  "id": "mz_single_baffle_cap",
+  "name": "Single-Baffle Cap",
+  "desc": "Simple muzzle cap that tames climb",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Single-Baffle Cap"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Single-Baffle Cap"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 4,
+    "label": "Single-Baffle Cap"
+   }
+  ],
+  "physics": {
+   "flash_scale": 1.3
+  },
+  "tags": [],
+  "deferred": [
+   "the cheapest fit",
+   "no other effect"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "special": "Cheapest fit; no other trade-off",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1061,
+  "since": 1,
+  "part_family": "mz_compensators"
+ },
+ {
+  "id": "mz_two_chamber_klaxon",
+  "name": "Two-Chamber Klaxon",
+  "desc": "Double chamber for stronger control",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Two-Chamber Klaxon"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Two-Chamber Klaxon"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 8,
+    "label": "Two-Chamber Klaxon"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Two-Chamber Klaxon",
+    "state": {
+     "shot_in_string": {
+      "gte": 4
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Two-Chamber Klaxon",
+    "state": {
+     "shot_in_string": {
+      "gte": 4
+     }
+    }
+   }
+  ],
+  "physics": {
+   "flash_scale": 1.3
+  },
+  "tags": [],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "special": "After 3 shots in a burst, Rcl-1 more",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1062,
+  "since": 1,
+  "part_family": "mz_compensators"
+ },
+ {
+  "id": "mz_slant_cut_ramp",
+  "name": "Slant-Cut Ramp",
+  "desc": "Angled cut that pulls the muzzle down",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Slant-Cut Ramp"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Slant-Cut Ramp"
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "special": "Vertical climb -2; sideways drift unchanged",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1063,
+  "since": 1,
+  "part_family": "mz_compensators"
+ },
+ {
+  "id": "mz_horizontal_slot",
+  "name": "Horizontal Slot",
+  "desc": "Slots that cut sideways drift",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Horizontal Slot"
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "special": "Horizontal drift -2; vertical unchanged",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1064,
+  "since": 1,
+  "part_family": "mz_compensators"
+ },
+ {
+  "id": "mz_jetport_dual_axis",
+  "name": "Jetport Dual-Axis",
+  "desc": "Gas jets in both axes",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Jetport Dual-Axis"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Jetport Dual-Axis"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 8,
+    "label": "Jetport Dual-Axis"
+   }
+  ],
+  "physics": {
+   "flash_scale": 1.69
+  },
+  "tags": [],
+  "deferred": [
+   "both axes are reduced equally (Rcl-2 on recoil_v and recoil_h)"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "special": "Controls every axis equally",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1065,
+  "since": 1,
+  "part_family": "mz_compensators"
+ },
+ {
+  "id": "mz_pistol_slide_comp",
+  "name": "Pistol Slide Comp",
+  "desc": "Integral to the slide",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Pistol Slide Comp"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Pistol Slide Comp"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Pistol Slide Comp"
+   }
+  ],
+  "physics": {
+   "flash_scale": 1.69
+  },
+  "tags": [
+   "integral_comp",
+   "pin_fixed"
+  ],
+  "deferred": [
+   "permanent, adds no length",
+   "fits `pin_fixed` on a pistol slide"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "pin_fixed",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "requires": [
+   {
+    "tag": "fam:pistol",
+    "scope": "fire_unit"
+   }
+  ],
+  "special": "Permanent; zero added length",
+  "category": "muzzle_device",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1066,
+  "since": 1,
+  "part_family": "mz_compensators"
+ },
+ {
+  "id": "mz_bleed_valve_switchable",
+  "name": "Bleed-Valve Switchable",
+  "desc": "Open and closed settings",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "toggle_time_s": 1
+  },
+  "tags": [],
+  "deferred": [
+   "settings [{\"id\":\"open\",\"label\":\"Open\",\"default\":true,\"modifiers\":[\"recoil_v mul_pct -12\",\"recoil_h mul_pct -12\"]},{\"id\":\"closed\",\"label\":\"Closed\",\"modifiers\":[\"noise add -4\"]}]"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "special": "Toggle takes 1s",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1067,
+  "since": 1,
+  "part_family": "mz_compensators"
+ },
+ {
+  "id": "mz_mini_flip_pocket",
+  "name": "Mini-Flip Pocket",
+  "desc": "Tiny comp for small guns",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Mini-Flip Pocket"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Mini-Flip Pocket"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "adds no length (`length_add_mm` 0)",
+   "fits small frames (`thr_s`)"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "special": "No added length; fits small frames",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1068,
+  "since": 1,
+  "part_family": "mz_compensators"
+ },
+ {
+  "id": "mz_cyclone_spiral",
+  "name": "Cyclone Spiral",
+  "desc": "Spiral vents steady the muzzle",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Cyclone Spiral"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Cyclone Spiral"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Cyclone Spiral"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Cyclone Spiral",
+    "state": {
+     "mode": "auto"
+    }
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Cyclone Spiral",
+    "state": {
+     "mode": "burst"
+    }
+   }
+  ],
+  "physics": {
+   "flash_scale": 1.69
+  },
+  "tags": [],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "special": "Acc bonus holds through bursts",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1069,
+  "since": 1,
+  "part_family": "mz_compensators"
+ },
+ {
+  "id": "mz_heavy_weighted_comp",
+  "name": "Heavy Weighted Comp",
+  "desc": "Doubles as a muzzle weight",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Heavy Weighted Comp"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Heavy Weighted Comp"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Heavy Weighted Comp"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "usable as a club (`extra.mel` +1, deferred, no melee model in v1)"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_l",
+   "also_fits": []
+  },
+  "mass_kg": 0.12,
+  "special": "Can be used as a club: Mel+1",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1070,
+  "since": 1,
+  "part_family": "mz_compensators"
+ },
+ {
+  "id": "mz_raceway_carbon",
+  "name": "Raceway Carbon",
+  "desc": "Light carbon-body comp",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Raceway Carbon"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Raceway Carbon"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": -5,
+    "label": "Raceway Carbon"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "burns out after 600 rounds of automatic fire: the part counter counts shots fired with `mode` auto",
+   "at 600 the part sets `durability` to 1 until replaced"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "Burns out after 600 rounds of automatic fire",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1071,
+  "since": 1,
+  "part_family": "mz_compensators"
+ },
+ {
+  "id": "mz_reflex_mirror_port",
+  "name": "Reflex Mirror Port",
+  "desc": "Redirects blast away from the shooter",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Reflex Mirror Port"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Reflex Mirror Port"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 8,
+    "label": "Reflex Mirror Port"
+   }
+  ],
+  "physics": {
+   "flash_scale": 0.77
+  },
+  "tags": [],
+  "deferred": [
+   "deferred: self-stagger near walls (no shooter stagger model)"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "special": "No self-stagger when firing near walls",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1072,
+  "since": 1,
+  "part_family": "mz_compensators"
+ },
+ {
+  "id": "mz_shell_vent_comp",
+  "name": "Shell Vent Comp",
+  "desc": "Vented comp for shells",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Shell Vent Comp"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Shell Vent Comp"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Shell Vent Comp"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "spread widens as recoil falls: the Spr+1 in Stats is the whole effect"
+  ],
+  "fits": {
+   "type": "choke",
+   "standard": "choke_thread",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "special": "Spread widens as recoil falls",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1073,
+  "since": 1,
+  "part_family": "mz_compensators"
+ }
+]

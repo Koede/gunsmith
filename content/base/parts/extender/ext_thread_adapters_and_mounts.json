@@ -1,0 +1,557 @@
+[
+ {
+  "id": "ext_thread_bridge_m_to_s",
+  "name": "Standard Thread Adapter",
+  "desc": "Bridges one thread class to another",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "connector adapter",
+   "fits `muzzle/<from>`, offers `muzzle/<to>",
+   "this row is the `thr_m` to `thr_s` record, and the other pairs use the same shape with the id `ext_thread_bridge_<from>_to_<to>",
+   "four more records of the same shape cover the remaining pairs (`s_to_m`, `l_to_m`, `m_to_l`, `s_to_l`)",
+   "`l_to_s` is the Reducer Collar row"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   }
+  ],
+  "mass_kg": 0.05,
+  "complexity": 1,
+  "special": "Wide fit; no other effects",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1117,
+  "since": 1,
+  "part_family": "ext_thread_adapters_and_mounts"
+ },
+ {
+  "id": "ext_thread_bridge_l_to_s",
+  "name": "Reducer Collar",
+  "desc": "Steps a large mount down to a smaller bore",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Reducer Collar"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "connector adapter `thr_l` to `thr_s",
+   "id `ext_thread_bridge_l_to_s"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_l",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   }
+  ],
+  "mass_kg": 0.05,
+  "complexity": 1,
+  "special": "Lets small devices use a large mount",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1118,
+  "since": 1,
+  "part_family": "ext_thread_adapters_and_mounts"
+ },
+ {
+  "id": "ext_quick_detach_mount",
+  "name": "Quick-Detach Mount",
+  "desc": "Fast attach and detach",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Quick-Detach Mount"
+   }
+  ],
+  "handling": {
+   "swap_time_s": 1
+  },
+  "tags": [
+   "tag",
+   "qd"
+  ],
+  "deferred": [
+   "a device on this mount swaps in 1 s"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   }
+  ],
+  "mass_kg": 0.05,
+  "complexity": 1,
+  "special": "Draw 1s",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1119,
+  "since": 1,
+  "part_family": "ext_thread_adapters_and_mounts"
+ },
+ {
+  "id": "ext_piston_lock_booster_mount",
+  "name": "Piston-Lock Booster Mount",
+  "desc": "Reduces recoil on a can",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Piston-Lock Booster Mount"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Piston-Lock Booster Mount"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "reduces recoil only with a suppressor mounted: modifiers apply with `when {\"has\":\"suppressor\",\"scope\":\"children\"}` (the Stats Rcl-1 is gated)",
+   "offers one `muzzle` slot `thr_m` that only accepts parts providing `suppressor"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   }
+  ],
+  "mass_kg": 0.06,
+  "complexity": 1,
+  "special": "Works only with a suppressor",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1120,
+  "since": 1,
+  "part_family": "ext_thread_adapters_and_mounts"
+ },
+ {
+  "id": "ext_ratchet_dial_mount",
+  "name": "Ratchet Dial Mount",
+  "desc": "Adjustable lock",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Ratchet Dial Mount"
+   }
+  ],
+  "handling": {
+   "swap_time_s": 2
+  },
+  "tags": [
+   "qd"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   }
+  ],
+  "mass_kg": 0.05,
+  "complexity": 1,
+  "special": "Draw 2s; fine tuning of fit",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1121,
+  "since": 1,
+  "part_family": "ext_thread_adapters_and_mounts"
+ },
+ {
+  "id": "ext_rapid_swap_shuttle",
+  "name": "Rapid-Swap Shuttle",
+  "desc": "Holds two muzzle devices",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "toggle_time_s": 1
+  },
+  "tags": [
+   "qd"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"slot_a\",\"label\":\"Device A\",\"default\":true},{\"id\":\"slot_b\",\"label\":\"Device B\"}]",
+   "offers two `muzzle` child slots (`muzzle_a`, `muzzle_b`) of which exactly one is active",
+   "swapping the setting swaps which device's modifiers count"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "offers": [],
+  "mass_kg": 0.06,
+  "complexity": 1,
+  "special": "Swap between two devices in 1s",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1122,
+  "since": 1,
+  "part_family": "ext_thread_adapters_and_mounts"
+ },
+ {
+  "id": "ext_shim_alignment_ring",
+  "name": "Shim Alignment Ring",
+  "desc": "Aligns heavy cans",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Shim Alignment Ring"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "removes the can-induced aim shift: the `bore_offset` added by a suppressor on this unit is 0"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   }
+  ],
+  "mass_kg": 0.05,
+  "complexity": 1,
+  "special": "Removes can-induced aim shift",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1123,
+  "since": 1,
+  "part_family": "ext_thread_adapters_and_mounts"
+ },
+ {
+  "id": "ext_thread_bridge_s_to_s_light",
+  "name": "Rimfire Adapter",
+  "desc": "Light adapter for rimfire barrels",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "connector adapter `thr_s` rimfire",
+   "saves weight vs the generic adapter"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_s",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   }
+  ],
+  "mass_kg": 0.04,
+  "complexity": 1,
+  "special": "Saves weight on light builds",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1124,
+  "since": 1,
+  "part_family": "ext_thread_adapters_and_mounts"
+ },
+ {
+  "id": "ext_thread_bridge_chk_to_m",
+  "name": "Shell Choke Adapter",
+  "desc": "Lets muzzle devices fit a choke thread",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Shell Choke Adapter"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "connector adapter `choke_thread` to `thr_m"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "choke",
+   "standard": "choke_thread",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   }
+  ],
+  "mass_kg": 0.05,
+  "complexity": 1,
+  "special": "Opens shell barrels to rifle devices",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1125,
+  "since": 1,
+  "part_family": "ext_thread_adapters_and_mounts"
+ },
+ {
+  "id": "ext_pinned_permanent_mount",
+  "name": "Pinned Permanent Mount",
+  "desc": "Permanent mount, rugged",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 10,
+    "label": "Pinned Permanent Mount"
+   }
+  ],
+  "tags": [
+   "pin_fixed"
+  ],
+  "deferred": [
+   "permanent, provides `pin_fixed",
+   "cannot be removed in the build screen without the Remove Permanent action"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   }
+  ],
+  "mass_kg": 0.05,
+  "complexity": 1,
+  "special": "No swap",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1127,
+  "since": 1,
+  "part_family": "ext_thread_adapters_and_mounts"
+ },
+ {
+  "id": "ext_torque_lock_ring",
+  "name": "Torque-Lock Ring",
+  "desc": "Locking ring for any mount",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Torque-Lock Ring"
+   }
+  ],
+  "handling": {
+   "swap_time_s": 3
+  },
+  "tags": [
+   "qd"
+  ],
+  "deferred": [
+   "fit never works loose (`malf.immune [\"loosening\"]`)"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   }
+  ],
+  "mass_kg": 0.05,
+  "complexity": 1,
+  "special": "Detach takes 3s; fit never works loose",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1128,
+  "since": 1,
+  "part_family": "ext_thread_adapters_and_mounts"
+ }
+]

@@ -1,0 +1,379 @@
+[
+ {
+  "id": "brl_shrouded_heat_sink",
+  "name": "Shrouded Heat-Sink",
+  "desc": "Perforated sleeve that tames heat and mirage",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 23,
+    "label": "Shrouded Heat-Sink"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -30,
+    "label": "Shrouded Heat-Sink"
+   }
+  ],
+  "physics": {
+   "mirage_mult": 0.0
+  },
+  "tags": [
+   "tag"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ],
+   "length_mm": 450,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_l",
+   "also_fits": []
+  },
+  "mass_kg": 0.72,
+  "forbids": [
+   "free_float"
+  ],
+  "special": "Mirage immune",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1023,
+  "since": 1,
+  "part_family": "brl_barrel_profiles_and_special_types"
+ },
+ {
+  "id": "brl_handguard_integrated_barrel",
+  "name": "Handguard-Integrated Barrel",
+  "desc": "Shroud doubles as a handguard",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 10,
+    "label": "Handguard-Integrated Barrel"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Handguard-Integrated Barrel"
+   }
+  ],
+  "tags": [
+   "tag"
+  ],
+  "deferred": [
+   "the host receiver's `handguard` slot becomes optional-hidden (the picker hides it, the slot stays valid empty)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter"
+   ],
+   "length_mm": 400,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_l",
+   "also_fits": []
+  },
+  "mass_kg": 0.64,
+  "offers": [
+   {
+    "id": "rail_under",
+    "type": "accessory",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_under",
+    "role": "rail_under"
+   },
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "special": "Frees the handguard slot",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1024,
+  "since": 1,
+  "part_family": "brl_barrel_profiles_and_special_types"
+ },
+ {
+  "id": "brl_ported_integral_can",
+  "name": "Ported Integral Can",
+  "desc": "Baked-in can with a small permanent port",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": -16,
+    "label": "Ported Integral Can"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -12,
+    "label": "Ported Integral Can"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Ported Integral Can"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Ported Integral Can"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "permanent. Provides `suppressor`, `pin_fixed",
+   "forbids standard `thr_s`, `thr_m`, `thr_l`, `choke_thread` muzzle fits (no `muzzle` slot offered)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ],
+   "length_mm": 300,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.55,
+  "forbids": [
+   "muzzle_devices"
+  ],
+  "special": "Permanent; no muzzle device fits",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1025,
+  "since": 1,
+  "part_family": "brl_barrel_profiles_and_special_types"
+ },
+ {
+  "id": "brl_wrap_around_integral_can",
+  "name": "Wrap-Around Integral Can",
+  "desc": "Long barrel folded inside the can",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": -3,
+    "label": "Wrap-Around Integral Can"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -16,
+    "label": "Wrap-Around Integral Can"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Wrap-Around Integral Can"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "permanent",
+   "no `muzzle` slot",
+   "range` loss is none (Rng 0 despite length)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ],
+   "length_mm": 350,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_l",
+   "also_fits": []
+  },
+  "mass_kg": 0.71,
+  "forbids": [
+   "muzzle_devices"
+  ],
+  "special": "No reach loss despite the short length",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1026,
+  "since": 1,
+  "part_family": "brl_barrel_profiles_and_special_types"
+ },
+ {
+  "id": "brl_vented_ported_barrel",
+  "name": "Vented Ported Barrel",
+  "desc": "Holes along the tube tame flip",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 16,
+    "label": "Vented Ported Barrel"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Vented Ported Barrel"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Vented Ported Barrel"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 4,
+    "label": "Vented Ported Barrel"
+   }
+  ],
+  "physics": {
+   "flash_scale": 1.3
+  },
+  "tags": [],
+  "deferred": [
+   "gas jets give the shooter a 0.15 s screen flash overlay when `hands` is \"supported\" (presentation only)",
+   "forbids `suppressor_ready"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ],
+   "length_mm": 420,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_l",
+   "also_fits": []
+  },
+  "mass_kg": 0.59,
+  "forbids": [
+   "suppressor_ready"
+  ],
+  "special": "Gas jets flash the shooter's screen for 0.15 s",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1027,
+  "since": 1,
+  "part_family": "brl_barrel_profiles_and_special_types"
+ }
+]

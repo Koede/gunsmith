@@ -1,0 +1,546 @@
+[
+ {
+  "id": "trg_stock_single",
+  "name": "Stock Single",
+  "desc": "Baseline pull",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "reference trigger, no quirks"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 70,
+  "complexity": 1,
+  "special": "Baseline: no bonus, no penalty",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1666,
+  "since": 1,
+  "part_family": "trg_a_single_stage_triggers"
+ },
+ {
+  "id": "trg_crisp_cut",
+  "name": "Crisp Cut",
+  "desc": "Short, clean break",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Crisp Cut"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 2,
+    "label": "Crisp Cut"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 4,
+    "label": "Crisp Cut",
+    "state": {
+     "first_after": "pause"
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 70,
+  "complexity": 1,
+  "special": "Clean First: first shot after a pause Stb+4",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1667,
+  "since": 1,
+  "part_family": "trg_a_single_stage_triggers"
+ },
+ {
+  "id": "trg_heavy_duty",
+  "name": "Heavy Duty",
+  "desc": "Long, safe pull",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 6,
+    "label": "Heavy Duty"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Heavy Duty"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "accidental_fire"
+   ]
+  },
+  "tags": [],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 70,
+  "complexity": 1,
+  "special": "Safe Pull: no accidental fire when stumbling or panicking",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1668,
+  "since": 1,
+  "part_family": "trg_a_single_stage_triggers"
+ },
+ {
+  "id": "trg_flat_face_racer",
+  "name": "Flat-Face Racer",
+  "desc": "Flat shoe, fast reset",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Flat-Face Racer"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": -2,
+    "label": "Flat-Face Racer"
+   }
+  ],
+  "conditional_blocks": [
+   {
+    "path": "cycle.trigger_reset_pct",
+    "value": -25,
+    "state": {
+     "mode": "semi"
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 70,
+  "complexity": 1,
+  "special": "Fast Reset: reset time -25% in semi-auto",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1669,
+  "since": 1,
+  "part_family": "trg_a_single_stage_triggers"
+ },
+ {
+  "id": "trg_curved_comfort",
+  "name": "Curved Comfort",
+  "desc": "Curved shoe fits many hands",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 4,
+    "label": "Curved Comfort"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 0.75,
+    "label": "Curved Comfort"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: no hand-size or glove penalty exists in v1"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 70,
+  "complexity": 1,
+  "special": "Fit-All: no hand-size or glove penalty",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1670,
+  "since": 1,
+  "part_family": "trg_a_single_stage_triggers"
+ },
+ {
+  "id": "trg_dirt_proof_sealed",
+  "name": "Dirt-Proof Sealed",
+  "desc": "Sealed against mud",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 10,
+    "label": "Dirt-Proof Sealed"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "weather"
+   ]
+  },
+  "tags": [],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 70,
+  "complexity": 1,
+  "special": "Mud-Proof: weather Rel penalties ignored",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1671,
+  "since": 1,
+  "part_family": "trg_a_single_stage_triggers"
+ },
+ {
+  "id": "trg_hair_pull_competition",
+  "name": "Hair-Pull Competition",
+  "desc": "Super-light pull",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Hair-Pull Competition"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": -3,
+    "label": "Hair-Pull Competition"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: thick gloves do not exist in v1"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 70,
+  "complexity": 1,
+  "special": "Hair Pull: Stb-6 more with thick gloves",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1672,
+  "since": 1,
+  "part_family": "trg_a_single_stage_triggers"
+ },
+ {
+  "id": "trg_shielded_guard_trigger",
+  "name": "Shielded Guard-Trigger",
+  "desc": "Hooded against snags",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Shielded Guard-Trigger"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -0.75,
+    "label": "Shielded Guard-Trigger"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "accidental_fire"
+   ]
+  },
+  "tags": [],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 70,
+  "complexity": 1,
+  "special": "Draw-Safe: no accidental discharge while drawing",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1673,
+  "since": 1,
+  "part_family": "trg_a_single_stage_triggers"
+ },
+ {
+  "id": "trg_rolling_pull",
+  "name": "Rolling Pull",
+  "desc": "Warms up into a rhythm",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 2,
+    "label": "Rolling Pull",
+    "state": {
+     "shot_in_string": {
+      "gte": 1
+     }
+    }
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 2,
+    "label": "Rolling Pull",
+    "state": {
+     "shot_in_string": {
+      "gte": 2
+     }
+    }
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 2,
+    "label": "Rolling Pull",
+    "state": {
+     "shot_in_string": {
+      "gte": 3
+     }
+    }
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 2,
+    "label": "Rolling Pull",
+    "state": {
+     "shot_in_string": {
+      "gte": 4
+     }
+    }
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 2,
+    "label": "Rolling Pull",
+    "state": {
+     "shot_in_string": {
+      "gte": 5
+     }
+    }
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 2,
+    "label": "Rolling Pull",
+    "state": {
+     "shot_in_string": {
+      "gte": 6
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "shot_in_string` resets after 2 s without firing"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 70,
+  "complexity": 1,
+  "special": "Warm-Up: Rate+1 per shot up to +6, resets after 2s of rest",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1674,
+  "since": 1,
+  "part_family": "trg_a_single_stage_triggers"
+ },
+ {
+  "id": "trg_glove_shoe",
+  "name": "Glove Shoe",
+  "desc": "Wide shoe for thick gloves",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Glove Shoe"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: thick gloves do not exist in v1"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 70,
+  "complexity": 1,
+  "special": "Glove-Ready: no penalty with thick gloves",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1675,
+  "since": 1,
+  "part_family": "trg_a_single_stage_triggers"
+ },
+ {
+  "id": "trg_reset_click_tactile",
+  "name": "Reset-Click Tactile",
+  "desc": "Audible, felt reset",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 1,
+    "label": "Reset-Click Tactile"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 3,
+    "label": "Reset-Click Tactile",
+    "state": {
+     "shot_in_string": {
+      "eq": 2
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 70,
+  "complexity": 1,
+  "special": "Cue Click: second shot Stb+3 after a tactile reset",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1676,
+  "since": 1,
+  "part_family": "trg_a_single_stage_triggers"
+ }
+]

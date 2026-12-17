@@ -1,0 +1,704 @@
+[
+ {
+  "id": "fgp_stubby_vertical",
+  "name": "Stubby Vertical",
+  "desc": "Short fore-grip for control",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -13.5,
+    "label": "Stubby Vertical"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -13.5,
+    "label": "Stubby Vertical"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -2.25,
+    "label": "Stubby Vertical"
+   }
+  ],
+  "tags": [
+   "vertical_grip",
+   "support_vertical"
+  ],
+  "deferred": [
+   "no deploy time and no moving parts"
+  ],
+  "fits": {
+   "type": "foregrip",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   "rail_under"
+  ],
+  "special": "Simple: no deploy time, no moving parts",
+  "category": "foregrip",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1625,
+  "since": 1,
+  "part_family": "fgp_foregrips_grip_front"
+ },
+ {
+  "id": "fgp_angled_forward",
+  "name": "Angled Forward",
+  "desc": "Hand sits forward and angled",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -10.5,
+    "label": "Angled Forward"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -10.5,
+    "label": "Angled Forward"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1.5,
+    "label": "Angled Forward"
+   }
+  ],
+  "handling": {
+   "ads_mult": 0.92
+  },
+  "tags": [
+   "support_angled"
+  ],
+  "fits": {
+   "type": "foregrip",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   "rail_under"
+  ],
+  "special": "Fast Aim: ADS time -8%",
+  "category": "foregrip",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1626,
+  "since": 1,
+  "part_family": "fgp_foregrips_grip_front"
+ },
+ {
+  "id": "fgp_hand_stop_wedge",
+  "name": "Hand-Stop Wedge",
+  "desc": "Keeps the hand from sliding forward",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Hand-Stop Wedge"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Hand-Stop Wedge"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "hand_heat"
+   ]
+  },
+  "tags": [],
+  "fits": {
+   "type": "foregrip",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   "rail_under"
+  ],
+  "special": "Heat-Safe: no hand-heat penalty from hot barrels or suppressors",
+  "category": "foregrip",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1627,
+  "since": 1,
+  "part_family": "fgp_foregrips_grip_front"
+ },
+ {
+  "id": "fgp_fold_away_pistol",
+  "name": "Fold-Away Pistol",
+  "desc": "Folds flat when not in use",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1.5,
+    "label": "Fold-Away Pistol"
+   }
+  ],
+  "handling": {
+   "swap_s": 0.3
+  },
+  "tags": [
+   "compact_state"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"deployed\",\"default\":true},{\"id\":\"folded\",\"modifiers\":[\"handling.profile_pct -100\"]}]",
+   "while folded the part adds tag `compact_state` (setting `tags_add`)"
+  ],
+  "fits": {
+   "type": "foregrip",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.2,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   "rail_under"
+  ],
+  "special": "Deploy 0.3s; folded it adds no profile and counts as compact",
+  "category": "foregrip",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1628,
+  "since": 1,
+  "part_family": "fgp_foregrips_grip_front"
+ },
+ {
+  "id": "fgp_cradle_curve",
+  "name": "Cradle Curve",
+  "desc": "Cradle shape for the support hand",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -9,
+    "label": "Cradle Curve"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -9,
+    "label": "Cradle Curve"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 6,
+    "label": "Cradle Curve"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Cradle Curve"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 9,
+    "label": "Cradle Curve",
+    "when": {
+     "none": [
+      "heavy_barrel"
+     ],
+     "scope": "build"
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 9,
+    "label": "Cradle Curve",
+    "when": {
+     "none": [
+      "heavy_barrel"
+     ],
+     "scope": "build"
+    }
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": -6,
+    "label": "Cradle Curve",
+    "when": {
+     "none": [
+      "heavy_barrel"
+     ],
+     "scope": "build"
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "the full bonus needs tag `heavy_barrel` in the build"
+  ],
+  "fits": {
+   "type": "foregrip",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   "rail_under",
+   "heavy_barrel"
+  ],
+  "special": "Heavy Hold: bonus applies only on Heavy-barrel builds",
+  "category": "foregrip",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1629,
+  "since": 1,
+  "part_family": "fgp_foregrips_grip_front"
+ },
+ {
+  "id": "fgp_slideway_grip",
+  "name": "Slideway Grip",
+  "desc": "Grip slides along its own rail",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "swap_s": 0.3
+  },
+  "tags": [],
+  "deferred": [
+   "settings [{\"id\":\"back\",\"modifiers\":[\"handling add +3.75\"]},{\"id\":\"mid\",\"default\":true},{\"id\":\"front\",\"modifiers\":[\"recoil_v mul_pct -12\",\"recoil_h mul_pct -12\"]}]"
+  ],
+  "fits": {
+   "type": "foregrip",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.2,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   "rail_under"
+  ],
+  "special": "Position: back (Hnd+5), middle (neutral), front (Ctl+8); shift 0.3s",
+  "category": "foregrip",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1630,
+  "since": 1,
+  "part_family": "fgp_foregrips_grip_front"
+ },
+ {
+  "id": "fgp_pivot_ball",
+  "name": "Pivot Ball",
+  "desc": "Ball grip free to rotate",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Pivot Ball"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -3,
+    "label": "Pivot Ball"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -3,
+    "label": "Pivot Ball"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": -4,
+    "label": "Pivot Ball",
+    "state": {
+     "still_s": {
+      "gte": 0.5
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: no wrist-roll penalty when strafing (no strafe penalty exists)"
+  ],
+  "fits": {
+   "type": "foregrip",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   "rail_under"
+  ],
+  "special": "Roll-Free: no wrist-roll penalty when strafing, but Stb-4 when still",
+  "category": "foregrip",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1631,
+  "since": 1,
+  "part_family": "fgp_foregrips_grip_front"
+ },
+ {
+  "id": "fgp_wrist_loop",
+  "name": "Wrist Loop",
+  "desc": "Strap loop through the hand",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 4,
+    "label": "Wrist Loop"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 4,
+    "label": "Wrist Loop",
+    "state": {
+     "stance": "crouch"
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "foregrip",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   "rail_under"
+  ],
+  "special": "Looped: Stb+8 while kneeling or crouched",
+  "category": "foregrip",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1632,
+  "since": 1,
+  "part_family": "fgp_foregrips_grip_front"
+ },
+ {
+  "id": "fgp_shock_hold",
+  "name": "Shock Hold",
+  "desc": "Spring-shock grip",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -7.5,
+    "label": "Shock Hold"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -7.5,
+    "label": "Shock Hold"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Shock Hold",
+    "state": {
+     "mode": "burst",
+     "shot_in_string": {
+      "lte": 2
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "foregrip",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "rarity": 1,
+  "price": 105,
+  "complexity": 1,
+  "requires": [
+   "rail_under"
+  ],
+  "special": "Rebound: first two shots of a burst bounce -12%",
+  "category": "foregrip",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1633,
+  "since": 1,
+  "part_family": "fgp_foregrips_grip_front"
+ },
+ {
+  "id": "fgp_heated_hold",
+  "name": "Heated Hold",
+  "desc": "Warmed grip",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -4.5,
+    "label": "Heated Hold"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -4.5,
+    "label": "Heated Hold"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "cold_stiff"
+   ]
+  },
+  "tags": [],
+  "fits": {
+   "type": "foregrip",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   "rail_under"
+  ],
+  "special": "Cold Hands: no Stb loss in cold weather",
+  "category": "foregrip",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1634,
+  "since": 1,
+  "part_family": "fgp_foregrips_grip_front"
+ },
+ {
+  "id": "fgp_weighted_fore_block",
+  "name": "Weighted Fore Block",
+  "desc": "Dense block grip",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -13.5,
+    "label": "Weighted Fore Block"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -13.5,
+    "label": "Weighted Fore Block"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 4,
+    "label": "Weighted Fore Block"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Weighted Fore Block"
+   }
+  ],
+  "handling": {
+   "ads_mult": 1.05,
+   "turn_sway_mult": 0.9
+  },
+  "tags": [],
+  "fits": {
+   "type": "foregrip",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.5,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   "rail_under"
+  ],
+  "special": "Inertia: mass resists flick, so ADS time +5% but turn sway -10%",
+  "category": "foregrip",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1635,
+  "since": 1,
+  "part_family": "fgp_foregrips_grip_front"
+ },
+ {
+  "id": "fgp_flip_grip",
+  "name": "Flip Grip",
+  "desc": "Flips between vertical and angled",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "swap_s": 0.4
+  },
+  "tags": [
+   "support_vertical"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"vertical\",\"default\":true,\"modifiers\":[\"recoil_v mul_pct -12\",\"recoil_h mul_pct -12\"]},{\"id\":\"angled\",\"modifiers\":[\"handling.ads_mult 0.94\"]}]"
+  ],
+  "fits": {
+   "type": "foregrip",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.2,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   "rail_under"
+  ],
+  "special": "Tilt-Out: toggle in 0.4s; vertical Ctl+8, angled ADS-time -6%",
+  "category": "foregrip",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1636,
+  "since": 1,
+  "part_family": "fgp_foregrips_grip_front"
+ },
+ {
+  "id": "fgp_fist_cup",
+  "name": "Fist Cup",
+  "desc": "Cup for the support fist",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1.5,
+    "label": "Fist Cup"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 8,
+    "label": "Fist Cup",
+    "state": {
+     "stance": "prone"
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "foregrip",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   "rail_under"
+  ],
+  "special": "Prone Seat: Prone Stb+8, no effect standing",
+  "category": "foregrip",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1637,
+  "since": 1,
+  "part_family": "fgp_foregrips_grip_front"
+ }
+]

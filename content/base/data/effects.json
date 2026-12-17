@@ -1,0 +1,464 @@
+{
+ "effects": [
+  {
+   "id": "fx_burn",
+   "name": "Burn",
+   "desc": "Sets targets alight",
+   "modifiers": [],
+   "impl": "D",
+   "special": "Damage ignores armor; ends when the target enters water",
+   "cost_mult": "1.5",
+   "tags": [
+    "fx:burn"
+   ],
+   "deferred": [
+    "fx` dot +2"
+   ]
+  },
+  {
+   "id": "fx_bleed",
+   "name": "Bleed",
+   "desc": "Wounds that keep bleeding",
+   "modifiers": [],
+   "impl": "D",
+   "special": "Stacks up to three times (deferred: no health model)",
+   "cost_mult": "1.25",
+   "tags": [
+    "fx:bleed"
+   ],
+   "deferred": [
+    "fx` bleed +2"
+   ]
+  },
+  {
+   "id": "fx_poison",
+   "name": "Poison",
+   "desc": "Slow-acting toxin",
+   "modifiers": [],
+   "impl": "D",
+   "special": "Blocks target health regeneration while active (deferred: no health model)",
+   "cost_mult": "1.5",
+   "tags": [
+    "fx:poison"
+   ],
+   "deferred": [
+    "fx` dot +1"
+   ]
+  },
+  {
+   "id": "fx_shock_arc",
+   "name": "Shock Arc",
+   "desc": "Brief stun, short-circuits electronics",
+   "modifiers": [],
+   "impl": "D",
+   "special": "Bonus Dmg against mechanical and electronic targets",
+   "cost_mult": "1.5",
+   "tags": [
+    "fx:shock_arc"
+   ],
+   "deferred": [
+    "fx` stun +1, electronics_dmg +2"
+   ]
+  },
+  {
+   "id": "fx_cryo",
+   "name": "Cryo",
+   "desc": "Slows targets",
+   "modifiers": [],
+   "impl": "D",
+   "special": "A frozen target shatters for bonus Dmg on the next hit",
+   "cost_mult": "1.5",
+   "tags": [
+    "fx:cryo"
+   ],
+   "deferred": [
+    "fx` slow +2"
+   ]
+  },
+  {
+   "id": "fx_acid",
+   "name": "Acid",
+   "desc": "Eats armor over time",
+   "modifiers": [],
+   "impl": "D",
+   "special": "Armor strips one stack per second while active",
+   "cost_mult": "2",
+   "tags": [
+    "fx:acid"
+   ],
+   "deferred": [
+    "fx` armor_shred +2"
+   ]
+  },
+  {
+   "id": "fx_explosive",
+   "name": "Explosive",
+   "desc": "Small area burst",
+   "modifiers": [
+    {
+     "stat": "reliability",
+     "op": "add",
+     "value": -4,
+     "label": "Explosive"
+    }
+   ],
+   "impl": "S",
+   "special": "Burst also pushes the shooter at point-blank (impulse on `GunBody`); it only damages the shooter when `friendly_fire_self` is on (D-079)",
+   "cost_mult": "2",
+   "tags": [
+    "fx:explosive"
+   ],
+   "deferred": [
+    "fx` splash +2"
+   ]
+  },
+  {
+   "id": "fx_ricochet",
+   "name": "Ricochet",
+   "desc": "Bounces to nearby targets",
+   "modifiers": [
+    {
+     "stat": "spread",
+     "op": "mul_pct",
+     "value": 8,
+     "label": "Ricochet"
+    }
+   ],
+   "impl": "S",
+   "special": "A round that ricochets is re-aimed at the nearest target within 15 m if one lies within 20 degrees of its bounce direction; otherwise it bounces normally",
+   "cost_mult": "1.5",
+   "tags": [
+    "fx:ricochet"
+   ],
+   "deferred": [
+    "fx` chain +1, ricochet +3"
+   ]
+  },
+  {
+   "id": "fx_homing",
+   "name": "Homing",
+   "desc": "Slight course correction",
+   "modifiers": [
+    {
+     "stat": "spread",
+     "op": "mul_pct",
+     "value": -16,
+     "label": "Homing"
+    }
+   ],
+   "impl": "D",
+   "special": "Corrects only within a narrow cone",
+   "cost_mult": "3",
+   "tags": [
+    "fx:homing"
+   ]
+  },
+  {
+   "id": "fx_smoke_trail",
+   "name": "Smoke Trail",
+   "desc": "Leaves a smoke lane along the path",
+   "modifiers": [],
+   "impl": "S",
+   "special": "The lane blocks sight lines for 4 seconds",
+   "cost_mult": "1.25",
+   "tags": [
+    "fx:smoke_trail"
+   ],
+   "deferred": [
+    "fx` cloud +1, visible +2"
+   ]
+  },
+  {
+   "id": "fx_flash_mark",
+   "name": "Flash Mark",
+   "desc": "Marks a target on the HUD",
+   "modifiers": [],
+   "impl": "D",
+   "special": "The marked target keeps an HUD outline through cover for 6 s",
+   "cost_mult": "1.25",
+   "tags": [
+    "fx:flash_mark"
+   ],
+   "deferred": [
+    "fx` mark +2"
+   ]
+  },
+  {
+   "id": "fx_sticky",
+   "name": "Sticky",
+   "desc": "Adheres, then pings for damage",
+   "modifiers": [],
+   "impl": "D",
+   "special": "Damage doubles if the target stands still",
+   "cost_mult": "1.5",
+   "tags": [
+    "fx:sticky"
+   ],
+   "deferred": [
+    "fx` dot +1, stick +1"
+   ]
+  },
+  {
+   "id": "fx_gravity_well",
+   "name": "Gravity Well",
+   "desc": "Pulls nearby light props",
+   "modifiers": [],
+   "impl": "S",
+   "special": "Draws light props within 4 m toward the impact point (`fx.pull`)",
+   "cost_mult": "2.5",
+   "tags": [
+    "fx:gravity_well"
+   ],
+   "deferred": [
+    "fx` pull +2"
+   ]
+  },
+  {
+   "id": "fx_phase",
+   "name": "Phase",
+   "desc": "Ignores thin cover",
+   "modifiers": [
+    {
+     "stat": "damage",
+     "op": "mul_pct",
+     "value": -8,
+     "label": "Phase"
+    }
+   ],
+   "impl": "S",
+   "special": "Passes through the first thin cover without loss",
+   "cost_mult": "2",
+   "tags": [
+    "fx:phase"
+   ],
+   "deferred": [
+    "fx` pen_cover +3"
+   ]
+  },
+  {
+   "id": "fx_echo",
+   "name": "Echo",
+   "desc": "A follow-up hit",
+   "modifiers": [],
+   "impl": "D",
+   "special": "The second hit deals half Dmg, 0.5 seconds later",
+   "cost_mult": "2",
+   "tags": [
+    "fx:echo"
+   ],
+   "deferred": [
+    "fx` double_hit +1"
+   ]
+  },
+  {
+   "id": "fx_lumen_beam",
+   "name": "Lumen Beam",
+   "desc": "Lights targets for night ops",
+   "modifiers": [],
+   "impl": "S",
+   "special": "A lit target cannot hide in the dark for 6 seconds",
+   "cost_mult": "1.25",
+   "tags": [
+    "fx:lumen_beam"
+   ],
+   "deferred": [
+    "fx` light +3, visible +1"
+   ]
+  },
+  {
+   "id": "fx_concussive",
+   "name": "Concussive",
+   "desc": "Knockback",
+   "modifiers": [
+    {
+     "stat": "damage",
+     "op": "mul_pct",
+     "value": -8,
+     "label": "Concussive"
+    }
+   ],
+   "impl": "S",
+   "special": "Bonus Dmg when the target is knocked into a wall",
+   "cost_mult": "1.5",
+   "tags": [
+    "fx:concussive"
+   ],
+   "deferred": [
+    "fx` stagger +3"
+   ]
+  },
+  {
+   "id": "fx_scrambler",
+   "name": "Scrambler",
+   "desc": "Disables target gadgets (deferred: no gadgets in v1)",
+   "modifiers": [],
+   "impl": "D",
+   "special": "Disabled gadgets restart after 4 seconds",
+   "cost_mult": "2",
+   "tags": [
+    "fx:scrambler"
+   ],
+   "deferred": [
+    "fx` gadget_disable +2"
+   ]
+  },
+  {
+   "id": "fx_lifesteal",
+   "name": "Lifesteal",
+   "desc": "Heals the shooter",
+   "modifiers": [
+    {
+     "stat": "damage",
+     "op": "mul_pct",
+     "value": -8,
+     "label": "Lifesteal"
+    }
+   ],
+   "impl": "D",
+   "special": "Heals only when the shot hits living targets",
+   "cost_mult": "2.5",
+   "tags": [
+    "fx:lifesteal"
+   ],
+   "deferred": [
+    "fx` heal +1"
+   ]
+  }
+ ],
+ "extenders": [
+  {
+   "id": "fxe_linger",
+   "name": "Linger Binder",
+   "desc": "Effect pools on the ground",
+   "modifiers": [],
+   "impl": "S",
+   "special": "Effect persists 3 seconds on the spot even after the target dies",
+   "tags": [
+    "ext:linger"
+   ],
+   "deferred": [
+    "economy.cost_step` +1"
+   ]
+  },
+  {
+   "id": "fxe_chain",
+   "name": "Chain Primer",
+   "desc": "Effect carries on ricochet or pass-through",
+   "modifiers": [],
+   "impl": "S",
+   "special": "Effect transfers to the second target hit",
+   "tags": [
+    "ext:chain"
+   ],
+   "deferred": [
+    "economy.cost_step` +1"
+   ]
+  },
+  {
+   "id": "fxe_over",
+   "name": "Overcharge Stock",
+   "desc": "Doubles the effect once per mag",
+   "modifiers": [
+    {
+     "stat": "reliability",
+     "op": "add",
+     "value": -4,
+     "label": "Overcharge Stock"
+    }
+   ],
+   "impl": "S",
+   "special": "First shot of a mag has 2x effect; the next shot jams on a roll",
+   "tags": [
+    "ext:over"
+   ]
+  },
+  {
+   "id": "fxe_halo",
+   "name": "Wide Halo",
+   "desc": "Effect covers a bigger radius",
+   "modifiers": [],
+   "impl": "S",
+   "special": "Radius +1 but potency -1",
+   "tags": [
+    "ext:halo"
+   ],
+   "deferred": [
+    "fx` splash +1"
+   ]
+  },
+  {
+   "id": "fxe_slow",
+   "name": "Slow-Release Core",
+   "desc": "Effect starts late but lasts twice as long",
+   "modifiers": [],
+   "impl": "D",
+   "special": "1 second delay, then 2x duration",
+   "tags": [
+    "ext:slow"
+   ],
+   "deferred": [
+    "economy.cost_step` +1"
+   ]
+  },
+  {
+   "id": "fxe_seek",
+   "name": "Seeker Spores",
+   "desc": "Effect jumps on a kill",
+   "modifiers": [],
+   "impl": "S",
+   "special": "When the target is destroyed (a gong falls, a prop breaks), the effect jumps to the nearest target",
+   "tags": [
+    "ext:seek"
+   ],
+   "deferred": [
+    "economy.cost_step` +2"
+   ]
+  },
+  {
+   "id": "fxe_stack",
+   "name": "Stack Catalyst",
+   "desc": "Lets effects stack",
+   "modifiers": [],
+   "impl": "S",
+   "special": "Allows a second stack of the same effect, each weaker",
+   "tags": [
+    "ext:stack"
+   ],
+   "deferred": [
+    "economy.cost_step` +1"
+   ]
+  },
+  {
+   "id": "fxe_sink",
+   "name": "Cooldown Sink",
+   "desc": "Halves the Cost x multiplier",
+   "modifiers": [],
+   "impl": "S",
+   "special": "Effect only triggers on every other shot",
+   "tags": [
+    "ext:sink"
+   ],
+   "deferred": [
+    "economy.cost_step` -1"
+   ]
+  },
+  {
+   "id": "fxe_carry",
+   "name": "Armor Carrier",
+   "desc": "Effect passes through armor",
+   "modifiers": [
+    {
+     "stat": "penetration",
+     "op": "add",
+     "value": 6,
+     "label": "Armor Carrier"
+    }
+   ],
+   "impl": "S",
+   "special": "Effect applies even if the bullet is stopped by armor, at half potency",
+   "tags": [
+    "ext:carry"
+   ]
+  }
+ ]
+}

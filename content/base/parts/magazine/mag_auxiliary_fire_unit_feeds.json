@@ -1,0 +1,429 @@
+[
+ {
+  "id": "mag_underslung_shell_feed",
+  "name": "Underslung Shell Feed",
+  "desc": "Classic under-barrel tube feeding a secondary unit",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 5,
+    "label": "Underslung Shell Feed"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 20,
+    "label": "Underslung Shell Feed"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "top up mid-string without emptying"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "shot"
+   ]
+  },
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "requires": [
+   {
+    "tag": "tube_under",
+    "scope": "host"
+   }
+  ],
+  "special": "Top up mid-string without emptying",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1325,
+  "since": 1,
+  "part_family": "mag_auxiliary_fire_unit_feeds"
+ },
+ {
+  "id": "mag_over_under_duo",
+  "name": "Over-Under Duo",
+  "desc": "Two tubes, swap ammo types on the fly",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 12,
+    "label": "Over-Under Duo"
+   }
+  ],
+  "handling": {
+   "toggle_time_s": 0.5
+  },
+  "tags": [
+   "dual_ammo"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"tube_a\",\"label\":\"Tube A\",\"default\":true},{\"id\":\"tube_b\",\"label\":\"Tube B\"}]"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "shot"
+   ]
+  },
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.11,
+  "requires": [
+   {
+    "tag": "tube_under",
+    "scope": "host"
+   }
+  ],
+  "special": "Toggle between two ammo types",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1326,
+  "since": 1,
+  "part_family": "mag_auxiliary_fire_unit_feeds"
+ },
+ {
+  "id": "mag_break_action_pair",
+  "name": "Break-Action Pair",
+  "desc": "Two chambers, fast swap",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 2,
+    "label": "Break-Action Pair"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Break-Action Pair"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 12,
+    "label": "Break-Action Pair"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "each chamber fires independently (`link` mode \"single\")"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "requires": [
+   {
+    "tag": "feed:break",
+    "scope": "host"
+   }
+  ],
+  "special": "Each chamber fires independently",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1327,
+  "since": 1,
+  "part_family": "mag_auxiliary_fire_unit_feeds"
+ },
+ {
+  "id": "mag_multi_barrel_cluster",
+  "name": "Multi-Barrel Cluster",
+  "desc": "Several barrels act as the magazine",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 4,
+    "label": "Multi-Barrel Cluster"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 30,
+    "label": "Multi-Barrel Cluster"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 4,
+    "label": "Multi-Barrel Cluster"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "fires every barrel in one burst (`link` mode \"both\")"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.09,
+  "requires": [
+   {
+    "tag": "feed:cluster",
+    "scope": "host"
+   }
+  ],
+  "special": "Fire all barrels in one burst",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1328,
+  "since": 1,
+  "part_family": "mag_auxiliary_fire_unit_feeds"
+ },
+ {
+  "id": "mag_sidecar_pod",
+  "name": "Sidecar Pod",
+  "desc": "Detachable side pod holding a short unit",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 3,
+    "label": "Sidecar Pod"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "the pod hot-swaps in 1 beat"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "requires": [
+   {
+    "tag": "tube_side",
+    "scope": "host"
+   }
+  ],
+  "special": "Hot-swap the pod in one beat",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1329,
+  "since": 1,
+  "part_family": "mag_auxiliary_fire_unit_feeds"
+ },
+ {
+  "id": "mag_linked_secondary_feed",
+  "name": "Linked Secondary Feed",
+  "desc": "Secondary unit draws from the main mag",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "add",
+    "value": -2,
+    "label": "Linked Secondary Feed"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "cycle.shares_feed_of` \"fu_1\"",
+   "each shot of the secondary unit removes 2 rounds from the main magazine count"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "requires": [
+   {
+    "tag": "feed:box",
+    "scope": "host"
+   }
+  ],
+  "special": "Shares the main mag's Cap",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1330,
+  "since": 1,
+  "part_family": "mag_auxiliary_fire_unit_feeds"
+ },
+ {
+  "id": "mag_reserve_chamber_unit",
+  "name": "Reserve Chamber Unit",
+  "desc": "One emergency round in a separate chamber",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 1,
+    "label": "Reserve Chamber Unit"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "fires instantly, no cycle delay (`cycle.first_round_delay_s` 0)"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "requires": [
+   {
+    "tag": "feed:internal",
+    "scope": "host"
+   }
+  ],
+  "special": "Fires instantly with no cycling",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1331,
+  "since": 1,
+  "part_family": "mag_auxiliary_fire_unit_feeds"
+ },
+ {
+  "id": "mag_unit_toggle_feed",
+  "name": "Unit Toggle Feed",
+  "desc": "Switch between primary and secondary unit",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "the toggle between primary and secondary unit costs 1 beat (`handling.toggle_time_s` 0.5)"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "special": "Toggle costs one beat",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1332,
+  "since": 1,
+  "part_family": "mag_auxiliary_fire_unit_feeds"
+ },
+ {
+  "id": "mag_cassette_fire_unit_feed",
+  "name": "Cassette Fire-Unit Feed",
+  "desc": "Swappable cassette of specialty rounds",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 4,
+    "label": "Cassette Fire-Unit Feed"
+   }
+  ],
+  "tags": [
+   "dual_ammo"
+  ],
+  "deferred": [
+   "the cassette swaps in 1 beat"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "special": "Cassette swaps in one beat",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1333,
+  "since": 1,
+  "part_family": "mag_auxiliary_fire_unit_feeds"
+ }
+]

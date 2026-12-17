@@ -1,0 +1,567 @@
+[
+ {
+  "id": "mz_trident_prong",
+  "name": "Trident Prong",
+  "desc": "Three open prongs",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Trident Prong",
+    "state": {
+     "terrain": "foliage"
+    }
+   }
+  ],
+  "physics": {
+   "flash_scale": 0.59
+  },
+  "malf": {
+   "immune": [
+    "mud"
+   ]
+  },
+  "tags": [],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "Sheds mud; Hnd-1 in dense foliage",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1087,
+  "since": 1,
+  "part_family": "mz_flash_hiders"
+ },
+ {
+  "id": "mz_aviary_birdcage",
+  "name": "Aviary Birdcage",
+  "desc": "Slots around a closed cage",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Aviary Birdcage"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Aviary Birdcage"
+   }
+  ],
+  "physics": {
+   "flash_scale": 0.59
+  },
+  "tags": [],
+  "deferred": [
+   "doubles as a small recoil aid (Rcl-1 in Stats)"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "Doubles as a small recoil aid",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1088,
+  "since": 1,
+  "part_family": "mz_flash_hiders"
+ },
+ {
+  "id": "mz_cinder_bladed",
+  "name": "Cinder Bladed",
+  "desc": "Blades split the flash",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 4,
+    "label": "Cinder Bladed"
+   }
+  ],
+  "physics": {
+   "flash_scale": 0.46
+  },
+  "tags": [],
+  "deferred": [
+   "the shooter's own muzzle flash overlay is disabled even with `light_level` night"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "No night-vision glare for the shooter",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1089,
+  "since": 1,
+  "part_family": "mz_flash_hiders"
+ },
+ {
+  "id": "mz_closed_tine_tube",
+  "name": "Closed-Tine Tube",
+  "desc": "Closed tines hold flash in",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 5,
+    "label": "Closed-Tine Tube"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Closed-Tine Tube"
+   }
+  ],
+  "physics": {
+   "flash_scale": 0.46
+  },
+  "tags": [],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "Hot+1 from trapped gas",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1090,
+  "since": 1,
+  "part_family": "mz_flash_hiders"
+ },
+ {
+  "id": "mz_dusk_ring",
+  "name": "Dusk Ring",
+  "desc": "Low-profile ring for night use",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Dusk Ring"
+   }
+  ],
+  "physics": {
+   "flash_scale": 0.59
+  },
+  "tags": [],
+  "deferred": [
+   "adds no length"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "Adds no length",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1091,
+  "since": 1,
+  "part_family": "mz_flash_hiders"
+ },
+ {
+  "id": "mz_spark_veil",
+  "name": "Spark Veil",
+  "desc": "Fine-mesh cone",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Spark Veil"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Spark Veil"
+   }
+  ],
+  "physics": {
+   "flash_scale": 0.46
+  },
+  "tags": [],
+  "deferred": [
+   "the mesh clogs after wading: while `weather` is rain or the unit has been in a `water` lane zone, `physics.flash_scale` loses its Fls-3 (x0.46 becomes x1.0) until the Clean action (3 s) runs"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "Mesh clogs after wading; bonus lost until cleaned",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1092,
+  "since": 1,
+  "part_family": "mz_flash_hiders"
+ },
+ {
+  "id": "mz_torch_splitter",
+  "name": "Torch Splitter",
+  "desc": "Sends flash sideways",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Torch Splitter"
+   }
+  ],
+  "physics": {
+   "flash_scale": 0.59
+  },
+  "tags": [],
+  "deferred": [
+   "deferred: allies dazzled"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "Dazzle of nearby targets (deferred, no allies in v1)",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1093,
+  "since": 1,
+  "part_family": "mz_flash_hiders"
+ },
+ {
+  "id": "mz_smoke_dispersal_cone",
+  "name": "Smoke Dispersal Cone",
+  "desc": "Cone that diffuses smoke",
+  "impl": "S",
+  "modifiers": [],
+  "physics": {
+   "flash_scale": 0.59
+  },
+  "conditional_blocks": [
+   {
+    "path": "fx.visible",
+    "value": -1,
+    "state": {
+     "cause": "smoke"
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "Smoke plume reduced by half",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1094,
+  "since": 1,
+  "part_family": "mz_flash_hiders"
+ },
+ {
+  "id": "mz_pistol_mini_tines",
+  "name": "Pistol Mini Tines",
+  "desc": "Small pistol hider",
+  "impl": "S",
+  "modifiers": [],
+  "physics": {
+   "flash_scale": 0.59
+  },
+  "tags": [],
+  "deferred": [
+   "fits slides without extra length"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "Fits slides without extra length",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1095,
+  "since": 1,
+  "part_family": "mz_flash_hiders"
+ },
+ {
+  "id": "mz_heavy_cage_magnum",
+  "name": "Heavy Cage Magnum",
+  "desc": "Withstands hot loads",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 10,
+    "label": "Heavy Cage Magnum"
+   }
+  ],
+  "physics": {
+   "flash_scale": 0.46
+  },
+  "tags": [],
+  "deferred": [
+   "ignores the `load_hot` flash increase (`physics.flash_scale` capped at 1.0 for hot loads)"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_l",
+   "also_fits": []
+  },
+  "mass_kg": 0.07,
+  "special": "Ignores overbore flash penalties",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1096,
+  "since": 1,
+  "part_family": "mz_flash_hiders"
+ },
+ {
+  "id": "mz_muzzle_shroud_hide",
+  "name": "Muzzle Shroud Hide",
+  "desc": "Full-diameter hider",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Muzzle Shroud Hide"
+   }
+  ],
+  "physics": {
+   "flash_scale": 0.35
+  },
+  "conditional_blocks": [
+   {
+    "path": "physics.flash_scale",
+    "value": 0.0,
+    "state": {
+     "light_level": "night"
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_l",
+   "also_fits": []
+  },
+  "mass_kg": 0.07,
+  "special": "Flash is invisible at night",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1097,
+  "since": 1,
+  "part_family": "mz_flash_hiders"
+ },
+ {
+  "id": "mz_shell_cup_hider",
+  "name": "Shell Cup Hider",
+  "desc": "Cup-shaped flash reducer",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Shell Cup Hider"
+   }
+  ],
+  "physics": {
+   "flash_scale": 0.59
+  },
+  "tags": [],
+  "deferred": [
+   "pellets scatter wider (Spr+1 in Stats)"
+  ],
+  "fits": {
+   "type": "choke",
+   "standard": "choke_thread",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "Pellets scatter a little wider",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1098,
+  "since": 1,
+  "part_family": "mz_flash_hiders"
+ },
+ {
+  "id": "mz_mirage_breaker",
+  "name": "Mirage Breaker",
+  "desc": "Cuts mirage above the barrel",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Mirage Breaker",
+    "state": {
+     "sight": "iron"
+    }
+   }
+  ],
+  "physics": {
+   "flash_scale": 0.77,
+   "mirage_mult": 0.0
+  },
+  "tags": [],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "Removes heat shimmer from the sight picture",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1099,
+  "since": 1,
+  "part_family": "mz_flash_hiders"
+ }
+]

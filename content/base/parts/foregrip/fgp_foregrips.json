@@ -1,0 +1,377 @@
+[
+ {
+  "id": "fgp_vertical_grip",
+  "name": "Vertical Grip",
+  "desc": "Steady",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Vertical Grip"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Vertical Grip"
+   }
+  ],
+  "tags": [
+   "the",
+   "vertical_grip",
+   "support_vertical"
+  ],
+  "deferred": [
+   "Vertical Hold: reduces recoil (both axes at one step)"
+  ],
+  "fits": {
+   "type": "foregrip",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "rail_under",
+    "scope": "host"
+   }
+  ],
+  "special": "Vertical Hold: reduces vertical recoil",
+  "category": "foregrip",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1971,
+  "since": 1,
+  "part_family": "fgp_foregrips"
+ },
+ {
+  "id": "fgp_angled_grip",
+  "name": "Angled Grip",
+  "desc": "Fast aim",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2,
+    "label": "Angled Grip"
+   }
+  ],
+  "tags": [
+   "support_angled"
+  ],
+  "deferred": [
+   "Angle Draw: the ADS +1 of the Stats column is handling +2"
+  ],
+  "fits": {
+   "type": "foregrip",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "rail_under",
+    "scope": "host"
+   }
+  ],
+  "special": "Angle Draw: faster ADS",
+  "category": "foregrip",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1972,
+  "since": 1,
+  "part_family": "fgp_foregrips"
+ },
+ {
+  "id": "fgp_stub_grip",
+  "name": "Stub Grip",
+  "desc": "Short",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Stub Grip"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "Compact: adds no length",
+   "the Hnd +1 of the Stats column is the only effect"
+  ],
+  "fits": {
+   "type": "foregrip",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "rail_under",
+    "scope": "host"
+   }
+  ],
+  "special": "Compact: little extra length",
+  "category": "foregrip",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1973,
+  "since": 1,
+  "part_family": "fgp_foregrips"
+ },
+ {
+  "id": "fgp_thumb_rest_stop",
+  "name": "Thumb-Rest Stop",
+  "desc": "Light, forward",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 4,
+    "label": "Thumb-Rest Stop"
+   }
+  ],
+  "tags": [
+   "support_handguard"
+  ],
+  "deferred": [
+   "Hand Stop: the support hand cannot slip forward, which is the Sway -1 of the Stats column"
+  ],
+  "fits": {
+   "type": "foregrip",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.075,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "rail_under",
+    "scope": "host"
+   }
+  ],
+  "special": "Hand Stop: stops the hand slipping forward",
+  "category": "foregrip",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1974,
+  "since": 1,
+  "part_family": "fgp_foregrips"
+ },
+ {
+  "id": "fgp_folding_grip",
+  "name": "Folding Grip",
+  "desc": "Stows",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "swap_s": 0.4
+  },
+  "tags": [
+   "fold_flag"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"deployed\",\"default\":true},{\"id\":\"folded\",\"span\":0}]",
+   "Fold Flat: while the setting `folded` is active the part has `span` 0 and holds no position"
+  ],
+  "fits": {
+   "type": "foregrip",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "rail_under",
+    "scope": "host"
+   }
+  ],
+  "special": "Fold Flat: no slot used when folded",
+  "category": "foregrip",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1975,
+  "since": 1,
+  "part_family": "fgp_foregrips"
+ },
+ {
+  "id": "fgp_insulated_grip",
+  "name": "Insulated Grip",
+  "desc": "Resists heat",
+  "impl": "S",
+  "modifiers": [],
+  "malf": {
+   "immune": [
+    "hand_heat",
+    "hand_sting"
+   ]
+  },
+  "tags": [],
+  "deferred": [
+   "Cool Hold: a hot handguard adds no handling or steadiness loss"
+  ],
+  "fits": {
+   "type": "foregrip",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "rail_under",
+    "scope": "host"
+   }
+  ],
+  "special": "Cool Hold: no heat penalty from hot handguard",
+  "category": "foregrip",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1976,
+  "since": 1,
+  "part_family": "fgp_foregrips"
+ },
+ {
+  "id": "fgp_pivot_grip",
+  "name": "Pivot Grip",
+  "desc": "Switches style",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "swap_s": 0.5
+  },
+  "tags": [],
+  "deferred": [
+   "settings [{\"id\":\"vertical\",\"default\":true,\"modifiers\":[\"recoil_v mul_pct -6\",\"recoil_h mul_pct -6\"],\"tags\":[\"support_vertical\"]},{\"id\":\"angled\",\"modifiers\":[\"handling add +2\"],\"tags\":[\"support_angled\"]}]",
+   "Pivot: the setting changes in 0.5 s",
+   "each setting provides its own hand tag"
+  ],
+  "fits": {
+   "type": "foregrip",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "rail_under",
+    "scope": "host"
+   }
+  ],
+  "special": "Pivot: swaps between vertical and angled in 0.5s",
+  "category": "foregrip",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1977,
+  "since": 1,
+  "part_family": "fgp_foregrips"
+ },
+ {
+  "id": "fgp_barricade_grip",
+  "name": "Barricade Grip",
+  "desc": "Braces on cover",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Barricade Grip",
+    "state": {
+     "cover_rest": true
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Barricade Grip",
+    "state": {
+     "cover_rest": true
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "Cover Brace: the Rec -2 applies only while `cover_rest` is true"
+  ],
+  "fits": {
+   "type": "foregrip",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "rail_under",
+    "scope": "host"
+   }
+  ],
+  "special": "Cover Brace: bonus only when resting on cover",
+  "category": "foregrip",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1978,
+  "since": 1,
+  "part_family": "fgp_foregrips"
+ }
+]

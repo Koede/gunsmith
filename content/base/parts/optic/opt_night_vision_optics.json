@@ -1,0 +1,686 @@
+[
+ {
+  "id": "opt_green_phosphor_scope",
+  "name": "Green-Phosphor Scope",
+  "desc": "Classic green night scope.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Green-Phosphor Scope",
+    "state": {
+     "light_level": "night"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "medium"
+  },
+  "tags": [
+   "electronic",
+   "night_vision"
+  ],
+  "deferred": [
+   "deferred: flash blind: a bright flash blinds the view for 2 s"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.6,
+  "rarity": 0,
+  "price": 600,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Flash blind: a bright flash blinds the user for 2 s.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1477,
+  "since": 1,
+  "part_family": "opt_night_vision_optics"
+ },
+ {
+  "id": "opt_white_phosphor_scope",
+  "name": "White-Phosphor Scope",
+  "desc": "Sharper contrast.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "White-Phosphor Scope"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "medium"
+  },
+  "malf": {
+   "immune": [
+    "flash_blind"
+   ]
+  },
+  "tags": [
+   "electronic",
+   "night_vision",
+   "immune:flash_blind"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.6,
+  "rarity": 1,
+  "price": 900,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Crisp contrast: no flash blind below high light.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1478,
+  "since": 1,
+  "part_family": "opt_night_vision_optics"
+ },
+ {
+  "id": "opt_clip_on_nv",
+  "name": "Clip-On NV",
+  "desc": "Clips in front of a day scope.",
+  "impl": "D",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "electronic",
+   "night_vision",
+   "stacking"
+  ],
+  "deferred": [
+   "deferred: boot 2 s"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.5,
+  "rarity": 1,
+  "price": 900,
+  "complexity": 3,
+  "span": 2,
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Stack: boot time 2 s.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "uid": 1479,
+  "since": 1,
+  "part_family": "opt_night_vision_optics"
+ },
+ {
+  "id": "opt_dot_assist_nv",
+  "name": "Dot-Assist NV",
+  "desc": "NV scope with an IR dot.",
+  "impl": "D",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 0.96,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "electronic",
+   "night_vision",
+   "ir_dot"
+  ],
+  "deferred": [
+   "deferred: the IR dot shows only through an NV optic"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.6,
+  "rarity": 1,
+  "price": 900,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "IR dot: the dot shows only through NV.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1480,
+  "since": 1,
+  "part_family": "opt_night_vision_optics"
+ },
+ {
+  "id": "opt_grain_nv",
+  "name": "Grain NV",
+  "desc": "Cheap and noisy.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Grain NV"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Grain NV",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "electronic",
+   "night_vision"
+  ],
+  "deferred": [
+   "deferred: grain flicker costs Acc -1 for 1 s at random intervals (unit RNG)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.6,
+  "rarity": 0,
+  "price": 600,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Grain noise: random flickers cost Acc -1 for 1 s.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1481,
+  "since": 1,
+  "part_family": "opt_night_vision_optics"
+ },
+ {
+  "id": "opt_prime_grade_nv",
+  "name": "Prime-Grade NV",
+  "desc": "Premium crisp image.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Prime-Grade NV"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Prime-Grade NV",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "malf": {
+   "immune": [
+    "grain",
+    "flash_blind"
+   ]
+  },
+  "tags": [
+   "electronic",
+   "night_vision",
+   "immune:grain",
+   "immune:flash_blind"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.6,
+  "rarity": 2,
+  "price": 1350,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Clean gain: no grain, and it auto-gates against flashes.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1482,
+  "since": 1,
+  "part_family": "opt_night_vision_optics"
+ },
+ {
+  "id": "opt_wide_fov_nv",
+  "name": "Wide-FOV NV",
+  "desc": "Wide view.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -2,
+    "label": "Wide-FOV NV",
+    "state": {
+     "ads_s": {
+      "gte": 120
+     }
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": 3
+  },
+  "tags": [
+   "electronic",
+   "night_vision"
+  ],
+  "deferred": [
+   "after 2 minutes of continuous aiming"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.7,
+  "rarity": 1,
+  "price": 900,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Eye strain: after 2 minutes, ADS -1 until a rest.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1483,
+  "since": 1,
+  "part_family": "opt_night_vision_optics"
+ },
+ {
+  "id": "opt_ir_lamp_nv",
+  "name": "IR Lamp NV",
+  "desc": "Built-in IR lamp.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "IR Lamp NV",
+    "state": {
+     "range_band": "close"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "high"
+  },
+  "extra": {
+   "sig": 2
+  },
+  "tags": [
+   "electronic",
+   "night_vision",
+   "ir_lamp"
+  ],
+  "deferred": [
+   "deferred: extra.sig 2 to other NV users",
+   "lights the area for NV users"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.6,
+  "rarity": 1,
+  "price": 900,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Own light: lights the area for NV users, but shows to other NV users.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1484,
+  "since": 1,
+  "part_family": "opt_night_vision_optics"
+ },
+ {
+  "id": "opt_daylight_safe_nv",
+  "name": "Daylight-Safe NV",
+  "desc": "Survives bright light.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Daylight-Safe NV"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "electronic",
+   "night_vision",
+   "auto_shut",
+   "auto_shutoff"
+  ],
+  "deferred": [
+   "deferred: shuts off in strong light and restarts in 1 s"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.6,
+  "rarity": 1,
+  "price": 900,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Auto-shut: shuts off in strong light, restarts in 1 s.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1485,
+  "since": 1,
+  "part_family": "opt_night_vision_optics"
+ },
+ {
+  "id": "opt_tube_swap_nv",
+  "name": "Tube Swap NV",
+  "desc": "Swappable intensifier tube.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Tube Swap NV",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "electronic",
+   "night_vision",
+   "tube_slot"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"budget\",\"default\":true},{\"id\":\"prime\",\"modifiers\":[\"spread mul_pct -8 @light_level=dim\"]}]",
+   "the tube is chosen at the workbench"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.6,
+  "rarity": 2,
+  "price": 1350,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Tube swap: choose a budget or a prime tube in the field.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1486,
+  "since": 1,
+  "part_family": "opt_night_vision_optics"
+ },
+ {
+  "id": "opt_sealed_eyecup_nv",
+  "name": "Sealed-Eyecup NV",
+  "desc": "Eyecup blocks stray glow.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Sealed-Eyecup NV",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "medium"
+  },
+  "extra": {
+   "sig": -1
+  },
+  "tags": [
+   "electronic",
+   "night_vision",
+   "sealed_eyecup"
+  ],
+  "deferred": [
+   "deferred: no glow leak"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.6,
+  "rarity": 1,
+  "price": 900,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Eye seal: no glow leaks, but ER -1.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1487,
+  "since": 1,
+  "part_family": "opt_night_vision_optics"
+ }
+]

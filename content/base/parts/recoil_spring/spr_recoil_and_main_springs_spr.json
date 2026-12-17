@@ -1,0 +1,544 @@
+[
+ {
+  "id": "spr_standard_spring",
+  "name": "Standard Spring",
+  "desc": "Baseline",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "reference spring, no quirks"
+  ],
+  "fits": {
+   "type": "recoil_spring",
+   "standard": "spr_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Baseline: no bonus, no penalty",
+  "category": "recoil_spring",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1789,
+  "since": 1,
+  "part_family": "spr_recoil_and_main_springs_spr"
+ },
+ {
+  "id": "spr_stout_coil",
+  "name": "Stout Coil",
+  "desc": "Firmer spring",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 6,
+    "label": "Stout Coil"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Stout Coil"
+   }
+  ],
+  "malf": {
+   "misfire_mult": 0.7
+  },
+  "tags": [],
+  "fits": {
+   "type": "recoil_spring",
+   "standard": "spr_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Stiff Return: misfire chance -30%",
+  "category": "recoil_spring",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1790,
+  "since": 1,
+  "part_family": "spr_recoil_and_main_springs_spr"
+ },
+ {
+  "id": "spr_light_cycle_spring",
+  "name": "Light-Cycle Spring",
+  "desc": "Faster cycling",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Light-Cycle Spring"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -3,
+    "label": "Light-Cycle Spring"
+   }
+  ],
+  "cycle": {
+   "trigger_reset_pct": -10
+  },
+  "tags": [],
+  "fits": {
+   "type": "recoil_spring",
+   "standard": "spr_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Quick Return: reset time -10%",
+  "category": "recoil_spring",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1791,
+  "since": 1,
+  "part_family": "spr_recoil_and_main_springs_spr"
+ },
+ {
+  "id": "spr_progressive_spring",
+  "name": "Progressive Spring",
+  "desc": "Damped cycle",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -9,
+    "label": "Progressive Spring"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -9,
+    "label": "Progressive Spring"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 2,
+    "label": "Progressive Spring"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "the spring stiffens through the stroke (no extra stat)"
+  ],
+  "fits": {
+   "type": "recoil_spring",
+   "standard": "spr_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Progressive: the spring stiffens through the stroke",
+  "category": "recoil_spring",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1792,
+  "since": 1,
+  "part_family": "spr_recoil_and_main_springs_spr"
+ },
+ {
+  "id": "spr_dual_rate_spring",
+  "name": "Dual-Rate Spring",
+  "desc": "Two-rate coil",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Dual-Rate Spring"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 2,
+    "label": "Dual-Rate Spring"
+   }
+  ],
+  "tags": [
+   "multi_cal"
+  ],
+  "deferred": [
+   "works across mixed ammo",
+   "tuned families `[\"full\",\"inter\",\"mag\"]`"
+  ],
+  "fits": {
+   "type": "recoil_spring",
+   "standard": "spr_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Load Flex: works across mixed ammo",
+  "category": "recoil_spring",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1793,
+  "since": 1,
+  "part_family": "spr_recoil_and_main_springs_spr"
+ },
+ {
+  "id": "spr_cold_weather_spring",
+  "name": "Cold-Weather Spring",
+  "desc": "Resists cold",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Cold-Weather Spring",
+    "state": {
+     "weather": "cold"
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "recoil_spring",
+   "standard": "spr_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Frost-Ready: no cold penalty",
+  "category": "recoil_spring",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1794,
+  "since": 1,
+  "part_family": "spr_recoil_and_main_springs_spr"
+ },
+ {
+  "id": "spr_match_spring",
+  "name": "Match Spring",
+  "desc": "Consistent return",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 5,
+    "label": "Match Spring"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -2,
+    "label": "Match Spring"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Match Spring"
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "recoil_spring",
+   "standard": "spr_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Even Return: shot-to-shot spread -8%",
+  "category": "recoil_spring",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1795,
+  "since": 1,
+  "part_family": "spr_recoil_and_main_springs_spr"
+ },
+ {
+  "id": "spr_wear_tolerant_spring",
+  "name": "Wear-Tolerant Spring",
+  "desc": "Long-life spring",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 3,
+    "label": "Wear-Tolerant Spring"
+   }
+  ],
+  "physics": {
+   "wear_mult": 0.5
+  },
+  "tags": [],
+  "fits": {
+   "type": "recoil_spring",
+   "standard": "spr_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Long Life: durability loss -50%",
+  "category": "recoil_spring",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1796,
+  "since": 1,
+  "part_family": "spr_recoil_and_main_springs_spr"
+ },
+ {
+  "id": "spr_silent_return_spring",
+  "name": "Silent Return Spring",
+  "desc": "Smooth, quiet",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -3,
+    "label": "Silent Return Spring"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: return noise reduced",
+   "stored as Nz-3 above"
+  ],
+  "fits": {
+   "type": "recoil_spring",
+   "standard": "spr_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Hush Return: return noise reduced",
+  "category": "recoil_spring",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1797,
+  "since": 1,
+  "part_family": "spr_recoil_and_main_springs_spr"
+ },
+ {
+  "id": "spr_overcharge_spring",
+  "name": "Overcharge Spring",
+  "desc": "For overcharged loads",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Overcharge Spring"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 5,
+    "label": "Overcharge Spring",
+    "state": {
+     "load_power": "hot"
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "recoil_spring",
+   "standard": "spr_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Overcharge: handles hot loads without a penalty",
+  "category": "recoil_spring",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1798,
+  "since": 1,
+  "part_family": "spr_recoil_and_main_springs_spr"
+ },
+ {
+  "id": "spr_fill_aware_spring",
+  "name": "Fill-Aware Spring",
+  "desc": "Rate follows magazine fill",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Fill-Aware Spring",
+    "state": {
+     "mag_fill": {
+      "gte": 0.99
+     }
+    }
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Fill-Aware Spring",
+    "state": {
+     "mag_fill": {
+      "lt": 0.3
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "recoil_spring",
+   "standard": "spr_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Fill-Aware: Rate+4 with a full magazine, Rate-4 under 30%",
+  "category": "recoil_spring",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1799,
+  "since": 1,
+  "part_family": "spr_recoil_and_main_springs_spr"
+ },
+ {
+  "id": "spr_heat_tempered_spring",
+  "name": "Heat-Tempered Spring",
+  "desc": "Hardens as it heats",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -7.5,
+    "label": "Heat-Tempered Spring"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 5,
+    "label": "Heat-Tempered Spring",
+    "state": {
+     "heat": {
+      "gte": 70
+     }
+    }
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -2,
+    "label": "Heat-Tempered Spring",
+    "state": {
+     "heat": {
+      "lt": 20
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "recoil_spring",
+   "standard": "spr_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "special": "Tempered: Rel+5 at high heat, Rel-2 when cold",
+  "category": "recoil_spring",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1800,
+  "since": 1,
+  "part_family": "spr_recoil_and_main_springs_spr"
+ }
+]

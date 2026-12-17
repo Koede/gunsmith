@@ -1,0 +1,407 @@
+[
+ {
+  "id": "rcov_ribbed_slip_cover",
+  "name": "Ribbed Slip Cover",
+  "desc": "Ridged slip-on panel",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1.5,
+    "label": "Ribbed Slip Cover"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "hand_sting"
+   ]
+  },
+  "tags": [],
+  "fits": {
+   "type": "rail_cover",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 0,
+  "price": 15,
+  "complexity": 1,
+  "span": 0,
+  "requires": [
+   "rail_any"
+  ],
+  "special": "Edge Guard: no hand sting from rail edges",
+  "category": "rail_cover",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "uid": 1656,
+  "since": 1,
+  "part_family": "rcov_rail_covers_rcv"
+ },
+ {
+  "id": "rcov_foam_hush_panel",
+  "name": "Foam Hush Panel",
+  "desc": "Foam-lined panel",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -2,
+    "label": "Foam Hush Panel"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: no handling noise from the hand on the rail (no handling noise in v1)"
+  ],
+  "fits": {
+   "type": "rail_cover",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 0,
+  "price": 15,
+  "complexity": 1,
+  "span": 0,
+  "requires": [
+   "rail_any"
+  ],
+  "special": "Hush Hand: no handling noise from the hand on the rail",
+  "category": "rail_cover",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "uid": 1657,
+  "since": 1,
+  "part_family": "rcov_rail_covers_rcv"
+ },
+ {
+  "id": "rcov_heat_guard_panel",
+  "name": "Heat-Guard Panel",
+  "desc": "Insulated panel",
+  "impl": "D",
+  "modifiers": [],
+  "malf": {
+   "immune": [
+    "hand_heat"
+   ]
+  },
+  "tags": [],
+  "fits": {
+   "type": "rail_cover",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 0,
+  "price": 15,
+  "complexity": 1,
+  "span": 0,
+  "requires": [
+   "rail_top"
+  ],
+  "special": "Heat Shield: blocks all hand-heat from covered rails",
+  "category": "rail_cover",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "uid": 1658,
+  "since": 1,
+  "part_family": "rcov_rail_covers_rcv"
+ },
+ {
+  "id": "rcov_snap_reserve_cover",
+  "name": "Snap Reserve Cover",
+  "desc": "Quick-release cover",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "swap_s": 0.2
+  },
+  "tags": [],
+  "deferred": [
+   "the covered position keeps its mount profile (`reserved` true) so a mount re-fits without a re-zero"
+  ],
+  "fits": {
+   "type": "rail_cover",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 0,
+  "price": 15,
+  "complexity": 1,
+  "span": 0,
+  "requires": [
+   "rail_any"
+  ],
+  "special": "Reserved Slot: swaps off in 0.2s, and the slot keeps its attachment profile",
+  "category": "rail_cover",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "uid": 1659,
+  "since": 1,
+  "part_family": "rcov_rail_covers_rcv"
+ },
+ {
+  "id": "rcov_sealed_dust_cover",
+  "name": "Sealed Dust Cover",
+  "desc": "Gasketed cover",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 3,
+    "label": "Sealed Dust Cover"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "dust",
+    "mud"
+   ]
+  },
+  "tags": [],
+  "fits": {
+   "type": "rail_cover",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 0,
+  "price": 15,
+  "complexity": 1,
+  "span": 0,
+  "requires": [
+   "rail_any"
+  ],
+  "special": "Debris-Proof: covered slots stay clean in dust and mud",
+  "category": "rail_cover",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "uid": 1660,
+  "since": 1,
+  "part_family": "rcov_rail_covers_rcv"
+ },
+ {
+  "id": "rcov_pocket_cover",
+  "name": "Pocket Cover",
+  "desc": "Hollow cover with a lid",
+  "impl": "D",
+  "modifiers": [],
+  "tags": [
+   "stash_slot"
+  ],
+  "deferred": [
+   "deferred: holds one small item (no inventory in v1)"
+  ],
+  "fits": {
+   "type": "rail_cover",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.13,
+  "rarity": 0,
+  "price": 15,
+  "complexity": 1,
+  "span": 0,
+  "requires": [
+   "rail_under"
+  ],
+  "special": "Rail Pocket: holds one small item",
+  "category": "rail_cover",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "uid": 1661,
+  "since": 1,
+  "part_family": "rcov_rail_covers_rcv"
+ },
+ {
+  "id": "rcov_stipple_cover",
+  "name": "Stipple Cover",
+  "desc": "Rough-cut grip texture",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -3,
+    "label": "Stipple Cover"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -3,
+    "label": "Stipple Cover"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: Stb+2 with the support hand on the cover (the Hold card does not yet report the support rail)"
+  ],
+  "fits": {
+   "type": "rail_cover",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 0,
+  "price": 15,
+  "complexity": 1,
+  "span": 0,
+  "requires": [
+   "rail_any"
+  ],
+  "special": "Hand Lock: Stb+2 with the support hand on the cover",
+  "category": "rail_cover",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "uid": 1662,
+  "since": 1,
+  "part_family": "rcov_rail_covers_rcv"
+ },
+ {
+  "id": "rcov_low_anti_snag_cover",
+  "name": "Low Anti-Snag Cover",
+  "desc": "Smooth, low and rounded",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 0.75,
+    "label": "Low Anti-Snag Cover"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: no draw snag (no holster in v1)"
+  ],
+  "fits": {
+   "type": "rail_cover",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 0,
+  "price": 15,
+  "complexity": 1,
+  "span": 0,
+  "requires": [
+   "rail_any"
+  ],
+  "special": "Smooth Draw: immune to draw and holster snag",
+  "category": "rail_cover",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "uid": 1663,
+  "since": 1,
+  "part_family": "rcov_rail_covers_rcv"
+ },
+ {
+  "id": "rcov_glow_index_cover",
+  "name": "Glow Index Cover",
+  "desc": "Numbered, softly lit",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "install_time_pct": -15
+  },
+  "fx": {
+   "slot_index_glow": true
+  },
+  "tags": [
+   "hud_info"
+  ],
+  "fits": {
+   "type": "rail_cover",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 1,
+  "price": 35,
+  "complexity": 1,
+  "span": 0,
+  "requires": [
+   "rail_any"
+  ],
+  "special": "Slot Index: attachment swap time -15%; night-visible slot numbers",
+  "category": "rail_cover",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "uid": 1664,
+  "since": 1,
+  "part_family": "rcov_rail_covers_rcv"
+ },
+ {
+  "id": "rcov_armor_plate_cover",
+  "name": "Armor Plate Cover",
+  "desc": "Hardened cover",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 6.25,
+    "label": "Armor Plate Cover"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: the rail takes no durability damage from hits (no hit model)"
+  ],
+  "fits": {
+   "type": "rail_cover",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.13,
+  "rarity": 0,
+  "price": 15,
+  "complexity": 1,
+  "span": 0,
+  "requires": [
+   "rail_any"
+  ],
+  "special": "Rail Armor: the rail takes no durability damage from hits",
+  "category": "rail_cover",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "uid": 1665,
+  "since": 1,
+  "part_family": "rcov_rail_covers_rcv"
+ }
+]

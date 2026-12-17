@@ -1,0 +1,51 @@
+[
+ {
+  "id": "ext_tube_extender",
+  "name": "Tube Extender",
+  "desc": "Lengthens the buffer tube",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "pull_cm": 1.5
+  },
+  "tags": [],
+  "deferred": [
+   "adds one stock length step (1.5 cm), and the modifiers share `stack_group` `tube_ext",
+   "modifiers carry `stack_group` `tube_ext`"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "buffer",
+   "standard": "buf_a",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "buffer",
+    "type": "buffer",
+    "standard": "buf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_buffer",
+    "role": "buffer"
+   }
+  ],
+  "mass_kg": 0.25,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   "buf_tube"
+  ],
+  "special": "Adds one stock length step; does not stack",
+  "category": "extender",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1788,
+  "since": 1,
+  "part_family": "ext_buffers_buf"
+ }
+]

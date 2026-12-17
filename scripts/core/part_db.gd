@@ -1,22 +1,10 @@
 class_name PartDB
 extends RefCounted
-## Loads part records (JSON) and builds 3D models for them. Records are data; models are produced by
-## builder scripts named in each record's `asset.builder`. A glTF path can replace a builder later.
+## Content loader and indexes (handoff feature 13). Reads every part record under res://content/base/parts and the shared
+## tables under res://content/base/data. The game never names a part, caliber, slot or standard in code.
+## Models are generated placeholders (scripts/modeling/placeholder.gd) until a real scene is authored for a part.
 
-const PART_FILES_DIR := "res://data/parts"
-
-const BUILDERS := {
-	"receiver": preload("res://scripts/parts/receiver.gd"),
-	"barrel": preload("res://scripts/parts/barrel.gd"),
-	"handguard": preload("res://scripts/parts/handguard.gd"),
-	"stock": preload("res://scripts/parts/stock.gd"),
-	"grip": preload("res://scripts/parts/grip.gd"),
-	"magazine": preload("res://scripts/parts/magazine.gd"),
-	"optic": preload("res://scripts/parts/optic.gd"),
-	"muzzle": preload("res://scripts/parts/muzzle.gd"),
-	"accessory": preload("res://scripts/parts/accessory.gd"),
-	"internals": preload("res://scripts/parts/internals.gd"),
-}
+const CONTENT := "res://content/base"
 
 ## LOD table: quality factor and the camera distance at which the level starts (metres).
 const LODS := [
@@ -25,98 +13,204 @@ const LODS := [
 	{"q": 0.2, "begin": 7.0, "end": 0.0},
 ]
 
-static var parts := {}            # id -> record
-static var by_slot := {}          # slot type -> [ids]
+static var parts := {}              # id -> record
+static var by_fit := {}             # "type|standard" -> Array of ids (also_fits create one key each)
+static var by_category := {}        # category -> Array of ids (sorted by name)
+static var calibers := {}           # id -> record
+static var loads := {}
+static var patterns := {}
+static var effects := {}
+static var families := {}           # caliber family -> Array of caliber ids
+static var stats_def := {}          # stat id -> definition (data/stats.json)
+static var reasons := {}            # reason key -> text
+static var class_rules := {}
+static var uids := {}               # id -> uid
+static var _tags := {}              # id -> Dictionary of derived tags
 static var _loaded := false
-static var _model_cache := {}     # id -> {anchors, meta, tris}
+static var _model_cache := {}
+
+static func _read_json(path: String) -> Variant:
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		return null
+	return JSON.parse_string(f.get_as_text())
 
 static func ensure_loaded() -> void:
 	if _loaded:
 		return
 	_loaded = true
-	var dir := DirAccess.open(PART_FILES_DIR)
-	if dir == null:
-		push_error("PartDB: cannot open " + PART_FILES_DIR)
+	_load_tables()
+	var cats := DirAccess.get_directories_at(CONTENT + "/parts")
+	cats.sort()
+	for cat in cats:
+		var files := DirAccess.get_files_at(CONTENT + "/parts/" + cat)
+		files.sort()
+		for fn in files:
+			if not fn.ends_with(".json"):
+				continue
+			var data = _read_json(CONTENT + "/parts/" + cat + "/" + fn)
+			if not (data is Array):
+				push_error("PartDB: bad file %s/%s" % [cat, fn])
+				continue
+			for rec in data:
+				_add(rec)
+	for cat in by_category:
+		by_category[cat].sort_custom(func(a, b): return parts[a]["name"] < parts[b]["name"])
+
+static func _add(rec: Dictionary) -> void:
+	var id: String = rec["id"]
+	if parts.has(id):
+		push_error("PartDB: duplicate id " + id)
 		return
-	var files := dir.get_files()
-	files.sort()
-	for fn in files:
-		if not fn.ends_with(".json"):
-			continue
-		var f := FileAccess.open(PART_FILES_DIR + "/" + fn, FileAccess.READ)
-		var data = JSON.parse_string(f.get_as_text())
-		if not (data is Array):
-			push_error("PartDB: bad file " + fn)
-			continue
-		for rec in data:
-			if parts.has(rec["id"]):
-				push_error("PartDB: duplicate id " + rec["id"])
-			parts[rec["id"]] = rec
-			var slot: String = rec["fits"]["slot"]
-			if not by_slot.has(slot):
-				by_slot[slot] = []
-			by_slot[slot].append(rec["id"])
+	parts[id] = rec
+	uids[id] = int(rec.get("uid", 0))
+	var cat: String = rec["category"]
+	if not by_category.has(cat):
+		by_category[cat] = []
+	by_category[cat].append(id)
+	if rec.has("fits"):
+		var f: Dictionary = rec["fits"]
+		var stds: Array = [f["standard"]]
+		stds.append_array(f.get("also_fits", []))
+		for s in stds:
+			var key := "%s|%s" % [f["type"], s]
+			if not by_fit.has(key):
+				by_fit[key] = []
+			by_fit[key].append(id)
+
+static func _load_tables() -> void:
+	for rec in _read_json(CONTENT + "/data/calibers.json"):
+		calibers[rec["id"]] = rec
+		var fam: String = rec.get("caliber_family", "special")
+		if not families.has(fam):
+			families[fam] = []
+		families[fam].append(rec["id"])
+	for rec in _read_json(CONTENT + "/data/loads.json"):
+		loads[rec["id"]] = rec
+	for rec in _read_json(CONTENT + "/data/patterns.json"):
+		patterns[rec["id"]] = rec
+	var fx = _read_json(CONTENT + "/data/effects.json")
+	for rec in fx.get("effects", []):
+		effects[rec["id"]] = rec
+	var sd = _read_json(CONTENT + "/data/stats.json")
+	for s in sd["stats"]:
+		stats_def[s["id"]] = s
+	stats_def["_family_base"] = sd.get("family_base", {})
+	reasons = _read_json(CONTENT + "/data/reasons.json")
+	class_rules = _read_json(CONTENT + "/data/class_rules.json")
 
 static func get_part(id: String) -> Dictionary:
 	ensure_loaded()
 	return parts.get(id, {})
 
-static func candidates(slot_type: String) -> Array:
+## Parts whose fit matches a slot (type plus the slot standard or any of its also_accepts), sorted by name.
+static func candidates(slot_type: String, standard: String = "", also: Array = []) -> Array:
 	ensure_loaded()
-	return by_slot.get(slot_type, [])
+	var out: Array = []
+	var stds: Array = [standard]
+	stds.append_array(also)
+	var seen := {}
+	for s in stds:
+		for id in by_fit.get("%s|%s" % [slot_type, s], []):
+			if not seen.has(id):
+				seen[id] = true
+				out.append(id)
+	out.sort_custom(func(a, b): return parts[a]["name"] < parts[b]["name"])
+	return out
 
-static func _run_builder(rec: Dictionary, q: float) -> ModelBuilder:
-	var b := ModelBuilder.new(q)
-	var asset: Dictionary = rec["asset"]
-	var script = BUILDERS.get(asset["builder"])
-	if script == null:
-		push_error("PartDB: no builder " + str(asset["builder"]))
-		return b
-	script.build(asset.get("variant", ""), b, asset.get("params", {}))
-	return b
+## Every caliber id a part accepts (explicit ids plus the calibers of its accepted families).
+static func accepted_calibers(rec: Dictionary) -> Array:
+	var ammo: Dictionary = rec.get("ammo", {})
+	var out: Array = []
+	for c in ammo.get("accepts", []):
+		if not (c in out):
+			out.append(c)
+	for fam in ammo.get("accepts_families", []):
+		for c in families.get(fam, []):
+			if not (c in out):
+				out.append(c)
+	return out
 
-## Builds the visual node for a part with LODs, plus anchor Node3Ds named after its slots (":" becomes "_").
+static func has_ammo_gate(rec: Dictionary) -> bool:
+	var a: Dictionary = rec.get("ammo", {})
+	return not a.get("accepts", []).is_empty() or not a.get("accepts_families", []).is_empty()
+
+## Tags a part provides: its own, cat:<category>, cal:/fam: from ammo, and barrel length bands (loader-derived, 02 rule 6).
+static func tags_of(id: String) -> Dictionary:
+	ensure_loaded()
+	if _tags.has(id):
+		return _tags[id]
+	var rec: Dictionary = parts.get(id, {})
+	var t := {}
+	for x in rec.get("tags", []):
+		t[x] = true
+	if rec.is_empty():
+		return t
+	t["cat:" + rec["category"]] = true
+	var ammo: Dictionary = rec.get("ammo", {})
+	for c in ammo.get("accepts", []):
+		t["cal:" + String(c).trim_prefix("cal_")] = true
+		var cr: Dictionary = calibers.get(c, {})
+		if cr.has("caliber_family"):
+			t["fam:" + cr["caliber_family"]] = true
+	for fam in ammo.get("accepts_families", []):
+		t["fam:" + fam] = true
+	for fam in ammo.get("also_families", []):
+		t["fam:" + fam] = true
+	if ammo.get("bore", "") == "rifled":
+		t["rifled_bore"] = true
+	if rec["category"] == "barrel" and ammo.has("length_mm"):
+		var l: float = ammo["length_mm"]
+		t["short_barrel" if l <= 300 else ("mid_barrel" if l < 500 else "long_barrel")] = true
+	_tags[id] = t
+	return t
+
+static func is_connector(rec: Dictionary) -> bool:
+	return rec.get("kind", "") == "extender" and rec.get("subtype", "") == "connector_adapter"
+
+## Offered slots of a part with capacity expanded to one entry per position.
+## Each entry: {key, id, pos, offer, anchor}. Capacity 1 uses the slot id as key; capacity n uses "id#pos".
+static func slots_of(id: String) -> Array:
+	var rec := get_part(id)
+	var out: Array = []
+	for o in rec.get("offers", []):
+		var cap: int = int(o.get("capacity", 1))
+		if cap <= 1:
+			out.append({"key": o["id"], "id": o["id"], "pos": 1, "offer": o, "anchor": o["anchor"]})
+		else:
+			for p in range(1, cap + 1):
+				out.append({"key": "%s#%d" % [o["id"], p], "id": o["id"], "pos": p, "offer": o, "anchor": "%s_%d" % [o["anchor"], p]})
+	return out
+
 static func make_node(id: String, finish_id: String) -> Node3D:
 	ensure_loaded()
 	var rec: Dictionary = parts[id]
 	var root := Node3D.new()
 	root.name = id
 	root.set_meta("part_id", id)
-	var anchors := {}
 	var tris := 0
+	var anchors := {}
 	for i in LODS.size():
 		var lod: Dictionary = LODS[i]
-		var b := _run_builder(rec, lod["q"])
+		var b := Placeholder.build(rec, lod["q"])
 		if i == 0:
 			anchors = b.anchors
+			tris = b.triangle_count()
 			root.set_meta("model_meta", b.meta)
-		tris += b.triangle_count() if i == 0 else 0
 		var node := b.build_node("lod%d" % i, finish_id, lod["begin"], lod["end"], "lod%d" % i)
-		# merge LOD node children into the part root (moving groups share a node by name)
-		_merge_lod(root, node)
+		for c in node.get_children():
+			node.remove_child(c)
+			root.add_child(c)
+		node.free()
 	root.set_meta("tris", tris)
 	for aname in anchors:
 		var a := Node3D.new()
-		a.name = String(aname).replace(":", "_")
+		a.name = String(aname)
 		a.transform = anchors[aname]
 		a.set_meta("anchor_id", aname)
 		root.add_child(a)
 	return root
 
-static func _merge_lod(root: Node3D, lod_node: Node3D) -> void:
-	for c in lod_node.get_children():
-		lod_node.remove_child(c)
-		var existing := root.get_node_or_null(NodePath(c.name))
-		if c is MeshInstance3D or existing == null:
-			root.add_child(c)
-		else:
-			# a moving group seen at another LOD: move its meshes into the first group node
-			for m in c.get_children():
-				c.remove_child(m)
-				existing.add_child(m)
-			c.free()
-	lod_node.free()
-
 static func anchor_transform(part_node: Node3D, anchor_id: String) -> Transform3D:
-	var n := part_node.get_node_or_null(NodePath(anchor_id.replace(":", "_")))
+	var n := part_node.get_node_or_null(NodePath(anchor_id))
 	return n.transform if n else Transform3D.IDENTITY

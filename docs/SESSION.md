@@ -8,6 +8,9 @@
 - **Done:** the all-in-one design handoff is in [design/HANDOFF.md](design/HANDOFF.md) (decisions with defaults,
   glossary, feature specs, part catalog, project-knowledge appendix). The other files in `docs/design/` are
   earlier drafts. The workbench code predates the handoff and has not been reconciled with it.
+- **Done (milestone 1, data foundation):** the workbench now runs on the handoff data model: about 1,000 parts, 92
+  calibers, 68 loads from Part 5 (`tools/import_catalog.py`), build tree with fire units, validator with reasons and
+  caliber chain, stat calculator, autofill, 101 receivers as starting points. See `docs/BUILD_NOTES.md`.
 - **Not started:** firing range scene, stat calculator, physics and recoil, hold, reload and jam animations,
   more parts and platforms.
 

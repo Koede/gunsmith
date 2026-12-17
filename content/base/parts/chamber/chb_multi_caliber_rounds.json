@@ -1,0 +1,417 @@
+[
+ {
+  "id": "chb_series_p_carbine_fit",
+  "name": "Series-P Carbine Fit",
+  "desc": "Pistol and SMG share the same cartridge",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Series-P Carbine Fit"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Series-P Carbine Fit"
+   }
+  ],
+  "impl": "S",
+  "special": "Shared Crate: one pouch key `cal_serp/<load>` serves both a pistol unit and an SMG unit (economy hook)",
+  "tags": [],
+  "category": "chamber",
+  "kind": "part",
+  "fits": {
+   "type": "chamber",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "ammo": {
+   "accepts": [
+    "cal_serp"
+   ],
+   "multi": null,
+   "also_families": [
+    "smg"
+   ]
+  },
+  "mass_kg": 0.05,
+  "price": 80,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "offers": [],
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "uid": 1000,
+  "since": 1,
+  "part_family": "chb_multi_caliber_rounds"
+ },
+ {
+  "id": "chb_series_p_heavy_fit",
+  "name": "Series-P Heavy Fit",
+  "desc": "Dray slug in an SMG body. Controls surprisingly well",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Series-P Heavy Fit"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Series-P Heavy Fit"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Series-P Heavy Fit"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Series-P Heavy Fit"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Series-P Heavy Fit"
+   }
+  ],
+  "impl": "S",
+  "special": "Weight Drop: Rcl does not scale with SMG Rate",
+  "tags": [],
+  "category": "chamber",
+  "kind": "part",
+  "fits": {
+   "type": "chamber",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "ammo": {
+   "accepts": [
+    "cal_dray"
+   ],
+   "multi": null,
+   "also_families": [
+    "smg"
+   ]
+  },
+  "mass_kg": 0.05,
+  "price": 80,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "offers": [],
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "uid": 1001,
+  "since": 1,
+  "part_family": "chb_multi_caliber_rounds"
+ },
+ {
+  "id": "chb_twin_rim_chamber",
+  "name": "Twin-Rim Chamber",
+  "desc": "Takes both Sparrow and Finch rounds",
+  "modifiers": [],
+  "impl": "S",
+  "special": "No Delay: swapping caliber costs no time",
+  "tags": [],
+  "deferred": [
+   "economy.cost_step` +1"
+  ],
+  "category": "chamber",
+  "kind": "part",
+  "fits": {
+   "type": "chamber",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "ammo": {
+   "accepts": [
+    "cal_sparrow",
+    "cal_finch"
+   ],
+   "multi": {
+    "switch_penalty": {
+     "delay_s": 1.8,
+     "handling": -1
+    }
+   }
+  },
+  "mass_kg": 0.05,
+  "price": 80,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "offers": [],
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "uid": 1002,
+  "since": 1,
+  "part_family": "chb_multi_caliber_rounds"
+ },
+ {
+  "id": "chb_step_down_chamber",
+  "name": "Step-Down Chamber",
+  "desc": "A magnum gun that also takes a lighter caliber",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Step-Down Chamber"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1,
+    "label": "Step-Down Chamber"
+   }
+  ],
+  "impl": "S",
+  "special": "Soft Setting: when stepped down, Dmg-1 and Rcl-2",
+  "tags": [],
+  "category": "chamber",
+  "kind": "part",
+  "fits": {
+   "type": "chamber",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "ammo": {
+   "accepts": [
+    "cal_sable",
+    "cal_hearth"
+   ],
+   "multi": {
+    "switch_penalty": {
+     "delay_s": 1.8,
+     "handling": -1
+    }
+   }
+  },
+  "mass_kg": 0.05,
+  "price": 80,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "offers": [],
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "uid": 1003,
+  "since": 1,
+  "part_family": "chb_multi_caliber_rounds"
+ },
+ {
+  "id": "chb_inter_full_bridge",
+  "name": "Inter-Full Bridge",
+  "desc": "Rifle takes Ridge or Bastion rounds",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -4,
+    "label": "Inter-Full Bridge"
+   }
+  ],
+  "impl": "S",
+  "special": "Swap Delay: switching takes 2 seconds",
+  "tags": [],
+  "category": "chamber",
+  "kind": "part",
+  "fits": {
+   "type": "chamber",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "ammo": {
+   "accepts": [
+    "cal_ridge",
+    "cal_bastion"
+   ],
+   "multi": {
+    "switch_penalty": {
+     "delay_s": 1.8,
+     "handling": -1
+    }
+   }
+  },
+  "mass_kg": 0.05,
+  "price": 80,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "offers": [],
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "uid": 1004,
+  "since": 1,
+  "part_family": "chb_multi_caliber_rounds"
+ },
+ {
+  "id": "chb_any_length_chamber",
+  "name": "Any-Length Chamber",
+  "desc": "Shotgun takes standard and magnum shells",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Any-Length Chamber"
+   }
+  ],
+  "impl": "S",
+  "special": "Mixed Feed: mixing both shell types in one load raises jam chance",
+  "tags": [],
+  "category": "chamber",
+  "kind": "part",
+  "fits": {
+   "type": "chamber",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "ammo": {
+   "accepts": [
+    "cal_stdbore",
+    "cal_magnumbore"
+   ],
+   "multi": {
+    "switch_penalty": {
+     "delay_s": 1.8,
+     "handling": -1
+    }
+   }
+  },
+  "mass_kg": 0.05,
+  "price": 80,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "offers": [],
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "uid": 1005,
+  "since": 1,
+  "part_family": "chb_multi_caliber_rounds"
+ },
+ {
+  "id": "chb_triple_fit_gambit",
+  "name": "Triple-Fit Gambit",
+  "desc": "Takes three calibers of one family",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -8,
+    "label": "Triple-Fit Gambit"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1,
+    "label": "Triple-Fit Gambit"
+   }
+  ],
+  "impl": "S",
+  "special": "Triple Feed: any of the three, but Hvy stacks 50% faster",
+  "tags": [],
+  "category": "chamber",
+  "kind": "part",
+  "fits": {
+   "type": "chamber",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "ammo": {
+   "accepts": [
+    "cal_serp",
+    "cal_sable",
+    "cal_tumbler"
+   ],
+   "multi": {
+    "switch_penalty": {
+     "delay_s": 1.8,
+     "handling": -1
+    }
+   }
+  },
+  "mass_kg": 0.05,
+  "price": 80,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "offers": [],
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "uid": 1006,
+  "since": 1,
+  "part_family": "chb_multi_caliber_rounds"
+ },
+ {
+  "id": "chb_quartermaster_chamber",
+  "name": "Quartermaster Chamber",
+  "desc": "Smart chamber picks the cheapest ammo available",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Quartermaster Chamber"
+   }
+  ],
+  "impl": "S",
+  "special": "Auto Pick: the chamber chooses automatically; the player cannot set which",
+  "tags": [],
+  "deferred": [
+   "economy.cost_step` -1"
+  ],
+  "category": "chamber",
+  "kind": "part",
+  "fits": {
+   "type": "chamber",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "ammo": {
+   "accepts": [],
+   "multi": null,
+   "accepts_families": [
+    "@barrel"
+   ]
+  },
+  "mass_kg": 0.05,
+  "price": 80,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "offers": [],
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "uid": 1007,
+  "since": 1,
+  "part_family": "chb_multi_caliber_rounds"
+ }
+]

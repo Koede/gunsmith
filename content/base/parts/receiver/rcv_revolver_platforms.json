@@ -1,0 +1,1375 @@
+[
+ {
+  "id": "rcv_marshal_wheelgun",
+  "name": "Marshal Wheelgun",
+  "desc": "Wheel gun with big stopping power",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Marshal Wheelgun"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": -30,
+    "label": "Marshal Wheelgun"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Marshal Wheelgun"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Marshal Wheelgun"
+   }
+  ],
+  "malf": {
+   "stoppage_mult": 0
+  },
+  "tags": [
+   "class:revolver",
+   "cycle:manual",
+   "fam:mag",
+   "feed:cylinder",
+   "feed:internal",
+   "heavy_frame",
+   "layout:revolver",
+   "mode:semi",
+   "muzzle_mount"
+  ],
+  "deferred": [
+   "No Malfunctions: the unit never jams (`stoppage_mult` 0)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "mag"
+   ]
+  },
+  "class": "revolver",
+  "fire_unit_slots": 1,
+  "weight_ref": 1.1,
+  "mass_kg": 0.55,
+  "rarity": 1,
+  "price": 450,
+  "complexity": 3,
+  "cycle": {
+   "modes": [
+    "semi"
+   ]
+  },
+  "special": "No Malfunctions: cannot jam",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_p",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger",
+    "also_accepts": [
+     "trg_a"
+    ]
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "grip",
+    "type": "grip",
+    "standard": "grip_p",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_grip",
+    "role": "grip"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   }
+  ],
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 180,
+   "spread": 7.5,
+   "recoil_v": 44,
+   "recoil_h": 16,
+   "range": 36,
+   "noise": 76,
+   "heat_gain": 18,
+   "durability": 90,
+   "reliability": 92,
+   "handling": 84,
+   "steadiness": 40,
+   "reload_time": 4.5
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_revolver"
+  },
+  "complexity_budget": 100,
+  "uid": 1822,
+  "since": 1,
+  "part_family": "rcv_revolver_platforms"
+ },
+ {
+  "id": "rcv_snub_wheel",
+  "name": "Snub Wheel",
+  "desc": "Short-barreled pocket revolver",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 6,
+    "label": "Snub Wheel"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -10,
+    "label": "Snub Wheel"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Snub Wheel",
+    "state": {
+     "range_band": "close"
+    }
+   }
+  ],
+  "extra": {
+   "carry": 1
+  },
+  "tags": [
+   "barrel_cap_short",
+   "class:revolver",
+   "cycle:manual",
+   "fam:pistol",
+   "feed:cylinder",
+   "feed:internal",
+   "layout:revolver",
+   "mode:semi",
+   "muzzle_mount"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ]
+  },
+  "class": "revolver",
+  "fire_unit_slots": 1,
+  "weight_ref": 1.1,
+  "mass_kg": 0.55,
+  "rarity": 0,
+  "price": 300,
+  "complexity": 3,
+  "cycle": {
+   "modes": [
+    "semi"
+   ]
+  },
+  "forbids": [],
+  "special": "Point-Blank Punch: Dmg +1 within near range",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_p",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger",
+    "also_accepts": [
+     "trg_a"
+    ]
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "grip",
+    "type": "grip",
+    "standard": "grip_p",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_grip",
+    "role": "grip"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   }
+  ],
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 180,
+   "spread": 7.5,
+   "recoil_v": 44,
+   "recoil_h": 16,
+   "range": 36,
+   "noise": 76,
+   "heat_gain": 18,
+   "durability": 90,
+   "reliability": 92,
+   "handling": 84,
+   "steadiness": 40,
+   "reload_time": 4.5
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_revolver"
+  },
+  "complexity_budget": 100,
+  "uid": 1823,
+  "since": 1,
+  "part_family": "rcv_revolver_platforms"
+ },
+ {
+  "id": "rcv_long_wheel",
+  "name": "Long Wheel",
+  "desc": "Long-barreled marksman revolver",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Long Wheel"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Long Wheel"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -2,
+    "label": "Long Wheel"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Long Wheel",
+    "state": {
+     "moving": true
+    }
+   }
+  ],
+  "tags": [
+   "class:revolver",
+   "cycle:manual",
+   "fam:pistol",
+   "feed:cylinder",
+   "feed:internal",
+   "layout:revolver",
+   "mode:semi",
+   "muzzle_mount",
+   "rail_top"
+  ],
+  "deferred": [
+   "Steady Aim: the Acc +1 of the Stats column holds only while `moving` is false"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ]
+  },
+  "class": "revolver",
+  "fire_unit_slots": 1,
+  "weight_ref": 1.1,
+  "mass_kg": 0.55,
+  "rarity": 0,
+  "price": 300,
+  "complexity": 3,
+  "cycle": {
+   "modes": [
+    "semi"
+   ]
+  },
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_p",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger",
+    "also_accepts": [
+     "trg_a"
+    ]
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "grip",
+    "type": "grip",
+    "standard": "grip_p",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_grip",
+    "role": "grip"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   },
+   {
+    "id": "rail_top",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 3,
+    "anchor": "slot_rail_top",
+    "role": "rail_top"
+   }
+  ],
+  "special": "Steady Aim: Acc bonus applies only when standing still",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 180,
+   "spread": 7.5,
+   "recoil_v": 44,
+   "recoil_h": 16,
+   "range": 36,
+   "noise": 76,
+   "heat_gain": 18,
+   "durability": 90,
+   "reliability": 92,
+   "handling": 84,
+   "steadiness": 40,
+   "reload_time": 4.5
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_revolver"
+  },
+  "complexity_budget": 100,
+  "uid": 1824,
+  "since": 1,
+  "part_family": "rcv_revolver_platforms"
+ },
+ {
+  "id": "rcv_fan_hammer_duelist",
+  "name": "Fan-Hammer Duelist",
+  "desc": "Fast-fire single-action wheel gun",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Fan-Hammer Duelist"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Fan-Hammer Duelist"
+   }
+  ],
+  "extra": {
+   "style": 1
+  },
+  "handling": {
+   "swap_s": 0.3
+  },
+  "cycle": {
+   "modes": [
+    "manual"
+   ]
+  },
+  "tags": [
+   "class:revolver",
+   "cycle:manual",
+   "fam:pistol",
+   "feed:cylinder",
+   "feed:internal",
+   "layout:revolver",
+   "mode:manual",
+   "muzzle_mount"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"aimed\",\"default\":true},{\"id\":\"fan\",\"modifiers\":[\"fire_rate mul_pct +100\",\"spread mul_pct +50\"]}]",
+   "Fanning: in setting `fan`, holding fire empties the cylinder at the boosted rate with the wider spread"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ]
+  },
+  "class": "revolver",
+  "fire_unit_slots": 1,
+  "weight_ref": 1.1,
+  "mass_kg": 0.55,
+  "rarity": 0,
+  "price": 300,
+  "complexity": 3,
+  "special": "Fanning: hold to empty the cylinder rapidly with wide spread",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_p",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger",
+    "also_accepts": [
+     "trg_a"
+    ]
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "grip",
+    "type": "grip",
+    "standard": "grip_p",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_grip",
+    "role": "grip"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   }
+  ],
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 180,
+   "spread": 7.5,
+   "recoil_v": 44,
+   "recoil_h": 16,
+   "range": 36,
+   "noise": 76,
+   "heat_gain": 18,
+   "durability": 90,
+   "reliability": 92,
+   "handling": 84,
+   "steadiness": 40,
+   "reload_time": 4.5
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_revolver"
+  },
+  "complexity_budget": 100,
+  "uid": 1825,
+  "since": 1,
+  "part_family": "rcv_revolver_platforms"
+ },
+ {
+  "id": "rcv_top_break_quickload",
+  "name": "Top-Break Quickload",
+  "desc": "Hinged frame that dumps spent rounds",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Top-Break Quickload"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Top-Break Quickload"
+   }
+  ],
+  "handling": {
+   "reload_type": "break_open"
+  },
+  "tags": [
+   "class:revolver",
+   "cycle:manual",
+   "fam:pistol",
+   "feed:cylinder",
+   "feed:internal",
+   "layout:revolver",
+   "mode:semi",
+   "muzzle_mount"
+  ],
+  "deferred": [
+   "Eject-All: a reload ejects every case at once and costs one reload action (`ReloadType` `break_open`)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ]
+  },
+  "class": "revolver",
+  "fire_unit_slots": 1,
+  "weight_ref": 1.1,
+  "mass_kg": 0.55,
+  "rarity": 0,
+  "price": 300,
+  "complexity": 3,
+  "cycle": {
+   "modes": [
+    "semi"
+   ]
+  },
+  "special": "Eject-All: reload clears the whole cylinder in one action",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_p",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger",
+    "also_accepts": [
+     "trg_a"
+    ]
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "grip",
+    "type": "grip",
+    "standard": "grip_p",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_grip",
+    "role": "grip"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   }
+  ],
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 180,
+   "spread": 7.5,
+   "recoil_v": 44,
+   "recoil_h": 16,
+   "range": 36,
+   "noise": 76,
+   "heat_gain": 18,
+   "durability": 90,
+   "reliability": 92,
+   "handling": 84,
+   "steadiness": 40,
+   "reload_time": 4.5
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_revolver"
+  },
+  "complexity_budget": 100,
+  "uid": 1826,
+  "since": 1,
+  "part_family": "rcv_revolver_platforms"
+ },
+ {
+  "id": "rcv_thunder_wheel",
+  "name": "Thunder Wheel",
+  "desc": "Huge single-action revolver",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Thunder Wheel"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 18,
+    "label": "Thunder Wheel"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 18,
+    "label": "Thunder Wheel"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": -45,
+    "label": "Thunder Wheel"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Thunder Wheel",
+    "state": {
+     "cocked": false
+    }
+   }
+  ],
+  "handling": {
+   "cock_s": 0.4
+  },
+  "tags": [
+   "class:revolver",
+   "cycle:manual",
+   "fam:mag",
+   "feed:cylinder",
+   "feed:internal",
+   "layout:revolver",
+   "mode:manual",
+   "muzzle_mount"
+  ],
+  "deferred": [
+   "Cock For Power: the state `cocked` is true after the cock action (0.4 s)",
+   "an uncocked shot gets the entry above, so Dmg +3 becomes Dmg +1"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "mag"
+   ]
+  },
+  "class": "revolver",
+  "fire_unit_slots": 1,
+  "weight_ref": 1.1,
+  "mass_kg": 0.55,
+  "rarity": 1,
+  "price": 450,
+  "complexity": 3,
+  "cycle": {
+   "modes": [
+    "manual"
+   ]
+  },
+  "special": "Cock For Power: a cocked shot has full Dmg, an uncocked shot is only Dmg +1",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_p",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger",
+    "also_accepts": [
+     "trg_a"
+    ]
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "grip",
+    "type": "grip",
+    "standard": "grip_p",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_grip",
+    "role": "grip"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   }
+  ],
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 180,
+   "spread": 7.5,
+   "recoil_v": 44,
+   "recoil_h": 16,
+   "range": 36,
+   "noise": 76,
+   "heat_gain": 18,
+   "durability": 90,
+   "reliability": 92,
+   "handling": 84,
+   "steadiness": 40,
+   "reload_time": 4.5
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_revolver"
+  },
+  "complexity_budget": 100,
+  "uid": 1827,
+  "since": 1,
+  "part_family": "rcv_revolver_platforms"
+ },
+ {
+  "id": "rcv_carousel_revolver",
+  "name": "Carousel Revolver",
+  "desc": "Dual-cylinder frame",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": 30,
+    "label": "Carousel Revolver"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 20,
+    "label": "Carousel Revolver"
+   }
+  ],
+  "handling": {
+   "swap_s": 0.3
+  },
+  "tags": [
+   "class:revolver",
+   "cycle:manual",
+   "dual_mag",
+   "fam:pistol",
+   "feed:cylinder",
+   "feed:internal",
+   "layout:revolver",
+   "mode:semi",
+   "muzzle_mount"
+  ],
+  "deferred": [
+   "Swap Cylinder: when the active cylinder is empty and a second loaded cylinder is in the `mag` list of `ammo_state`, the reload is a 0.3 s swap"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ]
+  },
+  "class": "revolver",
+  "fire_unit_slots": 1,
+  "weight_ref": 1.1,
+  "mass_kg": 0.715,
+  "rarity": 0,
+  "price": 300,
+  "complexity": 3,
+  "cycle": {
+   "modes": [
+    "semi"
+   ]
+  },
+  "special": "Swap Cylinder: when empty, flips to the second cylinder instantly",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_p",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger",
+    "also_accepts": [
+     "trg_a"
+    ]
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "grip",
+    "type": "grip",
+    "standard": "grip_p",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_grip",
+    "role": "grip"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   }
+  ],
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 180,
+   "spread": 7.5,
+   "recoil_v": 44,
+   "recoil_h": 16,
+   "range": 36,
+   "noise": 76,
+   "heat_gain": 18,
+   "durability": 90,
+   "reliability": 92,
+   "handling": 84,
+   "steadiness": 40,
+   "reload_time": 4.5
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_revolver"
+  },
+  "complexity_budget": 100,
+  "uid": 1828,
+  "since": 1,
+  "part_family": "rcv_revolver_platforms"
+ },
+ {
+  "id": "rcv_convertible_wheel",
+  "name": "Convertible Wheel",
+  "desc": "Swappable cylinders for two calibers",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Convertible Wheel"
+   }
+  ],
+  "ammo": {
+   "multi": {
+    "switch_penalty": {
+     "delay_s": 1.8,
+     "handling": -1
+    }
+   },
+   "accepts_families": [
+    "pistol",
+    "mag"
+   ]
+  },
+  "tags": [
+   "class:revolver",
+   "cycle:manual",
+   "fam:mag",
+   "fam:pistol",
+   "feed:cylinder",
+   "feed:internal",
+   "layout:revolver",
+   "mode:semi",
+   "muzzle_mount"
+  ],
+  "deferred": [
+   "Cylinder Swap: the active family is chosen at the workbench",
+   "Dmg and Rec change because the caliber changes, not because of this part"
+  ],
+  "class": "revolver",
+  "fire_unit_slots": 1,
+  "weight_ref": 1.1,
+  "mass_kg": 0.632,
+  "rarity": 1,
+  "price": 450,
+  "complexity": 5,
+  "cycle": {
+   "modes": [
+    "semi"
+   ]
+  },
+  "special": "Cylinder Swap: choose fam:pistol or fam:mag; the choice changes Dmg and Rec",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_p",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger",
+    "also_accepts": [
+     "trg_a"
+    ]
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "grip",
+    "type": "grip",
+    "standard": "grip_p",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_grip",
+    "role": "grip"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   }
+  ],
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 180,
+   "spread": 7.5,
+   "recoil_v": 44,
+   "recoil_h": 16,
+   "range": 36,
+   "noise": 76,
+   "heat_gain": 18,
+   "durability": 90,
+   "reliability": 92,
+   "handling": 84,
+   "steadiness": 40,
+   "reload_time": 4.5
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_revolver"
+  },
+  "complexity_budget": 100,
+  "uid": 1829,
+  "since": 1,
+  "part_family": "rcv_revolver_platforms"
+ }
+]

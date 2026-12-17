@@ -1,0 +1,2381 @@
+[
+ {
+  "id": "rcv_longwatch_sniper",
+  "name": "Longwatch Sniper",
+  "desc": "Standard sniper, long reach",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 15,
+    "label": "Longwatch Sniper"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Longwatch Sniper"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Longwatch Sniper"
+   }
+  ],
+  "handling": {
+   "hold_breath_pct": 100,
+   "hold_breath_s": 2.0
+  },
+  "tags": [
+   "bipod_ready",
+   "class:bolt",
+   "cycle:manual",
+   "fam:full",
+   "feed:box",
+   "layout:conventional",
+   "mode:manual",
+   "muzzle_mount",
+   "precision",
+   "rail_top",
+   "stock_mount"
+  ],
+  "deferred": [
+   "Held Breath: holding the breath input for up to 2.0 s removes sway (`hold_breath_pct` 100)",
+   "it recharges for 6 s"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "full"
+   ]
+  },
+  "class": "bolt",
+  "fire_unit_slots": 1,
+  "weight_ref": 3.8,
+  "mass_kg": 1.3,
+  "rarity": 1,
+  "price": 750,
+  "complexity": 4,
+  "cycle": {
+   "modes": [
+    "manual"
+   ]
+  },
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger"
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "magwell",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_magwell",
+    "role": "magwell"
+   },
+   {
+    "id": "stock",
+    "type": "stock",
+    "standard": "stk_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_stock",
+    "role": "stock"
+   },
+   {
+    "id": "handguard",
+    "type": "handguard",
+    "standard": "hg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_handguard",
+    "role": "handguard",
+    "also_accepts": [
+     "hg_b"
+    ]
+   },
+   {
+    "id": "bolt",
+    "type": "bolt",
+    "standard": "bolt_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_bolt",
+    "role": "bolt"
+   },
+   {
+    "id": "ejection_port",
+    "type": "ejection_port",
+    "standard": "port_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_ejection_port",
+    "role": "port"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_l",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   },
+   {
+    "id": "aux_2",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_2",
+    "role": "aux_point"
+   },
+   {
+    "id": "rail_top",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 3,
+    "anchor": "slot_rail_top",
+    "role": "rail_top"
+   }
+  ],
+  "special": "Held Breath: a brief steadying hold removes sway",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 50,
+   "spread": 3.0,
+   "recoil_v": 55,
+   "recoil_h": 10,
+   "range": 80,
+   "noise": 80,
+   "heat_gain": 20,
+   "durability": 90,
+   "reliability": 88,
+   "handling": 58,
+   "steadiness": 62,
+   "reload_time": 3.2
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_std"
+  },
+  "complexity_budget": 100,
+  "uid": 1848,
+  "since": 1,
+  "part_family": "rcv_bolt_action_platforms"
+ },
+ {
+  "id": "rcv_hollow_ridge_scout",
+  "name": "Hollow Ridge Scout",
+  "desc": "Light scout rifle for mobile play",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Hollow Ridge Scout"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Hollow Ridge Scout"
+   }
+  ],
+  "conditional_blocks": [
+   {
+    "path": "handling.ads_time_pct",
+    "value": -100,
+    "state": {
+     "first_after": "sprint"
+    }
+   }
+  ],
+  "tags": [
+   "class:bolt",
+   "cycle:manual",
+   "fam:full",
+   "feed:box",
+   "layout:conventional",
+   "mode:manual",
+   "muzzle_mount",
+   "rail_top",
+   "stock_mount"
+  ],
+  "deferred": [
+   "Run And Gun: no ADS delay for the first aim after a sprint"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "full"
+   ]
+  },
+  "class": "bolt",
+  "fire_unit_slots": 1,
+  "weight_ref": 3.8,
+  "mass_kg": 0.91,
+  "rarity": 0,
+  "price": 500,
+  "complexity": 4,
+  "cycle": {
+   "modes": [
+    "manual"
+   ]
+  },
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger"
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "magwell",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_magwell",
+    "role": "magwell"
+   },
+   {
+    "id": "stock",
+    "type": "stock",
+    "standard": "stk_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_stock",
+    "role": "stock"
+   },
+   {
+    "id": "handguard",
+    "type": "handguard",
+    "standard": "hg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_handguard",
+    "role": "handguard",
+    "also_accepts": [
+     "hg_b"
+    ]
+   },
+   {
+    "id": "bolt",
+    "type": "bolt",
+    "standard": "bolt_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_bolt",
+    "role": "bolt"
+   },
+   {
+    "id": "ejection_port",
+    "type": "ejection_port",
+    "standard": "port_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_ejection_port",
+    "role": "port"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_l",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   },
+   {
+    "id": "rail_top",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 3,
+    "anchor": "slot_rail_top",
+    "role": "rail_top"
+   }
+  ],
+  "special": "Run And Gun: no ADS penalty right after sprinting",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 50,
+   "spread": 3.0,
+   "recoil_v": 55,
+   "recoil_h": 10,
+   "range": 80,
+   "noise": 80,
+   "heat_gain": 20,
+   "durability": 90,
+   "reliability": 88,
+   "handling": 58,
+   "steadiness": 62,
+   "reload_time": 3.2
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_std"
+  },
+  "complexity_budget": 100,
+  "uid": 1849,
+  "since": 1,
+  "part_family": "rcv_bolt_action_platforms"
+ },
+ {
+  "id": "rcv_titan_anvil",
+  "name": "Titan Anvil",
+  "desc": "Massive stopping power, armor shredding",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Titan Anvil"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 18,
+    "label": "Titan Anvil"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 18,
+    "label": "Titan Anvil"
+   },
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": 18,
+    "label": "Titan Anvil"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Titan Anvil",
+    "when": {
+     "has": "cat:muzzle_device",
+     "scope": "subtree synergy"
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Titan Anvil",
+    "when": {
+     "has": "cat:muzzle_device",
+     "scope": "subtree synergy"
+    }
+   }
+  ],
+  "fx": {
+   "over_pen": 1
+  },
+  "tags": [
+   "brake_ready",
+   "class:bolt",
+   "cycle:manual",
+   "fam:mag",
+   "feed:box",
+   "heavy_receiver",
+   "layout:conventional",
+   "mode:manual",
+   "muzzle_mount",
+   "stock_mount"
+  ],
+  "deferred": [
+   "Overpenetrate: the round continues through the first target at half damage (`over_pen` 1)",
+   "brake-ready: any muzzle device in the subtree cuts recoil by one step"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "mag"
+   ]
+  },
+  "class": "bolt",
+  "fire_unit_slots": 1,
+  "weight_ref": 3.8,
+  "mass_kg": 1.69,
+  "rarity": 2,
+  "price": 1125,
+  "complexity": 4,
+  "cycle": {
+   "modes": [
+    "manual"
+   ]
+  },
+  "special": "Overpenetrate: the round continues through the first target at half damage",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger"
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "magwell",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_magwell",
+    "role": "magwell"
+   },
+   {
+    "id": "stock",
+    "type": "stock",
+    "standard": "stk_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_stock",
+    "role": "stock"
+   },
+   {
+    "id": "handguard",
+    "type": "handguard",
+    "standard": "hg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_handguard",
+    "role": "handguard",
+    "also_accepts": [
+     "hg_b"
+    ]
+   },
+   {
+    "id": "bolt",
+    "type": "bolt",
+    "standard": "bolt_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_bolt",
+    "role": "bolt"
+   },
+   {
+    "id": "ejection_port",
+    "type": "ejection_port",
+    "standard": "port_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_ejection_port",
+    "role": "port"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_l",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   }
+  ],
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 50,
+   "spread": 3.0,
+   "recoil_v": 55,
+   "recoil_h": 10,
+   "range": 80,
+   "noise": 80,
+   "heat_gain": 20,
+   "durability": 90,
+   "reliability": 88,
+   "handling": 58,
+   "steadiness": 62,
+   "reload_time": 3.2
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_std"
+  },
+  "complexity_budget": 100,
+  "uid": 1850,
+  "since": 1,
+  "part_family": "rcv_bolt_action_platforms"
+ },
+ {
+  "id": "rcv_willow_hunter",
+  "name": "Willow Hunter",
+  "desc": "Wood-stocked, quiet-ish, great hip-fire",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -4,
+    "label": "Willow Hunter"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Willow Hunter",
+    "state": {
+     "hip": true
+    }
+   }
+  ],
+  "extra": {
+   "style": 2
+  },
+  "tags": [
+   "class:bolt",
+   "cycle:manual",
+   "fam:inter",
+   "feed:box",
+   "layout:conventional",
+   "mode:manual",
+   "muzzle_mount",
+   "rail_top",
+   "stock_mount"
+  ],
+  "deferred": [
+   "Hip Steady: the Spr -2 applies to hip fire only"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter"
+   ]
+  },
+  "class": "bolt",
+  "fire_unit_slots": 1,
+  "weight_ref": 3.8,
+  "mass_kg": 1.3,
+  "rarity": 0,
+  "price": 500,
+  "complexity": 4,
+  "cycle": {
+   "modes": [
+    "manual"
+   ]
+  },
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger"
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "magwell",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_magwell",
+    "role": "magwell"
+   },
+   {
+    "id": "stock",
+    "type": "stock",
+    "standard": "stk_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_stock",
+    "role": "stock"
+   },
+   {
+    "id": "handguard",
+    "type": "handguard",
+    "standard": "hg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_handguard",
+    "role": "handguard",
+    "also_accepts": [
+     "hg_b"
+    ]
+   },
+   {
+    "id": "bolt",
+    "type": "bolt",
+    "standard": "bolt_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_bolt",
+    "role": "bolt"
+   },
+   {
+    "id": "ejection_port",
+    "type": "ejection_port",
+    "standard": "port_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_ejection_port",
+    "role": "port"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_l",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   },
+   {
+    "id": "rail_top",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_top",
+    "role": "rail_top"
+   }
+  ],
+  "special": "Hip Steady: hip-fire spread -2",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 50,
+   "spread": 3.0,
+   "recoil_v": 55,
+   "recoil_h": 10,
+   "range": 80,
+   "noise": 80,
+   "heat_gain": 20,
+   "durability": 90,
+   "reliability": 88,
+   "handling": 58,
+   "steadiness": 62,
+   "reload_time": 3.2
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_std"
+  },
+  "complexity_budget": 100,
+  "uid": 1851,
+  "since": 1,
+  "part_family": "rcv_bolt_action_platforms"
+ },
+ {
+  "id": "rcv_obelisk_heavy_rifle",
+  "name": "Obelisk Heavy Rifle",
+  "desc": "Extremely heavy, structure-damage bonus",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Obelisk Heavy Rifle"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -9,
+    "label": "Obelisk Heavy Rifle"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 4,
+    "label": "Obelisk Heavy Rifle"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Obelisk Heavy Rifle",
+    "state": {
+     "hit_class": "barrier"
+    }
+   }
+  ],
+  "tags": [
+   "bipod_ready",
+   "class:bolt",
+   "cycle:manual",
+   "fam:mag",
+   "feed:box",
+   "layout:conventional",
+   "mode:manual",
+   "muzzle_mount",
+   "stock_mount"
+  ],
+  "deferred": [
+   "Structure Breaker: cover and doors are barriers",
+   "there are no vehicles in v1"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "mag"
+   ]
+  },
+  "class": "bolt",
+  "fire_unit_slots": 1,
+  "weight_ref": 3.8,
+  "mass_kg": 1.885,
+  "rarity": 2,
+  "price": 1125,
+  "complexity": 4,
+  "cycle": {
+   "modes": [
+    "manual"
+   ]
+  },
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger"
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "magwell",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_magwell",
+    "role": "magwell"
+   },
+   {
+    "id": "stock",
+    "type": "stock",
+    "standard": "stk_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_stock",
+    "role": "stock"
+   },
+   {
+    "id": "handguard",
+    "type": "handguard",
+    "standard": "hg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_handguard",
+    "role": "handguard",
+    "also_accepts": [
+     "hg_b"
+    ]
+   },
+   {
+    "id": "bolt",
+    "type": "bolt",
+    "standard": "bolt_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_bolt",
+    "role": "bolt"
+   },
+   {
+    "id": "ejection_port",
+    "type": "ejection_port",
+    "standard": "port_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_ejection_port",
+    "role": "port"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_l",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   },
+   {
+    "id": "aux_2",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_2",
+    "role": "aux_point"
+   }
+  ],
+  "special": "Structure Breaker: bonus damage versus cover (barriers)",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 50,
+   "spread": 3.0,
+   "recoil_v": 55,
+   "recoil_h": 10,
+   "range": 80,
+   "noise": 80,
+   "heat_gain": 20,
+   "durability": 90,
+   "reliability": 88,
+   "handling": 58,
+   "steadiness": 62,
+   "reload_time": 3.2
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_std"
+  },
+  "complexity_budget": 100,
+  "uid": 1852,
+  "since": 1,
+  "part_family": "rcv_bolt_action_platforms"
+ },
+ {
+  "id": "rcv_split_frame_packer",
+  "name": "Split-Frame Packer",
+  "desc": "Two-piece frame that stows small",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Split-Frame Packer"
+   }
+  ],
+  "extra": {
+   "carry": 2
+  },
+  "tags": [
+   "class:bolt",
+   "cycle:manual",
+   "fam:full",
+   "feed:box",
+   "fold_flag",
+   "layout:conventional",
+   "mode:manual",
+   "muzzle_mount",
+   "rail_top",
+   "stock_mount"
+  ],
+  "deferred": [
+   "deferred: packs into one slot and needs 4 s to assemble (no inventory or equip flow in v1)",
+   "handling.assemble_s` 4 is stored"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "full"
+   ]
+  },
+  "class": "bolt",
+  "fire_unit_slots": 1,
+  "weight_ref": 3.8,
+  "mass_kg": 1.105,
+  "rarity": 0,
+  "price": 500,
+  "complexity": 4,
+  "cycle": {
+   "modes": [
+    "manual"
+   ]
+  },
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger"
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "magwell",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_magwell",
+    "role": "magwell"
+   },
+   {
+    "id": "stock",
+    "type": "stock",
+    "standard": "stk_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_stock",
+    "role": "stock"
+   },
+   {
+    "id": "handguard",
+    "type": "handguard",
+    "standard": "hg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_handguard",
+    "role": "handguard",
+    "also_accepts": [
+     "hg_b"
+    ]
+   },
+   {
+    "id": "bolt",
+    "type": "bolt",
+    "standard": "bolt_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_bolt",
+    "role": "bolt"
+   },
+   {
+    "id": "ejection_port",
+    "type": "ejection_port",
+    "standard": "port_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_ejection_port",
+    "role": "port"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_l",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   },
+   {
+    "id": "rail_top",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 3,
+    "anchor": "slot_rail_top",
+    "role": "rail_top"
+   }
+  ],
+  "special": "Assemble: takes 4s to put together, packs into one slot",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 50,
+   "spread": 3.0,
+   "recoil_v": 55,
+   "recoil_h": 10,
+   "range": 80,
+   "noise": 80,
+   "heat_gain": 20,
+   "durability": 90,
+   "reliability": 88,
+   "handling": 58,
+   "steadiness": 62,
+   "reload_time": 3.2
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_std"
+  },
+  "complexity_budget": 100,
+  "uid": 1853,
+  "since": 1,
+  "part_family": "rcv_bolt_action_platforms"
+ },
+ {
+  "id": "rcv_ledger_target",
+  "name": "Ledger Target",
+  "desc": "Match-grade, tight groupings",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Ledger Target"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Ledger Target"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Ledger Target",
+    "when": {
+     "has": "cat:cheek_rest",
+     "scope": "subtree"
+    }
+   }
+  ],
+  "tags": [
+   "cheek_slot",
+   "class:bolt",
+   "cycle:manual",
+   "fam:full",
+   "feed:box",
+   "layout:conventional",
+   "mode:manual",
+   "muzzle_mount",
+   "precision",
+   "rail_top",
+   "stock_mount"
+  ],
+  "deferred": [
+   "Cheek Weld: one more Acc step while a cheek rest is anywhere below the receiver"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "full"
+   ]
+  },
+  "class": "bolt",
+  "fire_unit_slots": 1,
+  "weight_ref": 3.8,
+  "mass_kg": 1.3,
+  "rarity": 1,
+  "price": 750,
+  "complexity": 4,
+  "cycle": {
+   "modes": [
+    "manual"
+   ]
+  },
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger"
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "magwell",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_magwell",
+    "role": "magwell"
+   },
+   {
+    "id": "stock",
+    "type": "stock",
+    "standard": "stk_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_stock",
+    "role": "stock"
+   },
+   {
+    "id": "handguard",
+    "type": "handguard",
+    "standard": "hg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_handguard",
+    "role": "handguard",
+    "also_accepts": [
+     "hg_b"
+    ]
+   },
+   {
+    "id": "bolt",
+    "type": "bolt",
+    "standard": "bolt_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_bolt",
+    "role": "bolt"
+   },
+   {
+    "id": "ejection_port",
+    "type": "ejection_port",
+    "standard": "port_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_ejection_port",
+    "role": "port"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_l",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   },
+   {
+    "id": "cheek",
+    "type": "cheek_rest",
+    "standard": "chk_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_cheek",
+    "role": "cheek"
+   },
+   {
+    "id": "rail_top",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 3,
+    "anchor": "slot_rail_top",
+    "role": "rail_top"
+   }
+  ],
+  "special": "Cheek Weld: Acc +1 more with a cheekrest fitted",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 50,
+   "spread": 3.0,
+   "recoil_v": 55,
+   "recoil_h": 10,
+   "range": 80,
+   "noise": 80,
+   "heat_gain": 20,
+   "durability": 90,
+   "reliability": 88,
+   "handling": 58,
+   "steadiness": 62,
+   "reload_time": 3.2
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_std"
+  },
+  "complexity_budget": 100,
+  "uid": 1854,
+  "since": 1,
+  "part_family": "rcv_bolt_action_platforms"
+ },
+ {
+  "id": "rcv_frontier_short_bolt",
+  "name": "Frontier Short-Bolt",
+  "desc": "Short, brisk bolt gun",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 6,
+    "label": "Frontier Short-Bolt"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Frontier Short-Bolt"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Frontier Short-Bolt"
+   }
+  ],
+  "cycle": {
+   "modes": [
+    "manual"
+   ]
+  },
+  "tags": [
+   "bayo_lug",
+   "class:bolt",
+   "cycle:manual",
+   "fam:inter",
+   "feed:box",
+   "layout:conventional",
+   "mode:manual",
+   "muzzle_mount",
+   "stock_mount"
+  ],
+  "deferred": [
+   "Quick Bolt: the bolt-cycle animation is cancelled by the sprint input and the cycle completes instantly"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter"
+   ]
+  },
+  "class": "bolt",
+  "fire_unit_slots": 1,
+  "weight_ref": 3.8,
+  "mass_kg": 1.3,
+  "rarity": 0,
+  "price": 500,
+  "complexity": 4,
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger"
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "magwell",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_magwell",
+    "role": "magwell"
+   },
+   {
+    "id": "stock",
+    "type": "stock",
+    "standard": "stk_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_stock",
+    "role": "stock"
+   },
+   {
+    "id": "handguard",
+    "type": "handguard",
+    "standard": "hg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_handguard",
+    "role": "handguard",
+    "also_accepts": [
+     "hg_b"
+    ]
+   },
+   {
+    "id": "bolt",
+    "type": "bolt",
+    "standard": "bolt_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_bolt",
+    "role": "bolt"
+   },
+   {
+    "id": "ejection_port",
+    "type": "ejection_port",
+    "standard": "port_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_ejection_port",
+    "role": "port"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_l",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   },
+   {
+    "id": "bayonet",
+    "type": "bayonet_mount",
+    "standard": "bayo_lug",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_bayonet",
+    "role": "bayonet"
+   }
+  ],
+  "special": "Quick Bolt: sprinting cancels the bolt-cycle animation",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 50,
+   "spread": 3.0,
+   "recoil_v": 55,
+   "recoil_h": 10,
+   "range": 80,
+   "noise": 80,
+   "heat_gain": 20,
+   "durability": 90,
+   "reliability": 88,
+   "handling": 58,
+   "steadiness": 62,
+   "reload_time": 3.2
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_std"
+  },
+  "complexity_budget": 100,
+  "uid": 1855,
+  "since": 1,
+  "part_family": "rcv_bolt_action_platforms"
+ },
+ {
+  "id": "rcv_hush_bolt",
+  "name": "Hush Bolt",
+  "desc": "Subsonic bolt gun",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -12,
+    "label": "Hush Bolt"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Hush Bolt"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -100,
+    "label": "Hush Bolt",
+    "state": {
+     "shot_in_string": {
+      "lte": 1
+     }
+    }
+   }
+  ],
+  "tags": [
+   "class:bolt",
+   "cycle:manual",
+   "fam:inter",
+   "feed:box",
+   "integral_suppressor",
+   "layout:conventional",
+   "mode:manual",
+   "muzzle_mount",
+   "stock_mount"
+  ],
+  "deferred": [
+   "Silent First Shot: the first shot of a string adds no noise (clamped at 0), later shots add the normal noise"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter"
+   ]
+  },
+  "class": "bolt",
+  "fire_unit_slots": 1,
+  "weight_ref": 3.8,
+  "mass_kg": 1.3,
+  "rarity": 0,
+  "price": 500,
+  "complexity": 4,
+  "cycle": {
+   "modes": [
+    "manual"
+   ]
+  },
+  "forbids": [],
+  "special": "Silent First Shot: the first shot of a string adds no noise, later shots do",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger"
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "magwell",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_magwell",
+    "role": "magwell"
+   },
+   {
+    "id": "stock",
+    "type": "stock",
+    "standard": "stk_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_stock",
+    "role": "stock"
+   },
+   {
+    "id": "handguard",
+    "type": "handguard",
+    "standard": "hg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_handguard",
+    "role": "handguard",
+    "also_accepts": [
+     "hg_b"
+    ]
+   },
+   {
+    "id": "bolt",
+    "type": "bolt",
+    "standard": "bolt_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_bolt",
+    "role": "bolt"
+   },
+   {
+    "id": "ejection_port",
+    "type": "ejection_port",
+    "standard": "port_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_ejection_port",
+    "role": "port"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_l",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   }
+  ],
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 50,
+   "spread": 3.0,
+   "recoil_v": 55,
+   "recoil_h": 10,
+   "range": 80,
+   "noise": 80,
+   "heat_gain": 20,
+   "durability": 90,
+   "reliability": 88,
+   "handling": 58,
+   "steadiness": 62,
+   "reload_time": 3.2
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_std"
+  },
+  "complexity_budget": 100,
+  "uid": 1856,
+  "since": 1,
+  "part_family": "rcv_bolt_action_platforms"
+ },
+ {
+  "id": "rcv_heirloom_bolt",
+  "name": "Heirloom Bolt",
+  "desc": "Antique, cheap, high style, low slots",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Heirloom Bolt"
+   }
+  ],
+  "economy": {
+   "cost_step": -2
+  },
+  "tags": [
+   "antique",
+   "bayo_lug",
+   "class:bolt",
+   "cycle:manual",
+   "fam:full",
+   "feed:box",
+   "layout:conventional",
+   "mode:manual",
+   "muzzle_mount",
+   "stock_mount"
+  ],
+  "deferred": [
+   "deferred: Antique Charm: bonus Style (stored as `extra.style` 2)",
+   "the receiver offers no rails at all",
+   "net slot change -2 (the offers below carry it)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "full"
+   ]
+  },
+  "class": "bolt",
+  "fire_unit_slots": 1,
+  "weight_ref": 3.8,
+  "mass_kg": 1.3,
+  "rarity": 0,
+  "price": 320,
+  "complexity": 4,
+  "cycle": {
+   "modes": [
+    "manual"
+   ]
+  },
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger"
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "magwell",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_magwell",
+    "role": "magwell"
+   },
+   {
+    "id": "stock",
+    "type": "stock",
+    "standard": "stk_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_stock",
+    "role": "stock"
+   },
+   {
+    "id": "handguard",
+    "type": "handguard",
+    "standard": "hg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_handguard",
+    "role": "handguard",
+    "also_accepts": [
+     "hg_b"
+    ]
+   },
+   {
+    "id": "bolt",
+    "type": "bolt",
+    "standard": "bolt_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_bolt",
+    "role": "bolt"
+   },
+   {
+    "id": "ejection_port",
+    "type": "ejection_port",
+    "standard": "port_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_ejection_port",
+    "role": "port"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_l",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   },
+   {
+    "id": "bayonet",
+    "type": "bayonet_mount",
+    "standard": "bayo_lug",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_bayonet",
+    "role": "bayonet"
+   }
+  ],
+  "special": "Antique Charm: bonus Style, accepts no rail attachments",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 50,
+   "spread": 3.0,
+   "recoil_v": 55,
+   "recoil_h": 10,
+   "range": 80,
+   "noise": 80,
+   "heat_gain": 20,
+   "durability": 90,
+   "reliability": 88,
+   "handling": 58,
+   "steadiness": 62,
+   "reload_time": 3.2
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_std"
+  },
+  "complexity_budget": 100,
+  "uid": 1857,
+  "since": 1,
+  "part_family": "rcv_bolt_action_platforms"
+ },
+ {
+  "id": "rcv_twin_barrel_bolt",
+  "name": "Twin-Barrel Bolt",
+  "desc": "Barrel-swap bolt gun",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Twin-Barrel Bolt"
+   }
+  ],
+  "ammo": {
+   "multi": {
+    "switch_penalty": {
+     "delay_s": 1.8,
+     "handling": -1
+    }
+   },
+   "accepts_families": [
+    "inter",
+    "full"
+   ]
+  },
+  "tags": [
+   "class:bolt",
+   "cycle:manual",
+   "fam:full",
+   "fam:inter",
+   "feed:box",
+   "layout:conventional",
+   "mode:manual",
+   "muzzle_mount",
+   "rail_top",
+   "stock_mount",
+   "swap_barrel_host"
+  ],
+  "deferred": [
+   "Barrel Swap: the active family is the family of the installed barrel (barrels with tag `swap_barrel`, section 0.7 of the barrels catalog)",
+   "the other family is rejected until the barrel is swapped at the workbench"
+  ],
+  "class": "bolt",
+  "fire_unit_slots": 1,
+  "weight_ref": 3.8,
+  "mass_kg": 1.495,
+  "rarity": 1,
+  "price": 750,
+  "complexity": 6,
+  "cycle": {
+   "modes": [
+    "manual"
+   ]
+  },
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger"
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "magwell",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_magwell",
+    "role": "magwell"
+   },
+   {
+    "id": "stock",
+    "type": "stock",
+    "standard": "stk_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_stock",
+    "role": "stock"
+   },
+   {
+    "id": "handguard",
+    "type": "handguard",
+    "standard": "hg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_handguard",
+    "role": "handguard",
+    "also_accepts": [
+     "hg_b"
+    ]
+   },
+   {
+    "id": "bolt",
+    "type": "bolt",
+    "standard": "bolt_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_bolt",
+    "role": "bolt"
+   },
+   {
+    "id": "ejection_port",
+    "type": "ejection_port",
+    "standard": "port_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_ejection_port",
+    "role": "port"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_l",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   },
+   {
+    "id": "rail_top",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 3,
+    "anchor": "slot_rail_top",
+    "role": "rail_top"
+   }
+  ],
+  "special": "Barrel Swap: choose fam:inter or fam:full, locked until swapped",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 50,
+   "spread": 3.0,
+   "recoil_v": 55,
+   "recoil_h": 10,
+   "range": 80,
+   "noise": 80,
+   "heat_gain": 20,
+   "durability": 90,
+   "reliability": 88,
+   "handling": 58,
+   "steadiness": 62,
+   "reload_time": 3.2
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_std"
+  },
+  "complexity_budget": 100,
+  "uid": 1858,
+  "since": 1,
+  "part_family": "rcv_bolt_action_platforms"
+ }
+]

@@ -29,7 +29,9 @@ number of parts, inspects them, and takes them to a firing range.
 - Extender parts add new connectors and change behaviour as parts are attached to them.
 - Firing state (chamber, magazine, fouling, heat, wear) persists.
 - Each part type has many distinct, hand-picked alternatives. Do not generate "variants" that only differ in size.
-- Parts are data. New parts go in `data/parts/*.json`; see `docs/parts-format.md`.
+- Parts are data. They live in `content/base/parts/<category>/*.json`; see `docs/parts-format.md`. The catalog is
+  generated from HANDOFF Part 5 by `tools/import_catalog.py` (ids are kept stable in `content/base/data/ids.lock.json`).
+  Hand edits go in the JSON; rerunning the importer overwrites generated files, so extend the importer instead.
 
 ## How to work here
 
@@ -38,7 +40,7 @@ number of parts, inspects them, and takes them to a firing range.
 - Run all three checks before calling work done:
 
 ```
-godot --headless --path . -s tools/check.gd
+godot --headless --path . -s tools/check.gd -- --models
 godot --headless --path . -s tools/test_build.gd
 godot --headless --path . -s tools/test_ui.gd
 ```

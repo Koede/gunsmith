@@ -1,0 +1,427 @@
+[
+ {
+  "id": "lsr_red_dot_beam",
+  "name": "Red Dot Beam",
+  "desc": "Visible red dot.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 6,
+    "label": "Red Dot Beam",
+    "state": {
+     "hip": true
+    }
+   }
+  ],
+  "power": {
+   "draw": "low"
+  },
+  "extra": {
+   "sig": 2
+  },
+  "tags": [
+   "aim_laser"
+  ],
+  "deferred": [
+   "deferred: extra.sig 2 (visible to everyone)"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "special": "Hip marker: the dot is visible to everyone (stored as `extra.sig`).",
+  "category": "laser",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1507,
+  "since": 1,
+  "part_family": "lsr_aim_lasers"
+ },
+ {
+  "id": "lsr_green_beam",
+  "name": "Green Beam",
+  "desc": "Bright by day.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Green Beam",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "power": {
+   "draw": "medium"
+  },
+  "extra": {
+   "sig": 2
+  },
+  "tags": [
+   "aim_laser"
+  ],
+  "deferred": [
+   "deferred: extra.sig 2",
+   "the dot shows in sunlight"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "rarity": 1,
+  "price": 120,
+  "complexity": 1,
+  "special": "Day visible: shows in sunlight.",
+  "category": "laser",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1508,
+  "since": 1,
+  "part_family": "lsr_aim_lasers"
+ },
+ {
+  "id": "lsr_ir_pointer",
+  "name": "IR Pointer",
+  "desc": "Visible only through NV.",
+  "impl": "D",
+  "modifiers": [],
+  "extra": {
+   "sig": -1
+  },
+  "tags": [
+   "aim_laser",
+   "nv_only"
+  ],
+  "deferred": [
+   "deferred: the dot is only visible through an NV optic"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "rarity": 1,
+  "price": 120,
+  "complexity": 1,
+  "special": "NV-only: the dot cannot be seen without NV.",
+  "category": "laser",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1509,
+  "since": 1,
+  "part_family": "lsr_aim_lasers"
+ },
+ {
+  "id": "lsr_frame_core_laser",
+  "name": "Frame-Core Laser",
+  "desc": "Built into a pistol frame.",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [
+   "aim_laser",
+   "pistol"
+  ],
+  "deferred": [
+   "built into the frame, uses no rail position"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 1,
+  "price": 120,
+  "complexity": 1,
+  "span": 0,
+  "requires": [
+   "class:pistol"
+  ],
+  "special": "Integrated: no slot used.",
+  "category": "laser",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "uid": 1510,
+  "since": 1,
+  "part_family": "lsr_aim_lasers"
+ },
+ {
+  "id": "lsr_clip_guard_laser",
+  "name": "Clip-Guard Laser",
+  "desc": "Clamps on a trigger guard.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Clip-Guard Laser"
+   }
+  ],
+  "tags": [
+   "aim_laser",
+   "pistol"
+  ],
+  "deferred": [
+   "deferred: clamp slot: may shift on hard impacts (zero_drift on `drop_hard`)"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "span": 0,
+  "requires": [
+   "class:pistol"
+  ],
+  "special": "Clamp slot: frees the rail but may shift on hard impacts.",
+  "category": "laser",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "uid": 1511,
+  "since": 1,
+  "part_family": "lsr_aim_lasers"
+ },
+ {
+  "id": "lsr_pulse_beam",
+  "name": "Pulse Beam",
+  "desc": "Pulsed dot.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Pulse Beam",
+    "state": {
+     "hip": true
+    }
+   }
+  ],
+  "power": {
+   "draw": "low",
+   "cell_mult": 2.0
+  },
+  "extra": {
+   "sig": 1
+  },
+  "tags": [
+   "aim_laser"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "rarity": 1,
+  "price": 120,
+  "complexity": 1,
+  "special": "Pulse: halves battery use.",
+  "category": "laser",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1512,
+  "since": 1,
+  "part_family": "lsr_aim_lasers"
+ },
+ {
+  "id": "lsr_range_ping_laser",
+  "name": "Range-Ping Laser",
+  "desc": "Reads range.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Range-Ping Laser"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Range-Ping Laser",
+    "state": {
+     "pinged": true
+    }
+   }
+  ],
+  "power": {
+   "draw": "high"
+  },
+  "tags": [
+   "aim_laser"
+  ],
+  "deferred": [
+   "a 1 s hold of the aim input sets `pinged",
+   "it clears when the target changes or after 5 s"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "rarity": 2,
+  "price": 180,
+  "complexity": 2,
+  "special": "Range ping: 1 s ping gives +2 Acc against the pinged target.",
+  "category": "laser",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1513,
+  "since": 1,
+  "part_family": "lsr_aim_lasers"
+ },
+ {
+  "id": "lsr_dual_spectrum_laser",
+  "name": "Dual-Spectrum Laser",
+  "desc": "Switches visible and IR.",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [
+   "aim_laser",
+   "toggle"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"visible\",\"default\":true},{\"id\":\"ir\"}]",
+   "switching takes 1 action"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "rarity": 2,
+  "price": 180,
+  "complexity": 1,
+  "special": "Toggle: switch modes in 1 action.",
+  "category": "laser",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1514,
+  "since": 1,
+  "part_family": "lsr_aim_lasers"
+ },
+ {
+  "id": "lsr_spread_fan_laser",
+  "name": "Spread-Fan Laser",
+  "desc": "Projects a fan marking spread.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Spread-Fan Laser"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Spread-Fan Laser"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Spread-Fan Laser",
+    "when": {
+     "none": [
+      "fam:shot"
+     ],
+     "scope": "fire_unit"
+    }
+   }
+  ],
+  "tags": [
+   "aim_laser",
+   "tuned:shot"
+  ],
+  "deferred": [
+   "draws the pattern cone preview on the sight view (`fx.cone_preview` true)",
+   "tuned to `fam:shot`: provides `tuned:shot`",
+   "wrong-family penalty `spread mul_pct +8 when {\"none\":[\"fam:shot\"],\"scope\":\"fire_unit\"}`"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 1,
+  "price": 120,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "fam:shot",
+    "scope": "fire_unit"
+   }
+  ],
+  "special": "Fan marker: shows the spread cone.",
+  "category": "laser",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1515,
+  "since": 1,
+  "part_family": "lsr_aim_lasers"
+ }
+]

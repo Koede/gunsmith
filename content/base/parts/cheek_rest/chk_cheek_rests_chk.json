@@ -1,0 +1,478 @@
+[
+ {
+  "id": "chk_foam_riser",
+  "name": "Foam Riser",
+  "desc": "Soft padded riser",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 4,
+    "label": "Foam Riser"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -0.75,
+    "label": "Foam Riser"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: removes first-shot flinch (no flinch in v1)"
+  ],
+  "fits": {
+   "type": "cheek_rest",
+   "standard": "chk_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "requires": [
+   "cheek_slot"
+  ],
+  "special": "Soft Landing: removes first-shot flinch",
+  "category": "cheek_rest",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1591,
+  "since": 1,
+  "part_family": "chk_cheek_rests_chk"
+ },
+ {
+  "id": "chk_hard_polymer_riser",
+  "name": "Hard Polymer Riser",
+  "desc": "Rigid, tall, durable",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 5,
+    "label": "Hard Polymer Riser"
+   }
+  ],
+  "handling": {
+   "cheek_gap_cm": -1.5
+  },
+  "tags": [],
+  "deferred": [
+   "lowers the cheek gap of feature 15 rule 13 by 1.5 cm, so tall optics read `cheek_high` less"
+  ],
+  "fits": {
+   "type": "cheek_rest",
+   "standard": "chk_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "requires": [
+   "cheek_slot"
+  ],
+  "special": "Height Match: removes the head-lift penalty with tall optics",
+  "category": "cheek_rest",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1592,
+  "since": 1,
+  "part_family": "chk_cheek_rests_chk"
+ },
+ {
+  "id": "chk_ratchet_comb",
+  "name": "Ratchet Comb",
+  "desc": "Ratchet-adjusted height",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 6,
+    "label": "Ratchet Comb"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "settings [{\"id\":\"low\",\"modifiers\":[\"handling.cheek_gap_cm 1.0\"]},{\"id\":\"mid\",\"default\":true},{\"id\":\"high\",\"modifiers\":[\"handling.cheek_gap_cm -1.0\"]}]",
+   "the build file stores the active setting per optic id"
+  ],
+  "fits": {
+   "type": "cheek_rest",
+   "standard": "chk_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.23,
+  "rarity": 1,
+  "price": 70,
+  "complexity": 1,
+  "requires": [
+   "cheek_slot"
+  ],
+  "special": "Three heights; remembers a height preset per optic",
+  "category": "cheek_rest",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1593,
+  "since": 1,
+  "part_family": "chk_cheek_rests_chk"
+ },
+ {
+  "id": "chk_wick_leather_wrap",
+  "name": "Wick Leather Wrap",
+  "desc": "Moisture-wicking leather",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 2,
+    "label": "Wick Leather Wrap"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -2,
+    "label": "Wick Leather Wrap"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "wet"
+   ]
+  },
+  "tags": [],
+  "deferred": [
+   "no steadiness loss in rain or sweat"
+  ],
+  "fits": {
+   "type": "cheek_rest",
+   "standard": "chk_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "requires": [
+   "cheek_slot"
+  ],
+  "special": "Slip-Free: no Stb loss in rain or sweat",
+  "category": "cheek_rest",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1594,
+  "since": 1,
+  "part_family": "chk_cheek_rests_chk"
+ },
+ {
+  "id": "chk_gel_face_pad",
+  "name": "Gel Face Pad",
+  "desc": "Gel pad for the face",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -4.5,
+    "label": "Gel Face Pad"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -4.5,
+    "label": "Gel Face Pad"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "face_slap"
+   ]
+  },
+  "tags": [],
+  "deferred": [
+   "deferred: face-slap is not simulated"
+  ],
+  "fits": {
+   "type": "cheek_rest",
+   "standard": "chk_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "requires": [
+   "cheek_slot"
+  ],
+  "special": "Face-Slap Guard: no face-slap penalty with `fam:mag` loads",
+  "category": "cheek_rest",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1595,
+  "since": 1,
+  "part_family": "chk_cheek_rests_chk"
+ },
+ {
+  "id": "chk_heated_pad",
+  "name": "Heated Pad",
+  "desc": "Warmed cheek pad",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 2,
+    "label": "Heated Pad"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "cold_stiff"
+   ]
+  },
+  "tags": [],
+  "deferred": [
+   "removes the cold aim penalty"
+  ],
+  "fits": {
+   "type": "cheek_rest",
+   "standard": "chk_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "requires": [
+   "cheek_slot"
+  ],
+  "special": "Cold-Proof: removes the cold-stiffness aim penalty",
+  "category": "cheek_rest",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1596,
+  "since": 1,
+  "part_family": "chk_cheek_rests_chk"
+ },
+ {
+  "id": "chk_swing_cheek_arc",
+  "name": "Swing Cheek Arc",
+  "desc": "Slides across the stock",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 3,
+    "label": "Swing Cheek Arc"
+   }
+  ],
+  "handling": {
+   "swap_s": 0.5
+  },
+  "tags": [],
+  "deferred": [
+   "settings [{\"id\":\"right\",\"default\":true},{\"id\":\"left\"}]"
+  ],
+  "fits": {
+   "type": "cheek_rest",
+   "standard": "chk_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "requires": [
+   "cheek_slot"
+  ],
+  "special": "Swap-Side: moves to the other side in 0.5s; left/right penalty removed",
+  "category": "cheek_rest",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1597,
+  "since": 1,
+  "part_family": "chk_cheek_rests_chk"
+ },
+ {
+  "id": "chk_strap_rest",
+  "name": "Strap Rest",
+  "desc": "Open strap instead of a block",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1.5,
+    "label": "Strap Rest"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": -1,
+    "label": "Strap Rest"
+   }
+  ],
+  "handling": {
+   "raise_time_pct": -8
+  },
+  "tags": [],
+  "fits": {
+   "type": "cheek_rest",
+   "standard": "chk_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "requires": [
+   "cheek_slot"
+  ],
+  "special": "Quick-Draw: draw time -8%",
+  "category": "cheek_rest",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1598,
+  "since": 1,
+  "part_family": "chk_cheek_rests_chk"
+ },
+ {
+  "id": "chk_weighted_block",
+  "name": "Weighted Block",
+  "desc": "Dense block that damps muzzle lift",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -4.5,
+    "label": "Weighted Block"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -4.5,
+    "label": "Weighted Block"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Weighted Block",
+    "state": {
+     "shot_in_string": {
+      "lte": 1
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "cheek_rest",
+   "standard": "chk_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.38,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "requires": [
+   "cheek_slot"
+  ],
+  "special": "Counter-Lift: first-shot muzzle rise -10%",
+  "category": "cheek_rest",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1599,
+  "since": 1,
+  "part_family": "chk_cheek_rests_chk"
+ },
+ {
+  "id": "chk_prone_wedge",
+  "name": "Prone Wedge",
+  "desc": "Wedge shaped for a low head",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1.5,
+    "label": "Prone Wedge"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 6,
+    "label": "Prone Wedge",
+    "state": {
+     "stance": "prone"
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "cheek_rest",
+   "standard": "chk_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "requires": [
+   "cheek_slot"
+  ],
+  "special": "Prone Seat: Prone Stb+6, and no effect while standing",
+  "category": "cheek_rest",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1600,
+  "since": 1,
+  "part_family": "chk_cheek_rests_chk"
+ }
+]

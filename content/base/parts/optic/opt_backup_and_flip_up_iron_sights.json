@@ -1,0 +1,470 @@
+[
+ {
+  "id": "opt_spring_flip_pair",
+  "name": "Spring Flip Pair",
+  "desc": "Basic flip-up front and rear.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Spring Flip Pair"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "iron_sight",
+   "backup_sight",
+   "backup",
+   "stows_flat"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"stowed\",\"default\":true},{\"id\":\"deployed\"}]",
+   "deploys on button press in 0.2 s (`toggle_time_s` 0.2)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "span": 2,
+  "special": "Pop-up: deploys with a button press in 0.2 s.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "uid": 1370,
+  "since": 1,
+  "part_family": "opt_backup_and_flip_up_iron_sights"
+ },
+ {
+  "id": "opt_glowvial_flip_pair",
+  "name": "Glowvial Flip Pair",
+  "desc": "Glow dots, no battery.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Glowvial Flip Pair",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "iron_sight",
+   "backup_sight",
+   "glow",
+   "glow_front"
+  ],
+  "deferred": [
+   "deferred: extra.sig 1 while lit"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.2,
+  "rarity": 1,
+  "price": 60,
+  "complexity": 1,
+  "span": 2,
+  "special": "Passive glow: works in total darkness, Sig +1 while lit.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "uid": 1371,
+  "since": 1,
+  "part_family": "opt_backup_and_flip_up_iron_sights"
+ },
+ {
+  "id": "opt_ultralite_polymer_flip",
+  "name": "Ultralite Polymer Flip",
+  "desc": "Cheap and very light.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -8,
+    "label": "Ultralite Polymer Flip"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "iron_sight",
+   "backup_sight",
+   "fragile"
+  ],
+  "deferred": [
+   "deferred: fragile: a hard drop snaps it off until replaced"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "span": 2,
+  "special": "Break risk: a hard drop snaps it off until replaced.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "uid": 1372,
+  "since": 1,
+  "part_family": "opt_backup_and_flip_up_iron_sights"
+ },
+ {
+  "id": "opt_steel_duty_flip",
+  "name": "Steel Duty Flip",
+  "desc": "Overbuilt metal.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 12,
+    "label": "Steel Duty Flip"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "malf": {
+   "immune": [
+    "impact"
+   ]
+  },
+  "tags": [
+   "iron_sight",
+   "backup_sight",
+   "duty_grade",
+   "immune:impact"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.3,
+  "rarity": 1,
+  "price": 60,
+  "complexity": 1,
+  "span": 2,
+  "special": "Hard use: survives any impact event.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "uid": 1373,
+  "since": 1,
+  "part_family": "opt_backup_and_flip_up_iron_sights"
+ },
+ {
+  "id": "opt_low_profile_fixed_backup",
+  "name": "Low-Profile Fixed Backup",
+  "desc": "Always up, tiny.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": -1
+  },
+  "tags": [
+   "iron_sight",
+   "backup_sight",
+   "no_stow",
+   "always_up"
+  ],
+  "deferred": [
+   "no stow state and no deploy delay"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Always ready: no stow, no spring, never fails to deploy.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1374,
+  "since": 1,
+  "part_family": "opt_backup_and_flip_up_iron_sights"
+ },
+ {
+  "id": "opt_dual_height_backup",
+  "name": "Dual-Height Backup",
+  "desc": "Two height settings.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "prof_mm_settings": [
+    -5,
+    5
+   ]
+  },
+  "tags": [
+   "iron_sight",
+   "backup_sight",
+   "riser_compatible"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"low\",\"default\":true,\"modifiers\":[\"optic.prof_mm -5\"]},{\"id\":\"high\",\"modifiers\":[\"optic.prof_mm 5\"]}]",
+   "the height is picked at the workbench",
+   "changing it in the field is not allowed (the build is locked while firing)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.12,
+  "rarity": 1,
+  "price": 60,
+  "complexity": 1,
+  "span": 2,
+  "special": "Height pick: choose low or high riser line at the workbench.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "uid": 1375,
+  "since": 1,
+  "part_family": "opt_backup_and_flip_up_iron_sights"
+ },
+ {
+  "id": "opt_auto_pop_release",
+  "name": "Auto-Pop Release",
+  "desc": "Pops up when the optic fails.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 4,
+    "label": "Auto-Pop Release",
+    "state": {
+     "backup_deployed": true
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "iron_sight",
+   "backup_sight",
+   "trigger_optic_fail",
+   "failover_trigger"
+  ],
+  "deferred": [
+   "raises by itself when an optic in the same build loses power (state `battery` dead) or has a broken part (`part_broken`)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 2,
+  "price": 90,
+  "complexity": 1,
+  "span": 2,
+  "special": "Failover: raises on its own the moment the optic loses power or breaks.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "uid": 1376,
+  "since": 1,
+  "part_family": "opt_backup_and_flip_up_iron_sights"
+ },
+ {
+  "id": "opt_silent_latch_flip",
+  "name": "Silent Latch Flip",
+  "desc": "Magnet-latched flip with no delay.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "iron_sight",
+   "backup_sight",
+   "magnet_latch"
+  ],
+  "deferred": [
+   "instant raise (`toggle_time_s` 0)",
+   "folds itself down on a `drop_hard` wear event"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.12,
+  "rarity": 1,
+  "price": 60,
+  "complexity": 1,
+  "span": 2,
+  "special": "Instant raise: no deploy cost. It folds itself down on a heavy hit.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "uid": 1377,
+  "since": 1,
+  "part_family": "opt_backup_and_flip_up_iron_sights"
+ },
+ {
+  "id": "opt_slot_hop_mini_iron",
+  "name": "Slot-Hop Mini Iron",
+  "desc": "Small iron set that moves between rail slots.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "zero_memory": true
+  },
+  "tags": [
+   "iron_sight",
+   "backup_sight"
+  ],
+  "deferred": [
+   "keeps its zero when moved between rail slots (the zero is stored per part, not per slot)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 1,
+  "price": 60,
+  "complexity": 1,
+  "special": "Zero memory: carries its zero from slot to slot with no re-zero.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1378,
+  "since": 1,
+  "part_family": "opt_backup_and_flip_up_iron_sights"
+ },
+ {
+  "id": "opt_co_witness_twin",
+  "name": "Co-Witness Twin",
+  "desc": "Matched flip pair that lines up under a red dot.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "iron_sight",
+   "backup_sight",
+   "co_witness",
+   "cowitness"
+  ],
+  "deferred": [
+   "if a reflex or holographic sight above it dies (battery dead), the aim point stays valid because the irons line up with the dot"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.2,
+  "rarity": 2,
+  "price": 90,
+  "complexity": 1,
+  "span": 2,
+  "special": "Dot lock: with a reflex or holo above it, the backup stays on target if the dot dies.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "uid": 1379,
+  "since": 1,
+  "part_family": "opt_backup_and_flip_up_iron_sights"
+ }
+]

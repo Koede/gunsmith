@@ -1,0 +1,58 @@
+[
+ {
+  "id": "ext_spur_extender",
+  "name": "Spur Extender",
+  "desc": "Clip-on spur lengthening",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -0.75,
+    "label": "Spur Extender"
+   }
+  ],
+  "handling": {
+   "cock_s_pct": -30
+  },
+  "tags": [],
+  "deferred": [
+   "the modifiers share `stack_group` `spur_ext",
+   "modifiers carry `stack_group` `spur_ext`"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "firing_pin",
+   "standard": "pin_a",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "firing_pin",
+    "type": "firing_pin",
+    "standard": "pin_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_firing_pin",
+    "role": "firing_pin"
+   }
+  ],
+  "mass_kg": 0.03,
+  "rarity": 0,
+  "price": 50,
+  "complexity": 1,
+  "requires": [
+   "hammer_fired"
+  ],
+  "special": "Easy Cock: cocking time -30%; does not stack",
+  "category": "extender",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1731,
+  "since": 1,
+  "part_family": "ext_g_hammers_and_strikers"
+ }
+]
