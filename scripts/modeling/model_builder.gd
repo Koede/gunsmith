@@ -84,7 +84,13 @@ func add_cad(part_id: String) -> bool:
 	var lod := 0 if q >= 0.9 else (1 if q >= 0.4 else 2)
 	var found := false
 	for key in _cad_keys(dir):
-		var scene: PackedScene = load("%s%s_lod%d.glb" % [dir, key, lod])
+		# the web build leaves out the finest level, so fall back to the next one that exists
+		var scene: PackedScene = null
+		for l in range(lod, 3):
+			var path := "%s%s_lod%d.glb" % [dir, key, l]
+			if ResourceLoader.exists(path):
+				scene = load(path)
+				break
 		if scene == null:
 			continue
 		var parts: PackedStringArray = key.split("__")
@@ -111,10 +117,12 @@ static func _cad_keys(dir: String) -> PackedStringArray:
 	# exported builds list imported files with a .import (or .remap) suffix, so strip those
 	for f in DirAccess.get_files_at(dir):
 		var name := String(f).replace(".import", "").replace(".remap", "")
-		if name.ends_with("_lod0.glb"):
-			var k := name.trim_suffix("_lod0.glb")
-			if not k in keys:
-				keys.append(k)
+		for l in 3:
+			var suffix := "_lod%d.glb" % l
+			if name.ends_with(suffix):
+				var k := name.trim_suffix(suffix)
+				if not k in keys:
+					keys.append(k)
 	_cad_key_cache[dir] = keys
 	return keys
 
