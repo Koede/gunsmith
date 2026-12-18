@@ -49,7 +49,7 @@ static func _noise_image(kind: String, size: int) -> Image:
 			var v := 0.0
 			if kind == "brushed":
 				# long streaks along one axis: low frequency in x, high in y
-				v = n.get_noise_2d(x * 0.04, y * 1.2) * 0.5 + 0.5
+				v = n.get_noise_2d(x * 0.04, y * 1.2) * 0.18 + 0.5
 			elif kind == "wood":
 				v = n.get_noise_2d(x * 0.25, y * 3.0) * 0.5 + 0.5
 			else:

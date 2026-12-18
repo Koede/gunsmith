@@ -145,4 +145,5 @@ static func _follower(b: ModelBuilder, y: float, top: float, positions: Array, _
 	for k in 2:
 		var cy := 0.040 - k * 0.0112
 		var cx := -0.0165 + (k % 2) * 0.004
-		cartridge(b, Transform3D(Basis.IDENTITY, Vector3(cx, cy, (-0.0045 if k % 2 == 0 else 0.0045))), 1.0)
+		# game-scale rounds shortened so they sit inside the magazine and magwell
+		cartridge(b, Transform3D(Basis.from_scale(Vector3(0.58, 1.0, 1.0)), Vector3(-0.0150, cy, (-0.0045 if k % 2 == 0 else 0.0045))), 1.0)

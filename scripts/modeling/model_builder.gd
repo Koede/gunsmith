@@ -75,3 +75,75 @@ func build_node(node_name: String, finish_id: String, range_begin: float, range_
 			mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF if (range_begin > 0.0 or range_end > 0.0) else GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
 			parent.add_child(mi)
 	return root
+
+## Pull CAD-modelled geometry (tools/cad/*.py -> assets/cad/<part_id>/<group>__<zone>_lod<i>.glb) into this builder.
+## The LOD file is picked from the quality factor. Files named "<group>__<zone>" go into that moving group, which must
+## already be declared with begin_group() so its pivot and animation are set. Returns false when no CAD files exist.
+func add_cad(part_id: String) -> bool:
+	var dir := "res://assets/cad/%s/" % part_id
+	var lod := 0 if q >= 0.9 else (1 if q >= 0.4 else 2)
+	var found := false
+	for key in _cad_keys(dir):
+		var scene: PackedScene = load("%s%s_lod%d.glb" % [dir, key, lod])
+		if scene == null:
+			continue
+		var parts: PackedStringArray = key.split("__")
+		var group := "_static" if parts.size() == 1 else parts[0]
+		var zone: String = parts[parts.size() - 1]
+		if not groups.has(group):
+			groups[group] = {"pivot": Vector3.ZERO, "anim": {}, "zones": {}}
+		var prev := _cur
+		_cur = group
+		var dst := mb(zone)
+		_cur = prev
+		var inst := scene.instantiate()
+		_cad_collect(inst, Transform3D.IDENTITY, dst)
+		inst.free()
+		found = true
+	return found
+
+static var _cad_key_cache := {}
+
+static func _cad_keys(dir: String) -> PackedStringArray:
+	if _cad_key_cache.has(dir):
+		return _cad_key_cache[dir]
+	var keys := PackedStringArray()
+	# exported builds list imported files with a .import (or .remap) suffix, so strip those
+	for f in DirAccess.get_files_at(dir):
+		var name := String(f).replace(".import", "").replace(".remap", "")
+		if name.ends_with("_lod0.glb"):
+			var k := name.trim_suffix("_lod0.glb")
+			if not k in keys:
+				keys.append(k)
+	_cad_key_cache[dir] = keys
+	return keys
+
+static func _cad_collect(n: Node, parent_xf: Transform3D, dst: MeshBuilder) -> void:
+	var xf := parent_xf
+	if n is Node3D:
+		xf = parent_xf * (n as Node3D).transform
+	if n is MeshInstance3D and (n as MeshInstance3D).mesh != null:
+		var mesh: Mesh = (n as MeshInstance3D).mesh
+		var nb := xf.basis.inverse().transposed()
+		for s in mesh.get_surface_count():
+			var arr := mesh.surface_get_arrays(s)
+			var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			var nr: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+			var ix: PackedInt32Array = arr[Mesh.ARRAY_INDEX] if arr[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+			var base := dst.verts.size()
+			for i in v.size():
+				dst.verts.append(xf * v[i])
+				dst.norms.append((nb * nr[i]).normalized() if nr.size() > i else Vector3.UP)
+				dst.uvs.append(Vector2.ZERO)
+			if ix.is_empty():
+				for i in v.size():
+					ix.append(i)
+			# keep Godot's winding (imported meshes already use it); flip only if the transform mirrors
+			var mirrored := xf.basis.determinant() < 0.0
+			for t in range(0, ix.size(), 3):
+				if mirrored:
+					dst.idx.append_array([base + ix[t], base + ix[t + 2], base + ix[t + 1]])
+				else:
+					dst.idx.append_array([base + ix[t], base + ix[t + 1], base + ix[t + 2]])
+	for c in n.get_children():
+		_cad_collect(c, xf, dst)
