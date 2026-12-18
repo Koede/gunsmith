@@ -111,7 +111,8 @@ static func get_material(zone: String, finish_id: String = "") -> Material:
 	match zone:
 		"metal":
 			m = _base(Color(fz.get("albedo", "#2a2c2e")), fz.get("metallic", 0.9), fz.get("roughness", 0.5))
-			_grain(m, "fine", fz.get("grain", 3.0), 22.0)
+			# fine, even tooth like a parkerised or nitrided finish (coarser read as cast or rubber-coated)
+			_grain(m, "fine", fz.get("grain", 3.0) * 0.4, 70.0)
 		"alu":
 			m = _base(Color(fz.get("albedo", "#26282b")), fz.get("metallic", 0.75), fz.get("roughness", 0.5))
 			# anodised aluminium reads as bead-blasted (fine, even tooth), not brushed
@@ -130,7 +131,7 @@ static func get_material(zone: String, finish_id: String = "") -> Material:
 			m.clearcoat_roughness = 0.3
 		"steel_dark":   # springs, pins, internals
 			m = _base(Color("#15171a"), 1.0, 0.38)
-			_grain(m, "fine", 1.5, 40.0)
+			_grain(m, "fine", 0.8, 70.0)
 		"steel_bright": # bolt, polished wear surfaces
 			m = _base(Color("#a9adb2"), 1.0, 0.22)
 			_grain(m, "brushed", 1.0, 30.0)

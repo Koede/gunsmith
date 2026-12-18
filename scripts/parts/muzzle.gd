@@ -2,7 +2,14 @@ class_name PartMuzzle
 extends RefCounted
 ## Muzzle devices. Mount is the threaded rear face at x=0; device extends forward.
 
+const CAD_SUPPRESSORS := ["can", "mz_hex", "mz_radiator", "mz_wasp"]
+
 static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
+	# CAD-modelled devices (tools/cad/muzzles.py) when their meshes are present
+	if b.add_cad("muzzle_" + variant):
+		b.anchor_at("mount", Vector3.ZERO)
+		b.meta["suppressor"] = variant in CAD_SUPPRESSORS
+		return
 	if PartSignature.has(variant):
 		PartSignature.build(variant, b)
 		return
