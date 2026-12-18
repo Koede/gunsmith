@@ -6,6 +6,9 @@ extends RefCounted
 const BORE := 0.0029
 
 static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
+	if PartSignature.has(variant):
+		PartSignature.build(variant, b)
+		return
 	var m := b.mb("metal")
 	var L := 0.0
 	var gas_x := 0.0

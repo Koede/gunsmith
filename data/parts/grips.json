@@ -101,5 +101,69 @@
   "price": 40,
   "rarity": "uncommon",
   "note": "Overmolded palm shelf for recoil control."
+ },
+ {
+  "id": "gr_walnut_target",
+  "name": "Old Grove Target Grip",
+  "family": "grove_grip",
+  "category": "grip",
+  "fits": {
+   "slot": "grip",
+   "standard": "ridge_grip"
+  },
+  "offers": [],
+  "tags": [
+   "grip:swell",
+   "grip:wood"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.14
+   }
+  ],
+  "asset": {
+   "builder": "grip",
+   "variant": "g_walnut"
+  },
+  "weight": 0.14,
+  "price": 70,
+  "rarity": "uncommon",
+  "note": "Checkered walnut with a palm shelf and brass medallions."
+ },
+ {
+  "id": "gr_lattice_skel",
+  "name": "Lattice Skeleton Grip",
+  "family": "lattice_grip",
+  "category": "grip",
+  "fits": {
+   "slot": "grip",
+   "standard": "ridge_grip"
+  },
+  "offers": [],
+  "tags": [
+   "grip:slim",
+   "grip:skeleton"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.07
+   }
+  ],
+  "asset": {
+   "builder": "grip",
+   "variant": "g_lattice"
+  },
+  "weight": 0.07,
+  "price": 60,
+  "rarity": "uncommon",
+  "note": "Open frame with a rubber backstrap insert."
  }
 ]

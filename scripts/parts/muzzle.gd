@@ -3,6 +3,9 @@ extends RefCounted
 ## Muzzle devices. Mount is the threaded rear face at x=0; device extends forward.
 
 static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
+	if PartSignature.has(variant):
+		PartSignature.build(variant, b)
+		return
 	var m := b.mb("metal")
 	var dk := b.mb("hole")
 	b.anchor_at("mount", Vector3.ZERO)

@@ -286,5 +286,139 @@
    "id": "rx_ridge_r1",
    "children": {}
   }
+ },
+ {
+  "id": "grove",
+  "name": "Old Grove Hunter (walnut)",
+  "tree": {
+   "id": "rx_ridge_r1",
+   "children": {
+    "slot:barrel": {
+     "id": "br_vent_12",
+     "children": {
+      "slot:muzzle": {
+       "id": "mz_lantern_cage",
+       "children": {}
+      }
+     }
+    },
+    "slot:handguard": {
+     "id": "hg_walnut_classic",
+     "children": {
+      "slot:front_sight": {
+       "id": "sg_post_front",
+       "children": {}
+      }
+     }
+    },
+    "slot:stock": {
+     "id": "st_walnut_thumb",
+     "children": {}
+    },
+    "slot:grip": {
+     "id": "gr_walnut_target",
+     "children": {}
+    },
+    "slot:charging_handle": {
+     "id": "ch_ridge_std",
+     "children": {}
+    },
+    "slot:bolt": {
+     "id": "bc_ridge_std",
+     "children": {}
+    },
+    "slot:trigger": {
+     "id": "tg_ridge_curve",
+     "children": {}
+    },
+    "slot:hammer": {
+     "id": "hm_ridge",
+     "children": {}
+    },
+    "slot:selector": {
+     "id": "se_ridge",
+     "children": {}
+    },
+    "slot:magazine": {
+     "id": "mg_kestrel_20",
+     "children": {}
+    },
+    "slot:optic": {
+     "id": "op_halcyon_4x",
+     "children": {}
+    },
+    "slot:rear_sight": {
+     "id": "sg_flip_rear",
+     "children": {}
+    }
+   }
+  }
+ },
+ {
+  "id": "hive",
+  "name": "Hive Custom (signature parts)",
+  "tree": {
+   "id": "rx_ridge_r1",
+   "children": {
+    "slot:barrel": {
+     "id": "br_helix_14",
+     "children": {
+      "slot:muzzle": {
+       "id": "mz_kraken_comp",
+       "children": {}
+      }
+     }
+    },
+    "slot:handguard": {
+     "id": "hg_hive_10",
+     "children": {
+      "slot:front_sight": {
+       "id": "sg_post_front",
+       "children": {}
+      }
+     }
+    },
+    "slot:stock": {
+     "id": "st_spine_prec",
+     "children": {}
+    },
+    "slot:grip": {
+     "id": "gr_lattice_skel",
+     "children": {}
+    },
+    "slot:charging_handle": {
+     "id": "ch_ridge_std",
+     "children": {}
+    },
+    "slot:bolt": {
+     "id": "bc_ridge_std",
+     "children": {}
+    },
+    "slot:trigger": {
+     "id": "tg_ridge_curve",
+     "children": {}
+    },
+    "slot:hammer": {
+     "id": "hm_ridge",
+     "children": {}
+    },
+    "slot:selector": {
+     "id": "se_ridge",
+     "children": {}
+    },
+    "slot:magazine": {
+     "id": "mg_kestrel_clear30",
+     "children": {}
+    },
+    "slot:optic": {
+     "id": "op_lumen_prism",
+     "children": {}
+    },
+    "slot:rear_sight": {
+     "id": "sg_flip_rear",
+     "children": {}
+    }
+   }
+  }
  }
 ]

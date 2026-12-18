@@ -7,6 +7,9 @@ static func _body(b: ModelBuilder, path: Array, w0: float, h0: float, sc: Callab
 	b.mb(zone).add_sweep(prof, MeshBuilder.path_frames(path, 8, sc), true)
 
 static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
+	if PartSignature.has(variant):
+		PartSignature.build(variant, b)
+		return
 	b.anchor_at("mount", Vector3.ZERO)
 	var steel := b.mb("steel_dark")
 	# tang and top plate (all variants)

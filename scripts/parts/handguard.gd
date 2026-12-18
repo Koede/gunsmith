@@ -31,6 +31,9 @@ static func _clamp_bolts(b: ModelBuilder, x: float, r: float) -> void:
 	b.mb("hole").add_box(Vector3(0.030, 0.0005, 0.0010), 0.0002, Transform3D(Basis.IDENTITY, Vector3(x + 0.006, -r - 0.0001, 0.0)))
 
 static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
+	if PartSignature.has(variant):
+		PartSignature.build(variant, b)
+		return
 	var m := b.mb("alu")
 	var poly := b.mb("polymer")
 	var dk := b.mb("hole")

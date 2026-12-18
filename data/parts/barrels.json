@@ -172,5 +172,122 @@
   "price": 260,
   "rarity": "rare",
   "note": "Heavy, cooling-banded match barrel. Takes the long Strake 6.0 round."
+ },
+ {
+  "id": "br_helix_14",
+  "name": "Helix 14 Spiral Barrel",
+  "family": "helix_barrel",
+  "category": "barrel",
+  "fits": {
+   "slot": "barrel",
+   "standard": "ridge_thread"
+  },
+  "offers": [
+   {
+    "slot": "muzzle",
+    "anchor": "slot:muzzle",
+    "standard": "ridge_muzzle",
+    "required": false,
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "barrel:standard",
+   "threaded",
+   "barrel:fluted"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55"
+  ],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.78
+   },
+   {
+    "stat": "heat",
+    "op": "mul",
+    "value": 0.9
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3
+   }
+  ],
+  "asset": {
+   "builder": "barrel",
+   "variant": "b14_helix"
+  },
+  "weight": 0.78,
+  "price": 240,
+  "rarity": "rare",
+  "note": "Six spiral flutes, a half turn over the exposed length. Lighter and cools faster."
+ },
+ {
+  "id": "br_vent_12",
+  "name": "Vent 12 Jacketed Barrel",
+  "family": "vent_barrel",
+  "category": "barrel",
+  "fits": {
+   "slot": "barrel",
+   "standard": "ridge_thread"
+  },
+  "offers": [
+   {
+    "slot": "muzzle",
+    "anchor": "slot:muzzle",
+    "standard": "ridge_muzzle",
+    "required": false,
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "barrel:short",
+   "threaded",
+   "barrel:jacketed"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55",
+   "plover_50s"
+  ],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.8
+   },
+   {
+    "stat": "heat",
+    "op": "mul",
+    "value": 0.85
+   },
+   {
+    "stat": "range",
+    "op": "mul",
+    "value": 0.88
+   }
+  ],
+  "asset": {
+   "builder": "barrel",
+   "variant": "b12_jacket"
+  },
+  "weight": 0.8,
+  "price": 180,
+  "rarity": "uncommon",
+  "note": "Perforated cooling jacket over the front third."
  }
 ]

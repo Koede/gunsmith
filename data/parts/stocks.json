@@ -117,5 +117,89 @@
   "price": 110,
   "rarity": "uncommon",
   "note": "Light wire frame. Quick to shoulder, stiffer recoil."
+ },
+ {
+  "id": "st_walnut_thumb",
+  "name": "Old Grove Thumbhole Stock",
+  "family": "grove_stock",
+  "category": "stock",
+  "fits": {
+   "slot": "stock",
+   "standard": "ridge_tube"
+  },
+  "offers": [],
+  "tags": [
+   "stock:fixed",
+   "stock:wood"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.85
+   },
+   {
+    "stat": "recoil",
+    "op": "mul",
+    "value": 0.85
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -4
+   }
+  ],
+  "asset": {
+   "builder": "stock",
+   "variant": "st_thumb"
+  },
+  "weight": 0.85,
+  "price": 210,
+  "rarity": "rare",
+  "note": "Walnut thumbhole stock with checkering and a brass inlay."
+ },
+ {
+  "id": "st_spine_prec",
+  "name": "Spine Precision Stock",
+  "family": "spine_stock",
+  "category": "stock",
+  "fits": {
+   "slot": "stock",
+   "standard": "ridge_tube"
+  },
+  "offers": [],
+  "tags": [
+   "stock:fixed",
+   "stock:precision"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.7
+   },
+   {
+    "stat": "accuracy",
+    "op": "mul",
+    "value": 1.08
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3
+   }
+  ],
+  "asset": {
+   "builder": "stock",
+   "variant": "st_spine"
+  },
+  "weight": 0.7,
+  "price": 260,
+  "rarity": "rare",
+  "note": "Flat spine, adjustable cheek piece and butt plate, monopod leg."
  }
 ]

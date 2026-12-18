@@ -26,6 +26,9 @@ static func _sling(b: ModelBuilder, pos: Vector3) -> void:
 	b.mb("steel_dark").add_torus(0.0048, 0.0010, 0.0, Kit.along_z(pos + Vector3(0, -0.0044, 0.0034)), 24, 6)
 
 static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
+	if PartSignature.has(variant):
+		PartSignature.build(variant, b)
+		return
 	b.anchor_at("mount", Vector3.ZERO)
 	match variant:
 		"st_fixed":

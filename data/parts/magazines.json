@@ -124,5 +124,80 @@
   "price": 180,
   "rarity": "rare",
   "note": "Sixty rounds in a drum. Too heavy for the slim receiver."
+ },
+ {
+  "id": "mg_kestrel_coffin50",
+  "name": "Kestrel Coffin 50",
+  "family": "kestrel_mag",
+  "category": "magazine",
+  "fits": {
+   "slot": "magazine",
+   "standard": "ridge_well"
+  },
+  "offers": [],
+  "tags": [
+   "mag:quad"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55"
+  ],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.38
+   },
+   {
+    "stat": "reload",
+    "op": "mul",
+    "value": 1.15
+   }
+  ],
+  "asset": {
+   "builder": "magazine",
+   "variant": "m_coffin"
+  },
+  "weight": 0.38,
+  "price": 110,
+  "rarity": "rare",
+  "note": "Quad-stack body that widens below the magwell."
+ },
+ {
+  "id": "mg_kestrel_clear30",
+  "name": "Kestrel Clear 30",
+  "family": "kestrel_mag",
+  "category": "magazine",
+  "fits": {
+   "slot": "magazine",
+   "standard": "ridge_well"
+  },
+  "offers": [],
+  "tags": [
+   "mag:curved",
+   "mag:clear"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55",
+   "strake_60"
+  ],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.15
+   }
+  ],
+  "asset": {
+   "builder": "magazine",
+   "variant": "m_clear"
+  },
+  "weight": 0.15,
+  "price": 45,
+  "rarity": "uncommon",
+  "note": "Smoked clear shell: you can count the rounds."
  }
 ]

@@ -198,5 +198,105 @@
   "price": 210,
   "rarity": "rare",
   "note": "Four-rail long tube. Too long for a 10 inch barrel."
+ },
+ {
+  "id": "hg_walnut_classic",
+  "name": "Old Grove Walnut Guard",
+  "family": "grove_guard",
+  "category": "handguard",
+  "fits": {
+   "slot": "handguard",
+   "standard": "ridge_nut"
+  },
+  "offers": [
+   {
+    "slot": "front_sight",
+    "anchor": "slot:front_sight",
+    "standard": "fsb_clamp",
+    "required": false,
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "handguard:short",
+   "handguard:round",
+   "handguard:wood"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.32
+   }
+  ],
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_walnut"
+  },
+  "weight": 0.32,
+  "price": 120,
+  "rarity": "uncommon",
+  "note": "Walnut half-shells with steel bands and vent holes. No rails."
+ },
+ {
+  "id": "hg_hive_10",
+  "name": "Hive Honeycomb Rail",
+  "family": "hive_guard",
+  "category": "handguard",
+  "fits": {
+   "slot": "handguard",
+   "standard": "ridge_nut"
+  },
+  "offers": [
+   {
+    "slot": "accessory",
+    "anchor": "slot:underbarrel",
+    "standard": "rail_t",
+    "required": false,
+    "explode": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "slot": "front_sight",
+    "anchor": "slot:front_sight",
+    "standard": "fsb_clamp",
+    "required": false,
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "handguard:freefloat",
+   "handguard:rail"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.26
+   }
+  ],
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_hive"
+  },
+  "weight": 0.26,
+  "price": 190,
+  "rarity": "rare",
+  "note": "Free-float guard with a honeycomb cut pattern."
  }
 ]

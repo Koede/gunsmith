@@ -56,7 +56,13 @@ audit lists any that no longer fit.
 - **LOD:** the builder runs three times at quality 1.0, 0.45 and 0.2 (`PartDB.LODS`); segment counts scale with `q`. Meshes fade by distance.
 - **Replacing a procedural model:** a part with a real glTF later keeps the same record, anchors and zone names.
 
-## The 37 parts
+## The 50 parts
 
-2 receivers, 3 barrels, 3 handguards, 3 stocks, 3 grips, 3 magazines, 4 optics, 2 iron sights, 3 muzzle devices, 3 accessories
+2 receivers, 5 barrels, 5 handguards, 5 stocks, 5 grips, 5 magazines, 4 optics, 2 iron sights, 6 muzzle devices, 3 accessories
 (light, laser, foregrip), 2 bolt carriers, 2 triggers, hammer, selector, 2 charging handles. All fictional (Ridge, Kestrel, Ember, ...).
+
+
+Signature parts (`scripts/parts/signature.gd`) are the distinct-looking alternatives: Helix spiral-fluted and Vent jacketed
+barrels, Kraken compensator, Lantern cage hider, Hexcell suppressor, Old Grove walnut stock/grip/guard, Spine precision
+stock, Lattice skeleton grip, Hive honeycomb rail, Coffin 50 quad-stack and Clear 30 magazines. Category builders hand
+these variants to it. Presets `grove` and `hive` show them off.

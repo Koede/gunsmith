@@ -38,6 +38,9 @@ static func _detail_box(b: ModelBuilder, h_up: float, h_down: float) -> void:
 	Kit.stipple(b.mb("rubber"), Vector3(0.0, -h_down - 0.0001, 0.0), D, W - 0.004, 0.0030, 0.0, false)
 
 static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
+	if PartSignature.has(variant):
+		PartSignature.build(variant, b)
+		return
 	b.anchor_at("mount", Vector3.ZERO)
 	match variant:
 		"m_20":
