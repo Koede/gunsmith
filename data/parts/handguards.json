@@ -298,5 +298,534 @@
   "price": 190,
   "rarity": "rare",
   "note": "Free-float guard with a honeycomb cut pattern."
+ },
+ {
+  "id": "hg_slick_12",
+  "name": "Slickside 12",
+  "family": "ridge_guard",
+  "category": "handguard",
+  "fits": {
+   "slot": "handguard",
+   "standard": "ridge_nut"
+  },
+  "offers": [
+   {
+    "slot": "front_sight",
+    "anchor": "slot:front_sight",
+    "standard": "fsb_clamp",
+    "required": false,
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "handguard:freefloat",
+   "handguard:round",
+   "handguard:rail"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.24
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3
+   }
+  ],
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_slick"
+  },
+  "weight": 0.24,
+  "price": 165,
+  "rarity": "uncommon",
+  "note": "Smooth round tube, slots only up front, chamfered nose and a built-in hand stop."
+ },
+ {
+  "id": "hg_delta_truss",
+  "name": "Delta Truss Rail",
+  "family": "ridge_guard",
+  "category": "handguard",
+  "fits": {
+   "slot": "handguard",
+   "standard": "ridge_nut"
+  },
+  "offers": [
+   {
+    "slot": "front_sight",
+    "anchor": "slot:front_sight",
+    "standard": "fsb_clamp",
+    "required": false,
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "handguard:freefloat",
+   "handguard:rail"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.23
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2
+   }
+  ],
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_delta"
+  },
+  "weight": 0.23,
+  "price": 210,
+  "rarity": "rare",
+  "note": "Triangular guard, apex down, cut into a bridge-truss pattern."
+ },
+ {
+  "id": "hg_weave_11",
+  "name": "Weave Carbon 11",
+  "family": "ridge_guard",
+  "category": "handguard",
+  "fits": {
+   "slot": "handguard",
+   "standard": "ridge_nut"
+  },
+  "offers": [
+   {
+    "slot": "accessory",
+    "anchor": "slot:underbarrel",
+    "standard": "rail_t",
+    "required": false,
+    "explode": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "slot": "front_sight",
+    "anchor": "slot:front_sight",
+    "standard": "fsb_clamp",
+    "required": false,
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "handguard:freefloat",
+   "handguard:round",
+   "handguard:carbon"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.17
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 4
+   }
+  ],
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_weave"
+  },
+  "weight": 0.17,
+  "price": 260,
+  "rarity": "rare",
+  "note": "Carbon-fibre tube between machined collars, with a bonded top rail and a rail band underneath."
+ },
+ {
+  "id": "hg_ribcage",
+  "name": "Ribcage Frame",
+  "family": "ridge_guard",
+  "category": "handguard",
+  "fits": {
+   "slot": "handguard",
+   "standard": "ridge_nut"
+  },
+  "offers": [
+   {
+    "slot": "front_sight",
+    "anchor": "slot:front_sight",
+    "standard": "fsb_clamp",
+    "required": false,
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "handguard:freefloat",
+   "handguard:skeleton"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.19
+   },
+   {
+    "stat": "heat",
+    "op": "mul",
+    "value": 0.85
+   }
+  ],
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_ribcage"
+  },
+  "weight": 0.19,
+  "price": 180,
+  "rarity": "rare",
+  "note": "Open frame of rings on three spars. Sheds heat fast but leaves the barrel exposed."
+ },
+ {
+  "id": "hg_dragoon_shroud",
+  "name": "Dragoon Shroud",
+  "family": "ridge_guard",
+  "category": "handguard",
+  "fits": {
+   "slot": "handguard",
+   "standard": "ridge_nut"
+  },
+  "offers": [
+   {
+    "slot": "front_sight",
+    "anchor": "slot:front_sight",
+    "standard": "fsb_clamp",
+    "required": false,
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "handguard:short",
+   "handguard:round",
+   "handguard:shroud"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.31
+   },
+   {
+    "stat": "heat",
+    "op": "mul",
+    "value": 0.9
+   }
+  ],
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_shroud"
+  },
+  "weight": 0.31,
+  "price": 95,
+  "rarity": "common",
+  "note": "Perforated steel cooling jacket with a tapered nose."
+ },
+ {
+  "id": "hg_keel_wedge",
+  "name": "Keel Wedge Rail",
+  "family": "ridge_guard",
+  "category": "handguard",
+  "fits": {
+   "slot": "handguard",
+   "standard": "ridge_nut"
+  },
+  "offers": [
+   {
+    "slot": "front_sight",
+    "anchor": "slot:front_sight",
+    "standard": "fsb_clamp",
+    "required": false,
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "handguard:freefloat",
+   "handguard:rail"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.27
+   },
+   {
+    "stat": "accuracy",
+    "op": "add",
+    "value": 2
+   }
+  ],
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_keel"
+  },
+  "weight": 0.27,
+  "price": 200,
+  "rarity": "uncommon",
+  "note": "Tall teardrop section with raked slots. Points naturally and indexes the support hand."
+ },
+ {
+  "id": "hg_cooler_fin",
+  "name": "Cooler Fin Jacket",
+  "family": "ridge_guard",
+  "category": "handguard",
+  "fits": {
+   "slot": "handguard",
+   "standard": "ridge_nut"
+  },
+  "offers": [
+   {
+    "slot": "front_sight",
+    "anchor": "slot:front_sight",
+    "standard": "fsb_clamp",
+    "required": false,
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "handguard:short",
+   "handguard:round",
+   "handguard:finned"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.34
+   },
+   {
+    "stat": "heat",
+    "op": "mul",
+    "value": 0.8
+   }
+  ],
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_cooler"
+  },
+  "weight": 0.34,
+  "price": 120,
+  "rarity": "uncommon",
+  "note": "Slim tube carrying a stack of turned cooling fins."
+ },
+ {
+  "id": "hg_ribbed_sled",
+  "name": "Ribbed Sled Forend",
+  "family": "ridge_guard",
+  "category": "handguard",
+  "fits": {
+   "slot": "handguard",
+   "standard": "ridge_nut"
+  },
+  "offers": [
+   {
+    "slot": "front_sight",
+    "anchor": "slot:front_sight",
+    "standard": "fsb_clamp",
+    "required": false,
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "handguard:short",
+   "handguard:polymer"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.21
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3
+   }
+  ],
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_sled"
+  },
+  "weight": 0.21,
+  "price": 60,
+  "rarity": "common",
+  "note": "Chunky moulded forend with wrap-around finger ribs and a flared hand stop."
+ },
+ {
+  "id": "hg_diamond_spar",
+  "name": "Diamond Spar Rail",
+  "family": "ridge_guard",
+  "category": "handguard",
+  "fits": {
+   "slot": "handguard",
+   "standard": "ridge_nut"
+  },
+  "offers": [
+   {
+    "slot": "accessory",
+    "anchor": "slot:underbarrel",
+    "standard": "rail_t",
+    "required": false,
+    "explode": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "slot": "front_sight",
+    "anchor": "slot:front_sight",
+    "standard": "fsb_clamp",
+    "required": false,
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "handguard:freefloat",
+   "handguard:rail",
+   "handguard:skeleton"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.25
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1
+   }
+  ],
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_lattice"
+  },
+  "weight": 0.25,
+  "price": 230,
+  "rarity": "rare",
+  "note": "Flat side plates cut into a diamond-and-triangle lattice, rails top and bottom."
+ },
+ {
+  "id": "hg_monolith_slab",
+  "name": "Monolith Slab Rail",
+  "family": "ridge_guard",
+  "category": "handguard",
+  "fits": {
+   "slot": "handguard",
+   "standard": "ridge_nut"
+  },
+  "offers": [
+   {
+    "slot": "accessory",
+    "anchor": "slot:underbarrel",
+    "standard": "rail_t",
+    "required": false,
+    "explode": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "slot": "front_sight",
+    "anchor": "slot:front_sight",
+    "standard": "fsb_clamp",
+    "required": false,
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "handguard:freefloat",
+   "handguard:rail",
+   "handguard:long"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.52
+   },
+   {
+    "stat": "accuracy",
+    "op": "add",
+    "value": 4
+   }
+  ],
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_slab"
+  },
+  "weight": 0.52,
+  "price": 240,
+  "rarity": "uncommon",
+  "note": "Squared, deep-chamfered box section with long side windows. Heavy and very stiff."
  }
 ]

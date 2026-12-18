@@ -57,6 +57,36 @@ static func _noise_image(kind: String, size: int) -> Image:
 			img.set_pixel(x, y, Color(v, v, v))
 	return img
 
+static func _weave_image(size: int, tows: int) -> Image:
+	# 2x2 twill carbon weave: tows alternate direction on a diagonal, each tow bulges across its width
+	var img := Image.create(size, size, false, Image.FORMAT_L8)
+	var tw := size / tows
+	for y in size:
+		for x in size:
+			var i := x / tw
+			var j := y / tw
+			var along_x := posmod(i - j, 4) < 2
+			var u := float((y if along_x else x) % tw) / tw
+			var v := float((x if along_x else y) % tw) / tw
+			var bulge := sin(PI * u)
+			var fibre := 0.06 * sin(u * PI * 18.0) + 0.04 * sin(v * PI * 2.0)
+			var lum := (0.30 + 0.50 * bulge + fibre) * (1.0 if along_x else 0.62)
+			img.set_pixel(x, y, Color(lum, lum, lum))
+	return img
+
+static func _weave_tex(normal: bool) -> ImageTexture:
+	var key := "weave_n" if normal else "weave_a"
+	if _tex.has(key):
+		return _tex[key]
+	var img := _weave_image(256, 8)
+	img.convert(Image.FORMAT_RGB8)
+	if normal:
+		img.bump_map_to_normal_map(3.0)
+	img.generate_mipmaps()
+	var t := ImageTexture.create_from_image(img)
+	_tex[key] = t
+	return t
+
 static func _normal_tex(kind: String, strength: float) -> ImageTexture:
 	var key := "n_%s_%.2f" % [kind, strength]
 	if _tex.has(key):
@@ -129,6 +159,17 @@ static func get_material(zone: String, finish_id: String = "") -> Material:
 			_grain(m, "wood", 2.0, 9.0)
 			m.clearcoat = 0.4
 			m.clearcoat_roughness = 0.3
+		"carbon":       # carbon-fibre composite: twill weave under a glossy resin coat
+			m = _base(Color("#3a3d42"), 0.15, 0.32)
+			m.albedo_texture = _weave_tex(false)
+			m.normal_enabled = true
+			m.normal_texture = _weave_tex(true)
+			m.normal_scale = 0.6
+			m.uv1_triplanar = true
+			m.uv1_scale = Vector3.ONE * 40.0
+			m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+			m.clearcoat = 1.0
+			m.clearcoat_roughness = 0.12
 		"steel_dark":   # springs, pins, internals
 			m = _base(Color("#15171a"), 1.0, 0.38)
 			_grain(m, "fine", 0.8, 70.0)

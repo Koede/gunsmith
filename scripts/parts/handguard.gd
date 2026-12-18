@@ -2,6 +2,26 @@ class_name PartHandguard
 extends RefCounted
 ## Handguards. Mount is the rear face at x=0 (barrel-nut seat). They wrap the barrel and offer rail slots.
 
+## CAD-modelled guards (tools/cad/handguards.py): [length, outer radius under the bottom rail, bottom rail, side rails,
+## front-sight seat height]. Anchors stay here; the meshes come from assets/cad/<variant>/.
+const CAD := {
+	"hg_short": [0.172, 0.0242, true, false, 0.0242],
+	"hg_mid": [0.253, 0.0251, true, false, 0.0291],
+	"hg_long": [0.363, 0.0250, true, true, 0.0291],
+	"hg_walnut": [0.180, 0.0225, false, false, 0.0225],
+	"hg_hive": [0.267, 0.0250, true, false, 0.0291],
+	"hg_slick": [0.305, 0.0240, false, false, 0.0291],
+	"hg_delta": [0.275, 0.0250, false, false, 0.0291],
+	"hg_weave": [0.285, 0.0249, true, false, 0.0291],
+	"hg_ribcage": [0.264, 0.0255, false, false, 0.0291],
+	"hg_shroud": [0.220, 0.0245, false, false, 0.0215],
+	"hg_keel": [0.285, 0.0340, false, false, 0.0291],
+	"hg_cooler": [0.210, 0.0262, false, false, 0.0262],
+	"hg_sled": [0.204, 0.0320, false, false, 0.0220],
+	"hg_lattice": [0.298, 0.0249, true, false, 0.0291],
+	"hg_slab": [0.334, 0.0285, true, false, 0.0291],
+}
+
 static func _slots(b: ModelBuilder, L: float, r_out: float, bottom: bool, sides: bool, front_sight: bool, top_y: float) -> void:
 	b.anchor_at("mount", Vector3.ZERO)
 	if bottom:
@@ -31,6 +51,11 @@ static func _clamp_bolts(b: ModelBuilder, x: float, r: float) -> void:
 	b.mb("hole").add_box(Vector3(0.030, 0.0005, 0.0010), 0.0002, Transform3D(Basis.IDENTITY, Vector3(x + 0.006, -r - 0.0001, 0.0)))
 
 static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
+	if CAD.has(variant) and b.add_cad(variant):
+		var c: Array = CAD[variant]
+		_slots(b, c[0], c[1], c[2], c[3], true, c[4])
+		b.meta["length"] = c[0]
+		return
 	if PartSignature.has(variant):
 		PartSignature.build(variant, b)
 		return

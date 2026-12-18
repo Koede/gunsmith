@@ -27,8 +27,11 @@ def bake(shape):
     return Shape.cast(BRepBuilderAPI_Transform(base, t, True).Shape())
 
 
-def export_zones(part_id: str, zones: dict) -> None:
-    """zones: {"<group>__<zone>" or "<zone>": Shape or [Shape, ...]} -> assets/cad/<part_id>/<key>_lod<i>.glb"""
+def export_zones(part_id: str, zones: dict, coarse: float = 1.0) -> None:
+    """zones: {"<group>__<zone>" or "<zone>": Shape or [Shape, ...]} -> assets/cad/<part_id>/<key>_lod<i>.glb
+
+    coarse > 1 loosens tessellation for long parts with many small features (handguards), which otherwise
+    mesh every hole and fillet as finely as a trigger."""
     out = ROOT / "assets" / "cad" / part_id
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("*.glb"):
@@ -46,7 +49,7 @@ def export_zones(part_id: str, zones: dict) -> None:
         for i, (lin, ang) in enumerate(LODS):
             tmp = out / f"_{key}_lod{i}.tmp.glb"
             export_gltf(comp, str(tmp), unit=Unit.MM, binary=True,
-                        linear_deflection=lin * 1000.0, angular_deflection=ang)
+                        linear_deflection=lin * 1000.0 * coarse, angular_deflection=min(ang * coarse, 1.2))
             merge_glb(tmp, out / f"{key}_lod{i}.glb")
             tmp.unlink()
     print("exported", part_id, sorted(zones))
