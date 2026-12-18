@@ -24,6 +24,19 @@ static func _ribs(b: ModelBuilder, y0: float, y1: float, count: int, x_off: floa
 static func _lips(b: ModelBuilder, y: float) -> void:
 	b.mb("steel_dark").add_box(Vector3(D + 0.0016, 0.012, W + 0.0016), 0.0014, Transform3D(Basis.IDENTITY, Vector3(0, y, 0)))
 
+static func _detail_box(b: ModelBuilder, h_up: float, h_down: float) -> void:
+	# detail pass for straight boxes: seam welds, round-count windows with paint ticks, curved feed lips, baseplate grip dots
+	var hole := b.mb("hole")
+	var mk := b.mb("mark_white")
+	for s in [-1.0, 1.0]:
+		hole.add_box(Vector3(0.0008, h_up + h_down - 0.012, 0.0004), 0.0002, Transform3D(Basis.IDENTITY, Vector3(D * 0.5 - 0.0006, (h_up - h_down) * 0.5, s * (W * 0.5 + 0.0006))))
+		for i in 6:
+			mk.add_box(Vector3(0.0036 if i % 2 == 0 else 0.0022, 0.0006, 0.0003), 0.0001, Transform3D(Basis.IDENTITY, Vector3(-D * 0.28, -0.012 - i * 0.014, s * (W * 0.5 + 0.0009))))
+	for s in [-1.0, 1.0]:
+		b.mb("steel_dark").add_box(Vector3(0.020, 0.0030, 0.0030), 0.0008, Transform3D(Basis(Vector3(0, 0, 1), deg_to_rad(-12.0)), Vector3(D * 0.20, h_up + 0.001, s * (W * 0.5 - 0.0024))))
+	b.mb("steel_dark").add_box(Vector3(0.006, 0.0026, W - 0.008), 0.0007, Transform3D(Basis.IDENTITY, Vector3(-D * 0.5 + 0.002, h_up - 0.002, 0.0)))
+	Kit.stipple(b.mb("rubber"), Vector3(0.0, -h_down - 0.0001, 0.0), D, W - 0.004, 0.0030, 0.0, false)
+
 static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
 	b.anchor_at("mount", Vector3.ZERO)
 	match variant:
@@ -43,6 +56,7 @@ static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
 				for s in [-1.0, 1.0]:
 					b.mb("hole").add_cyl(0.0022, 0.0, 0.0008, Kit.along_z(Vector3(0.0, -0.012 - i * 0.014, s * (W * 0.5 + 0.0005))).rotated_local(Vector3(0, 1, 0), 0.0 if s > 0 else PI), 0.0003, 12)
 			_follower(b, -0.01, 0.045, [Vector3(0.001, 0.0, 0.0)], 1)
+			_detail_box(b, h_up, h_down)
 			b.meta["rounds"] = 20
 		"m_30":
 			# curved 30-round box: sweep along an arc that bends forward at the bottom
@@ -63,6 +77,12 @@ static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
 			var end: Vector3 = path[path.size() - 1]
 			b.mb("polymer").add_box(Vector3(D + 0.004, 0.006, W + 0.003), 0.002, Transform3D(Basis(Vector3(0, 0, 1), deg_to_rad(-22.0)), Vector3(end.x + 0.0016, end.y - 0.001, 0)))
 			_follower(b, -0.005, 0.045, [Vector3(0.004, 0, 0.0)], 1)
+			for s in [-1.0, 1.0]:
+				b.mb("steel_dark").add_box(Vector3(0.020, 0.0030, 0.0030), 0.0008, Transform3D(Basis(Vector3(0, 0, 1), deg_to_rad(-12.0)), Vector3(D * 0.20, 0.059, s * (W * 0.5 - 0.0024))))
+			for i in 8:
+				var tt := 0.30 + i * 0.07
+				var pp := _path_pos(path, tt)
+				b.mb("mark_white").add_box(Vector3(0.0036 if i % 2 == 0 else 0.0022, 0.0006, 0.0003), 0.0001, Transform3D(Basis(Vector3(0, 0, 1), deg_to_rad(_path_angle(path, tt))), Vector3(pp.x - D * 0.28, pp.y, W * 0.5 + 0.0009)))
 			b.meta["rounds"] = 30
 		_:
 			# m_drum: neck + 60-round drum
@@ -84,6 +104,13 @@ static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
 				b.mb("steel_dark").add_cyl(0.017, 0.0, 0.0022, Transform3D(Kit.along_z(Vector3.ZERO).basis * (Basis(Vector3.UP, 0.0 if s > 0 else PI)), Vector3(0.002, dy, s * 0.0340)), 0.0007, 32)
 				b.mb("glass").add_cyl(0.011, 0.0, 0.0012, Transform3D(Kit.along_z(Vector3.ZERO).basis * (Basis(Vector3.UP, 0.0 if s > 0 else PI)), Vector3(0.002, dy, s * 0.0362)), 0.0004, 24)
 			b.mb("steel_dark").add_cyl(0.0058, -0.040, 0.040, Kit.along_z(Vector3(0.002, dy, 0)), 0.001, 20)
+			# rim screws, seam ring and a winding-key lug
+			for s in [-1.0, 1.0]:
+				for i in 12:
+					var a3 := TAU * (i + 0.5) / 12.0
+					Kit.hex_bolt(b.mb("steel_dark"), Vector3(0.002 + cos(a3) * 0.0285, dy + sin(a3) * 0.0285, s * 0.0345), Vector3(0, 0, s), 0.0017)
+				b.mb("steel_dark").add_torus(0.0338, 0.0007, 0.0, Transform3D(Kit.along_z(Vector3(0.002, dy, 0)).basis, Vector3(0.002, dy, 0.0)), 48, 6)
+			b.mb("steel_dark").add_box(Vector3(0.012, 0.012, 0.008), 0.0025, Transform3D(Basis.IDENTITY, Vector3(0.002, dy - 0.0705, 0.0)))
 			b.begin_group("follower", Vector3(0.002, dy, 0), {"type": "rotate", "axis": Vector3(0, 0, 1), "amount": -70.0, "keys": [[0.0, 0.0], [0.30, 0.0], [0.5, 1.0], [1.0, 1.0]]})
 			for i in 5:
 				var a2 := deg_to_rad(40.0 + i * 52.0)
