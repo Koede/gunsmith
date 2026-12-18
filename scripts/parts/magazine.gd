@@ -37,7 +37,29 @@ static func _detail_box(b: ModelBuilder, h_up: float, h_down: float) -> void:
 	b.mb("steel_dark").add_box(Vector3(0.006, 0.0026, W - 0.008), 0.0007, Transform3D(Basis.IDENTITY, Vector3(-D * 0.5 + 0.002, h_up - 0.002, 0.0)))
 	Kit.stipple(b.mb("rubber"), Vector3(0.0, -h_down - 0.0001, 0.0), D, W - 0.004, 0.0030, 0.0, false)
 
+## CAD-modelled magazines (tools/cad/magazines.py): [rounds, follower kind]. The body meshes come from
+## assets/cad/<variant>/; the animated follower and the visible rounds are added here.
+const CAD := {
+	"m_20": [20, "box"], "m_30": [30, "box"], "m_drum": [60, "drum"], "m_coffin": [50, "box"], "m_clear": [30, "clear"],
+	"m_steel30": [30, "box"], "m_waffle": [30, "box"], "m_stub10": [10, "box"], "m_twin": [60, "box"],
+	"m_snail": [32, "box"], "m_sleeve40": [40, "box"], "m_saddle": [100, "box"], "m_ladder": [25, "box"],
+	"m_crescent": [45, "box"], "m_facet": [30, "box"],
+}
+const CLEAR_PATH := [Vector3(-0.001, 0.062, 0), Vector3(-0.001, 0.0, 0), Vector3(0.004, -0.060, 0), Vector3(0.017, -0.118, 0), Vector3(0.030, -0.150, 0)]
+
 static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
+	if CAD.has(variant) and b.add_cad(variant):
+		b.anchor_at("mount", Vector3.ZERO)
+		var c: Array = CAD[variant]
+		match c[1]:
+			"drum":
+				_drum_follower(b, -0.112)
+			"clear":
+				_round_column(b, CLEAR_PATH, 14)
+			_:
+				_follower(b, -0.008, 0.045, [], 1)
+		b.meta["rounds"] = c[0]
+		return
 	if PartSignature.has(variant):
 		PartSignature.build(variant, b)
 		return
@@ -114,12 +136,26 @@ static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
 					Kit.hex_bolt(b.mb("steel_dark"), Vector3(0.002 + cos(a3) * 0.0285, dy + sin(a3) * 0.0285, s * 0.0345), Vector3(0, 0, s), 0.0017)
 				b.mb("steel_dark").add_torus(0.0338, 0.0007, 0.0, Transform3D(Kit.along_z(Vector3(0.002, dy, 0)).basis, Vector3(0.002, dy, 0.0)), 48, 6)
 			b.mb("steel_dark").add_box(Vector3(0.012, 0.012, 0.008), 0.0025, Transform3D(Basis.IDENTITY, Vector3(0.002, dy - 0.0705, 0.0)))
-			b.begin_group("follower", Vector3(0.002, dy, 0), {"type": "rotate", "axis": Vector3(0, 0, 1), "amount": -70.0, "keys": [[0.0, 0.0], [0.30, 0.0], [0.5, 1.0], [1.0, 1.0]]})
-			for i in 5:
-				var a2 := deg_to_rad(40.0 + i * 52.0)
-				b.mb("brass").add_cyl(0.0034, -0.018, 0.018, Transform3D(Basis(Vector3(0, 1, 0), 0.0) * Basis(Vector3(0, 0, 1), a2 + PI * 0.5), Vector3(0.002 + cos(a2) * 0.047, dy + sin(a2) * 0.047, 0.0)), 0.0006, 10)
-			b.end_group()
+			_drum_follower(b, dy)
 			b.meta["rounds"] = 60
+
+static func _drum_follower(b: ModelBuilder, dy: float) -> void:
+	# rounds riding the drum's rotor, turning as the drum empties
+	b.begin_group("follower", Vector3(0.002, dy, 0), {"type": "rotate", "axis": Vector3(0, 0, 1), "amount": -70.0, "keys": [[0.0, 0.0], [0.30, 0.0], [0.5, 1.0], [1.0, 1.0]]})
+	for i in 5:
+		var a2 := deg_to_rad(40.0 + i * 52.0)
+		b.mb("brass").add_cyl(0.0034, -0.018, 0.018, Transform3D(Basis(Vector3(0, 0, 1), a2 + PI * 0.5), Vector3(0.002 + cos(a2) * 0.047, dy + sin(a2) * 0.047, 0.0)), 0.0006, 10)
+	b.end_group()
+
+static func _round_column(b: ModelBuilder, path: Array, count: int) -> void:
+	# a staggered column of rounds along the body's curve (seen through a clear shell)
+	for k in count:
+		var t := 0.06 + k * 0.058
+		var pos := _path_pos(path, t)
+		var d: Vector3 = path[clampi(int(floor(t * (path.size() - 1))) + 1, 1, path.size() - 1)] - path[clampi(int(floor(t * (path.size() - 1))), 0, path.size() - 2)]
+		var ang := atan2(d.x, -d.y)
+		var bas := Basis(Vector3(0, 0, 1), ang)
+		cartridge(b, Transform3D(bas * Basis.from_scale(Vector3(0.56, 1.0, 1.0)), pos + bas * Vector3(-0.0145, 0.0, 0.0) + Vector3(0, 0, (-0.0045 if k % 2 == 0 else 0.0045))), 1.0)
 
 static func _path_pos(path: Array, t: float) -> Vector3:
 	var f := t * (path.size() - 1)
