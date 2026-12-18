@@ -12,6 +12,10 @@ static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
 		return
 	b.anchor_at("mount", Vector3.ZERO)
 	var steel := b.mb("steel_dark")
+	# CAD-modelled body (tools/cad/grip.py) when its meshes are present
+	if variant == "g_classic" and b.add_cad("gr_ridge_classic"):
+		steel.add_cyl(0.0028, 0.0, 0.0012, Kit.along_y(Vector3(-0.002, 0.0, 0.0)), 0.0003, 12)
+		return
 	# tang and top plate (all variants)
 	b.mb("polymer").add_box(Vector3(0.036, 0.008, 0.034), 0.0026, Transform3D(Basis.IDENTITY, Vector3(-0.0005, -0.004, 0)))
 	match variant:

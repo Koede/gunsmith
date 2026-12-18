@@ -120,7 +120,9 @@ static func get_material(zone: String, finish_id: String = "") -> Material:
 			m.clearcoat_roughness = 0.35
 		"polymer":
 			m = _base(Color(fz.get("albedo", "#1d1e20")), 0.0, fz.get("roughness", 0.62))
-			_grain(m, "stipple", fz.get("grain", 4.0), 30.0)
+			# moulded polymer: fine, even texture; no roughness map (it halves roughness and makes plastic look wet)
+			_grain(m, "stipple", fz.get("grain", 4.0) * 0.45, 70.0)
+			m.roughness_texture = null
 		"wood":
 			m = _base(Color(fz.get("albedo", "#6b4528")), 0.0, fz.get("roughness", 0.5))
 			_grain(m, "wood", 2.0, 9.0)
@@ -136,7 +138,8 @@ static func get_material(zone: String, finish_id: String = "") -> Material:
 			m = _base(Color("#b88a3a"), 1.0, 0.28)
 		"rubber":
 			m = _base(Color("#0e0e0f"), 0.0, 0.88)
-			_grain(m, "stipple", 5.0, 45.0)
+			_grain(m, "stipple", 4.0, 60.0)
+			m.roughness_texture = null
 		"glass":
 			m = _base(Color(0.55, 0.75, 0.85, 0.16), 0.0, 0.03)
 			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
