@@ -28,6 +28,7 @@ func _click(pos: Vector2) -> void:
 func _run() -> void:
 	root.size = Vector2i(1600, 900)
 	var bench: Node = load("res://scenes/workbench.tscn").instantiate()
+	bench.force_size = Vector2(1600, 900)   # the headless window is tiny; lay out as a desktop screen
 	root.add_child(bench)
 	await _frames(5)
 	var tree: Tree = bench.tree
