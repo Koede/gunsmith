@@ -18,6 +18,18 @@ static func _nut(b: ModelBuilder, r: float) -> void:
 	m.add_cyl(r, -0.0, 0.012, Transform3D.IDENTITY, 0.0014, 44)
 	Kit.ribs(b.mb("steel_dark"), 0.002, 0.010, 3, r, 0.0014, 0.0006)
 
+static func _qd(b: ModelBuilder, x: float, r: float, ang: float) -> void:
+	# QD sling socket boss on the guard surface
+	b.mb("steel_dark").add_cyl(0.0058, 0.0, 0.0022, Kit.radial(x, ang, r) * Transform3D(Basis(Vector3(0, 0, 1), PI * 0.5), Vector3.ZERO), 0.0005, 20)
+	b.mb("hole").add_cyl(0.0034, 0.0, 0.0024, Kit.radial(x, ang, r) * Transform3D(Basis(Vector3(0, 0, 1), PI * 0.5), Vector3.ZERO), 0.0002, 14)
+
+static func _clamp_bolts(b: ModelBuilder, x: float, r: float) -> void:
+	# pinch-clamp bolts on the underside of the guard's rear
+	for i in 2:
+		Kit.hex_bolt(b.mb("steel_dark"), Vector3(x + i * 0.012, -r - 0.0002, 0.0055), Vector3(0, -1, 0), 0.0019)
+		Kit.hex_bolt(b.mb("steel_dark"), Vector3(x + i * 0.012, -r - 0.0002, -0.0055), Vector3(0, -1, 0), 0.0019)
+	b.mb("hole").add_box(Vector3(0.030, 0.0005, 0.0010), 0.0002, Transform3D(Basis.IDENTITY, Vector3(x + 0.006, -r - 0.0001, 0.0)))
+
 static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
 	var m := b.mb("alu")
 	var poly := b.mb("polymer")
@@ -42,6 +54,11 @@ static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
 			steel.add_cyl(0.0258, 0.0, 0.0045, Transform3D.IDENTITY, 0.001, 48)
 			Kit.ribs(steel, 0.0005, 0.004, 3, 0.0258, 0.0012, 0.0006)
 			Kit.rail_side(m, L * 0.62 - 0.03, L * 0.62 + 0.03, Vector3(L * 0.62, -r - 0.0016, 0), Vector3.DOWN)
+			# slot lips (dark slot floors framed by a darker liner) and a polymer seam
+			for a in [45.0, 135.0, 225.0, 315.0]:
+				poly.add_box(Vector3(L - 0.040, 0.0008, 0.0012), 0.0003, Kit.radial(L * 0.5 + 0.004, a, r + 0.0026))
+			_qd(b, 0.030, r + 0.0026, 90.0)
+			_qd(b, 0.030, r + 0.0026, -90.0)
 			_slots(b, L, r + 0.0006, true, false, true, r + 0.0026)
 			b.meta["length"] = L
 		"hg_mid":
@@ -62,6 +79,18 @@ static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
 			Kit.rail_side(m, 0.115, 0.185, Vector3(0.15, -ro + 0.0012, 0), Vector3.DOWN)
 			# end cap with a bevel ring
 			steel.add_cyl(0.0273, L2 + 0.001, L2 + 0.012, Transform3D.IDENTITY, 0.0012, 44)
+			# slot liners, anti-rotation tabs, clamp bolts, QD sockets and index numbers
+			for a in [-45.0, 45.0, -90.0, 90.0, 135.0, -135.0]:
+				for i in 7:
+					steel.add_box(Vector3(0.0185, 0.0004, 0.0026), 0.0002, Kit.radial(0.036 + i * 0.027, a, ro - 0.00005))
+			for s in [-1.0, 1.0]:
+				m.add_box(Vector3(0.010, 0.004, 0.0040), 0.001, Transform3D(Basis.IDENTITY, Vector3(-0.003, 0.0225, s * 0.0158)))
+			_clamp_bolts(b, 0.010, ro)
+			_qd(b, 0.022, ro / cos(PI / 8.0) * 0.96, 90.0)
+			_qd(b, 0.022, ro / cos(PI / 8.0) * 0.96, -90.0)
+			var mk2 := b.mb("mark_white")
+			for i in range(0, int((L2 + 0.012) / 0.010), 2):
+				mk2.add_box(Vector3(0.0014, 0.0002, 0.0010), 0.0001, Transform3D(Basis.IDENTITY, Vector3(0.005 + i * 0.010, 0.0255 + 0.0047, 0.0083)))
 			_slots(b, L2 + 0.012, ro, true, false, true, 0.0297)
 			b.meta["length"] = L2 + 0.012
 		_:
@@ -80,5 +109,13 @@ static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
 			for i in 8:
 				mk.add_box(Vector3(0.0008, 0.0002, 0.0018), 0.0001, Transform3D(Basis.IDENTITY, Vector3(0.07 + i * 0.03, 0.0255 + 0.0043, 0.0)))
 			steel.add_cyl(0.0273, L3 + 0.001, L3 + 0.012, Transform3D.IDENTITY, 0.0012, 44)
+			# rail bolts at the corners, clamp bolts and heat vents between the rails
+			for xx in [0.020, L3 * 0.5, L3 - 0.010]:
+				for a in [45.0, 135.0, -45.0, -135.0]:
+					Kit.hex_bolt(steel, Kit.radial(xx, a, r3 * 1.30).origin, Kit.radial(xx, a, 1.0).origin.normalized(), 0.0018)
+			for a in [45.0, 135.0, -45.0, -135.0]:
+				for i in 9:
+					dk.add_box(Vector3(0.0140, 0.0008, 0.0030), 0.0006, Kit.radial(0.040 + i * 0.033, a, r3 * 1.33))
+			_clamp_bolts(b, 0.008, r3 + 0.0045)
 			_slots(b, L3 + 0.012, r3 + 0.0, true, true, true, 0.0297)
 			b.meta["length"] = L3 + 0.012
