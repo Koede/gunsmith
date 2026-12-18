@@ -111,3 +111,43 @@ static func thread(m: MeshBuilder, x0: float, x1: float, r: float, pitch: float 
 		prof.append(Vector2(x + pitch, r - depth))
 	prof.append(Vector2(x1, 0.0))
 	m.add_lathe(prof, 20, xf, 80.0)
+
+## Hex socket-head bolt lying on a surface whose outward direction is `dir`.
+static func hex_bolt(m: MeshBuilder, pos: Vector3, dir: Vector3, r: float = 0.0026) -> void:
+	var d := dir.normalized()
+	var basis := Basis.IDENTITY
+	var ax := Vector3.RIGHT.cross(d)
+	if ax.length() > 0.001:
+		basis = Basis(ax.normalized(), Vector3.RIGHT.angle_to(d))
+	elif d.x < 0.0:
+		basis = Basis(Vector3.UP, PI)
+	var prof := PackedVector2Array([Vector2(0, r * 0.45), Vector2(0, r), Vector2(0.0018, r), Vector2(0.0018, r * 0.45)])
+	m.add_lathe(prof, 6, Transform3D(basis, pos), 80.0)
+
+## Grid of tiny raised dots (stipple/knurl) on a flat panel facing +Z (or -Z when flip). Panel centred at `centre`,
+## `w` along X, `h` along Y, rotated about Z by `tilt_deg`.
+static func stipple(m: MeshBuilder, centre: Vector3, w: float, h: float, pitch: float, tilt_deg: float = 0.0, flip: bool = false, dot: float = 0.0009) -> void:
+	var nx := maxi(1, int(w / pitch))
+	var ny := maxi(1, int(h / pitch))
+	var basis := Basis(Vector3(0, 0, 1), deg_to_rad(tilt_deg))
+	var face := Basis(Vector3.UP, deg_to_rad(90.0 if flip else -90.0))
+	for i in nx:
+		for j in ny:
+			var lx := (i + 0.5 - nx * 0.5) * pitch + (pitch * 0.25 if j % 2 == 1 else -pitch * 0.25)
+			var ly := (j + 0.5 - ny * 0.5) * pitch
+			if absf(lx) > w * 0.5:
+				continue
+			m.add_cyl(dot, 0.0, 0.0006, Transform3D(basis * face, centre + basis * Vector3(lx, ly, 0.0)), 0.0001, 6)
+
+## Longitudinal flutes (shallow dark channels) around a cylinder of radius r along X.
+static func flutes(m: MeshBuilder, x0: float, x1: float, r: float, count: int, width: float = 0.0034, depth: float = 0.0006) -> void:
+	for i in count:
+		var ang := 360.0 * i / count + 180.0 / count
+		m.add_box(Vector3(x1 - x0, depth, width), depth * 0.6, radial((x0 + x1) * 0.5, ang, r))
+
+## Paint-filled index ticks along X on a cylinder (reads as engraved markings).
+static func ticks(m: MeshBuilder, x0: float, x1: float, r: float, count: int, ang_deg: float = 0.0, long_every: int = 5) -> void:
+	for i in count:
+		var x := lerpf(x0, x1, float(i) / maxf(1.0, count - 1.0))
+		var ln := 0.0034 if i % long_every == 0 else 0.0020
+		m.add_box(Vector3(0.0005, 0.0003, ln), 0.0001, radial(x, ang_deg, r))

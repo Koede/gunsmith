@@ -46,5 +46,27 @@ static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
 					b.mb("polymer").add_box(Vector3(0.0235, 0.0012, 0.0010), 0.0003, Transform3D(Basis(Vector3(0, 0, 1), deg_to_rad(-11.0)), Vector3(-0.0155 - i * 0.0012, -0.04 - i * 0.012, s * 0.0206)))
 			b.mb("polymer").add_box(Vector3(0.050, 0.008, 0.044), 0.0035, Transform3D(Basis(Vector3(0, 0, 1), deg_to_rad(-11.0)), Vector3(-0.0255, -0.1255, 0)))
 			steel.add_cyl(0.0032, 0.0, 0.0014, Kit.along_y(Vector3(-0.0255, -0.1298, 0)).rotated_local(Vector3(0, 0, 1), PI), 0.0004, 14)
+	# detail pass: stippled panels, seam lines, tang hardware
+	var rub := b.mb("rubber")
+	var seam := b.mb("hole")
+	match variant:
+		"g_classic":
+			for s in [-1.0, 1.0]:
+				Kit.stipple(rub, Vector3(-0.0195, -0.07, s * 0.0178), 0.011, 0.054, 0.0030, -16.0, s < 0.0)
+				seam.add_box(Vector3(0.0009, 0.092, 0.0004), 0.0002, Transform3D(Basis(Vector3(0, 0, 1), deg_to_rad(-16.0)), Vector3(-0.0285, -0.07, s * 0.0166)))
+			for i in 4:
+				b.mb("polymer").add_box(Vector3(0.0050, 0.0030, 0.0300), 0.0012, Transform3D(Basis(Vector3(0, 0, 1), deg_to_rad(-16.0)), Vector3(0.0035 - i * 0.0024 - 0.0, -0.030 - i * 0.0128, 0.0)))
+		"g_slim":
+			for s in [-1.0, 1.0]:
+				Kit.stipple(rub, Vector3(-0.0285, -0.068, s * 0.0141), 0.014, 0.050, 0.0032, -30.0, s < 0.0)
+				seam.add_box(Vector3(0.0009, 0.088, 0.0004), 0.0002, Transform3D(Basis(Vector3(0, 0, 1), deg_to_rad(-30.0)), Vector3(-0.0215, -0.066, s * 0.0132)))
+		_:
+			for s in [-1.0, 1.0]:
+				for k in 3:
+					Kit.stipple(rub, Vector3(-0.0140 - k * 0.0003, -0.050 - k * 0.026, s * 0.0214), 0.019, 0.020, 0.0030, -11.0, s < 0.0)
+			for i in 5:
+				b.mb("steel_dark").add_cyl(0.0014, 0.0, 0.0012, Kit.along_z(Vector3(-0.0095 - i * 0.0052, -0.042 - i * 0.021, 0.0213)), 0.0003, 8)
+	Kit.hex_bolt(steel, Vector3(-0.004, -0.004, 0.0172), Vector3(0, 0, 1), 0.0022)
+	Kit.hex_bolt(steel, Vector3(-0.004, -0.004, -0.0172), Vector3(0, 0, -1), 0.0022)
 	# retaining screw up in the tang
 	steel.add_cyl(0.0028, 0.0, 0.0012, Kit.along_y(Vector3(-0.002, 0.0, 0.0)), 0.0003, 12)
