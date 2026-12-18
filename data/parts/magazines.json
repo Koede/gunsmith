@@ -124,5 +124,535 @@
   "price": 180,
   "rarity": "rare",
   "note": "Sixty rounds in a drum. Too heavy for the slim receiver."
+ },
+ {
+  "id": "mg_kestrel_coffin50",
+  "name": "Kestrel Coffin 50",
+  "family": "kestrel_mag",
+  "category": "magazine",
+  "fits": {
+   "slot": "magazine",
+   "standard": "ridge_well"
+  },
+  "offers": [],
+  "tags": [
+   "mag:quad"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55"
+  ],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.38
+   },
+   {
+    "stat": "reload",
+    "op": "mul",
+    "value": 1.15
+   }
+  ],
+  "asset": {
+   "builder": "magazine",
+   "variant": "m_coffin"
+  },
+  "weight": 0.38,
+  "price": 110,
+  "rarity": "rare",
+  "note": "Quad-stack body that widens below the magwell."
+ },
+ {
+  "id": "mg_kestrel_clear30",
+  "name": "Kestrel Clear 30",
+  "family": "kestrel_mag",
+  "category": "magazine",
+  "fits": {
+   "slot": "magazine",
+   "standard": "ridge_well"
+  },
+  "offers": [],
+  "tags": [
+   "mag:curved",
+   "mag:clear"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55",
+   "strake_60"
+  ],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.15
+   }
+  ],
+  "asset": {
+   "builder": "magazine",
+   "variant": "m_clear"
+  },
+  "weight": 0.15,
+  "price": 45,
+  "rarity": "uncommon",
+  "note": "Smoked clear shell: you can count the rounds."
+ },
+ {
+  "id": "mg_ironside_30",
+  "name": "Ironside 30 Steel Magazine",
+  "family": "kestrel_mag",
+  "category": "magazine",
+  "fits": {
+   "slot": "magazine",
+   "standard": "ridge_well"
+  },
+  "offers": [],
+  "tags": [
+   "mag:curved",
+   "mag:steel"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55",
+   "strake_60"
+  ],
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 30
+   },
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.24
+   }
+  ],
+  "asset": {
+   "builder": "magazine",
+   "variant": "m_steel30"
+  },
+  "weight": 0.24,
+  "price": 40,
+  "rarity": "common",
+  "note": "Stamped steel curved box with a pressed rib down each side. Heavy, but shrugs off drops."
+ },
+ {
+  "id": "mg_grid_30",
+  "name": "Grid 30 Waffle Magazine",
+  "family": "kestrel_mag",
+  "category": "magazine",
+  "fits": {
+   "slot": "magazine",
+   "standard": "ridge_well"
+  },
+  "offers": [],
+  "tags": [
+   "mag:curved"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55",
+   "strake_60"
+  ],
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 30
+   },
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.16
+   },
+   {
+    "stat": "reload",
+    "op": "mul",
+    "value": 0.95
+   }
+  ],
+  "asset": {
+   "builder": "magazine",
+   "variant": "m_waffle"
+  },
+  "weight": 0.16,
+  "price": 35,
+  "rarity": "common",
+  "note": "Polymer curved box with a raised waffle grid for wet hands and a collar that stops over-insertion."
+ },
+ {
+  "id": "mg_slimline_10",
+  "name": "Slimline 10 Stub Magazine",
+  "family": "kestrel_mag",
+  "category": "magazine",
+  "fits": {
+   "slot": "magazine",
+   "standard": "ridge_well"
+  },
+  "offers": [],
+  "tags": [
+   "mag:straight",
+   "mag:short"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55",
+   "plover_50s"
+  ],
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 10
+   },
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.07
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3
+   }
+  ],
+  "asset": {
+   "builder": "magazine",
+   "variant": "m_stub10"
+  },
+  "weight": 0.07,
+  "price": 18,
+  "rarity": "common",
+  "note": "Stubby ten-rounder for prone and bench work, with a flared baseplate and finger shelf."
+ },
+ {
+  "id": "mg_jungle_pair60",
+  "name": "Jungle Pair 60",
+  "family": "kestrel_mag",
+  "category": "magazine",
+  "fits": {
+   "slot": "magazine",
+   "standard": "ridge_well"
+  },
+  "offers": [],
+  "tags": [
+   "mag:curved",
+   "mag:coupled"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55",
+   "strake_60"
+  ],
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 30
+   },
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.4
+   },
+   {
+    "stat": "reload",
+    "op": "mul",
+    "value": 0.7
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -4
+   }
+  ],
+  "asset": {
+   "builder": "magazine",
+   "variant": "m_twin"
+  },
+  "weight": 0.4,
+  "price": 70,
+  "rarity": "uncommon",
+  "note": "Two curved thirties clamped side by side. Flip to the spare for a very fast reload."
+ },
+ {
+  "id": "mg_snail_32",
+  "name": "Snail 32 Side Drum",
+  "family": "kestrel_mag",
+  "category": "magazine",
+  "fits": {
+   "slot": "magazine",
+   "standard": "ridge_well"
+  },
+  "offers": [],
+  "tags": [
+   "mag:drum"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55"
+  ],
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 32
+   },
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.48
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -5
+   }
+  ],
+  "asset": {
+   "builder": "magazine",
+   "variant": "m_snail"
+  },
+  "weight": 0.48,
+  "price": 140,
+  "rarity": "rare",
+  "note": "Short neck into a drum hung off one side, wound with a crank on its face."
+ },
+ {
+  "id": "mg_gripsleeve_40",
+  "name": "Grip Sleeve 40",
+  "family": "kestrel_mag",
+  "category": "magazine",
+  "fits": {
+   "slot": "magazine",
+   "standard": "ridge_well"
+  },
+  "offers": [],
+  "tags": [
+   "mag:curved",
+   "mag:extended"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55",
+   "strake_60"
+  ],
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 40
+   },
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.22
+   },
+   {
+    "stat": "reload",
+    "op": "mul",
+    "value": 0.95
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1
+   }
+  ],
+  "asset": {
+   "builder": "magazine",
+   "variant": "m_sleeve40"
+  },
+  "weight": 0.22,
+  "price": 55,
+  "rarity": "uncommon",
+  "note": "Long curved forty with a grooved rubber sleeve and a pull loop on the base."
+ },
+ {
+  "id": "mg_saddlebag_100",
+  "name": "Saddlebag 100 Twin Drum",
+  "family": "kestrel_mag",
+  "category": "magazine",
+  "fits": {
+   "slot": "magazine",
+   "standard": "ridge_well"
+  },
+  "offers": [],
+  "tags": [
+   "mag:drum",
+   "mag:twin"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55"
+  ],
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 100
+   },
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 1.15
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -12
+   },
+   {
+    "stat": "reload",
+    "op": "mul",
+    "value": 1.3
+   }
+  ],
+  "asset": {
+   "builder": "magazine",
+   "variant": "m_saddle"
+  },
+  "weight": 1.15,
+  "price": 320,
+  "rarity": "epic",
+  "note": "Central feed tower with a drum hung either side. A hundred rounds and the weight to match."
+ },
+ {
+  "id": "mg_ladder_25",
+  "name": "Ladder 25 Alloy Magazine",
+  "family": "kestrel_mag",
+  "category": "magazine",
+  "fits": {
+   "slot": "magazine",
+   "standard": "ridge_well"
+  },
+  "offers": [],
+  "tags": [
+   "mag:straight",
+   "mag:alu"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55",
+   "strake_60"
+  ],
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 25
+   },
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.11
+   }
+  ],
+  "asset": {
+   "builder": "magazine",
+   "variant": "m_ladder"
+  },
+  "weight": 0.11,
+  "price": 60,
+  "rarity": "uncommon",
+  "note": "Straight aluminium box with long window slots and a knurled baseplate."
+ },
+ {
+  "id": "mg_crescent_45",
+  "name": "Crescent 45",
+  "family": "kestrel_mag",
+  "category": "magazine",
+  "fits": {
+   "slot": "magazine",
+   "standard": "ridge_well"
+  },
+  "offers": [],
+  "tags": [
+   "mag:curved",
+   "mag:extended"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55",
+   "strake_60"
+  ],
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 45
+   },
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.27
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3
+   }
+  ],
+  "asset": {
+   "builder": "magazine",
+   "variant": "m_crescent"
+  },
+  "weight": 0.27,
+  "price": 65,
+  "rarity": "uncommon",
+  "note": "Deep banana curve with raised spines front and back."
+ },
+ {
+  "id": "mg_bulkhead_30",
+  "name": "Bulkhead 30 Faceted Magazine",
+  "family": "kestrel_mag",
+  "category": "magazine",
+  "fits": {
+   "slot": "magazine",
+   "standard": "ridge_well"
+  },
+  "offers": [],
+  "tags": [
+   "mag:straight"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55",
+   "strake_60"
+  ],
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 30
+   },
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.16
+   }
+  ],
+  "asset": {
+   "builder": "magazine",
+   "variant": "m_facet"
+  },
+  "weight": 0.16,
+  "price": 45,
+  "rarity": "uncommon",
+  "note": "Faceted, deep-chamfered body with diagonal grip plates and a wedge floorplate."
  }
 ]

@@ -5,7 +5,24 @@ extends RefCounted
 
 const BORE := 0.0029
 
+## CAD-modelled barrels (tools/cad/barrels.py): variant -> length to the muzzle face. Meshes come from
+## assets/cad/<variant>/; the procedural builders below stay as the fallback.
+const CAD := {
+	"b10": 0.254, "b16": 0.406, "b20": 0.508, "b14_helix": 0.356, "b12_jacket": 0.305, "b18_bull": 0.457,
+	"b11_ported": 0.279, "b15_dimple": 0.381, "b16_carbon": 0.406, "b20_rib": 0.508, "b8_stub": 0.203,
+	"b14_octa": 0.356, "b16_pencil": 0.406, "b18_sink": 0.457, "b13_scallop": 0.330,
+}
+
 static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
+	if CAD.has(variant) and b.add_cad(variant):
+		var L: float = CAD[variant]
+		b.anchor_at("mount", Vector3.ZERO)
+		b.anchor_at("slot:muzzle", Vector3(L, 0, 0))
+		b.meta["length"] = L
+		return
+	if PartSignature.has(variant):
+		PartSignature.build(variant, b)
+		return
 	var m := b.mb("metal")
 	var L := 0.0
 	var gas_x := 0.0

@@ -52,6 +52,14 @@ static func _lever_poly(pts: Array) -> PackedVector2Array:
 
 static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
 	b.anchor_at("mount", Vector3.ZERO)
+	# triggers modelled in CAD (tools/cad/triggers.py): the whole blade rotates about the pin at the origin
+	if variant.begins_with("trg_"):
+		b.begin_group("trigger", Vector3.ZERO, {"type": "rotate", "axis": Vector3(0, 0, 1), "amount": -13.0, "keys": [[0.0, 0.0], [0.08, 0.0], [0.17, 1.0], [0.30, 1.0], [0.45, 0.0], [1.0, 0.0]]})
+		var ok := b.add_cad(variant)
+		b.end_group()
+		if ok:
+			b.mb("steel_bright").add_box(Vector3(0.0032, 0.0048, 0.0036), 0.0007, Transform3D(Basis.IDENTITY, Vector3(-0.0085, 0.0090, 0)))
+			return
 	match variant:
 		"bcg_std":
 			_bolt_head(b)

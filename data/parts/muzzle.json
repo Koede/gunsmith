@@ -119,5 +119,496 @@
   "price": 310,
   "rarity": "rare",
   "note": "Baffled can. Heavy at the muzzle."
+ },
+ {
+  "id": "mz_kraken_comp",
+  "name": "Kraken Tri-Port Compensator",
+  "family": "kraken_muzzle",
+  "category": "muzzle",
+  "fits": {
+   "slot": "muzzle",
+   "standard": "ridge_muzzle"
+  },
+  "offers": [],
+  "tags": [
+   "muzzle:brake",
+   "muzzle:comp"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.14
+   },
+   {
+    "stat": "recoil",
+    "op": "mul",
+    "value": 0.78
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 4
+   }
+  ],
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_kraken"
+  },
+  "weight": 0.14,
+  "price": 95,
+  "rarity": "rare",
+  "note": "Three windowed chambers, top jets, toothed crown."
+ },
+ {
+  "id": "mz_lantern_cage",
+  "name": "Lantern Cage Hider",
+  "family": "lantern_muzzle",
+  "category": "muzzle",
+  "fits": {
+   "slot": "muzzle",
+   "standard": "ridge_muzzle"
+  },
+  "offers": [],
+  "tags": [
+   "muzzle:flashhider"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.08
+   },
+   {
+    "stat": "flash",
+    "op": "mul",
+    "value": 0.25
+   }
+  ],
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_lantern"
+  },
+  "weight": 0.08,
+  "price": 55,
+  "rarity": "uncommon",
+  "note": "Open four-tine cage around the bore cone."
+ },
+ {
+  "id": "mz_hex_can",
+  "name": "Hexcell Suppressor",
+  "family": "hexcell_muzzle",
+  "category": "muzzle",
+  "fits": {
+   "slot": "muzzle",
+   "standard": "ridge_muzzle"
+  },
+  "offers": [],
+  "tags": [
+   "muzzle:suppressor",
+   "suppressor"
+  ],
+  "requires": [
+   "threaded"
+  ],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.48
+   },
+   {
+    "stat": "noise",
+    "op": "mul",
+    "value": 0.45
+   },
+   {
+    "stat": "flash",
+    "op": "mul",
+    "value": 0.1
+   }
+  ],
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_hex"
+  },
+  "weight": 0.48,
+  "price": 420,
+  "rarity": "rare",
+  "note": "Hexagonal-section can with machined flats."
+ },
+ {
+  "id": "mz_wren_birdcage",
+  "name": "Wren Birdcage Hider",
+  "family": "ember_muzzle",
+  "category": "muzzle",
+  "fits": {
+   "slot": "muzzle",
+   "standard": "ridge_muzzle"
+  },
+  "offers": [],
+  "tags": [
+   "muzzle:flashhider"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.09
+   },
+   {
+    "stat": "flash",
+    "op": "mul",
+    "value": 0.35
+   }
+  ],
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_birdcage"
+  },
+  "weight": 0.09,
+  "price": 45,
+  "rarity": "common",
+  "note": "Five slots and a closed bottom."
+ },
+ {
+  "id": "mz_tanker_brake",
+  "name": "Tanker Vent Brake",
+  "family": "ember_muzzle",
+  "category": "muzzle",
+  "fits": {
+   "slot": "muzzle",
+   "standard": "ridge_muzzle"
+  },
+  "offers": [],
+  "tags": [
+   "muzzle:brake"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.16
+   },
+   {
+    "stat": "recoil",
+    "op": "mul",
+    "value": 0.82
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 3
+   }
+  ],
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_tanker"
+  },
+  "weight": 0.16,
+  "price": 55,
+  "rarity": "common",
+  "note": "Stout drum ringed with round vents."
+ },
+ {
+  "id": "mz_bellmouth",
+  "name": "Bellmouth Cone",
+  "family": "ember_muzzle",
+  "category": "muzzle",
+  "fits": {
+   "slot": "muzzle",
+   "standard": "ridge_muzzle"
+  },
+  "offers": [],
+  "tags": [
+   "muzzle:flashhider"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.11
+   },
+   {
+    "stat": "flash",
+    "op": "mul",
+    "value": 0.4
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -1
+   }
+  ],
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_bell"
+  },
+  "weight": 0.11,
+  "price": 50,
+  "rarity": "uncommon",
+  "note": "Flared cone that opens toward the front."
+ },
+ {
+  "id": "mz_vortex",
+  "name": "Vortex Twist Hider",
+  "family": "ember_muzzle",
+  "category": "muzzle",
+  "fits": {
+   "slot": "muzzle",
+   "standard": "ridge_muzzle"
+  },
+  "offers": [],
+  "tags": [
+   "muzzle:flashhider"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.1
+   },
+   {
+    "stat": "flash",
+    "op": "mul",
+    "value": 0.22
+   }
+  ],
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_vortex"
+  },
+  "weight": 0.1,
+  "price": 75,
+  "rarity": "uncommon",
+  "note": "Tines cut at a twist so they seem to spiral."
+ },
+ {
+  "id": "mz_sharktooth",
+  "name": "Sharktooth Crown",
+  "family": "ember_muzzle",
+  "category": "muzzle",
+  "fits": {
+   "slot": "muzzle",
+   "standard": "ridge_muzzle"
+  },
+  "offers": [],
+  "tags": [
+   "muzzle:flashhider"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.12
+   },
+   {
+    "stat": "flash",
+    "op": "mul",
+    "value": 0.45
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1
+   }
+  ],
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_shark"
+  },
+  "weight": 0.12,
+  "price": 70,
+  "rarity": "uncommon",
+  "note": "Four big crown teeth and long side vents."
+ },
+ {
+  "id": "mz_lineal",
+  "name": "Lineal Forward Sleeve",
+  "family": "ember_muzzle",
+  "category": "muzzle",
+  "fits": {
+   "slot": "muzzle",
+   "standard": "ridge_muzzle"
+  },
+  "offers": [],
+  "tags": [
+   "muzzle:comp"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.13
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -3
+   },
+   {
+    "stat": "flash",
+    "op": "mul",
+    "value": 0.6
+   }
+  ],
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_lineal"
+  },
+  "weight": 0.13,
+  "price": 65,
+  "rarity": "uncommon",
+  "note": "Smooth sleeve that throws blast forward."
+ },
+ {
+  "id": "mz_flatline_brake",
+  "name": "Flatline Box Brake",
+  "family": "ember_muzzle",
+  "category": "muzzle",
+  "fits": {
+   "slot": "muzzle",
+   "standard": "ridge_muzzle"
+  },
+  "offers": [],
+  "tags": [
+   "muzzle:brake"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.15
+   },
+   {
+    "stat": "recoil",
+    "op": "mul",
+    "value": 0.74
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 5
+   }
+  ],
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_flatline"
+  },
+  "weight": 0.15,
+  "price": 80,
+  "rarity": "rare",
+  "note": "Flat-sided brake with two big windows a side."
+ },
+ {
+  "id": "mz_radiator_can",
+  "name": "Radiator Finned Can",
+  "family": "ember_muzzle",
+  "category": "muzzle",
+  "fits": {
+   "slot": "muzzle",
+   "standard": "ridge_muzzle"
+  },
+  "offers": [],
+  "tags": [
+   "muzzle:suppressor"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.42
+   },
+   {
+    "stat": "noise",
+    "op": "mul",
+    "value": 0.5
+   },
+   {
+    "stat": "flash",
+    "op": "mul",
+    "value": 0.12
+   },
+   {
+    "stat": "heat",
+    "op": "add",
+    "value": -2
+   }
+  ],
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_radiator"
+  },
+  "weight": 0.42,
+  "price": 220,
+  "rarity": "rare",
+  "note": "Short can ringed with cooling fins."
+ },
+ {
+  "id": "mz_wasp_can",
+  "name": "Wasp Compact Can",
+  "family": "ember_muzzle",
+  "category": "muzzle",
+  "fits": {
+   "slot": "muzzle",
+   "standard": "ridge_muzzle"
+  },
+  "offers": [],
+  "tags": [
+   "muzzle:suppressor"
+  ],
+  "requires": [],
+  "forbids": [],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.34
+   },
+   {
+    "stat": "noise",
+    "op": "mul",
+    "value": 0.6
+   },
+   {
+    "stat": "flash",
+    "op": "mul",
+    "value": 0.2
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -2
+   }
+  ],
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_wasp"
+  },
+  "weight": 0.34,
+  "price": 180,
+  "rarity": "rare",
+  "note": "Tapered short can with a quick-detach collar."
  }
 ]

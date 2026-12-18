@@ -172,5 +172,711 @@
   "price": 260,
   "rarity": "rare",
   "note": "Heavy, cooling-banded match barrel. Takes the long Strake 6.0 round."
+ },
+ {
+  "id": "br_helix_14",
+  "name": "Helix 14 Spiral Barrel",
+  "family": "helix_barrel",
+  "category": "barrel",
+  "fits": {
+   "slot": "barrel",
+   "standard": "ridge_thread"
+  },
+  "offers": [
+   {
+    "slot": "muzzle",
+    "anchor": "slot:muzzle",
+    "standard": "ridge_muzzle",
+    "required": false,
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "barrel:standard",
+   "threaded",
+   "barrel:fluted"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55"
+  ],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.78
+   },
+   {
+    "stat": "heat",
+    "op": "mul",
+    "value": 0.9
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3
+   }
+  ],
+  "asset": {
+   "builder": "barrel",
+   "variant": "b14_helix"
+  },
+  "weight": 0.78,
+  "price": 240,
+  "rarity": "rare",
+  "note": "Six spiral flutes, a half turn over the exposed length. Lighter and cools faster."
+ },
+ {
+  "id": "br_vent_12",
+  "name": "Vent 12 Jacketed Barrel",
+  "family": "vent_barrel",
+  "category": "barrel",
+  "fits": {
+   "slot": "barrel",
+   "standard": "ridge_thread"
+  },
+  "offers": [
+   {
+    "slot": "muzzle",
+    "anchor": "slot:muzzle",
+    "standard": "ridge_muzzle",
+    "required": false,
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "barrel:short",
+   "threaded",
+   "barrel:jacketed"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55",
+   "plover_50s"
+  ],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.8
+   },
+   {
+    "stat": "heat",
+    "op": "mul",
+    "value": 0.85
+   },
+   {
+    "stat": "range",
+    "op": "mul",
+    "value": 0.88
+   }
+  ],
+  "asset": {
+   "builder": "barrel",
+   "variant": "b12_jacket"
+  },
+  "weight": 0.8,
+  "price": 180,
+  "rarity": "uncommon",
+  "note": "Perforated cooling jacket over the front third."
+ },
+ {
+  "id": "br_anvil_18",
+  "name": "Anvil 18 Bull Barrel",
+  "family": "ridge_barrel",
+  "category": "barrel",
+  "fits": {
+   "slot": "barrel",
+   "standard": "ridge_thread"
+  },
+  "offers": [
+   {
+    "slot": "muzzle",
+    "anchor": "slot:muzzle",
+    "standard": "ridge_muzzle",
+    "required": false,
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "barrel:long",
+   "barrel:heavy",
+   "threaded"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55",
+   "strake_60"
+  ],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 1.35
+   },
+   {
+    "stat": "accuracy",
+    "op": "add",
+    "value": 6
+   },
+   {
+    "stat": "heat",
+    "op": "mul",
+    "value": 0.85
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -6
+   }
+  ],
+  "asset": {
+   "builder": "barrel",
+   "variant": "b18_bull"
+  },
+  "weight": 1.35,
+  "price": 280,
+  "rarity": "uncommon",
+  "note": "Straight bull contour, no flutes. Heavy, stiff and slow to heat."
+ },
+ {
+  "id": "br_gill_11",
+  "name": "Gill 11 Ported Barrel",
+  "family": "ridge_barrel",
+  "category": "barrel",
+  "fits": {
+   "slot": "barrel",
+   "standard": "ridge_thread"
+  },
+  "offers": [
+   {
+    "slot": "muzzle",
+    "anchor": "slot:muzzle",
+    "standard": "ridge_muzzle",
+    "required": false,
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "barrel:short",
+   "threaded",
+   "barrel:ported"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55",
+   "plover_50s"
+  ],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.62
+   },
+   {
+    "stat": "recoil",
+    "op": "mul",
+    "value": 0.9
+   },
+   {
+    "stat": "flash",
+    "op": "mul",
+    "value": 1.2
+   }
+  ],
+  "asset": {
+   "builder": "barrel",
+   "variant": "b11_ported"
+  },
+  "weight": 0.62,
+  "price": 190,
+  "rarity": "uncommon",
+  "note": "Short barrel with three pairs of ports through the top near the muzzle to hold it down."
+ },
+ {
+  "id": "br_dimple_15",
+  "name": "Dimple 15 Barrel",
+  "family": "ridge_barrel",
+  "category": "barrel",
+  "fits": {
+   "slot": "barrel",
+   "standard": "ridge_thread"
+  },
+  "offers": [
+   {
+    "slot": "muzzle",
+    "anchor": "slot:muzzle",
+    "standard": "ridge_muzzle",
+    "required": false,
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "barrel:standard",
+   "threaded",
+   "barrel:dimpled"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55"
+  ],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.74
+   },
+   {
+    "stat": "heat",
+    "op": "mul",
+    "value": 0.9
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2
+   }
+  ],
+  "asset": {
+   "builder": "barrel",
+   "variant": "b15_dimple"
+  },
+  "weight": 0.74,
+  "price": 230,
+  "rarity": "rare",
+  "note": "Golf-ball dimpling over the exposed length. Lighter, with more surface to shed heat."
+ },
+ {
+  "id": "br_weave_16",
+  "name": "Weave 16 Carbon-Wrapped Barrel",
+  "family": "ridge_barrel",
+  "category": "barrel",
+  "fits": {
+   "slot": "barrel",
+   "standard": "ridge_thread"
+  },
+  "offers": [
+   {
+    "slot": "muzzle",
+    "anchor": "slot:muzzle",
+    "standard": "ridge_muzzle",
+    "required": false,
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "barrel:standard",
+   "threaded",
+   "barrel:carbon"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55"
+  ],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.55
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 5
+   },
+   {
+    "stat": "heat",
+    "op": "mul",
+    "value": 1.1
+   }
+  ],
+  "asset": {
+   "builder": "barrel",
+   "variant": "b16_carbon"
+  },
+  "weight": 0.55,
+  "price": 340,
+  "rarity": "rare",
+  "note": "Slim steel liner wrapped in carbon fibre. Very light, but holds heat longer."
+ },
+ {
+  "id": "br_sporter_20",
+  "name": "Ribbed Sporter 20",
+  "family": "ridge_barrel",
+  "category": "barrel",
+  "fits": {
+   "slot": "barrel",
+   "standard": "ridge_thread"
+  },
+  "offers": [
+   {
+    "slot": "muzzle",
+    "anchor": "slot:muzzle",
+    "standard": "ridge_muzzle",
+    "required": false,
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "barrel:long",
+   "threaded",
+   "barrel:rib"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55",
+   "strake_60"
+  ],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.82
+   },
+   {
+    "stat": "accuracy",
+    "op": "add",
+    "value": 3
+   },
+   {
+    "stat": "range",
+    "op": "mul",
+    "value": 1.08
+   }
+  ],
+  "asset": {
+   "builder": "barrel",
+   "variant": "b20_rib"
+  },
+  "weight": 0.82,
+  "price": 260,
+  "rarity": "uncommon",
+  "note": "Slim sporter taper with a ventilated sighting rib and a brass-bright bead."
+ },
+ {
+  "id": "br_stub_8",
+  "name": "Stub 8 Heat-Ring Barrel",
+  "family": "ridge_barrel",
+  "category": "barrel",
+  "fits": {
+   "slot": "barrel",
+   "standard": "ridge_thread"
+  },
+  "offers": [
+   {
+    "slot": "muzzle",
+    "anchor": "slot:muzzle",
+    "standard": "ridge_muzzle",
+    "required": false,
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "barrel:short",
+   "threaded"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55",
+   "plover_50s"
+  ],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.48
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 6
+   },
+   {
+    "stat": "range",
+    "op": "mul",
+    "value": 0.85
+   },
+   {
+    "stat": "flash",
+    "op": "mul",
+    "value": 1.3
+   }
+  ],
+  "asset": {
+   "builder": "barrel",
+   "variant": "b8_stub"
+  },
+  "weight": 0.48,
+  "price": 150,
+  "rarity": "common",
+  "note": "Very short heavy barrel ringed with machined heat-sink grooves."
+ },
+ {
+  "id": "br_octa_14",
+  "name": "Octa 14 Octagonal Barrel",
+  "family": "ridge_barrel",
+  "category": "barrel",
+  "fits": {
+   "slot": "barrel",
+   "standard": "ridge_thread"
+  },
+  "offers": [
+   {
+    "slot": "muzzle",
+    "anchor": "slot:muzzle",
+    "standard": "ridge_muzzle",
+    "required": false,
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "barrel:standard",
+   "threaded",
+   "barrel:octagonal"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55"
+  ],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.92
+   },
+   {
+    "stat": "accuracy",
+    "op": "add",
+    "value": 2
+   }
+  ],
+  "asset": {
+   "builder": "barrel",
+   "variant": "b14_octa"
+  },
+  "weight": 0.92,
+  "price": 210,
+  "rarity": "uncommon",
+  "note": "Classic octagonal barrel, round at the shoulder, flats down its length."
+ },
+ {
+  "id": "br_pencil_16",
+  "name": "Pencil 16 Stainless",
+  "family": "ridge_barrel",
+  "category": "barrel",
+  "fits": {
+   "slot": "barrel",
+   "standard": "ridge_thread"
+  },
+  "offers": [
+   {
+    "slot": "muzzle",
+    "anchor": "slot:muzzle",
+    "standard": "ridge_muzzle",
+    "required": false,
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "barrel:standard",
+   "threaded",
+   "barrel:light"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55"
+  ],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.52
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 6
+   },
+   {
+    "stat": "heat",
+    "op": "mul",
+    "value": 1.15
+   },
+   {
+    "stat": "accuracy",
+    "op": "add",
+    "value": -2
+   }
+  ],
+  "asset": {
+   "builder": "barrel",
+   "variant": "b16_pencil"
+  },
+  "weight": 0.52,
+  "price": 170,
+  "rarity": "common",
+  "note": "Ultra-slim lightweight profile in bright stainless. Quick to swing, quick to heat."
+ },
+ {
+  "id": "br_bracket_18",
+  "name": "Bracket 18 Heat-Sink Barrel",
+  "family": "ridge_barrel",
+  "category": "barrel",
+  "fits": {
+   "slot": "barrel",
+   "standard": "ridge_thread"
+  },
+  "offers": [
+   {
+    "slot": "muzzle",
+    "anchor": "slot:muzzle",
+    "standard": "ridge_muzzle",
+    "required": false,
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "barrel:long",
+   "threaded",
+   "barrel:heatsink"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55",
+   "strake_60"
+  ],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 1.05
+   },
+   {
+    "stat": "heat",
+    "op": "mul",
+    "value": 0.75
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3
+   }
+  ],
+  "asset": {
+   "builder": "barrel",
+   "variant": "b18_sink"
+  },
+  "weight": 1.05,
+  "price": 310,
+  "rarity": "rare",
+  "note": "Barrel carrying a clamp-on aluminium heat sink of long radial fins."
+ },
+ {
+  "id": "br_tiger_13",
+  "name": "Tiger 13 Scalloped Barrel",
+  "family": "ridge_barrel",
+  "category": "barrel",
+  "fits": {
+   "slot": "barrel",
+   "standard": "ridge_thread"
+  },
+  "offers": [
+   {
+    "slot": "muzzle",
+    "anchor": "slot:muzzle",
+    "standard": "ridge_muzzle",
+    "required": false,
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "tags": [
+   "barrel:standard",
+   "threaded",
+   "barrel:scalloped"
+  ],
+  "requires": [],
+  "forbids": [],
+  "caliber": [
+   "kestrel_55"
+  ],
+  "modifiers": [
+   {
+    "stat": "weight",
+    "op": "add",
+    "value": 0.66
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3
+   }
+  ],
+  "asset": {
+   "builder": "barrel",
+   "variant": "b13_scallop"
+  },
+  "weight": 0.66,
+  "price": 220,
+  "rarity": "rare",
+  "note": "Staggered oval scallops milled down all four sides."
  }
 ]
