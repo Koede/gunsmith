@@ -58,13 +58,20 @@ def build(slim: bool):
     hw = W / 2
     x_rear, x_front = -0.205, 0.005
     y_top, y_bot = 0.0255, -0.0235
-    px0, px1, py0, py1 = -0.160, -0.108, -0.002, 0.0215
+    px0, px1, py0, py1 = -0.160, -0.108, -0.002, 0.0150
 
     # ---------------------------------------------------------------- upper
-    up = bx(x_rear, x_front, y_bot + 0.0003, y_top, -hw, hw)
-    # rounded top shoulders, tighter bottom edges, and a sloped rear top like a forged upper
-    up = safe_fillet(up, [e for e in up.edges().filter_by(Axis.X) if e.center().Y > 0], 0.0040)
-    up = safe_fillet(up, [e for e in up.edges().filter_by(Axis.X) if e.center().Y < 0], 0.0016)
+    # forged cross-section: vertical walls up to the port line, then a canted roof that narrows into the rail
+    yb = 0.0165
+    sec = [(-hw, y_bot + 0.0003), (hw, y_bot + 0.0003), (hw, yb), (hw - 0.0034, y_top), (-hw + 0.0034, y_top), (-hw, yb)]
+    pl = Plane(origin=(x_rear, 0, 0), x_dir=(0, 0, -1), z_dir=(1, 0, 0))
+    up = extrude(pl * Polygon(*sec, align=None), x_front - x_rear, dir=(1, 0, 0))
+    up = safe_fillet(up, [e for e in up.edges().filter_by(Axis.X) if e.center().Y > 0], 0.0030)
+    up = safe_fillet(up, [e for e in up.edges().filter_by(Axis.X) if e.center().Y < 0], 0.0014)
+    # nose taper: the front 22 mm of the roof slopes down into the barrel collar
+    nose = Plane(origin=(0, 0, -hw - 0.002), x_dir=(1, 0, 0), z_dir=(0, 0, 1)) * Polygon(
+        (x_front - 0.024, y_top + 0.004), (x_front + 0.002, y_top - 0.0045), (x_front + 0.002, y_top + 0.004), align=None)
+    up = up - extrude(nose, W + 0.004, dir=(0, 0, 1))
     up = safe_fillet(up, up.edges().filter_by(Axis.Z).group_by(Axis.Y)[-1], 0.0012)
     # hollow bore for the bolt carrier and the barrel extension
     up = up - bx(x_rear + 0.006, x_front - 0.004, y_bot + 0.0042, y_top - 0.0042, -hw + 0.0042, hw - 0.0042)
@@ -73,14 +80,14 @@ def build(slim: bool):
     # ejection port: a real window with rounded corners, edges broken
     up = up - rounded_slot_z(px0, px1, py0, py1, hw - 0.006, hw + 0.001, 0.0022)
     up = safe_fillet(up, edges_near(up, px0 - 0.001, px1 + 0.001, py0 - 0.001, py1 + 0.001, hw - 0.0005, hw + 0.0005), 0.0005)
-    # stepped side flats: the upper is thinner above the port line, with a radiused step running front to back
+    # long machined relief forward of the port: a shallow dished pocket on each side, floor radiused into the wall
     for sgn in (-1, 1):
-        zc = sgn * hw
-        step = bx(x_rear + 0.004, x_front - 0.003, 0.0085, y_top - 0.0030, zc - 0.0009 if sgn > 0 else zc - 0.001,
-                  zc + 0.001 if sgn > 0 else zc + 0.0009)
-        up = up - step
-    up = safe_fillet(up, [e for e in up.edges() if abs(e.center().Y - 0.0085) < 3e-4 and e.geom_type == GeomType.LINE
-                          and abs(abs(e.center().Z) - (hw - 0.0009)) < 3e-4], 0.0007)
+        z0 = hw - 0.0010 if sgn > 0 else -hw - 0.001
+        up = up - rounded_slot_z(-0.098, -0.020, 0.0005, 0.0115, z0, z0 + 0.0020, 0.0052)
+    # rear relief behind the deflector
+    for sgn in (-1, 1):
+        z0 = hw - 0.0008 if sgn > 0 else -hw - 0.001
+        up = up - rounded_slot_z(-0.199, -0.186, -0.016, 0.010, z0, z0 + 0.0018, 0.0045)
     # brass deflector and forward-assist housing grow out of the side wall
     defl = bx(-0.180, -0.164, -0.002, 0.014, hw - 0.002, hw + 0.0032)
     defl = safe_fillet(defl, defl.edges(), 0.0012)
@@ -108,6 +115,18 @@ def build(slim: bool):
     lo = safe_fillet(lo, [e for e in zed if near(e, inner)], 0.0055)
     lo = safe_fillet(lo, [e for e in lo.edges().filter_by(Axis.Z) if not near(e, inner, 6e-3)], 0.0026)
     lo = safe_fillet(lo, [e for e in lo.edges() if abs(abs(e.center().Z) - hw) < 1e-4 and e.center().Y < -0.0245], 0.0024)
+    # plan view: the rear narrows toward the buffer boss, the nose narrows into the pivot lug
+    plan = [(-0.212, -hw * 0.78), (-0.160, -hw), (0.020, -hw), (0.046, -hw * 0.80),
+            (0.046, hw * 0.80), (0.020, hw), (-0.160, hw), (-0.212, hw * 0.78)]
+    ppl = Plane(origin=(0, -0.13, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
+    lo = lo & extrude(ppl * Polygon(*plan, align=None), 0.14, dir=(0, 1, 0))
+    # cross-section: the magwell walls draw in toward the mouth, the rear belly is rounded underneath
+    msec = [(-hw, 0.0), (hw, 0.0), (hw, -0.060), (hw - 0.0024, -0.104), (hw - 0.0024, -0.120),
+            (-hw + 0.0024, -0.120), (-hw + 0.0024, -0.104), (-hw, -0.060)]
+    mpl = Plane(origin=(-0.25, 0, 0), x_dir=(0, 0, -1), z_dir=(1, 0, 0))
+    lo = lo & extrude(mpl * Polygon(*msec, align=None), 0.32, dir=(1, 0, 0))
+    lo = safe_fillet(lo, [e for e in lo.edges() if e.geom_type == GeomType.LINE and abs(e.center().Y + 0.060) < 2e-3
+                          and abs(abs(e.center().Z) - hw) < 1e-3], 0.006)
     # magwell side panels: shallow recessed flats with radiused floors (the serial plate sits in the left one)
     for sgn in (-1, 1):
         z0 = hw - 0.0007 if sgn > 0 else -hw - 0.001

@@ -114,7 +114,8 @@ static func get_material(zone: String, finish_id: String = "") -> Material:
 			_grain(m, "fine", fz.get("grain", 3.0), 22.0)
 		"alu":
 			m = _base(Color(fz.get("albedo", "#26282b")), fz.get("metallic", 0.75), fz.get("roughness", 0.5))
-			_grain(m, "brushed", fz.get("grain", 1.5), 18.0)
+			# anodised aluminium reads as bead-blasted (fine, even tooth), not brushed
+			_grain(m, "fine", fz.get("grain", 1.5) * 0.5, 40.0)
 			m.clearcoat = fz.get("clearcoat", 0.15)
 			m.clearcoat_roughness = 0.35
 		"polymer":
