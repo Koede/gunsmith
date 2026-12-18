@@ -6,16 +6,21 @@ static func _body(b: ModelBuilder, path: Array, w0: float, h0: float, sc: Callab
 	var prof := MeshBuilder.rounded_rect(h0, w0, minf(h0, w0) * 0.42, 5)
 	b.mb(zone).add_sweep(prof, MeshBuilder.path_frames(path, 8, sc), true)
 
+## CAD-modelled grips (tools/cad/grips.py); meshes come from assets/cad/<variant>/.
+const CAD := ["g_classic", "g_slim", "g_palm", "g_walnut", "g_lattice", "g_vertical", "g_beaver", "g_hook", "g_wrap",
+	"g_block", "g_billet", "g_fin", "g_soft", "g_bird", "g_flute"]
+
 static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
+	if variant in CAD and b.add_cad(variant):
+		b.anchor_at("mount", Vector3.ZERO)
+		# tang screw seated in the top plate
+		b.mb("steel_dark").add_cyl(0.0028, 0.0, 0.0012, Kit.along_y(Vector3(-0.002, 0.0, 0.0)), 0.0003, 12)
+		return
 	if PartSignature.has(variant):
 		PartSignature.build(variant, b)
 		return
 	b.anchor_at("mount", Vector3.ZERO)
 	var steel := b.mb("steel_dark")
-	# CAD-modelled body (tools/cad/grip.py) when its meshes are present
-	if variant == "g_classic" and b.add_cad("gr_ridge_classic"):
-		steel.add_cyl(0.0028, 0.0, 0.0012, Kit.along_y(Vector3(-0.002, 0.0, 0.0)), 0.0003, 12)
-		return
 	# tang and top plate (all variants)
 	b.mb("polymer").add_box(Vector3(0.036, 0.008, 0.034), 0.0026, Transform3D(Basis.IDENTITY, Vector3(-0.0005, -0.004, 0)))
 	match variant:

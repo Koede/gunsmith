@@ -104,4 +104,4 @@ def build():
 
 
 if __name__ == "__main__":
-    export_zones("gr_ridge_classic", build())
+    export_zones("g_classic", build())  # grips.py exports all fifteen
