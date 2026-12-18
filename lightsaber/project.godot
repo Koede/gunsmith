@@ -1,0 +1,21 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+config/name="Hilt Forge"
+config/description="Energy blade workbench: build a hilt from swappable parts, pick a blade and crystal, ignite it."
+run/main_scene="res://scenes/workbench.tscn"
+config/features=PackedStringArray("4.4", "GL Compatibility")
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+
+[gui]
+common/default_scroll_deadzone=12
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_3d=2
+environment/defaults/default_clear_color=Color(0.03, 0.035, 0.05, 1)
