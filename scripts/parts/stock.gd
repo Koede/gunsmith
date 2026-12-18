@@ -57,6 +57,10 @@ static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
 			for i in 6:
 				b.mb("hole").add_box(Vector3(0.0035, 0.0012, 0.006), 0.0006, Transform3D(Basis.IDENTITY, Vector3(-0.034 - i * 0.027, -0.0192 - 0.0004, 0)))
 			b.begin_group("slider", Vector3.ZERO, {"type": "slide", "axis": Vector3(1, 0, 0), "amount": 0.05, "keys": [[0.0, 0.0], [0.4, 0.0], [0.55, 1.0], [0.85, 1.0], [1.0, 0.0]]})
+			# CAD-modelled shell (tools/cad/stock.py) when its meshes are present
+			if b.add_cad("st_ridge_slide"):
+				b.end_group()
+				return
 			# shell: slides over the tube; cheek-weld ridge on top
 			var path2: Array = [Vector3(-0.092, 0.0, 0), Vector3(-0.15, -0.002, 0), Vector3(-0.225, -0.006, 0), Vector3(-0.268, -0.012, 0)]
 			var prof2 := MeshBuilder.rounded_rect(0.0440, 0.046, 0.0105, 5)

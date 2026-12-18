@@ -132,8 +132,19 @@ def merge_glb(src, dst):
             nm = np.linalg.inv(m[:3, :3]).T
             for prim in j["meshes"][nd["mesh"]]["primitives"]:
                 p = _acc(j, binc, prim["attributes"]["POSITION"]).astype(np.float64)
-                n = _acc(j, binc, prim["attributes"]["NORMAL"]).astype(np.float64)
                 ix = _acc(j, binc, prim["indices"]).astype(np.uint32) if "indices" in prim else np.arange(len(p), dtype=np.uint32)
+                if prim.get("mode", 4) != 4 or len(ix) < 3 or len(ix) % 3:
+                    print("  skipped a non-triangle primitive")
+                    continue
+                if "NORMAL" in prim["attributes"]:
+                    n = _acc(j, binc, prim["attributes"]["NORMAL"]).astype(np.float64)
+                else:  # some faces come without normals: accumulate area-weighted face normals per vertex
+                    n = np.zeros_like(p)
+                    tri = ix.reshape(-1, 3)
+                    fn = np.cross(p[tri[:, 1]] - p[tri[:, 0]], p[tri[:, 2]] - p[tri[:, 0]])
+                    for k in range(3):
+                        np.add.at(n, tri[:, k], fn)
+                    n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
                 p = (m[:3, :3] @ p.T).T + m[:3, 3]
                 n = (nm @ n.T).T
                 n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
