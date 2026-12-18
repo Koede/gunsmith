@@ -62,7 +62,9 @@ def build(slim: bool):
 
     # ---------------------------------------------------------------- upper
     up = bx(x_rear, x_front, y_bot + 0.0003, y_top, -hw, hw)
-    up = safe_fillet(up, up.edges().filter_by(Axis.X), 0.0022)
+    # rounded top shoulders, tighter bottom edges, and a sloped rear top like a forged upper
+    up = safe_fillet(up, [e for e in up.edges().filter_by(Axis.X) if e.center().Y > 0], 0.0040)
+    up = safe_fillet(up, [e for e in up.edges().filter_by(Axis.X) if e.center().Y < 0], 0.0016)
     up = safe_fillet(up, up.edges().filter_by(Axis.Z).group_by(Axis.Y)[-1], 0.0012)
     # hollow bore for the bolt carrier and the barrel extension
     up = up - bx(x_rear + 0.006, x_front - 0.004, y_bot + 0.0042, y_top - 0.0042, -hw + 0.0042, hw - 0.0042)
@@ -97,7 +99,14 @@ def build(slim: bool):
     lp = [(-0.205, -0.0235), (0.040, -0.0235), (0.040, -0.050), (0.012, -0.052), (0.012, -0.108), (-0.038, -0.108),
           (-0.038, -0.044), (-0.083, -0.044), (-0.083, -0.058), (-0.115, -0.058), (-0.150, -0.050), (-0.205, -0.046)]
     lo = Pos(0, 0, -hw) * extrude(Polygon(*lp, align=None), W, dir=(0, 0, 1))
-    lo = safe_fillet(lo, lo.edges().filter_by(Axis.Z), 0.0022)
+    # profile corners: generous radii on inside corners (forged look), smaller on outside corners
+    inner = [(0.012, -0.052), (-0.038, -0.044), (-0.083, -0.044)]
+    zed = lo.edges().filter_by(Axis.Z)
+    def near(e, pts, tol=1.5e-3):
+        c = e.center()
+        return any(abs(c.X - px) < tol and abs(c.Y - py) < tol for px, py in pts)
+    lo = safe_fillet(lo, [e for e in zed if near(e, inner)], 0.0055)
+    lo = safe_fillet(lo, [e for e in lo.edges().filter_by(Axis.Z) if not near(e, inner, 6e-3)], 0.0026)
     lo = safe_fillet(lo, [e for e in lo.edges() if abs(abs(e.center().Z) - hw) < 1e-4 and e.center().Y < -0.0245], 0.0024)
     # magwell side panels: shallow recessed flats with radiused floors (the serial plate sits in the left one)
     for sgn in (-1, 1):
