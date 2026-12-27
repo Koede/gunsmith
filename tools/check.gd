@@ -7,6 +7,9 @@ func _init() -> void:
 	PartDB.ensure_loaded()
 	Mats.load_finishes()
 	var errors := 0
+	if Mats.finishes.size() < 6:
+		print("ERROR finishes not loaded (data/finishes.json)")
+		errors += 1
 	var warns := 0
 	var id_re := RegEx.create_from_string("^[a-z][a-z0-9_]{2,47}$")
 	var slot_keys := {}

@@ -545,6 +545,13 @@ func _place(node: Dictionary, parent: Node3D, path: Array, local_xf: Transform3D
 			_add_gizmo(inst, slot_xf, child_path, s["offer"])
 	_apply_selection_highlight(inst, path)
 
+# Optional slots inside the gun: their markers would cover the receiver, and a tap picks markers first, so they only show
+# when the inside does (x-ray or explode). They are always in the Build tree.
+const INSIDE_TYPES := ["chamber", "firing_pin", "recoil_spring", "buffer"]
+
+func _marker_reachable(g: Node3D) -> bool:
+	return xray or explode > 0.0 or not g.get_meta("inside", false)
+
 func _add_gizmo(parent: Node3D, xf: Transform3D, path: Array, offer: Dictionary) -> void:
 	var mi := MeshInstance3D.new()
 	var sm := SphereMesh.new()
@@ -561,7 +568,8 @@ func _add_gizmo(parent: Node3D, xf: Transform3D, path: Array, offer: Dictionary)
 	m.no_depth_test = true
 	mi.material_override = m
 	mi.transform = xf
-	mi.visible = show_anchors
+	mi.set_meta("inside", offer.get("rule", "optional") != "required" and offer["type"] in INSIDE_TYPES)
+	mi.visible = show_anchors and _marker_reachable(mi)
 	mi.set_meta("gizmo", true)
 	mi.set_meta("path", path)
 	if sel:
@@ -594,6 +602,8 @@ func _meshes_of(inst: Node3D) -> Array:
 var _xray_mats := {}
 
 func _apply_xray() -> void:
+	for g in _anchor_gizmos_all():
+		g.visible = show_anchors and _marker_reachable(g)
 	for key in _part_nodes:
 		var inst: Node3D = _part_nodes[key]
 		var shell: bool = inst.get_meta("shell", false)
