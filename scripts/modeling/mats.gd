@@ -206,6 +206,41 @@ static func get_material(zone: String, finish_id: String = "") -> Material:
 			m.emission_enabled = true
 			m.emission = Color(1.0, 0.97, 0.85)
 			m.emission_energy_multiplier = 3.0
+		"glow_red", "glow_amber", "glow_green", "glow_blue", "glow_violet":   # lit marks that keep their colour in daylight
+			var gc: Color = {"glow_red": Color(1.0, 0.07, 0.03), "glow_amber": Color(1.0, 0.45, 0.04), "glow_green": Color(0.12, 1.0, 0.25),
+				"glow_blue": Color(0.08, 0.45, 1.0), "glow_violet": Color(0.55, 0.15, 1.0)}[zone]
+			m = _base(gc, 0.0, 0.4)
+			m.emission_enabled = true
+			m.emission = gc
+			m.emission_energy_multiplier = 0.9
+		"paint_red", "paint_orange", "paint_yellow", "paint_green", "paint_blue":
+			m = _base({"paint_red": Color("#a3211a"), "paint_orange": Color("#c8571a"), "paint_yellow": Color("#c99a1e"),
+				"paint_green": Color("#3f6b3a"), "paint_blue": Color("#2a5688")}[zone], 0.0, 0.5)
+			_grain(m, "fine", 0.6, 60.0)
+			m.roughness_texture = null
+		"nickel":        # satin nickel plate for large bright surfaces
+			m = _base(Color("#9a978f"), 0.95, 0.4)
+			_grain(m, "fine", 0.5, 70.0)
+		"copper":
+			m = _base(Color("#b0643a"), 1.0, 0.32)
+		"ivory":         # bone, horn and pearl
+			m = _base(Color("#a89a78"), 0.0, 0.42)
+			m.clearcoat = 0.3
+			_grain(m, "wood", 0.6, 14.0)
+			m.roughness_texture = null
+		"fabric":        # webbing, cord and pads
+			m = _base(Color("#4a4a3c"), 0.0, 0.95)
+			_grain(m, "stipple", 5.0, 110.0)
+			m.roughness_texture = null
+		"leather":
+			m = _base(Color("#5a3820"), 0.0, 0.62)
+			_grain(m, "stipple", 3.0, 45.0)
+			m.roughness_texture = null
+		"screen":        # small display glass
+			m = _base(Color(0.02, 0.05, 0.05), 0.2, 0.08)
+			m.emission_enabled = true
+			m.emission = Color(0.05, 0.35, 0.3)
+			m.emission_energy_multiplier = 0.25
 		"mark_white":    # painted index marks
 			m = _base(Color("#d8d8d0"), 0.0, 0.7)
 		"hole":          # dark recess
