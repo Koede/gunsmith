@@ -2,9 +2,9 @@ class_name PartDB
 extends RefCounted
 ## Content loader and indexes (handoff feature 13). Reads every part record under res://content/base/parts and the shared
 ## tables under res://content/base/data. The game never names a part, caliber, slot or standard in code.
-## Models: a record with an `asset` is drawn by its builder (scripts/parts, CAD meshes in assets/cad); a catalog part listed
-## in data/shared_models.json borrows the model of the detailed part it describes; everything else gets a generated
-## placeholder (scripts/modeling/placeholder.gd).
+## Models: a catalog part listed in data/models.json is drawn by its own function in scripts/models; a record with an `asset`
+## by its builder (scripts/parts, CAD meshes in assets/cad); one listed in data/shared_models.json borrows the model of the
+## detailed part it describes; everything else gets a generated placeholder (scripts/modeling/placeholder.gd).
 
 const CONTENT := "res://content/base"
 
@@ -41,6 +41,7 @@ static var reasons := {}            # reason key -> text
 static var class_rules := {}
 static var uids := {}               # id -> uid
 static var shared_models := {}      # catalog part id -> detailed part id whose model it borrows
+static var models := {}             # catalog part id -> script in scripts/models that draws it (data/models.json)
 static var renames := {}            # retired part id -> current id (data/migrations.json)
 static var _tags := {}              # id -> Dictionary of derived tags
 static var _loaded := false
@@ -116,6 +117,7 @@ static func _load_tables() -> void:
 	reasons = _read_json(CONTENT + "/data/reasons.json")
 	class_rules = _read_json(CONTENT + "/data/class_rules.json")
 	shared_models = _read_json(CONTENT + "/data/shared_models.json")
+	models = _read_json(CONTENT + "/data/models.json")
 	for m in _read_json(CONTENT + "/data/migrations.json"):
 		if m["kind"] == "rename_id":
 			renames[m["old"]] = m["new"]
@@ -212,7 +214,25 @@ static func asset_of(id: String) -> Dictionary:
 	return a
 
 static func has_model(id: String) -> bool:
-	return not asset_of(id).is_empty()
+	return models.has(id) or not asset_of(id).is_empty()
+
+## Catalog parts with a drawn model: data/models.json names the script, which has one static function per part id.
+## The function places the slot anchors itself (Draw.slot); a slot it leaves out is listed in meta "guessed_anchors".
+static func _build_drawn(id: String, q: float) -> ModelBuilder:
+	var b := ModelBuilder.new(q)
+	var script: GDScript = load("res://scripts/models/%s.gd" % models[id])
+	script.call(id, Draw.new(b))
+	var guessed: Array = []
+	var fallback := {}
+	for s in slots_of(id):
+		var a: String = s["anchor"]
+		if not b.anchors.has(a):
+			if fallback.is_empty():
+				fallback = Placeholder.slot_anchors(parts[id])
+			b.anchors[a] = fallback[a]
+			guessed.append(a)
+	b.meta["guessed_anchors"] = guessed
+	return b
 
 ## Draw one part at quality q. Every slot of the record gets its anchor, looked up in this order: `asset.anchors` (slot
 ## anchor -> anchor the model provides), `asset.points` (slot anchor -> [x, y, z, rx, ry, rz], metres and degrees), then
@@ -220,6 +240,8 @@ static func has_model(id: String) -> bool:
 static func build_model(id: String, q: float) -> ModelBuilder:
 	ensure_loaded()
 	var rec: Dictionary = parts[id]
+	if models.has(id):
+		return _build_drawn(id, q)
 	var asset := asset_of(id)
 	if asset.is_empty():
 		return Placeholder.build(rec, q)
