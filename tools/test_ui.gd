@@ -74,6 +74,8 @@ func _run() -> void:
 	_check(bench.info.text.contains("magazine_size = 30\n"), "a set value reads '= 30'")
 	bench._refresh_info("mz_port_brake")
 	_check(bench.info.text.contains("recoil_v -20%\n") and bench.info.text.contains("noise +3\n"), "changes read '-20%' and '+3'")
+	bench._refresh_info("mz_prong_flash")
+	_check(bench.info.text.contains("muzzle device  ·  common") and bench.info.text.contains("muzzle flash -70%"), "rarity is a word and the flash change shows")
 	bench._refresh_info("brl_longslide")
 	_check(bench.info.text.contains("velocity +25\n") and bench.info.text.contains("handling -3\n"), "a catalog part's changes read the same way")
 	# catalog and detailed parts share one list

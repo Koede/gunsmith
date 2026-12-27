@@ -816,6 +816,8 @@ func _on_remove() -> void:
 	build.remove(sel["parent"], selected_path[selected_path.size() - 1])
 	_rebuild()
 
+const RARITY := ["common", "uncommon", "rare", "exotic"]      # handoff glossary, C/U/R/E tier
+
 ## A change with its sign and no trailing zeros: +3, -7.5 (GDScript has no %g).
 func _signed(v: float) -> String:
 	return ("+" if v >= 0.0 else "") + _plain(v)
@@ -832,7 +834,7 @@ func _refresh_info(preview_id: String = "") -> void:
 		info.text = "[i]Empty slot. Pick a part from the list.[/i]"
 		return
 	var rec := PartDB.get_part(pid)
-	var t := "[b]%s[/b]\n[color=#9aa]%s  ·  %s[/color]\n" % [rec["name"], rec["category"], rec.get("rarity", "")]
+	var t := "[b]%s[/b]\n[color=#9aa]%s  ·  %s[/color]\n" % [rec["name"], String(rec["category"]).replace("_", " "), RARITY[clampi(int(rec.get("rarity", 0)), 0, 3)]]
 	t += "Weight %.2f kg   Price %d   Complexity %d\n" % [rec.get("mass_kg", 0.0), rec.get("price", 0), rec.get("complexity", 0)]
 	if rec.get("desc", "") != "":
 		t += "[i]%s[/i]\n" % rec["desc"]
@@ -857,6 +859,8 @@ func _refresh_info(preview_id: String = "") -> void:
 			_: sym = str(v)
 		var cond := "  (when %s)" % JSON.stringify(mod["state"]) if mod.has("state") else ""
 		t += "  %s %s%s\n" % [mod["stat"], sym, cond]
+	if rec.get("physics", {}).has("flash_scale"):
+		t += "  muzzle flash %s%%\n" % _signed((float(rec["physics"]["flash_scale"]) - 1.0) * 100.0)
 	if rec.get("special", "") != "":
 		t += "\n[i]%s[/i]\n" % rec["special"]
 	if not sel.is_empty() and not sel["offer"].is_empty() and preview_id != "":
