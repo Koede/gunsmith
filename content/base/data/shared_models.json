@@ -5,10 +5,6 @@
  "mz_smoke_dispersal_cone": "mz_bellmouth",
  "mz_standard_rifle_can": "mz_hush_can",
  "mz_carbine_compact_can": "mz_wasp_can",
- "trg_curved_comfort": "trg_ridge_curve",
- "trg_flat_face_racer": "trg_ridge_flat",
- "trg_glove_shoe": "trg_saddle_wide",
- "trg_adjustable_staging": "trg_tuner_adj",
  "mag_banana_curve": "mag_kestrel_30",
  "mag_straight_rifle_stick": "mag_bulkhead_30",
  "mag_carbine_short_stack": "mag_slimline_10",
@@ -19,12 +15,6 @@
  "opt_steady_tube": "opt_halcyon_4x",
  "opt_notch_rear": "opt_flip_rear",
  "opt_blade_post": "opt_post_front",
- "bolt_standard_carrier": "bolt_ridge_std",
- "bolt_skeleton_carrier": "bolt_ridge_skel",
- "chg_standard_t_latch": "chg_ridge_std",
- "chg_ambi_dual_latch": "chg_ridge_tac",
- "saf_standard_selector": "saf_ridge_selector",
- "pin_standard_hammer": "pin_ridge_hammer",
  "lgt_pressure_switch_light": "lgt_beacon_lamp",
  "lsr_dual_spectrum_laser": "lsr_pinpoint_module"
 }
