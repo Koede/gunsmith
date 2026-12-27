@@ -20,6 +20,31 @@ static func _knurled_cap(b: ModelBuilder, pos: Vector3, r: float, h: float, dir_
 		var basis := xf.basis * Basis(Vector3.RIGHT, a)
 		b.mb("steel_dark").add_box(Vector3(h * 0.7, 0.0011, 0.0011), 0.0003, Transform3D(basis, xf.origin + basis * Vector3(h * 0.42, r + 0.0004, 0)))
 
+static func _cap_ticks(b: ModelBuilder, pos: Vector3, r: float, side: bool) -> void:
+	# click-value ticks around a turret's skirt
+	var mk := b.mb("mark_white")
+	for i in 20:
+		var a := TAU * i / 20.0
+		var ln := 0.0026 if i % 5 == 0 else 0.0015
+		var local := Vector3(cos(a) * (r + 0.00025), ln * 0.5 + 0.0006, sin(a) * (r + 0.00025))
+		var bs := Basis(Vector3.UP, -a)
+		if side:
+			local = Vector3(local.x, local.z, local.y)
+			bs = Basis(Vector3(0, 0, 1), a) * Basis(Vector3.RIGHT, PI * 0.5)
+		mk.add_box(Vector3(0.0003, ln, 0.0005), 0.0001, Transform3D(bs, pos + local))
+
+static func _bezel(b: ModelBuilder, x: float, y: float, r: float) -> void:
+	# thin bright ring around a lens edge
+	b.mb("steel_bright").add_torus(r, 0.0005, 0.0, Transform3D(Basis.IDENTITY, Vector3(x, y, 0)), 40, 6)
+
+static func _flip_cap(b: ModelBuilder, x: float, y: float, r: float, facing: float) -> void:
+	# flip-up lens cover, shown open (hinged up and out of the sight line)
+	var bs := Basis(Vector3(0, 0, 1), deg_to_rad(-80.0 * facing))
+	var hinge := Vector3(x, y + r + 0.003, 0)
+	b.mb("polymer").add_tube(r + 0.0030, r + 0.0006, x - 0.004 * facing, x + 0.001 * facing, Transform3D(Basis.IDENTITY, Vector3(0, y, 0)), 36, 0.0004)
+	b.mb("polymer").add_cyl(r + 0.0030, 0.0, 0.0022 * facing, Transform3D(bs, hinge + bs * Vector3(0, -(r + 0.003), 0)), 0.0006, 32)
+	b.mb("polymer").add_box(Vector3(0.0040, 0.0040, 0.010), 0.001, Transform3D(Basis.IDENTITY, hinge))
+
 static func _lens(b: ModelBuilder, x: float, y: float, r: float, facing: float, zone: String = "lens_coat") -> void:
 	# disc lens; facing +1 means it faces forward (+X)
 	var basis := Basis.IDENTITY if facing > 0.0 else Basis(Vector3.UP, PI)
@@ -50,6 +75,12 @@ static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
 			_knurled_cap(b, Vector3(0.002, y, 0.0155), 0.0062, 0.0075, true, true)
 			steel.add_cyl(0.0048, 0.0, 0.0030, Transform3D(Basis(Vector3.UP, PI), Vector3(-0.012, y, -0.0158)), 0.0006, 20)
 			b.mb("mark_white").add_box(Vector3(0.0028, 0.0002, 0.0007), 0.0001, Transform3D(Basis.IDENTITY, Vector3(0.0, y + 0.0165 + 0.0073, 0.0)))
+			_cap_ticks(b, Vector3(0.002, y + 0.0155, 0.0), 0.0062, false)
+			_bezel(b, 0.0334, y, 0.0170)
+			# battery compartment door on the left and the ambient-light sensor on top
+			steel.add_box(Vector3(0.016, 0.010, 0.0012), 0.002, Transform3D(Basis.IDENTITY, Vector3(0.010, y - 0.004, -0.0168)))
+			Kit.screw(steel, Vector3(0.016, y - 0.004, -0.0175), Vector3(0, 0, -1), 0.0014)
+			b.mb("glass").add_cyl(0.0018, 0.0, 0.0008, Kit.along_y(Vector3(-0.016, y + 0.0160, 0.0)), 0.0002, 12)
 			b.meta["reticle"] = {"type": "dot", "zoom": 1.0}
 		"prism":
 			var y3 := 0.0335
@@ -67,6 +98,13 @@ static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
 			_knurled_cap(b, Vector3(0.006, y3, 0.0165), 0.0062, 0.0085, true, true)
 			# etched chevron reticle seen through the eyecup
 			b.mb("emissive_red").add_box(Vector3(0.0006, 0.0050, 0.0007), 0.0002, Transform3D(Basis.IDENTITY, Vector3(-0.0548, y3 + 0.0012, 0.0)))
+			_cap_ticks(b, Vector3(0.006, y3 + 0.0155, 0.0), 0.0062, false)
+			_bezel(b, 0.0570, y3, 0.0170)
+			_flip_cap(b, 0.058, y3, 0.0188, 1.0)
+			# illumination dial and housing screws
+			b.mb("steel_dark").add_cyl(0.0068, 0.0, 0.0050, Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(-0.010, y3 + 0.004, -0.0170)), 0.0008, 24)
+			for i in 4:
+				Kit.screw(steel, Vector3(-0.024 + i * 0.016, y3 - 0.010, 0.0172), Vector3(0, 0, 1), 0.0013)
 			b.meta["reticle"] = {"type": "chevron", "zoom": 3.0}
 		"scope4":
 			var y4 := 0.0385
@@ -93,6 +131,12 @@ static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
 				var a := TAU * i / 12.0
 				b.mb("mark_white").add_box(Vector3(0.0016, 0.0004, 0.0008), 0.0002, Transform3D(Basis(Vector3.RIGHT, a), Vector3(-0.082, y4 + cos(a) * 0.0190, sin(a) * 0.0190)))
 			b.mb("emissive_red").add_sphere(0.0008, Transform3D(Basis.IDENTITY, Vector3(-0.0994, y4, 0.0)), 6)
+			_cap_ticks(b, Vector3(0.0, y4 + 0.0130, 0.0), 0.0085, false)
+			_bezel(b, 0.0798, y4, 0.0205)
+			_flip_cap(b, 0.080, y4, 0.0212, 1.0)
+			_flip_cap(b, -0.1006, y4, 0.0172, -1.0)
+			# parallax ring knurl on the objective bell
+			Kit.ribs(b.mb("steel_dark"), 0.052, 0.074, 9, 0.0200, 0.0010, 0.0006, Kit.at(Vector3(0, y4, 0)))
 			b.meta["reticle"] = {"type": "duplex", "zoom": 4.0}
 		"lpvo":
 			var y6 := 0.0415
@@ -118,6 +162,14 @@ static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
 			_knurled_cap(b, Vector3(0.0, y6, 0.0165), 0.0090, 0.0135, true, true)
 			_knurled_cap(b, Vector3(-0.030, y6, -0.0158 + 0.0), 0.0062, 0.0075, true, true)
 			b.mb("emissive_red").add_sphere(0.0008, Transform3D(Basis.IDENTITY, Vector3(-0.1588, y6, 0.0)), 6)
+			_cap_ticks(b, Vector3(0.0, y6 + 0.0165, 0.0), 0.0090, false)
+			_bezel(b, 0.1175, y6, 0.0192)
+			_flip_cap(b, 0.118, y6, 0.0196, 1.0)
+			# throw lever on the magnification ring and ring-cap screws
+			b.mb("steel_dark").add_box(Vector3(0.0070, 0.0120, 0.0050), 0.0016, Transform3D(Basis.IDENTITY, Vector3(-0.1075, y6 + 0.0262, 0.0)))
+			for rx in [-0.052, 0.052]:
+				for s in [-1.0, 1.0]:
+					Kit.hex_bolt(steel, Vector3(rx + s * 0.0045, y6 + 0.0189, 0.0), Vector3(0, 1, 0), 0.0015)
 			b.meta["reticle"] = {"type": "bdc", "zoom": 6.0}
 		"rear_flip":
 			_clamp_base(b, -0.012, 0.012, 0.0055, 0.0250)

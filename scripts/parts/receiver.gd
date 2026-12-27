@@ -8,6 +8,31 @@ static func _bx(m: MeshBuilder, x0: float, x1: float, y0: float, y1: float, z0: 
 
 static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
 	var slim := variant == "r1s"
+	# CAD-modelled version (tools/cad/receiver.py): real cuts and filleted joins. Falls back to the procedural kit below.
+	b.begin_group("dust_cover", Vector3((-0.160 + -0.108) * 0.5, -0.002 - 0.001, (0.018 if slim else 0.020) + 0.0006), DUST_ANIM)
+	b.end_group()
+	if b.add_cad("rx_ridge_r1s" if slim else "rx_ridge_r1"):
+		_markings(b, slim)
+		_anchors(b, slim)
+		return
+	_build_procedural(b, slim)
+
+const DUST_ANIM := {"type": "rotate", "axis": Vector3(1, 0, 0), "amount": 78.0,
+	"keys": [[0.0, 0.0], [0.18, 0.0], [0.26, 1.0], [0.72, 1.0], [0.84, 0.0], [1.0, 0.0]]}
+
+static func _markings(b: ModelBuilder, slim: bool) -> void:
+	# painted selector marks, serial plate and rail index numbers (the CAD solids carry the shapes)
+	var hw: float = (0.036 if slim else 0.040) * 0.5
+	var mk := b.mb("mark_white")
+	for i in 3:
+		var a2 := deg_to_rad(90.0 + i * 45.0)
+		mk.add_cyl(0.0010, 0.0, 0.0004, Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(-0.0845 + cos(a2) * 0.0105, -0.0345 + sin(a2) * 0.0105, -hw - 0.0002)), 0.0001, 8)
+	for i in 7:
+		mk.add_box(Vector3(0.0022 if i != 3 else 0.0012, 0.0036, 0.0003), 0.0001, Transform3D(Basis.IDENTITY, Vector3(-0.030 + i * 0.0035, -0.088, -hw - 0.0002)))
+	for i in range(0, 21, 2):
+		mk.add_box(Vector3(0.0014, 0.0002, 0.0010), 0.0001, Transform3D(Basis.IDENTITY, Vector3(-0.198 + i * 0.010, 0.0255 + 0.0040, (0.0200 if slim else 0.0215) * 0.5 - 0.0028)))
+
+static func _build_procedural(b: ModelBuilder, slim: bool) -> void:
 	var W: float = 0.036 if slim else 0.040
 	var hw := W * 0.5
 	var t := 0.0042
@@ -86,6 +111,44 @@ static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
 	else:
 		# fine magwell flare and grip-screw boss
 		m.add_box(Vector3(0.056, 0.003, W + 0.002), 0.0012, Transform3D(Basis.IDENTITY, Vector3(-0.013, -0.1065, 0)))
+	# --- detail pass: port lip, forward-assist teeth, bolt catch, detents, markings, rail index numbers
+	var bright := b.mb("steel_bright")
+	_bx(bright, px0 - 0.0008, px1 + 0.0008, py1, py1 + 0.0007, hw - 0.0003, hw + 0.0002, 0.0002)
+	_bx(bright, px0 - 0.0008, px1 + 0.0008, py0 - 0.0007, py0, hw - 0.0003, hw + 0.0002, 0.0002)
+	for i in 8:
+		var a := TAU * i / 8.0
+		steel.add_box(Vector3(0.0008, 0.0008, 0.0040), 0.0002, Transform3D(Basis.IDENTITY, Vector3(-0.136 + cos(a) * 0.0040, -0.0105 + sin(a) * 0.0040, hw + 0.0115)))
+	# bolt catch paddle on the left with its roll pin
+	_bx(steel, -0.050, -0.032, -0.030, -0.021, -hw - 0.0024, -hw - 0.0004, 0.0008)
+	for i in 4:
+		_bx(steel, -0.048 + i * 0.004, -0.047 + i * 0.004, -0.0215, -0.0205, -hw - 0.0024, -hw - 0.0004, 0.0001)
+	Kit.pin(steel, Vector3(-0.041, -0.040, 0), 0.0014, W + 0.0006)
+	# pin detent springs' set screw and buffer retainer seen at the rear
+	Kit.hex_bolt(steel, Vector3(-0.150, -0.050, hw), Vector3(0, 0, 1), 0.0016)
+	steel.add_cyl(0.0021, 0.0, 0.0040, Kit.along_y(Vector3(x_rear - 0.004, -0.0195, 0)), 0.0005, 12)
+	# selector markings (SAFE / FIRE dots and an arc) and a serial plate on the magwell
+	var mk := b.mb("mark_white")
+	for i in 3:
+		var a2 := deg_to_rad(90.0 + i * 45.0)
+		mk.add_cyl(0.0010, 0.0, 0.0004, Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(-0.0845 + cos(a2) * 0.0105, -0.0345 + sin(a2) * 0.0105, -hw - 0.0002)), 0.0001, 8)
+	for i in 7:
+		mk.add_box(Vector3(0.0022 if i != 3 else 0.0012, 0.0036, 0.0003), 0.0001, Transform3D(Basis.IDENTITY, Vector3(-0.030 + i * 0.0035, -0.088, -hw - 0.0006)))
+	mk.add_box(Vector3(0.026, 0.0004, 0.0003), 0.0001, Transform3D(Basis.IDENTITY, Vector3(-0.0195, -0.0930, -hw - 0.0006)))
+	# rail slot index numbers on the top rail flats
+	var n_rail := int((x_front + 0.006 - x_rear - 0.002) / 0.010)
+	for i in range(0, n_rail, 2):
+		mk.add_box(Vector3(0.0014, 0.0002, 0.0010), 0.0001, Transform3D(Basis.IDENTITY, Vector3(x_rear + 0.007 + i * 0.010, y_top + 0.0047, (0.0215 if not slim else 0.0200) * 0.5 - 0.0024)))
+	# magwell flare bevel and receiver parting line
+	b.mb("hole").add_box(Vector3(0.050, 0.0004, 0.0004), 0.0001, Transform3D(Basis.IDENTITY, Vector3(-0.083, y_bot - 0.0002, hw + 0.0002)))
+	b.mb("hole").add_box(Vector3(0.050, 0.0004, 0.0004), 0.0001, Transform3D(Basis.IDENTITY, Vector3(-0.083, y_bot - 0.0002, -hw - 0.0002)))
+	_anchors(b, slim)
+
+static func _anchors(b: ModelBuilder, slim: bool) -> void:
+	var W: float = 0.036 if slim else 0.040
+	var hw := W * 0.5
+	var x_rear := -0.205
+	var x_front := 0.005
+	var y_top := 0.0255
 	# --- anchors (slot sockets). Names match the offers in the part JSON.
 	b.anchor_at("mount", Vector3.ZERO)
 	b.anchor_at("slot:barrel", Vector3(x_front, 0, 0))

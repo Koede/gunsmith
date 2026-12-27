@@ -2,4 +2,4 @@
 *.import
 build/
 shots/
-build/
+__pycache__/

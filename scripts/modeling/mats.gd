@@ -49,13 +49,43 @@ static func _noise_image(kind: String, size: int) -> Image:
 			var v := 0.0
 			if kind == "brushed":
 				# long streaks along one axis: low frequency in x, high in y
-				v = n.get_noise_2d(x * 0.04, y * 1.2) * 0.5 + 0.5
+				v = n.get_noise_2d(x * 0.04, y * 1.2) * 0.18 + 0.5
 			elif kind == "wood":
 				v = n.get_noise_2d(x * 0.25, y * 3.0) * 0.5 + 0.5
 			else:
 				v = n.get_noise_2d(x, y) * 0.5 + 0.5
 			img.set_pixel(x, y, Color(v, v, v))
 	return img
+
+static func _weave_image(size: int, tows: int) -> Image:
+	# 2x2 twill carbon weave: tows alternate direction on a diagonal, each tow bulges across its width
+	var img := Image.create(size, size, false, Image.FORMAT_L8)
+	var tw := size / tows
+	for y in size:
+		for x in size:
+			var i := x / tw
+			var j := y / tw
+			var along_x := posmod(i - j, 4) < 2
+			var u := float((y if along_x else x) % tw) / tw
+			var v := float((x if along_x else y) % tw) / tw
+			var bulge := sin(PI * u)
+			var fibre := 0.06 * sin(u * PI * 18.0) + 0.04 * sin(v * PI * 2.0)
+			var lum := (0.30 + 0.50 * bulge + fibre) * (1.0 if along_x else 0.62)
+			img.set_pixel(x, y, Color(lum, lum, lum))
+	return img
+
+static func _weave_tex(normal: bool) -> ImageTexture:
+	var key := "weave_n" if normal else "weave_a"
+	if _tex.has(key):
+		return _tex[key]
+	var img := _weave_image(256, 8)
+	img.convert(Image.FORMAT_RGB8)
+	if normal:
+		img.bump_map_to_normal_map(3.0)
+	img.generate_mipmaps()
+	var t := ImageTexture.create_from_image(img)
+	_tex[key] = t
+	return t
 
 static func _normal_tex(kind: String, strength: float) -> ImageTexture:
 	var key := "n_%s_%.2f" % [kind, strength]
@@ -111,23 +141,38 @@ static func get_material(zone: String, finish_id: String = "") -> Material:
 	match zone:
 		"metal":
 			m = _base(Color(fz.get("albedo", "#2a2c2e")), fz.get("metallic", 0.9), fz.get("roughness", 0.5))
-			_grain(m, "fine", fz.get("grain", 3.0), 22.0)
+			# fine, even tooth like a parkerised or nitrided finish (coarser read as cast or rubber-coated)
+			_grain(m, "fine", fz.get("grain", 3.0) * 0.4, 70.0)
 		"alu":
 			m = _base(Color(fz.get("albedo", "#26282b")), fz.get("metallic", 0.75), fz.get("roughness", 0.5))
-			_grain(m, "brushed", fz.get("grain", 1.5), 18.0)
+			# anodised aluminium reads as bead-blasted (fine, even tooth), not brushed
+			_grain(m, "fine", fz.get("grain", 1.5) * 0.5, 40.0)
 			m.clearcoat = fz.get("clearcoat", 0.15)
 			m.clearcoat_roughness = 0.35
 		"polymer":
 			m = _base(Color(fz.get("albedo", "#1d1e20")), 0.0, fz.get("roughness", 0.62))
-			_grain(m, "stipple", fz.get("grain", 4.0), 30.0)
+			# moulded polymer: fine, even texture; no roughness map (it halves roughness and makes plastic look wet)
+			_grain(m, "stipple", fz.get("grain", 4.0) * 0.45, 70.0)
+			m.roughness_texture = null
 		"wood":
 			m = _base(Color(fz.get("albedo", "#6b4528")), 0.0, fz.get("roughness", 0.5))
 			_grain(m, "wood", 2.0, 9.0)
 			m.clearcoat = 0.4
 			m.clearcoat_roughness = 0.3
+		"carbon":       # carbon-fibre composite: twill weave under a glossy resin coat
+			m = _base(Color("#3a3d42"), 0.15, 0.32)
+			m.albedo_texture = _weave_tex(false)
+			m.normal_enabled = true
+			m.normal_texture = _weave_tex(true)
+			m.normal_scale = 0.6
+			m.uv1_triplanar = true
+			m.uv1_scale = Vector3.ONE * 40.0
+			m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+			m.clearcoat = 1.0
+			m.clearcoat_roughness = 0.12
 		"steel_dark":   # springs, pins, internals
 			m = _base(Color("#15171a"), 1.0, 0.38)
-			_grain(m, "fine", 1.5, 40.0)
+			_grain(m, "fine", 0.8, 70.0)
 		"steel_bright": # bolt, polished wear surfaces
 			m = _base(Color("#a9adb2"), 1.0, 0.22)
 			_grain(m, "brushed", 1.0, 30.0)
@@ -135,7 +180,8 @@ static func get_material(zone: String, finish_id: String = "") -> Material:
 			m = _base(Color("#b88a3a"), 1.0, 0.28)
 		"rubber":
 			m = _base(Color("#0e0e0f"), 0.0, 0.88)
-			_grain(m, "stipple", 5.0, 45.0)
+			_grain(m, "stipple", 4.0, 60.0)
+			m.roughness_texture = null
 		"glass":
 			m = _base(Color(0.55, 0.75, 0.85, 0.16), 0.0, 0.03)
 			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
