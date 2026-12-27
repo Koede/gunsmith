@@ -5,6 +5,10 @@ extends SceneTree
 ## warns. If two branches both baked, take either version and bake again.
 ## Needs a renderer, so not --headless:
 ##   godot --path . --rendering-method gl_compatibility -s tools/bake_previews.gd [-- /abs/copy_%d.png]
+## Finished pictures are kept in user://preview_cache/, so a second run only draws what changed (delete that folder after a
+## change to the drawing kit or the materials). To spread the work over several processes, run some with
+##   -- --shard=0/4 ... -- --shard=3/4
+## at the same time, which only fill that folder, then run once more without --shard to write the pages.
 ## Parts without a model are drawn by scripts/ui/part_sketch.gd and need no baking.
 
 const CELL := Vector2i(264, 160)
@@ -13,6 +17,21 @@ const PER_PAGE := 96            # keeps a page small enough for any phone's text
 const SCALE := 2                # rendered larger, then shrunk
 const DIR := "res://content/base/previews/"
 const FINISH := "storm_grey"
+const CACHE := "user://preview_cache/"
+
+var _src := {}
+
+## Changes when the part's own model does: its function's text for drawn parts, its record for the CAD parts (delete the folder if a mesh changed).
+func _key(id: String) -> String:
+	if not PartDB.models.has(id):
+		return "%s_%s" % [id, JSON.stringify(PartDB.asset_of(id)).md5_text().left(12)]
+	var path := "res://scripts/models/%s.gd" % PartDB.models[id]
+	if not _src.has(path):
+		_src[path] = FileAccess.get_file_as_string(path)
+	var text: String = _src[path]
+	var a := text.find("static func %s(" % id)
+	var b := text.find("\nstatic func ", a + 1)
+	return "%s_%s" % [id, text.substr(a, b - a if b > 0 else -1).md5_text().left(12)]
 
 func _initialize() -> void:
 	_bake.call_deferred()
@@ -53,7 +72,7 @@ func _bake() -> void:
 	env.ambient_light_energy = 0.75
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.tonemap_exposure = 1.0
+	env.tonemap_exposure = 0.74
 	var we := WorldEnvironment.new()
 	we.environment = env
 	vp.add_child(we)
@@ -70,7 +89,21 @@ func _bake() -> void:
 	vp.add_child(cam)
 	cam.current = true
 	var pages: Array[Image] = []
+	var shard := Vector2i(0, 1)
+	var filling := false
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--shard="):
+			var q := a.trim_prefix("--shard=").split("/")
+			shard = Vector2i(int(q[0]), int(q[1]))
+			filling = true
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(CACHE))
 	for i in ids.size():
+		var saved := CACHE + _key(ids[i]) + ".png" if i < parts else ""
+		if filling and (i % shard.y != shard.x or i >= parts or FileAccess.file_exists(saved)):
+			continue
+		if saved != "" and FileAccess.file_exists(saved):
+			_paste(pages, Image.load_from_file(saved), i, ids.size())
+			continue
 		var node: Node3D
 		if i < parts:
 			node = PartDB.build_model(ids[i], 1.0).build_node("p", FINISH, 0.0, 0.0, "lod0")
@@ -96,12 +129,16 @@ func _bake() -> void:
 		var img := vp.get_texture().get_image()
 		img.convert(Image.FORMAT_RGBA8)
 		img.resize(CELL.x, CELL.y, Image.INTERPOLATE_LANCZOS)
-		var k := i % PER_PAGE
-		if k == 0:
-			var rows := int(ceil(mini(PER_PAGE, ids.size() - i) / float(COLS)))
-			pages.append(Image.create(CELL.x * COLS, CELL.y * rows, false, Image.FORMAT_RGBA8))
-		pages[-1].blit_rect(img, Rect2i(Vector2i.ZERO, CELL), Vector2i(k % COLS, k / COLS) * CELL)
+		if saved != "":
+			img.save_png(saved)
+		if not filling:
+			_paste(pages, img, i, ids.size())
 		node.queue_free()
+	if filling:
+		bench.queue_free()
+		print("shard %d done" % shard.x)
+		quit()
+		return
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(DIR))
 	for old in DirAccess.get_files_at(DIR):
 		if old.ends_with(".bin"):
@@ -119,6 +156,14 @@ func _bake() -> void:
 	bench.queue_free()
 	print("baked %d pictures on %d pages" % [ids.size(), pages.size()])
 	quit()
+
+func _paste(pages: Array[Image], img: Image, i: int, total: int) -> void:
+	var k := i % PER_PAGE
+	if k == 0:
+		var rows := int(ceil(mini(PER_PAGE, total - i) / float(COLS)))
+		pages.append(Image.create(CELL.x * COLS, CELL.y * rows, false, Image.FORMAT_RGBA8))
+	img.convert(Image.FORMAT_RGBA8)
+	pages[-1].blit_rect(img, Rect2i(Vector2i.ZERO, CELL), Vector2i(k % COLS, k / COLS) * CELL)
 
 ## Three-quarter view from the shooter's right, fitted to the cell. Long parts keep some of their real length difference.
 func _frame(cam: Camera3D, node: Node3D, rec: Dictionary) -> void:

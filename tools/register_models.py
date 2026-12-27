@@ -1,6 +1,6 @@
 # registers every function found in scripts/models/*.gd whose name is a part id
 import re,json,glob,os
-os.chdir('/home/user/gunsmith')
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ids=set()
 for f in glob.glob('content/base/parts/*/*.json'):
     for r in json.load(open(f)): ids.add(r['id'])
