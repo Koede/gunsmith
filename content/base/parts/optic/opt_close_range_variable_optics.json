@@ -1,0 +1,875 @@
+[
+ {
+  "id": "opt_true_one_variable",
+  "name": "True-One Variable",
+  "desc": "Classic variable with a true unity setting.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom_min": 1,
+   "zoom_max": 6,
+   "ads_mult": 1.25,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_closevar",
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "close_variable",
+   "true_unity"
+  ],
+  "deferred": [
+   "no distortion at the lowest setting"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.7,
+  "rarity": 1,
+  "price": 570,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "True unity: no distortion at the lowest setting.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1432,
+  "since": 1,
+  "part_family": "opt_close_range_variable_optics"
+ },
+ {
+  "id": "opt_throw_lever_variable",
+  "name": "Throw-Lever Variable",
+  "desc": "Short and light with a throw lever.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom_min": 1,
+   "zoom_max": 4,
+   "ads_mult": 1.1,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_closevar",
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "close_variable"
+  ],
+  "deferred": [
+   "the lever jumps between min and max zoom in 0.2 s (`zoom_switch_s` 0.2)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_k",
+   "also_fits": []
+  },
+  "mass_kg": 0.45,
+  "rarity": 1,
+  "price": 570,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Lever: switches between minimum and maximum zoom in 0.2 s.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1433,
+  "since": 1,
+  "part_family": "opt_close_range_variable_optics"
+ },
+ {
+  "id": "opt_wide_range_heavy",
+  "name": "Wide-Range Heavy",
+  "desc": "Wide zoom range, heavy.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 15,
+    "label": "Wide-Range Heavy"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Wide-Range Heavy",
+    "state": {
+     "braced": false,
+     "zoom": {
+      "gte": 6
+     }
+    }
+   }
+  ],
+  "optic": {
+   "zoom_min": 1,
+   "zoom_max": 8,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_closevar",
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "close_variable"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.9,
+  "rarity": 2,
+  "price": 855,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Eyebox shrink: at high zoom, Acc -2 unless braced.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1434,
+  "since": 1,
+  "part_family": "opt_close_range_variable_optics"
+ },
+ {
+  "id": "opt_scaling_reticle_variable",
+  "name": "Scaling Reticle Variable",
+  "desc": "Reticle scales with magnification.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Scaling Reticle Variable"
+   }
+  ],
+  "optic": {
+   "zoom_min": 1,
+   "zoom_max": 6,
+   "ads_mult": 1.25,
+   "eye_relief_tol_m": 0.03,
+   "reticle_plane": "ffp"
+  },
+  "tags": [
+   "rk_closevar",
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "close_variable",
+   "ffp"
+  ],
+  "deferred": [
+   "marks stay valid at every zoom"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.7,
+  "rarity": 2,
+  "price": 855,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "First plane: marks stay valid at every zoom.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1435,
+  "since": 1,
+  "part_family": "opt_close_range_variable_optics"
+ },
+ {
+  "id": "opt_daylight_etch_variable",
+  "name": "Daylight Etch Variable",
+  "desc": "Daylight-bright reticle.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Daylight Etch Variable",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "optic": {
+   "zoom_min": 1,
+   "zoom_max": 6,
+   "ads_mult": 1.25,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "low"
+  },
+  "tags": [
+   "rk_closevar",
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "close_variable",
+   "illum"
+  ],
+  "deferred": [
+   "deferred: bright illumination readable in full sun",
+   "a dead battery drops the reticle to thin lines (`spread mul_pct +8 @battery=dead`)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.7,
+  "rarity": 1,
+  "price": 570,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Bright illum: readable in full sun. A dead battery drops it to a thin reticle (Acc -1).",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1436,
+  "since": 1,
+  "part_family": "opt_close_range_variable_optics"
+ },
+ {
+  "id": "opt_hardshell_variable",
+  "name": "Hardshell Variable",
+  "desc": "Heavy-duty tube.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 16,
+    "label": "Hardshell Variable"
+   }
+  ],
+  "optic": {
+   "zoom_min": 1,
+   "zoom_max": 6,
+   "ads_mult": 1.25,
+   "eye_relief_tol_m": 0.03
+  },
+  "malf": {
+   "immune": [
+    "fog"
+   ]
+  },
+  "tags": [
+   "rk_closevar",
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "close_variable",
+   "immune:fog"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.95,
+  "rarity": 2,
+  "price": 855,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Hardshell: immune to fog events.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1437,
+  "since": 1,
+  "part_family": "opt_close_range_variable_optics"
+ },
+ {
+  "id": "opt_handy_short_variable",
+  "name": "Handy Short Variable",
+  "desc": "Handy for close ranges.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom_min": 1,
+   "zoom_max": 3,
+   "ads_mult": 1.15,
+   "eye_relief_tol_m": 0.03,
+   "zoom_switch_s": 0
+  },
+  "tags": [
+   "rk_closevar",
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "close_variable"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_k",
+   "also_fits": []
+  },
+  "mass_kg": 0.3,
+  "rarity": 0,
+  "price": 380,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Light carry: no zoom-change delay.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1438,
+  "since": 1,
+  "part_family": "opt_close_range_variable_optics"
+ },
+ {
+  "id": "opt_wide_eyebox_variable",
+  "name": "Wide-Eyebox Variable",
+  "desc": "Wide eyebox, fast.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom_min": 1,
+   "zoom_max": 6,
+   "ads_mult": 1.15,
+   "eye_relief_tol_m": 0.15,
+   "fov_step": 2
+  },
+  "tags": [
+   "rk_closevar",
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "close_variable"
+  ],
+  "deferred": [
+   "ignores eye-relief penalties"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.7,
+  "rarity": 1,
+  "price": 570,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Forgiving eye: ignores eye-relief penalties.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1439,
+  "since": 1,
+  "part_family": "opt_close_range_variable_optics"
+ },
+ {
+  "id": "opt_match_stretch_variable",
+  "name": "Match Stretch Variable",
+  "desc": "Precision stretch.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Match Stretch Variable"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Match Stretch Variable",
+    "state": {
+     "zoom": {
+      "lt": 10
+     }
+    }
+   }
+  ],
+  "optic": {
+   "zoom_min": 1,
+   "zoom_max": 10,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_closevar",
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "close_variable"
+  ],
+  "deferred": [
+   "deferred: parallax noise (Prlx +1) at low zoom, below the data value `zoom` 3"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 1.1,
+  "rarity": 3,
+  "price": 1292,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Match stretch: Acc bonus applies at max zoom only. Prlx at close range.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1440,
+  "since": 1,
+  "part_family": "opt_close_range_variable_optics"
+ },
+ {
+  "id": "opt_flip_cap_variable",
+  "name": "Flip-Cap Variable",
+  "desc": "Includes protective flip caps.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Flip-Cap Variable"
+   }
+  ],
+  "optic": {
+   "zoom_min": 1,
+   "zoom_max": 4,
+   "ads_mult": 1.15,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_closevar",
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "close_variable",
+   "cosmetic",
+   "flip_caps"
+  ],
+  "deferred": [
+   "deferred: with caps closed fog and scratch events are ignored",
+   "opening costs 1 action"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.7,
+  "rarity": 0,
+  "price": 380,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Capped: with caps closed, fog and scratch events are ignored. Opening costs 1 action.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1441,
+  "since": 1,
+  "part_family": "opt_close_range_variable_optics"
+ },
+ {
+  "id": "opt_detent_variable",
+  "name": "Detent Variable",
+  "desc": "Three click-stops only.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom_steps": [
+    1,
+    3,
+    6
+   ],
+   "ads_mult": 1.25,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_closevar",
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "close_variable"
+  ],
+  "deferred": [
+   "only the three stops exist, switching is instant"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.7,
+  "rarity": 1,
+  "price": 570,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Detent zoom: instant switch between stops, with nothing in between.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1442,
+  "since": 1,
+  "part_family": "opt_close_range_variable_optics"
+ }
+]

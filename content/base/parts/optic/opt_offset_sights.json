@@ -1,0 +1,373 @@
+[
+ {
+  "id": "opt_canted_mini_dot",
+  "name": "Canted Mini Dot",
+  "desc": "Canted mini reflex.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 0.92,
+   "eye_relief_tol_m": 0.03,
+   "prof_mm": 5
+  },
+  "tags": [
+   "offset_sight",
+   "offset_slot"
+  ],
+  "deferred": [
+   "canting the gun about 45 degrees (state `cant_deg` 30 to 60) switches the sight picture to this sight"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 1,
+  "price": 105,
+  "complexity": 1,
+  "special": "Roll-over: canting the weapon 45 degrees switches to this sight.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1498,
+  "since": 1,
+  "part_family": "opt_offset_sights"
+ },
+ {
+  "id": "opt_canted_iron_pair",
+  "name": "Canted Iron Pair",
+  "desc": "Canted irons.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "offset_sight",
+   "offset_slot"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 70,
+  "complexity": 1,
+  "special": "Backup cant: always ready, no power needed.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1499,
+  "since": 1,
+  "part_family": "opt_offset_sights"
+ },
+ {
+  "id": "opt_side_rail_micro",
+  "name": "Side-Rail Micro",
+  "desc": "Mini dot mounted on the side.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "offset_sight"
+  ],
+  "deferred": [
+   "mounts on a side rail, so the top rail stays free"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 1,
+  "price": 105,
+  "complexity": 1,
+  "special": "Side mount: frees the top rail.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1500,
+  "since": 1,
+  "part_family": "opt_offset_sights"
+ },
+ {
+  "id": "opt_rotating_offset_mount",
+  "name": "Rotating Offset Mount",
+  "desc": "Rotates on demand.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 0.96,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "offset_sight"
+  ],
+  "deferred": [
+   "rotates between top and 45 degrees in 0.4 s (`toggle_time_s` 0.4)"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_k",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 2,
+  "price": 158,
+  "complexity": 1,
+  "special": "Rotate: switches between top and 45 degrees in 0.4 s.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1501,
+  "since": 1,
+  "part_family": "opt_offset_sights"
+ },
+ {
+  "id": "opt_fold_down_offset",
+  "name": "Fold-Down Offset",
+  "desc": "Folds flat.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Fold-Down Offset"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "offset_sight",
+   "flat_stow",
+   "stows_flat"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 1,
+  "price": 105,
+  "complexity": 1,
+  "special": "Flat stow: folds down when not needed.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1502,
+  "since": 1,
+  "part_family": "opt_offset_sights"
+ },
+ {
+  "id": "opt_risen_offset_dot",
+  "name": "Risen Offset Dot",
+  "desc": "Offset dot on a riser.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "prof_mm": 10
+  },
+  "tags": [
+   "offset_sight",
+   "riser"
+  ],
+  "deferred": [
+   "clears tall optics"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 1,
+  "price": 105,
+  "complexity": 1,
+  "special": "Over-optic: clears tall optics.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1503,
+  "since": 1,
+  "part_family": "opt_offset_sights"
+ },
+ {
+  "id": "opt_switch_side_offset",
+  "name": "Switch-Side Offset",
+  "desc": "Reversible left or right.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "offset_sight"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"left\",\"default\":true},{\"id\":\"right\"}]",
+   "flip side in 1 action"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_k",
+   "also_fits": []
+  },
+  "mass_kg": 0.12,
+  "rarity": 2,
+  "price": 158,
+  "complexity": 1,
+  "special": "Ambidextrous: flip to left or right in 1 action.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1504,
+  "since": 1,
+  "part_family": "opt_offset_sights"
+ },
+ {
+  "id": "opt_cant_wake_dot",
+  "name": "Cant-Wake Dot",
+  "desc": "Lights only when canted.",
+  "impl": "D",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "low",
+   "idle_mult": 0.1
+  },
+  "tags": [
+   "offset_sight",
+   "motion_sensor",
+   "motion_wake"
+  ],
+  "deferred": [
+   "wakes at 45 degrees cant"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "rarity": 2,
+  "price": 158,
+  "complexity": 1,
+  "special": "Cant wake: dot wakes at 45 degrees and saves 90 percent power.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1505,
+  "since": 1,
+  "part_family": "opt_offset_sights"
+ },
+ {
+  "id": "opt_piggyback_offset",
+  "name": "Piggyback Offset",
+  "desc": "Rides on top of a scope body.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.02
+  },
+  "tags": [
+   "offset_sight"
+  ],
+  "deferred": [
+   "rides on the scope body and needs no rail slot (`span` 0)"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "clamp_ring",
+   "also_fits": []
+  },
+  "mass_kg": 0.2,
+  "rarity": 1,
+  "price": 105,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "scope_tube",
+    "scope": "host"
+   }
+  ],
+  "special": "Piggyback: needs no rail slot, but costs eye relief.",
+  "category": "optic",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1506,
+  "since": 1,
+  "part_family": "opt_offset_sights"
+ }
+]

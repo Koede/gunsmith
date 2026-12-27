@@ -1,0 +1,523 @@
+[
+ {
+  "id": "trg_rhythm_chain",
+  "name": "Rhythm Chain",
+  "desc": "Pull in time with an indicator",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 3,
+    "label": "Rhythm Chain"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 3,
+    "label": "Rhythm Chain"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 15,
+    "label": "Rhythm Chain",
+    "state": {
+     "beat_shots": {
+      "eq": 3
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "beat_shots` counts on-beat shots, and the beat indicator is a HUD element (deferred)"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 110,
+  "complexity": 2,
+  "special": "Timed Pull: every 3rd on-beat shot Dmg +15%",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1704,
+  "since": 1,
+  "part_family": "trg_e_rhythm_and_combo_triggers"
+ },
+ {
+  "id": "trg_charge_release",
+  "name": "Charge Release",
+  "desc": "Hold then release for a heavy shot",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Charge Release"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 20,
+    "label": "Charge Release",
+    "state": {
+     "charged": true
+    }
+   }
+  ],
+  "cycle": {
+   "charge_shot": {
+    "hold_s": 1.0
+   }
+  },
+  "tags": [],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 110,
+  "complexity": 2,
+  "special": "Charge Shot: hold up to 1s, release for a Dmg +20% shot",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1705,
+  "since": 1,
+  "part_family": "trg_e_rhythm_and_combo_triggers"
+ },
+ {
+  "id": "trg_metronome_pull",
+  "name": "Metronome Pull",
+  "desc": "Steady cadence is rewarded",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 3,
+    "label": "Metronome Pull"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Metronome Pull",
+    "state": {
+     "beat_gap_s": {
+      "lte": 0.1
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Metronome Pull",
+    "state": {
+     "beat_gap_s": {
+      "lte": 0.1
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 110,
+  "complexity": 2,
+  "special": "Even Cadence: Ctl+8 when shots land within 0.1s of the beat",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1706,
+  "since": 1,
+  "part_family": "trg_e_rhythm_and_combo_triggers"
+ },
+ {
+  "id": "trg_streak_pull",
+  "name": "Streak Pull",
+  "desc": "Rewards unbroken hits",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 3,
+    "label": "Streak Pull",
+    "state": {
+     "hit_streak": {
+      "gte": 1
+     }
+    }
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 3,
+    "label": "Streak Pull",
+    "state": {
+     "hit_streak": {
+      "gte": 2
+     }
+    }
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 3,
+    "label": "Streak Pull",
+    "state": {
+     "hit_streak": {
+      "gte": 3
+     }
+    }
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 3,
+    "label": "Streak Pull",
+    "state": {
+     "hit_streak": {
+      "gte": 4
+     }
+    }
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 3,
+    "label": "Streak Pull",
+    "state": {
+     "hit_streak": {
+      "gte": 5
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "hit_streak` counts consecutive hits, reset on a miss"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 110,
+  "complexity": 2,
+  "special": "Streak: each consecutive hit adds Dmg +3% up to 5 stacks, resets on a miss",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1707,
+  "since": 1,
+  "part_family": "trg_e_rhythm_and_combo_triggers"
+ },
+ {
+  "id": "trg_mode_flip_trigger",
+  "name": "Mode-Flip Trigger",
+  "desc": "Tap to flip fast or precise pull",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "swap_s": 0.3
+  },
+  "tags": [
+   "mode_switch"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"fast\",\"modifiers\":[\"fire_rate mul_pct +12\",\"steadiness add -4\"]},{\"id\":\"precise\",\"default\":true,\"modifiers\":[\"steadiness add +8\",\"fire_rate mul_pct -12\"]}]"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 110,
+  "complexity": 2,
+  "special": "Flip: fast pull gives Rate+6, Stb-4; precise pull gives Stb+8, Rate-6",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1708,
+  "since": 1,
+  "part_family": "trg_e_rhythm_and_combo_triggers"
+ },
+ {
+  "id": "trg_pressure_pull",
+  "name": "Pressure Pull",
+  "desc": "Pull depth picks the shot type",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -1,
+    "label": "Pressure Pull"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "settings [{\"id\":\"half\",\"modifiers\":[\"noise add -3\",\"damage mul_pct -10\"]},{\"id\":\"full\",\"default\":true}]",
+   "the setting follows the trigger axis (half under 0.6, full above)"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 110,
+  "complexity": 2,
+  "special": "Depth: half-pull shot is quiet (Nz-3, Dmg-10%), full pull is normal",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1709,
+  "since": 1,
+  "part_family": "trg_e_rhythm_and_combo_triggers"
+ },
+ {
+  "id": "trg_overdrive_trigger",
+  "name": "Overdrive Trigger",
+  "desc": "Trades heat for rate",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 30,
+    "label": "Overdrive Trigger"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": 30,
+    "label": "Overdrive Trigger"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": 100,
+    "label": "Overdrive Trigger",
+    "state": {
+     "heat": {
+      "gte": 60
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 110,
+  "complexity": 2,
+  "special": "Redline: Hat builds 2x faster beyond 60% heat",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1710,
+  "since": 1,
+  "part_family": "trg_e_rhythm_and_combo_triggers"
+ },
+ {
+  "id": "trg_anchor_pull",
+  "name": "Anchor Pull",
+  "desc": "Rewards a steady hold",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 4,
+    "label": "Anchor Pull"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -2,
+    "label": "Anchor Pull",
+    "state": {
+     "still_s": {
+      "gte": 1
+     }
+    }
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -2,
+    "label": "Anchor Pull",
+    "state": {
+     "still_s": {
+      "gte": 2
+     }
+    }
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -2,
+    "label": "Anchor Pull",
+    "state": {
+     "still_s": {
+      "gte": 3
+     }
+    }
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -2,
+    "label": "Anchor Pull",
+    "state": {
+     "still_s": {
+      "gte": 4
+     }
+    }
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -2,
+    "label": "Anchor Pull",
+    "state": {
+     "still_s": {
+      "gte": 5
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "the bonus is spread because v1 has no critical hits"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 110,
+  "complexity": 2,
+  "special": "Anchor: every steady second held adds spread -2% up to -10%",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1711,
+  "since": 1,
+  "part_family": "trg_e_rhythm_and_combo_triggers"
+ },
+ {
+  "id": "trg_reload_sync",
+  "name": "Reload Sync",
+  "desc": "Rewards fast follow-up",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 2,
+    "label": "Reload Sync"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Reload Sync",
+    "state": {
+     "first_after": "reload"
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 110,
+  "complexity": 2,
+  "special": "Sync: first shot after a reload Dmg +10%",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1712,
+  "since": 1,
+  "part_family": "trg_e_rhythm_and_combo_triggers"
+ }
+]

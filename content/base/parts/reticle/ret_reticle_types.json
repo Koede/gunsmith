@@ -1,0 +1,860 @@
+[
+ {
+  "id": "ret_plain_crosshair",
+  "name": "Plain Crosshair",
+  "desc": "Simple.",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [
+   "reticle"
+  ],
+  "deferred": [
+   "reference reticle, no quirks"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "ret_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "reticle_slot",
+    "scope": "host"
+   }
+  ],
+  "special": "Honest cross: no clutter, no benefit.",
+  "category": "reticle",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1516,
+  "since": 1,
+  "part_family": "ret_reticle_types"
+ },
+ {
+  "id": "ret_duplex",
+  "name": "Duplex",
+  "desc": "Thick edges, thin center.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Duplex"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Duplex",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "handling": {
+   "ads_mult": 0.96
+  },
+  "tags": [
+   "reticle"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "ret_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "rk_scope",
+    "scope": "host"
+   }
+  ],
+  "special": "Thick-thin: Vis +1 in low light.",
+  "category": "reticle",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1517,
+  "since": 1,
+  "part_family": "ret_reticle_types"
+ },
+ {
+  "id": "ret_drop_ladder",
+  "name": "Drop Ladder",
+  "desc": "Drop-compensating marks.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Drop Ladder"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Drop Ladder",
+    "when": {
+     "none": [
+      "fam:inter",
+      "fam:full"
+     ],
+     "scope": "fire_unit"
+    }
+   }
+  ],
+  "optic": {
+   "mil_spacing_mrad": 1.0
+  },
+  "tags": [
+   "reticle",
+   "tuned:inter_full"
+  ],
+  "deferred": [
+   "marks are valid only for the family the part is tuned to (the wrong-family penalty is in Modifiers)",
+   "tuned to `fam:inter`, `fam:full`: provides `tuned:inter_full`",
+   "wrong-family penalty `spread mul_pct +8 when {\"none\":[\"fam:inter\",\"fam:full\"],\"scope\":\"fire_unit\"}`"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "ret_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 1,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "rk_scope",
+    "scope": "host"
+   }
+  ],
+  "special": "Holdover marks: valid only for the matching caliber family, otherwise Acc -1.",
+  "category": "reticle",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1518,
+  "since": 1,
+  "part_family": "ret_reticle_types"
+ },
+ {
+  "id": "ret_dot_ladder",
+  "name": "Dot Ladder",
+  "desc": "Dots for range estimation.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Dot Ladder"
+   }
+  ],
+  "optic": {
+   "mil_spacing_mrad": 1.0,
+   "range_read_hold_s": 1.0
+  },
+  "tags": [
+   "reticle"
+  ],
+  "deferred": [
+   "a 1 s hold of the aim input shows a range read on the HUD"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "ret_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 1,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "rk_scope",
+    "scope": "host"
+   }
+  ],
+  "special": "Estimate: a 1 s hold gives a range read.",
+  "category": "reticle",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1519,
+  "since": 1,
+  "part_family": "ret_reticle_types"
+ },
+ {
+  "id": "ret_holdover_tree",
+  "name": "Holdover Tree",
+  "desc": "Wide holdover grid.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 15,
+    "label": "Holdover Tree"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 4,
+    "label": "Holdover Tree",
+    "state": {
+     "zoom": {
+      "lte": 2
+     }
+    }
+   }
+  ],
+  "optic": {
+   "mil_spacing_mrad": 1.0
+  },
+  "handling": {
+   "ads_mult": 1.04
+  },
+  "tags": [
+   "reticle"
+  ],
+  "deferred": [
+   "dense grid"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "ret_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 2,
+  "price": 68,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "rk_scope",
+    "scope": "host"
+   }
+  ],
+  "special": "Dense grid: Vis -1 at Low zoom or below.",
+  "category": "reticle",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1520,
+  "since": 1,
+  "part_family": "ret_reticle_types"
+ },
+ {
+  "id": "ret_ring_dot",
+  "name": "Ring-Dot",
+  "desc": "Circle plus dot.",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "ads_mult": 0.92
+  },
+  "tags": [
+   "reticle"
+  ],
+  "deferred": [
+   "the ring draws the eye, no further effect"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "ret_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "rk_dot",
+    "scope": "host"
+   }
+  ],
+  "special": "Fast pickup: the ring draws the eye.",
+  "category": "reticle",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1521,
+  "since": 1,
+  "part_family": "ret_reticle_types"
+ },
+ {
+  "id": "ret_chevron",
+  "name": "Chevron",
+  "desc": "Arrow for fast pickup.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Chevron",
+    "state": {
+     "range_band": "long"
+    }
+   }
+  ],
+  "handling": {
+   "ads_mult": 0.92
+  },
+  "tags": [
+   "reticle"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "ret_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 1,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "rk_closevar",
+    "scope": "host"
+   }
+  ],
+  "special": "Arrow cover: covers the target at long range.",
+  "category": "reticle",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1522,
+  "since": 1,
+  "part_family": "ret_reticle_types"
+ },
+ {
+  "id": "ret_horseshoe",
+  "name": "Horseshoe",
+  "desc": "Open ring.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Horseshoe",
+    "state": {
+     "range_band": "long"
+    }
+   }
+  ],
+  "handling": {
+   "ads_mult": 0.88
+  },
+  "tags": [
+   "reticle"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "ret_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 1,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "rk_closevar",
+    "scope": "host"
+   }
+  ],
+  "special": "Close only: Acc -2 beyond mid range.",
+  "category": "reticle",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1523,
+  "since": 1,
+  "part_family": "ret_reticle_types"
+ },
+ {
+  "id": "ret_lead_segments",
+  "name": "Lead Segments",
+  "desc": "Segments for lead.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Lead Segments"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Lead Segments",
+    "state": {
+     "target_moving": true
+    }
+   }
+  ],
+  "tags": [
+   "reticle"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "ret_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 1,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "rk_closevar",
+    "scope": "host"
+   }
+  ],
+  "special": "Lead marks: +1 Acc more against moving targets.",
+  "category": "reticle",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1524,
+  "since": 1,
+  "part_family": "ret_reticle_types"
+ },
+ {
+  "id": "ret_hairline_cross",
+  "name": "Hairline Cross",
+  "desc": "Thin lines.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Hairline Cross"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Hairline Cross",
+    "state": {
+     "light_level": "dim"
+    }
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Hairline Cross",
+    "state": {
+     "backdrop": "busy"
+    }
+   }
+  ],
+  "tags": [
+   "reticle"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "ret_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 2,
+  "price": 68,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "rk_long",
+    "scope": "host"
+   }
+  ],
+  "special": "Fine line: vanishes against busy backgrounds.",
+  "category": "reticle",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1525,
+  "since": 1,
+  "part_family": "ret_reticle_types"
+ },
+ {
+  "id": "ret_pin_dot",
+  "name": "Pin Dot",
+  "desc": "Dot only.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "fov_step": 1
+  },
+  "tags": [
+   "reticle"
+  ],
+  "deferred": [
+   "no clutter"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "ret_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "rk_dot",
+    "scope": "host"
+   }
+  ],
+  "special": "Clear field: no clutter.",
+  "category": "reticle",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1526,
+  "since": 1,
+  "part_family": "ret_reticle_types"
+ },
+ {
+  "id": "ret_post_tip",
+  "name": "Post Tip",
+  "desc": "Triangle tip.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Post Tip"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2,
+    "label": "Post Tip",
+    "state": {
+     "target_size": "large"
+    }
+   }
+  ],
+  "tags": [
+   "reticle"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "ret_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 0,
+  "price": 30,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "rk_scope",
+    "scope": "host"
+   }
+  ],
+  "special": "Hunting tip: fast on large game.",
+  "category": "reticle",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1527,
+  "since": 1,
+  "part_family": "ret_reticle_types"
+ },
+ {
+  "id": "ret_heat_overlay",
+  "name": "Heat Overlay",
+  "desc": "Thermal overlay.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Heat Overlay",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "tags": [
+   "reticle"
+  ],
+  "deferred": [
+   "deferred: the reticle flips polarity (black or white) to stay visible on a thermal view"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "ret_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 1,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "rk_thermal",
+    "scope": "host"
+   }
+  ],
+  "special": "Contrast flip: the reticle changes polarity to stay visible.",
+  "category": "reticle",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1528,
+  "since": 1,
+  "part_family": "ret_reticle_types"
+ },
+ {
+  "id": "ret_bracket_box",
+  "name": "Bracket Box",
+  "desc": "Box ranging.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Bracket Box"
+   }
+  ],
+  "optic": {
+   "mil_spacing_mrad": 1.0,
+   "range_read_hold_s": 1.0
+  },
+  "tags": [
+   "reticle"
+  ],
+  "deferred": [
+   "a target that fills the box reads range after a 1 s hold"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "ret_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 1,
+  "price": 45,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "rk_scope",
+    "scope": "host"
+   }
+  ],
+  "special": "Bracket: a target filling the box reads range in 1 s.",
+  "category": "reticle",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1529,
+  "since": 1,
+  "part_family": "ret_reticle_types"
+ },
+ {
+  "id": "ret_wind_grid",
+  "name": "Wind Grid",
+  "desc": "Wind-hold dots.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 15,
+    "label": "Wind Grid"
+   }
+  ],
+  "optic": {
+   "wind_holds": true
+  },
+  "tags": [
+   "reticle"
+  ],
+  "deferred": [
+   "shows the wind holdover marks computed from `wind_vec` (feature 10)"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "ret_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 2,
+  "price": 68,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "rk_long",
+    "scope": "host"
+   }
+  ],
+  "special": "Wind holds: offsets wind events.",
+  "category": "reticle",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1530,
+  "since": 1,
+  "part_family": "ret_reticle_types"
+ },
+ {
+  "id": "ret_tri_family_marks",
+  "name": "Tri-Family Marks",
+  "desc": "Marks for three families.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Tri-Family Marks"
+   }
+  ],
+  "optic": {
+   "mark_sets": [
+    "inter",
+    "full",
+    "mag"
+   ]
+  },
+  "handling": {
+   "ads_mult": 1.04
+  },
+  "tags": [
+   "reticle",
+   "multi_cal"
+  ],
+  "deferred": [
+   "the active mark set follows the active unit family"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "ret_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 3,
+  "price": 102,
+  "complexity": 1,
+  "special": "Multi-caliber: switches mark sets by family.",
+  "category": "reticle",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1531,
+  "since": 1,
+  "part_family": "ret_reticle_types"
+ },
+ {
+  "id": "ret_reticle_swap_kit",
+  "name": "Reticle Swap Kit",
+  "desc": "Swappable reticle inserts.",
+  "impl": "S",
+  "modifiers": [],
+  "economy": {
+   "cost_step": 1
+  },
+  "tags": [
+   "reticle",
+   "reticle_kit"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"insert_a\",\"default\":true},{\"id\":\"insert_b\"},{\"id\":\"insert_c\"}]",
+   "swapping takes 1 action"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "ret_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 1,
+  "price": 56,
+  "complexity": 1,
+  "special": "Swap kit: carries three inserts, swap in 1 action.",
+  "category": "reticle",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1532,
+  "since": 1,
+  "part_family": "ret_reticle_types"
+ }
+]

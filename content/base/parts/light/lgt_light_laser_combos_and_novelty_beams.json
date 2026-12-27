@@ -1,0 +1,56 @@
+[
+ {
+  "id": "lgt_combo_light_laser",
+  "name": "Combo Light-Laser",
+  "desc": "Two in one",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 6,
+    "label": "Combo Light-Laser",
+    "state": {
+     "hip": true
+    }
+   }
+  ],
+  "light": {
+   "range_m": 20,
+   "cone_deg": 30
+  },
+  "tags": [
+   "light",
+   "aim_laser"
+  ],
+  "deferred": [
+   "Combo Slot: one part, one rail position",
+   "it provides the tags `light` and `aim_laser` and uses the same hip dot as `lsr_red_dot_beam"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_under",
+    "light_socket"
+   ]
+  },
+  "mass_kg": 0.175,
+  "rarity": 1,
+  "price": 135,
+  "complexity": 1,
+  "special": "Combo Slot: counts as one slot",
+  "category": "light",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1952,
+  "since": 1,
+  "part_family": "lgt_light_laser_combos_and_novelty_beams"
+ }
+]

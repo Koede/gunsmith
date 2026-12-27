@@ -1,0 +1,675 @@
+[
+ {
+  "id": "mz_prong_flash",
+  "name": "Ember Prong Flash Hider",
+  "desc": "Six-slot hider.",
+  "modifiers": [],
+  "physics": {
+   "flash_scale": 0.3
+  },
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "tags": [
+   "muzzle:flashhider"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.1,
+  "price": 40,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "muzzle_device",
+  "kind": "part",
+  "part_family": "ember_muzzle",
+  "asset": {
+   "builder": "muzzle",
+   "variant": "flash"
+  },
+  "uid": 2222,
+  "since": 2
+ },
+ {
+  "id": "mz_port_brake",
+  "name": "Ridge Port Brake",
+  "desc": "Three-chamber brake. Loud, flat-shooting.",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Ridge Port Brake"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Ridge Port Brake"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 3,
+    "label": "Ridge Port Brake"
+   }
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "tags": [
+   "muzzle:brake"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.14,
+  "price": 65,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "muzzle_device",
+  "kind": "part",
+  "part_family": "ridge_muzzle",
+  "asset": {
+   "builder": "muzzle",
+   "variant": "brake"
+  },
+  "uid": 2223,
+  "since": 2
+ },
+ {
+  "id": "mz_hush_can",
+  "name": "Hush 7 Sound Can",
+  "desc": "Baffled can. Heavy at the muzzle.",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -12,
+    "label": "Hush 7 Sound Can"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -4,
+    "label": "Hush 7 Sound Can"
+   }
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "tags": [
+   "muzzle:suppressor",
+   "suppressor"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.46,
+  "price": 310,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "muzzle_device",
+  "kind": "part",
+  "part_family": "hush_muzzle",
+  "asset": {
+   "builder": "muzzle",
+   "variant": "can"
+  },
+  "uid": 2224,
+  "since": 2
+ },
+ {
+  "id": "mz_kraken_comp",
+  "name": "Kraken Tri-Port Compensator",
+  "desc": "Three windowed chambers, top jets, toothed crown.",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -22,
+    "label": "Kraken Tri-Port Compensator"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -22,
+    "label": "Kraken Tri-Port Compensator"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 4,
+    "label": "Kraken Tri-Port Compensator"
+   }
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "tags": [
+   "muzzle:brake",
+   "muzzle:comp"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.14,
+  "price": 95,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "muzzle_device",
+  "kind": "part",
+  "part_family": "kraken_muzzle",
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_kraken"
+  },
+  "uid": 2225,
+  "since": 2
+ },
+ {
+  "id": "mz_lantern_cage",
+  "name": "Lantern Cage Hider",
+  "desc": "Open four-tine cage around the bore cone.",
+  "modifiers": [],
+  "physics": {
+   "flash_scale": 0.25
+  },
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "tags": [
+   "muzzle:flashhider"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.08,
+  "price": 55,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "muzzle_device",
+  "kind": "part",
+  "part_family": "lantern_muzzle",
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_lantern"
+  },
+  "uid": 2226,
+  "since": 2
+ },
+ {
+  "id": "mz_hex_can",
+  "name": "Hexcell Suppressor",
+  "desc": "Hexagonal-section can with machined flats.",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "mul_pct",
+    "value": -55,
+    "label": "Hexcell Suppressor"
+   }
+  ],
+  "physics": {
+   "flash_scale": 0.1
+  },
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "tags": [
+   "muzzle:suppressor",
+   "suppressor"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.48,
+  "price": 420,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "muzzle_device",
+  "kind": "part",
+  "part_family": "hexcell_muzzle",
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_hex"
+  },
+  "uid": 2227,
+  "since": 2
+ },
+ {
+  "id": "mz_wren_birdcage",
+  "name": "Wren Birdcage Hider",
+  "desc": "Five slots and a closed bottom.",
+  "modifiers": [],
+  "physics": {
+   "flash_scale": 0.35
+  },
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "tags": [
+   "muzzle:flashhider"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.09,
+  "price": 45,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "muzzle_device",
+  "kind": "part",
+  "part_family": "ember_muzzle",
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_birdcage"
+  },
+  "uid": 2228,
+  "since": 2
+ },
+ {
+  "id": "mz_tanker_brake",
+  "name": "Tanker Vent Brake",
+  "desc": "Stout drum ringed with round vents.",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -18,
+    "label": "Tanker Vent Brake"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -18,
+    "label": "Tanker Vent Brake"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 3,
+    "label": "Tanker Vent Brake"
+   }
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "tags": [
+   "muzzle:brake"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.16,
+  "price": 55,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "muzzle_device",
+  "kind": "part",
+  "part_family": "ember_muzzle",
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_tanker"
+  },
+  "uid": 2229,
+  "since": 2
+ },
+ {
+  "id": "mz_bellmouth",
+  "name": "Bellmouth Cone",
+  "desc": "Flared cone that opens toward the front.",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -1,
+    "label": "Bellmouth Cone"
+   }
+  ],
+  "physics": {
+   "flash_scale": 0.4
+  },
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "tags": [
+   "muzzle:flashhider"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.11,
+  "price": 50,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "muzzle_device",
+  "kind": "part",
+  "part_family": "ember_muzzle",
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_bell"
+  },
+  "uid": 2230,
+  "since": 2
+ },
+ {
+  "id": "mz_vortex",
+  "name": "Vortex Twist Hider",
+  "desc": "Tines cut at a twist so they seem to spiral.",
+  "modifiers": [],
+  "physics": {
+   "flash_scale": 0.22
+  },
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "tags": [
+   "muzzle:flashhider"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.1,
+  "price": 75,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "muzzle_device",
+  "kind": "part",
+  "part_family": "ember_muzzle",
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_vortex"
+  },
+  "uid": 2231,
+  "since": 2
+ },
+ {
+  "id": "mz_sharktooth",
+  "name": "Sharktooth Crown",
+  "desc": "Four big crown teeth and long side vents.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1,
+    "label": "Sharktooth Crown"
+   }
+  ],
+  "physics": {
+   "flash_scale": 0.45
+  },
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "tags": [
+   "muzzle:flashhider"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.12,
+  "price": 70,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "muzzle_device",
+  "kind": "part",
+  "part_family": "ember_muzzle",
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_shark"
+  },
+  "uid": 2232,
+  "since": 2
+ },
+ {
+  "id": "mz_lineal",
+  "name": "Lineal Forward Sleeve",
+  "desc": "Smooth sleeve that throws blast forward.",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -3,
+    "label": "Lineal Forward Sleeve"
+   }
+  ],
+  "physics": {
+   "flash_scale": 0.6
+  },
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "tags": [
+   "muzzle:comp"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.13,
+  "price": 65,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "muzzle_device",
+  "kind": "part",
+  "part_family": "ember_muzzle",
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_lineal"
+  },
+  "uid": 2233,
+  "since": 2
+ },
+ {
+  "id": "mz_flatline_brake",
+  "name": "Flatline Box Brake",
+  "desc": "Flat-sided brake with two big windows a side.",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -26,
+    "label": "Flatline Box Brake"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -26,
+    "label": "Flatline Box Brake"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 5,
+    "label": "Flatline Box Brake"
+   }
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "tags": [
+   "muzzle:brake"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.15,
+  "price": 80,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "muzzle_device",
+  "kind": "part",
+  "part_family": "ember_muzzle",
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_flatline"
+  },
+  "uid": 2234,
+  "since": 2
+ },
+ {
+  "id": "mz_radiator_can",
+  "name": "Radiator Finned Can",
+  "desc": "Short can ringed with cooling fins.",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "mul_pct",
+    "value": -50,
+    "label": "Radiator Finned Can"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "add",
+    "value": -2,
+    "label": "Radiator Finned Can"
+   }
+  ],
+  "physics": {
+   "flash_scale": 0.12
+  },
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "tags": [
+   "muzzle:suppressor",
+   "suppressor"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.42,
+  "price": 220,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "muzzle_device",
+  "kind": "part",
+  "part_family": "ember_muzzle",
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_radiator"
+  },
+  "uid": 2235,
+  "since": 2
+ },
+ {
+  "id": "mz_wasp_can",
+  "name": "Wasp Compact Can",
+  "desc": "Tapered short can with a quick-detach collar.",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "mul_pct",
+    "value": -40,
+    "label": "Wasp Compact Can"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -2,
+    "label": "Wasp Compact Can"
+   }
+  ],
+  "physics": {
+   "flash_scale": 0.2
+  },
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "tags": [
+   "muzzle:suppressor",
+   "suppressor"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.34,
+  "price": 180,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "muzzle_device",
+  "kind": "part",
+  "part_family": "ember_muzzle",
+  "asset": {
+   "builder": "muzzle",
+   "variant": "mz_wasp"
+  },
+  "uid": 2236,
+  "since": 2
+ }
+]

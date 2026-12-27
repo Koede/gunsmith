@@ -1,0 +1,436 @@
+[
+ {
+  "id": "trg_duo_step_standard",
+  "name": "Duo-Step Standard",
+  "desc": "Take-up, then wall, then break",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 8,
+    "label": "Duo-Step Standard"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Duo-Step Standard"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 4,
+    "label": "Duo-Step Standard",
+    "state": {
+     "wall_hold_s": {
+      "gte": 1
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "wall_hold_s` is seconds the trigger axis is held between 0.4 and 0.6 (the wall)"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "special": "Wall Hold: holding at the wall for 1s adds Stb+4 on break",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1678,
+  "since": 1,
+  "part_family": "trg_b_two_stage_triggers"
+ },
+ {
+  "id": "trg_marksman_two_step",
+  "name": "Marksman Two-Step",
+  "desc": "Long staging, ultra-clean wall",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 12,
+    "label": "Marksman Two-Step"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Marksman Two-Step"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Marksman Two-Step"
+   }
+  ],
+  "handling": {
+   "hold_breath_pct": 30
+  },
+  "tags": [],
+  "deferred": [
+   "holding at the wall extends the hold-breath steady window by 30 percent (feature 10 rule 24)"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "special": "Breath Window: holding at the wall extends the steady window 30%",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1679,
+  "since": 1,
+  "part_family": "trg_b_two_stage_triggers"
+ },
+ {
+  "id": "trg_hunter_soft_wall",
+  "name": "Hunter Soft-Wall",
+  "desc": "Light wall, forgiving",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 6,
+    "label": "Hunter Soft-Wall"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 0.75,
+    "label": "Hunter Soft-Wall"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: a quick break at the wall carries no penalty (no penalty exists in v1)"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "special": "Soft Wall: a quick break at the wall carries no penalty",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1680,
+  "since": 1,
+  "part_family": "trg_b_two_stage_triggers"
+ },
+ {
+  "id": "trg_battle_two_stage",
+  "name": "Battle Two-Stage",
+  "desc": "Tough staging",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 5,
+    "label": "Battle Two-Stage"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Battle Two-Stage"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -2,
+    "label": "Battle Two-Stage"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": -4,
+    "label": "Battle Two-Stage",
+    "state": {
+     "hip": true
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "when hip-firing the wall is bypassed"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "special": "Hip Skip: when hip-firing, bypasses the wall at Stb-4",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1681,
+  "since": 1,
+  "part_family": "trg_b_two_stage_triggers"
+ },
+ {
+  "id": "trg_adjustable_staging",
+  "name": "Adjustable Staging",
+  "desc": "Stage 1 and 2 weight dial",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [
+   "tuning_ui"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"light_wall\",\"modifiers\":[\"steadiness add +6\",\"fire_rate mul_pct -6\"]},{\"id\":\"mid\",\"default\":true},{\"id\":\"heavy_wall\",\"modifiers\":[\"steadiness add -4\",\"fire_rate mul_pct +6\"]}]",
+   "stage weights are set in the tuning UI at the workbench"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "special": "Dial: set stage weights at the bench",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1682,
+  "since": 1,
+  "part_family": "trg_b_two_stage_triggers"
+ },
+ {
+  "id": "trg_sniper_hair_wall",
+  "name": "Sniper Hair-Wall",
+  "desc": "Hair-trigger wall",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 16,
+    "label": "Sniper Hair-Wall"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -4.5,
+    "label": "Sniper Hair-Wall"
+   }
+  ],
+  "malf": {
+   "accidental_fire_pct": 5
+  },
+  "tags": [],
+  "deferred": [
+   "deferred: 5 percent accidental-shot risk when startled (no startle in v1)"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "requires": [
+   "bolt_class"
+  ],
+  "special": "Hair Risk: 5% accidental-shot risk when startled",
+  "category": "trigger_group",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1683,
+  "since": 1,
+  "part_family": "trg_b_two_stage_triggers"
+ },
+ {
+  "id": "trg_competition_tandem",
+  "name": "Competition Tandem",
+  "desc": "Quick staging, short reset",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 9,
+    "label": "Competition Tandem"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 4,
+    "label": "Competition Tandem"
+   }
+  ],
+  "cycle": {
+   "skip_wall_window_s": 0.5
+  },
+  "tags": [],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "special": "Tandem: second shot skips the wall in a 0.5s window",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1684,
+  "since": 1,
+  "part_family": "trg_b_two_stage_triggers"
+ },
+ {
+  "id": "trg_silent_break",
+  "name": "Silent-Break",
+  "desc": "Cushioned break",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 7,
+    "label": "Silent-Break"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -2,
+    "label": "Silent-Break"
+   },
+   {
+    "stat": "noise",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Silent-Break"
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "special": "Hush Break: the shot itself is 15% quieter",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1685,
+  "since": 1,
+  "part_family": "trg_b_two_stage_triggers"
+ },
+ {
+  "id": "trg_rangefinder_wall",
+  "name": "Rangefinder Wall",
+  "desc": "Wall pulse paired with the HUD",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 6,
+    "label": "Rangefinder Wall"
+   }
+  ],
+  "tags": [
+   "hud_info"
+  ],
+  "deferred": [
+   "deferred: holding at the wall shows distance and drop (HUD)"
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 1,
+  "price": 188,
+  "complexity": 1,
+  "special": "Wall Mark: holding at the wall shows a distance and drop readout (Info+)",
+  "category": "trigger_group",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1686,
+  "since": 1,
+  "part_family": "trg_b_two_stage_triggers"
+ }
+]

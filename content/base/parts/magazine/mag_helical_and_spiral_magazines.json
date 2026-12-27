@@ -1,0 +1,894 @@
+[
+ {
+  "id": "mag_coilspire_tube",
+  "name": "Coilspire Tube",
+  "desc": "Long tube, spiral feed, slim body",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 100,
+    "label": "Coilspire Tube"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -6,
+    "label": "Coilspire Tube"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Coilspire Tube"
+   }
+  ],
+  "tags": [
+   "feed:drum",
+   "well_r"
+  ],
+  "deferred": [
+   "slim: `extra.stealth` does not scale with capacity"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.87,
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Slim: Con unaffected by capacity",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1211,
+  "since": 1,
+  "part_family": "mag_helical_and_spiral_magazines"
+ },
+ {
+  "id": "mag_corkscrew_match",
+  "name": "Corkscrew Match",
+  "desc": "Accurate feed, slow load",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 60,
+    "label": "Corkscrew Match"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Corkscrew Match"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 30,
+    "label": "Corkscrew Match"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Corkscrew Match",
+    "state": {
+     "part_shots": {
+      "lte": 20
+     }
+    }
+   }
+  ],
+  "tags": [
+   "feed:drum",
+   "well_r"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.38,
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Acc + for the first 20 rounds after loading",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1212,
+  "since": 1,
+  "part_family": "mag_helical_and_spiral_magazines"
+ },
+ {
+  "id": "mag_whirlfeed_sidearm",
+  "name": "Whirlfeed Sidearm",
+  "desc": "Pistol-class spiral",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 30,
+    "label": "Whirlfeed Sidearm"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Whirlfeed Sidearm"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Whirlfeed Sidearm",
+    "state": {
+     "still_s": {
+      "gte": 0.5
+     }
+    }
+   }
+  ],
+  "extra": {
+   "stealth": -1
+  },
+  "tags": [
+   "feed:drum",
+   "well_s"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.21,
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Hnd penalty is lost when the gun is fired from a rest",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1213,
+  "since": 1,
+  "part_family": "mag_helical_and_spiral_magazines"
+ },
+ {
+  "id": "mag_auger_stack",
+  "name": "Auger Stack",
+  "desc": "Mid-barrel loading, oversized",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 120,
+    "label": "Auger Stack"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -12,
+    "label": "Auger Stack"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "tilt_jam",
+    "stance"
+   ]
+  },
+  "tags": [
+   "feed:drum",
+   "well_h"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "mag",
+    "full"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_h",
+   "also_fits": []
+  },
+  "mass_kg": 1.14,
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Unaffected by mag-well tilt or stance",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1214,
+  "since": 1,
+  "part_family": "mag_helical_and_spiral_magazines"
+ },
+ {
+  "id": "mag_hush_helix",
+  "name": "Hush Helix",
+  "desc": "Light, quiet spring feed",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 40,
+    "label": "Hush Helix"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -8,
+    "label": "Hush Helix"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Hush Helix",
+    "state": {
+     "part_shots": {
+      "gte": 30
+     }
+    }
+   }
+  ],
+  "tags": [
+   "feed:drum",
+   "well_p"
+  ],
+  "deferred": [
+   "the counter resets on a Clean action"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "smg",
+    "pistol"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_p",
+   "also_fits": []
+  },
+  "mass_kg": 0.27,
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Rel drops after 30 rounds fired without cleaning",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1215,
+  "since": 1,
+  "part_family": "mag_helical_and_spiral_magazines"
+ },
+ {
+  "id": "mag_dual_helix_spindle",
+  "name": "Dual-Helix Spindle",
+  "desc": "Interlaced twin helix, balanced",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 80,
+    "label": "Dual-Helix Spindle"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Dual-Helix Spindle"
+   }
+  ],
+  "tags": [
+   "feed:drum",
+   "well_r"
+  ],
+  "deferred": [
+   "a jam clears in one beat (jam clear time 0.5 s)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.64,
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "A jam clears in one beat because the second helix keeps feeding",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1216,
+  "since": 1,
+  "part_family": "mag_helical_and_spiral_magazines"
+ },
+ {
+  "id": "mag_ribbon_flat_helix",
+  "name": "Ribbon Flat Helix",
+  "desc": "Flat helix, slim profile",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 70,
+    "label": "Ribbon Flat Helix"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Ribbon Flat Helix"
+   }
+  ],
+  "tags": [
+   "feed:drum",
+   "well_p"
+  ],
+  "deferred": [
+   "deferred: extra.stealth +1 while slung"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "smg",
+    "pistol"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_p",
+   "also_fits": []
+  },
+  "mass_kg": 0.43,
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Con + while slung",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1217,
+  "since": 1,
+  "part_family": "mag_helical_and_spiral_magazines"
+ },
+ {
+  "id": "mag_bore_wind_sealed",
+  "name": "Bore-Wind Sealed",
+  "desc": "Sealed, dirt resistant",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 55,
+    "label": "Bore-Wind Sealed"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Bore-Wind Sealed"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 20,
+    "label": "Bore-Wind Sealed"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "mud",
+    "dust"
+   ]
+  },
+  "tags": [
+   "feed:drum",
+   "well_r",
+   "sealed"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.35,
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Immune to dust and mud Rel penalties",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1218,
+  "since": 1,
+  "part_family": "mag_helical_and_spiral_magazines"
+ },
+ {
+  "id": "mag_counter_coil",
+  "name": "Counter-Coil",
+  "desc": "Counter-rotating helixes cancel spin",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 60,
+    "label": "Counter-Coil"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Counter-Coil"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Counter-Coil",
+    "state": {
+     "shot_in_string": {
+      "gte": 10
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Counter-Coil",
+    "state": {
+     "shot_in_string": {
+      "gte": 10
+     }
+    }
+   }
+  ],
+  "tags": [
+   "feed:drum",
+   "well_r"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.38,
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Rec - during sustained fire (10+ rounds)",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1219,
+  "since": 1,
+  "part_family": "mag_helical_and_spiral_magazines"
+ }
+]

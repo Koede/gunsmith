@@ -1,0 +1,477 @@
+[
+ {
+  "id": "rel_standard_release",
+  "name": "Standard Release",
+  "desc": "Baseline",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "reference release, no quirks"
+  ],
+  "fits": {
+   "type": "bolt_release",
+   "standard": "rel_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 25,
+  "complexity": 1,
+  "special": "Baseline: no bonus, no penalty",
+  "category": "bolt_release",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1763,
+  "since": 1,
+  "part_family": "rel_bolt_releases_rel"
+ },
+ {
+  "id": "rel_extended_paddle",
+  "name": "Extended Paddle",
+  "desc": "Big paddle",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Extended Paddle"
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "bolt_release",
+   "standard": "rel_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 25,
+  "complexity": 1,
+  "special": "Thumb Sweep: reload time -4%",
+  "category": "bolt_release",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1764,
+  "since": 1,
+  "part_family": "rel_bolt_releases_rel"
+ },
+ {
+  "id": "rel_ambi_release",
+  "name": "Ambi Release",
+  "desc": "Both sides",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2.25,
+    "label": "Ambi Release"
+   }
+  ],
+  "tags": [
+   "ambi_controls"
+  ],
+  "fits": {
+   "type": "bolt_release",
+   "standard": "rel_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 25,
+  "complexity": 1,
+  "special": "Either Hand: no left-hand penalty",
+  "category": "bolt_release",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1765,
+  "since": 1,
+  "part_family": "rel_bolt_releases_rel"
+ },
+ {
+  "id": "rel_auto_drop_release",
+  "name": "Auto-Drop Release",
+  "desc": "Releases when the magazine seats",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -2,
+    "label": "Auto-Drop Release"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Auto-Drop Release"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: 5 percent chance of an early drop when bumped (unit RNG)"
+  ],
+  "fits": {
+   "type": "bolt_release",
+   "standard": "rel_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 25,
+  "complexity": 1,
+  "special": "Auto Seat: reload time -8%, but 5% chance of an early drop when bumped",
+  "category": "bolt_release",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1766,
+  "since": 1,
+  "part_family": "rel_bolt_releases_rel"
+ },
+ {
+  "id": "rel_hold_open_plus",
+  "name": "Hold-Open Plus",
+  "desc": "Robust hold-open",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 3,
+    "label": "Hold-Open Plus"
+   }
+  ],
+  "tags": [
+   "hold_open"
+  ],
+  "deferred": [
+   "the bolt locks open on an empty magazine every time"
+  ],
+  "fits": {
+   "type": "bolt_release",
+   "standard": "rel_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 25,
+  "complexity": 1,
+  "special": "Locks Open: bolt locks on an empty magazine every time",
+  "category": "bolt_release",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1767,
+  "since": 1,
+  "part_family": "rel_bolt_releases_rel"
+ },
+ {
+  "id": "rel_slim_flush_release",
+  "name": "Slim Flush Release",
+  "desc": "Low profile",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -0.75,
+    "label": "Slim Flush Release"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: cannot snag (no holster in v1)"
+  ],
+  "fits": {
+   "type": "bolt_release",
+   "standard": "rel_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 0,
+  "price": 25,
+  "complexity": 1,
+  "special": "Flush: cannot snag",
+  "category": "bolt_release",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1768,
+  "since": 1,
+  "part_family": "rel_bolt_releases_rel"
+ },
+ {
+  "id": "rel_triangle_pad",
+  "name": "Triangle Pad",
+  "desc": "Triangle paddle",
+  "impl": "D",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "deferred: no gloves in v1"
+  ],
+  "fits": {
+   "type": "bolt_release",
+   "standard": "rel_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 25,
+  "complexity": 1,
+  "special": "Gloved Thumb: reload time -3% with gloves",
+  "category": "bolt_release",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1769,
+  "since": 1,
+  "part_family": "rel_bolt_releases_rel"
+ },
+ {
+  "id": "rel_wide_speed_pad",
+  "name": "Wide Speed Pad",
+  "desc": "Wide pad for speed",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Wide Speed Pad"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -1,
+    "label": "Wide Speed Pad",
+    "state": {
+     "weather": "dirt"
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "bolt_release",
+   "standard": "rel_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 25,
+  "complexity": 1,
+  "special": "Speed Pad: reload time -6%",
+  "category": "bolt_release",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1770,
+  "since": 1,
+  "part_family": "rel_bolt_releases_rel"
+ },
+ {
+  "id": "rel_quiet_release",
+  "name": "Quiet Release",
+  "desc": "Soft stop",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -2,
+    "label": "Quiet Release"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: no click on release (audio event only)"
+  ],
+  "fits": {
+   "type": "bolt_release",
+   "standard": "rel_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 25,
+  "complexity": 1,
+  "special": "Soft Drop: no click on release",
+  "category": "bolt_release",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1771,
+  "since": 1,
+  "part_family": "rel_bolt_releases_rel"
+ },
+ {
+  "id": "rel_bolt_stop_lever",
+  "name": "Bolt-Stop Lever",
+  "desc": "For bolt actions",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 2,
+    "label": "Bolt-Stop Lever"
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "bolt_release",
+   "standard": "rel_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 25,
+  "complexity": 1,
+  "requires": [
+   "bolt_class"
+  ],
+  "special": "Cycle Stop: cycle Rel+2",
+  "category": "bolt_release",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1773,
+  "since": 1,
+  "part_family": "rel_bolt_releases_rel"
+ },
+ {
+  "id": "rel_fail_safe_latch",
+  "name": "Fail-Safe Latch",
+  "desc": "Refuses release on a jam",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 5,
+    "label": "Fail-Safe Latch"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 2,
+    "label": "Fail-Safe Latch",
+    "state": {
+     "jammed": true
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "will not auto-release while jammed"
+  ],
+  "fits": {
+   "type": "bolt_release",
+   "standard": "rel_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 25,
+  "complexity": 1,
+  "special": "Jam-Hold: will not auto-release while jammed; reload +2%",
+  "category": "bolt_release",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1774,
+  "since": 1,
+  "part_family": "rel_bolt_releases_rel"
+ },
+ {
+  "id": "rel_two_stage_release",
+  "name": "Two-Stage Release",
+  "desc": "Tap drops, hold locks",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 0.75,
+    "label": "Two-Stage Release"
+   }
+  ],
+  "tags": [
+   "hold_open"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"release\",\"default\":true},{\"id\":\"lock_open\"}]",
+   "tap releases, hold locks open"
+  ],
+  "fits": {
+   "type": "bolt_release",
+   "standard": "rel_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 25,
+  "complexity": 1,
+  "special": "Choose: tap releases, hold locks open",
+  "category": "bolt_release",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1775,
+  "since": 1,
+  "part_family": "rel_bolt_releases_rel"
+ }
+]

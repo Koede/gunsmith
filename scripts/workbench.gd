@@ -72,7 +72,7 @@ func _ready() -> void:
 	add_child(_anchor_gizmos)
 	_build_ui()
 	var args := _parse_args()
-	var preset_id: String = args.get("preset", presets[0]["id"] if presets.size() > 0 else "")
+	var preset_id: String = args.get("preset", "carbine")
 	_apply_preset(preset_id)
 	if args.has("finish"):
 		_set_all_finish(args["finish"])
@@ -128,9 +128,17 @@ func _parse_args() -> Dictionary:
 	return out
 
 func _load_presets() -> void:
-	var f := FileAccess.open("res://data/presets.json", FileAccess.READ)
-	if f:
-		presets = JSON.parse_string(f.get_as_text())
+	# Finished example builds first, then one entry per receiver, grouped by class. Picking a receiver seats its unit
+	# bundle and fills the gun.
+	presets = []
+	for p in JSON.parse_string(FileAccess.get_file_as_string(PartDB.CONTENT + "/data/presets.json")):
+		presets.append({"id": p["id"], "name": "★ " + String(p["name"]), "tree": p["tree"]})
+	var rows := []
+	for rid in PartDB.by_category.get("receiver", []):
+		var rec := PartDB.get_part(rid)
+		rows.append({"id": rid, "name": "%s · %s" % [String(rec.get("class", "")).capitalize(), rec["name"]], "class": rec.get("class", "")})
+	rows.sort_custom(func(a, b): return a["name"] < b["name"])
+	presets.append_array(rows)
 
 # --- environment -------------------------------------------------------------------
 
@@ -428,10 +436,19 @@ func _add_check(parent: Control, text: String, val: bool, cb: Callable) -> void:
 # --- presets / data ---------------------------------------------------------------------
 
 func _apply_preset(preset_id: String) -> void:
-	for p in presets:
-		if p["id"] == preset_id:
-			build.root = build.from_dict(p["tree"])
+	for i in presets.size():
+		if presets[i]["id"] == preset_id:
+			var fin := build.default_finish
+			if presets[i].has("tree"):
+				build = Build.new()
+				build.root = build.from_dict(presets[i]["tree"])
+			else:
+				build = Build.for_receiver(preset_id)
+				Autofill.fill(build)
+			build.default_finish = fin
 			selected_path = []
+			if preset_opt:
+				preset_opt.select(i)
 			return
 
 func _set_all_finish(fid: String) -> void:
@@ -440,18 +457,13 @@ func _set_all_finish(fid: String) -> void:
 		n["finish"] = fid
 
 func _node_at(path: Array) -> Dictionary:
-	var n := build.root
-	for aid in path:
-		if not n["children"].has(aid):
-			return {}
-		n = n["children"][aid]
-	return n
+	return build.node_at(path)
 
-func _offer_for(parent: Dictionary, anchor: String) -> Dictionary:
-	for o in PartDB.get_part(parent["id"]).get("offers", []):
-		if o["anchor"] == anchor:
-			return o
-	return {}
+func _slot_for(parent: Dictionary, key: String) -> Dictionary:
+	return build.slot_for(parent, key)
+
+func _is_shell(rec: Dictionary) -> bool:
+	return rec.get("shell", false) or rec.get("category", "") in ["receiver", "handguard"]
 
 # --- assembly ---------------------------------------------------------------------------
 
@@ -502,13 +514,13 @@ func _rebuild(full: bool = true) -> void:
 	_refresh_info()
 	_update_status()
 
-func _place(node: Dictionary, parent: Node3D, path: Array, local_xf: Transform3D) -> void:
+func _place(node: Dictionary, parent: Node3D, path: Array, local_xf: Transform3D, parent_tpl: Node3D = null) -> void:
 	var rec := PartDB.get_part(node["id"])
 	var fin: String = node["finish"] if node["finish"] != "" else build.default_finish
 	var tpl := _template(node["id"], fin)
 	var inst := _clone(tpl)
 	inst.set_meta("path", path)
-	inst.set_meta("shell", rec.get("shell", false))
+	inst.set_meta("shell", _is_shell(rec))
 	var mount := PartDB.anchor_transform(tpl, "mount")
 	inst.transform = local_xf * mount.affine_inverse()
 	parent.add_child(inst)
@@ -516,21 +528,29 @@ func _place(node: Dictionary, parent: Node3D, path: Array, local_xf: Transform3D
 	for c in inst.get_children():
 		if c.has_meta("anim") and not (c.get_meta("anim") as Dictionary).is_empty():
 			_animated.append(c)
-	var offers: Array = rec.get("offers", [])
-	for o in offers:
-		var axf := PartDB.anchor_transform(tpl, o["anchor"])
-		var child_path := path + [o["anchor"]]
+	for s in build.slots_of_node(node):
+		var axf := PartDB.slot_transform(tpl, s, parent_tpl, inst.transform)
+		var child_path := path + [s["key"]]
 		var ex := Vector3.ZERO
-		if explode > 0.0:
-			var dirv: Array = o.get("explode", [])
-			var d := Vector3(dirv[0], dirv[1], dirv[2]) if dirv.size() == 3 else (axf.origin.normalized() if axf.origin.length() > 0.01 else Vector3.UP)
+		if explode > 0.0 and s["offer"]["type"] != "fire_unit":      # a unit bundle has no body: its parts spread, it stays
+			var d := axf.origin.normalized() if axf.origin.length() > 0.01 else Vector3.UP
+			var hint: Array = s["offer"].get("explode", [])
+			if hint.size() == 3:
+				d = Vector3(hint[0], hint[1], hint[2])
 			ex = d.normalized() * explode * 0.075
 		var slot_xf := Transform3D(axf.basis, axf.origin + ex)
-		if node["children"].has(o["anchor"]):
-			_place(node["children"][o["anchor"]], inst, child_path, slot_xf)
+		if node["children"].has(s["key"]):
+			_place(node["children"][s["key"]], inst, child_path, slot_xf, tpl)
 		else:
-			_add_gizmo(inst, slot_xf, child_path, o)
+			_add_gizmo(inst, slot_xf, child_path, s["offer"])
 	_apply_selection_highlight(inst, path)
+
+# Optional slots inside the gun: their markers would cover the receiver, and a tap picks markers first, so they only show
+# when the inside does (x-ray or explode). They are always in the Build tree.
+const INSIDE_TYPES := ["chamber", "firing_pin", "recoil_spring", "buffer"]
+
+func _marker_reachable(g: Node3D) -> bool:
+	return xray or explode > 0.0 or not g.get_meta("inside", false)
 
 func _add_gizmo(parent: Node3D, xf: Transform3D, path: Array, offer: Dictionary) -> void:
 	var mi := MeshInstance3D.new()
@@ -543,12 +563,13 @@ func _add_gizmo(parent: Node3D, xf: Transform3D, path: Array, offer: Dictionary)
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	var sel: bool = (path == selected_path)
-	m.albedo_color = Color(0.2, 0.9, 1.0, 0.95) if sel else (Color(1.0, 0.75, 0.2, 0.85) if offer.get("required", false) else Color(0.6, 0.65, 0.7, 0.6))
+	m.albedo_color = Color(0.2, 0.9, 1.0, 0.95) if sel else (Color(1.0, 0.75, 0.2, 0.85) if offer.get("rule", "optional") == "required" else Color(0.6, 0.65, 0.7, 0.6))
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.no_depth_test = true
 	mi.material_override = m
 	mi.transform = xf
-	mi.visible = show_anchors
+	mi.set_meta("inside", offer.get("rule", "optional") != "required" and offer["type"] in INSIDE_TYPES)
+	mi.visible = show_anchors and _marker_reachable(mi)
 	mi.set_meta("gizmo", true)
 	mi.set_meta("path", path)
 	if sel:
@@ -581,6 +602,8 @@ func _meshes_of(inst: Node3D) -> Array:
 var _xray_mats := {}
 
 func _apply_xray() -> void:
+	for g in _anchor_gizmos_all():
+		g.visible = show_anchors and _marker_reachable(g)
 	for key in _part_nodes:
 		var inst: Node3D = _part_nodes[key]
 		var shell: bool = inst.get_meta("shell", false)
@@ -605,7 +628,7 @@ func _xray_of(base: Material) -> Material:
 	_xray_mats[base] = m
 	return m
 
-const CATALOG_ORDER := ["receiver", "barrel", "handguard", "stock", "grip", "magazine", "optic", "muzzle", "accessory", "internals"]
+const CATALOG_ORDER := ["receiver", "barrel", "muzzle_device", "handguard", "stock", "grip", "foregrip", "magazine", "optic", "optic_mount", "laser", "light", "bipod", "sling", "accessory", "extender", "chamber", "firing_pin", "bolt", "trigger_group", "selector", "charging_handle"]
 
 func _build_catalog() -> void:
 	var z := 0.0
@@ -635,7 +658,7 @@ func _build_catalog() -> void:
 			if rec["category"] == "receiver":
 				mount = Transform3D.IDENTITY
 			inst.position = Vector3(x - cx, 0.0, z)
-			inst.set_meta("shell", rec.get("shell", false))
+			inst.set_meta("shell", _is_shell(rec))
 			inst.set_meta("path", [pid])
 			model_root.add_child(inst)
 			_part_nodes[pid] = inst
@@ -675,15 +698,16 @@ func _fill_tree(item: TreeItem, node: Dictionary, path: Array, slot_label: Strin
 	item.set_metadata(0, path)
 	if path == selected_path:
 		item.select(0)
-	for o in rec.get("offers", []):
-		var child_path := path + [o["anchor"]]
+	for s in build.slots_of_node(node):
+		var child_path := path + [s["key"]]
 		var child := tree.create_item(item)
-		if node["children"].has(o["anchor"]):
-			_fill_tree(child, node["children"][o["anchor"]], child_path, String(o["slot"]).replace("_", " "))
+		var label := String(s["key"]).replace("_", " ").replace("#", " ")
+		if node["children"].has(s["key"]):
+			_fill_tree(child, node["children"][s["key"]], child_path, label)
 		else:
-			child.set_text(0, "%s: (empty)" % String(o["slot"]).replace("_", " "))
+			child.set_text(0, "%s: (empty)" % label)
 			child.set_metadata(0, child_path)
-			child.set_custom_color(0, Color(1.0, 0.8, 0.3) if o.get("required", false) else Color(0.6, 0.65, 0.7))
+			child.set_custom_color(0, Color(1.0, 0.8, 0.3) if s["offer"].get("rule", "optional") == "required" else Color(0.6, 0.65, 0.7))
 			if child_path == selected_path:
 				child.select(0)
 
@@ -708,8 +732,8 @@ func _slot_of_selection() -> Dictionary:
 	var parent := _node_at(selected_path.slice(0, selected_path.size() - 1))
 	if parent.is_empty():
 		return {}
-	var anchor: String = selected_path[selected_path.size() - 1]
-	return {"parent": parent, "offer": _offer_for(parent, anchor), "node": parent["children"].get(anchor, {})}
+	var key: String = selected_path[selected_path.size() - 1]
+	return {"parent": parent, "offer": _slot_for(parent, key), "node": parent["children"].get(key, {})}
 
 func _refresh_candidates() -> void:
 	cand_list.clear()
@@ -717,12 +741,16 @@ func _refresh_candidates() -> void:
 	var sel := _slot_of_selection()
 	if sel.is_empty():
 		return
-	var slot_type := "root"
-	if not sel["offer"].is_empty():
-		slot_type = sel["offer"]["slot"]
 	_cand_offer = sel["offer"]
 	_cand_parent = sel["parent"]
-	for pid in PartDB.candidates(slot_type):
+	var pool: Array
+	if sel["offer"].is_empty():
+		pool = PartDB.by_category.get("receiver", [])
+	else:
+		var off: Dictionary = sel["offer"]["offer"]
+		pool = PartDB.candidates(off["type"], off["standard"], off.get("also_accepts", []))
+	var rows := []   # [group, name, id, ok, tip, warn]
+	for pid in pool:
 		var rec := PartDB.get_part(pid)
 		var ok := true
 		var tip := ""
@@ -732,17 +760,26 @@ func _refresh_candidates() -> void:
 			ok = r["ok"]
 			tip = "\n".join(r["reasons"])
 			warn = "\n".join(r["warnings"])
+		rows.append([0 if (ok and warn == "") else (1 if ok else 2), rec["name"], pid, ok, tip, warn])
+	rows.sort_custom(func(a, b): return a[0] < b[0] or (a[0] == b[0] and a[1] < b[1]))
+	var shown_blocked := 0
+	for row in rows:
+		var pid: String = row[2]
 		var cur: bool = (not sel["node"].is_empty() and sel["node"]["id"] == pid)
-		var label: String = ("● " if cur else "") + rec["name"]
-		if warn != "":
+		if row[0] == 2:
+			shown_blocked += 1
+			if shown_blocked > 60 and not cur:
+				continue   # long blocked tails are collapsed; the reason for each is in its tooltip
+		var label: String = ("● " if cur else "") + String(row[1])
+		if row[5] != "":
 			label += "  (!)"
 		var i := cand_list.add_item(label)
 		_cand_ids.append(pid)
-		cand_list.set_item_tooltip(i, tip if tip != "" else warn)
-		if not ok:
+		cand_list.set_item_tooltip(i, row[4] if row[4] != "" else row[5])
+		if not row[3]:
 			cand_list.set_item_custom_fg_color(i, Color(0.9, 0.35, 0.35))
-			cand_list.set_item_tooltip(i, "Cannot install: " + tip)
-		elif warn != "":
+			cand_list.set_item_tooltip(i, "Cannot install: " + String(row[4]))
+		elif row[5] != "":
 			cand_list.set_item_custom_fg_color(i, Color(1.0, 0.8, 0.3))
 		if cur:
 			cand_list.select(i)
@@ -758,15 +795,8 @@ func install_part(pid: String) -> bool:
 	if sel.is_empty() or sel["offer"].is_empty():
 		# swapping the root receiver: keep the compatible children
 		if selected_path.is_empty():
-			var old := build.root
-			var node := Build.make_node(pid, old["finish"])
-			var offers := {}
-			for o in PartDB.get_part(pid).get("offers", []):
-				offers[o["anchor"]] = o
-			for aid in old["children"]:
-				if offers.has(aid):
-					node["children"][aid] = old["children"][aid]
-			build.root = node
+			build.swap_receiver(pid)
+			selected_path = []
 			_rebuild()
 			return true
 		return false
@@ -774,8 +804,8 @@ func install_part(pid: String) -> bool:
 	if not r["ok"]:
 		_refresh_info(pid)
 		return false
-	var anchor: String = selected_path[selected_path.size() - 1]
-	build.install(sel["parent"], anchor, pid)
+	var key: String = selected_path[selected_path.size() - 1]
+	build.install(sel["parent"], key, pid)
 	_rebuild()
 	return true
 
@@ -786,6 +816,15 @@ func _on_remove() -> void:
 	build.remove(sel["parent"], selected_path[selected_path.size() - 1])
 	_rebuild()
 
+const RARITY := ["common", "uncommon", "rare", "exotic"]      # handoff glossary, C/U/R/E tier
+
+## A change with its sign and no trailing zeros: +3, -7.5 (GDScript has no %g).
+func _signed(v: float) -> String:
+	return ("+" if v >= 0.0 else "") + _plain(v)
+
+func _plain(v: float) -> String:
+	return String.num(v, 2).trim_suffix(".0")
+
 func _refresh_info(preview_id: String = "") -> void:
 	var sel := _slot_of_selection()
 	var pid := preview_id
@@ -795,44 +834,72 @@ func _refresh_info(preview_id: String = "") -> void:
 		info.text = "[i]Empty slot. Pick a part from the list.[/i]"
 		return
 	var rec := PartDB.get_part(pid)
-	var t := "[b]%s[/b]\n[color=#9aa]%s  ·  %s[/color]\n" % [rec["name"], rec["category"], rec.get("rarity", "")]
-	t += "Weight %.2f kg   Price %d\n" % [rec.get("weight", 0.0), rec.get("price", 0)]
-	if rec.has("caliber"):
-		t += "Calibers: %s\n" % ", ".join(rec["caliber"])
-	t += "Tags: %s\n" % ", ".join(rec.get("tags", []))
+	var t := "[b]%s[/b]\n[color=#9aa]%s  ·  %s[/color]\n" % [rec["name"], String(rec["category"]).replace("_", " "), RARITY[clampi(int(rec.get("rarity", 0)), 0, 3)]]
+	t += "Weight %.2f kg   Price %d   Complexity %d\n" % [rec.get("mass_kg", 0.0), rec.get("price", 0), rec.get("complexity", 0)]
+	if rec.get("desc", "") != "":
+		t += "[i]%s[/i]\n" % rec["desc"]
+	var cals := PartDB.accepted_calibers(rec)
+	if rec.get("ammo", {}).get("accepts_families", []).size() > 0:
+		t += "Ammo families: %s\n" % ", ".join(rec["ammo"]["accepts_families"])
+	elif cals.size() > 0:
+		t += "Calibers: %s\n" % ", ".join(cals.map(func(c): return PartDB.calibers.get(c, {}).get("name", c)))
+	if rec.get("tags", []).size() > 0:
+		t += "Gives: %s\n" % ", ".join(rec["tags"])
 	if rec.get("requires", []).size() > 0:
-		t += "Requires: %s\n" % ", ".join(rec["requires"])
+		t += "Needs: %s\n" % ", ".join(rec["requires"].map(func(e): return e["tag"] if e is Dictionary else e))
 	if rec.get("forbids", []).size() > 0:
-		t += "Conflicts: %s\n" % ", ".join(rec["forbids"])
+		t += "Blocks: %s\n" % ", ".join(rec["forbids"].map(func(e): return e["tag"] if e is Dictionary else e))
 	for mod in rec.get("modifiers", []):
 		var v: float = mod["value"]
-		t += "  %s %s %s\n" % [mod["stat"], "+" if mod["op"] == "add" and v >= 0 else ("×" if mod["op"] == "mul" else ""), str(v)]
-	if rec.has("note"):
-		t += "\n[i]%s[/i]\n" % rec["note"]
+		var sym := ""
+		match mod["op"]:
+			"add": sym = _signed(v)
+			"mul_pct": sym = _signed(v) + "%"
+			"set": sym = "= " + _plain(v)
+			_: sym = str(v)
+		var cond := "  (when %s)" % JSON.stringify(mod["state"]) if mod.has("state") else ""
+		t += "  %s %s%s\n" % [mod["stat"], sym, cond]
+	if rec.get("physics", {}).has("flash_scale"):
+		t += "  muzzle flash %s%%\n" % _signed((float(rec["physics"]["flash_scale"]) - 1.0) * 100.0)
+	if rec.get("special", "") != "":
+		t += "\n[i]%s[/i]\n" % rec["special"]
 	if not sel.is_empty() and not sel["offer"].is_empty() and preview_id != "":
 		var r := Validator.can_install(build, sel["parent"], sel["offer"], pid)
 		if not r["ok"]:
 			t += "\n[color=#e55]Cannot install:\n - %s[/color]\n" % "\n - ".join(r["reasons"])
+		else:
+			var d := Stats.delta(build, selected_path.slice(0, selected_path.size() - 1), selected_path[selected_path.size() - 1], pid)
+			if not d.is_empty():
+				t += "\n[b]Build change[/b]\n"
+				for st in d:
+					var good: bool = (d[st] > 0) == (PartDB.stats_def[st]["good"] == "up")
+					t += "  [color=%s]%s %+.1f[/color]\n" % ["#6c6" if good else "#e66", PartDB.stats_def[st]["abbr"], d[st]]
 		for w in r["warnings"]:
 			t += "\n[color=#fc3]Warning: %s[/color]\n" % w
 	var anchors := []
 	for o in rec.get("offers", []):
-		anchors.append(String(o["slot"]))
+		anchors.append(String(o["id"]))
 	if anchors.size() > 0:
 		t += "\nOffers slots: %s\n" % ", ".join(anchors)
 	info.text = t
 
 func _update_status() -> void:
 	var tris := 0
-	for n in build.all_nodes():
-		pass
 	for key in _part_nodes:
 		tris += int(_part_nodes[key].get_meta("tris", 0))
 	var issues := Validator.audit(build)
 	var cal := Validator.usable_calibers(build, null)
-	var txt := "Weight %.2f kg   |   Parts %d   |   Full-detail triangles ≈ %d   |   Usable ammo: %s" % [build.total_weight(), build.all_nodes().size(), tris, ", ".join(cal) if cal.size() > 0 else "NONE"]
-	if issues.size() > 0:
-		txt += "\n⚠ " + "  ·  ".join(issues.slice(0, 4))
+	var st: Dictionary = Stats.compute(build)["build"]
+	var names := cal.map(func(c): return PartDB.calibers.get(c, {}).get("name", c))
+	var ammo_txt := "NONE"
+	if names.size() > 0:
+		ammo_txt = ", ".join(names.slice(0, 3)) + (" +%d" % (names.size() - 3) if names.size() > 3 else "")
+	var txt := "Parts %d  ·  %.2f kg  ·  Ammo: %s" % [build.all_nodes().size(), build.total_weight(), ammo_txt]
+	if not st.is_empty() and st.has("damage"):
+		txt += "\nDMG %d  ROF %d  SPR %.1f  RCV %.0f  RNG %d  REL %d  CAP %d  HND %.0f" % [st["damage"], st["fire_rate"], st["spread"], st["recoil_v"], st["range"], st["reliability"], st["magazine_size"], st["handling"]]
+	var shown := issues.filter(func(i): return i["severity"] != "info")
+	if shown.size() > 0:
+		txt += "\n⚠ " + "  ·  ".join(shown.slice(0, 3).map(func(i): return i["text"]))
 	status.text = txt
 
 # --- camera / input -----------------------------------------------------------------------------

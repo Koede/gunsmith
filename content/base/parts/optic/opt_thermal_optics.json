@@ -1,0 +1,812 @@
+[
+ {
+  "id": "opt_heat_lens_close",
+  "name": "Heat Lens Close",
+  "desc": "Basic thermal for close ranges.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Heat Lens Close",
+    "state": {
+     "light_level": "night"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": 1
+  },
+  "power": {
+   "draw": "high"
+  },
+  "tags": [
+   "rk_thermal",
+   "reticle_slot",
+   "electronic",
+   "thermal",
+   "thermal_palette"
+  ],
+  "deferred": [
+   "deferred: sees through smoke at close range, white-hot only"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.8,
+  "rarity": 1,
+  "price": 1050,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Smoke see: sees through smoke at close range, white-hot only.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1466,
+  "since": 1,
+  "part_family": "opt_thermal_optics"
+ },
+ {
+  "id": "opt_reach_thermal",
+  "name": "Reach Thermal",
+  "desc": "Mid-range thermal.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 15,
+    "label": "Reach Thermal"
+   }
+  ],
+  "optic": {
+   "zoom": 4,
+   "ads_mult": 1.15,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "high"
+  },
+  "tags": [
+   "rk_thermal",
+   "reticle_slot",
+   "electronic",
+   "thermal"
+  ],
+  "deferred": [
+   "deferred: after 3 quick shots barrel glow blooms (`spread mul_pct +8 @shot_in_string=gte:3`) and the reticle lags 0.2 s"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.8,
+  "rarity": 2,
+  "price": 1575,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Heat smear: after 3 quick shots, barrel glow blooms (Acc -1) and the reticle lags.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1467,
+  "since": 1,
+  "part_family": "opt_thermal_optics"
+ },
+ {
+  "id": "opt_warm_body_thermal",
+  "name": "Warm-Body Thermal",
+  "desc": "Highlights warm bodies.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Warm-Body Thermal",
+    "state": {
+     "light_level": "night"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "high"
+  },
+  "tags": [
+   "rk_thermal",
+   "reticle_slot",
+   "electronic",
+   "thermal"
+  ],
+  "deferred": [
+   "deferred: living targets are outlined, cold targets are not (targets have `warm` true or false)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.8,
+  "rarity": 2,
+  "price": 1575,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Outline: living targets stand out, cold targets do not.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1468,
+  "since": 1,
+  "part_family": "opt_thermal_optics"
+ },
+ {
+  "id": "opt_clip_on_thermal",
+  "name": "Clip-On Thermal",
+  "desc": "Clips in front of a day scope.",
+  "impl": "D",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_thermal",
+   "reticle_slot",
+   "electronic",
+   "thermal",
+   "stacking"
+  ],
+  "deferred": [
+   "deferred: boot time 3 s",
+   "stacks with a day optic"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.6,
+  "rarity": 1,
+  "price": 1050,
+  "complexity": 3,
+  "span": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Boot time: 3 s to start. Stacks with a day scope.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "uid": 1469,
+  "since": 1,
+  "part_family": "opt_thermal_optics"
+ },
+ {
+  "id": "opt_pocket_monocular",
+  "name": "Pocket Monocular",
+  "desc": "Handheld scanner.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 20,
+    "label": "Pocket Monocular"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_thermal",
+   "reticle_slot",
+   "electronic",
+   "thermal",
+   "no_weapon_slot",
+   "handheld"
+  ],
+  "deferred": [
+   "deferred: handheld scan: a free action that outlines targets within range for 5 s, no aim bonus",
+   "the part has no gun function and is a rail accessory only so it can be stored in the build"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.8,
+  "rarity": 1,
+  "price": 1050,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Scan only: free action that marks targets for 5 s, no aim bonus.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1470,
+  "since": 1,
+  "part_family": "opt_thermal_optics"
+ },
+ {
+  "id": "opt_fog_cutter",
+  "name": "Fog Cutter",
+  "desc": "Cuts through smoke and fog.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Fog Cutter",
+    "state": {
+     "smoke": true
+    }
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Fog Cutter",
+    "state": {
+     "weather": "wet"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "high"
+  },
+  "malf": {
+   "immune": [
+    "fog"
+   ]
+  },
+  "tags": [
+   "rk_thermal",
+   "reticle_slot",
+   "electronic",
+   "thermal",
+   "immune:fog"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.8,
+  "rarity": 2,
+  "price": 1575,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Fog cutter: ignores fog, but Vis -2 in rain.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1471,
+  "since": 1,
+  "part_family": "opt_thermal_optics"
+ },
+ {
+  "id": "opt_polarity_thermal",
+  "name": "Polarity Thermal",
+  "desc": "White-hot and black-hot palettes.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Polarity Thermal"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Polarity Thermal",
+    "when": {
+     "has": "polarity_match",
+     "scope": "build"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_thermal",
+   "reticle_slot",
+   "electronic",
+   "thermal",
+   "toggle"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"white_hot\",\"default\":true},{\"id\":\"black_hot\"}]",
+   "the right palette against the backdrop adds +1 Acc"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.8,
+  "rarity": 1,
+  "price": 1050,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Polarity swap: choosing the right palette against the background gives +1 Acc.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1472,
+  "since": 1,
+  "part_family": "opt_thermal_optics"
+ },
+ {
+  "id": "opt_budget_bolometer",
+  "name": "Budget Bolometer",
+  "desc": "Low-res.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Budget Bolometer",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "economy": {
+   "cost_step": -2
+  },
+  "tags": [
+   "rk_thermal",
+   "reticle_slot",
+   "electronic",
+   "thermal"
+  ],
+  "deferred": [
+   "deferred: slow refresh: `handling add -4 @turning_fast=true"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.8,
+  "rarity": 0,
+  "price": 448,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Slow refresh: ADS -2 on fast turns.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1473,
+  "since": 1,
+  "part_family": "opt_thermal_optics"
+ },
+ {
+  "id": "opt_dual_sensor_thermal",
+  "name": "Dual-Sensor Thermal",
+  "desc": "Day and heat in one.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.04,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_thermal",
+   "reticle_slot",
+   "electronic",
+   "thermal",
+   "dual_mode"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"day\",\"default\":true},{\"id\":\"heat\"}]",
+   "switching takes 0.5 s (`toggle_time_s` 0.5)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 1.2,
+  "rarity": 3,
+  "price": 2380,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Mode fuse: switch day and heat in 0.5 s.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1474,
+  "since": 1,
+  "part_family": "opt_thermal_optics"
+ },
+ {
+  "id": "opt_cold_screen_thermal",
+  "name": "Cold-Screen Thermal",
+  "desc": "Low glow on the screen.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 4,
+    "label": "Cold-Screen Thermal",
+    "state": {
+     "light_level": "day"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "high"
+  },
+  "extra": {
+   "sig": -2
+  },
+  "tags": [
+   "rk_thermal",
+   "reticle_slot",
+   "electronic",
+   "thermal"
+  ],
+  "deferred": [
+   "deferred: no screen glow",
+   "Vis -1 in bright light"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.8,
+  "rarity": 1,
+  "price": 1050,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Dim screen: no visible glow.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1475,
+  "since": 1,
+  "part_family": "opt_thermal_optics"
+ },
+ {
+  "id": "opt_calibration_pulse_thermal",
+  "name": "Calibration Pulse Thermal",
+  "desc": "Self-calibrating sensor.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Calibration Pulse Thermal",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "high"
+  },
+  "tags": [
+   "rk_thermal",
+   "reticle_slot",
+   "electronic",
+   "thermal"
+  ],
+  "deferred": [
+   "deferred: every 60 s the image freezes for 0.5 s unless the Service action recalibrated it in the last 60 s"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.8,
+  "rarity": 2,
+  "price": 1575,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Shutter click: every 60 s the image freezes for 0.5 s unless calibrated by hand.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1476,
+  "since": 1,
+  "part_family": "opt_thermal_optics"
+ }
+]

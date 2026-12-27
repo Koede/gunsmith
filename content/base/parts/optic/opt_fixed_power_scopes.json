@@ -1,0 +1,1106 @@
+[
+ {
+  "id": "opt_pinewood_light_scope",
+  "name": "Pinewood Light Scope",
+  "desc": "Light hunting scope.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Pinewood Light Scope"
+   }
+  ],
+  "optic": {
+   "zoom": 2.5,
+   "ads_mult": 1.15,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "rings"
+  ],
+  "deferred": [
+   "no penalty when aiming through light foliage (no foliage penalty exists in v1; marker for later)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.3,
+  "rarity": 0,
+  "price": 200,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Brush clarity: no penalty when aiming through light foliage.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1419,
+  "since": 1,
+  "part_family": "opt_fixed_power_scopes"
+ },
+ {
+  "id": "opt_steady_tube",
+  "name": "Steady Tube",
+  "desc": "Reliable all-rounder.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Steady Tube"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Steady Tube"
+   }
+  ],
+  "optic": {
+   "zoom": 4,
+   "ads_mult": 1.15,
+   "eye_relief_tol_m": 0.03
+  },
+  "malf": {
+   "immune": [
+    "prlx"
+   ]
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "rings",
+   "immune:prlx"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.5,
+  "rarity": 0,
+  "price": 200,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Parallax free: ignores the parallax error event.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1420,
+  "since": 1,
+  "part_family": "opt_fixed_power_scopes"
+ },
+ {
+  "id": "opt_brickhouse_tube",
+  "name": "Brickhouse Tube",
+  "desc": "Beefy tube.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 12,
+    "label": "Brickhouse Tube"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 15,
+    "label": "Brickhouse Tube"
+   }
+  ],
+  "optic": {
+   "zoom": 6,
+   "ads_mult": 1.25,
+   "eye_relief_tol_m": 0.03
+  },
+  "malf": {
+   "immune": [
+    "impact"
+   ]
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "rings",
+   "shockproof",
+   "immune:impact"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.7,
+  "rarity": 1,
+  "price": 300,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Impact proof: survives hard drops.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1421,
+  "since": 1,
+  "part_family": "opt_fixed_power_scopes"
+ },
+ {
+  "id": "opt_forward_scout",
+  "name": "Forward Scout",
+  "desc": "Forward-mounted, keeps both eyes open.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 2.5,
+   "ads_mult": 1.1,
+   "eye_relief_tol_m": 0.15,
+   "fov_step": 2
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "both_eyes_open",
+   "forward_mount"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.5,
+  "rarity": 1,
+  "price": 300,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "rail_fwd",
+    "scope": "ancestors"
+   }
+  ],
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Long relief: both eyes open and wide ER.",
+  "category": "optic",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1422,
+  "since": 1,
+  "part_family": "opt_fixed_power_scopes"
+ },
+ {
+  "id": "opt_needle_scope",
+  "name": "Needle Scope",
+  "desc": "Fixed high power with a fine reticle.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Needle Scope"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Needle Scope",
+    "state": {
+     "braced": true
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 8,
+   "ads_mult": 1.46,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "rings"
+  ],
+  "deferred": [
+   "deferred: parallax noise (Prlx +1) while unbraced"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.9,
+  "rarity": 2,
+  "price": 450,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Braced bonus: +1 Acc when braced, with Prlx noise when unbraced.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1423,
+  "since": 1,
+  "part_family": "opt_fixed_power_scopes"
+ },
+ {
+  "id": "opt_ranging_fixed_scope",
+  "name": "Ranging Fixed Scope",
+  "desc": "Precision fixed scope with a ranging reticle.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 20,
+    "label": "Ranging Fixed Scope"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Ranging Fixed Scope",
+    "state": {
+     "ranged": true
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 10,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03,
+   "mil_spacing_mrad": 1.0,
+   "range_read_hold_s": 1.0
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "ranging_reticle"
+  ],
+  "deferred": [
+   "holding ADS 1 s sets `ranged` for the next shot",
+   "moving or firing clears it"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 1.2,
+  "rarity": 2,
+  "price": 450,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Ranging read: 1 s hold gives the range, so the next shot gets +2 Acc.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1424,
+  "since": 1,
+  "part_family": "opt_fixed_power_scopes"
+ },
+ {
+  "id": "opt_speed_scope",
+  "name": "Speed Scope",
+  "desc": "Fast pickup.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 4,
+    "label": "Speed Scope",
+    "state": {
+     "ads_s": {
+      "lte": 2
+     }
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 3,
+   "ads_mult": 1.06,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": 1
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_k",
+   "also_fits": []
+  },
+  "mass_kg": 0.5,
+  "rarity": 1,
+  "price": 300,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Quick eye: extra ADS during the first 2 s.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1425,
+  "since": 1,
+  "part_family": "opt_fixed_power_scopes"
+ },
+ {
+  "id": "opt_handgun_long_relief_scope",
+  "name": "Handgun Long-Relief Scope",
+  "desc": "Long eye relief for handguns.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Handgun Long-Relief Scope"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Handgun Long-Relief Scope",
+    "when": {
+     "none": [
+      "fam:pistol"
+     ],
+     "scope": "fire_unit"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 2,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.1,
+   "eye_relief_m": 0.3
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "tuned:pistol"
+  ],
+  "deferred": [
+   "long eye relief keeps the sight clear of recoil",
+   "tuned to `fam:pistol`: provides `tuned:pistol`",
+   "wrong-family penalty `spread mul_pct +8 when {\"none\":[\"fam:pistol\"],\"scope\":\"fire_unit\"}`"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "rarity": 1,
+  "price": 300,
+  "complexity": 1,
+  "requires": [
+   "class:pistol"
+  ],
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Extended relief: keeps a handgun scope safe from recoil bite.",
+  "category": "optic",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1426,
+  "since": 1,
+  "part_family": "opt_fixed_power_scopes"
+ },
+ {
+  "id": "opt_brass_antique_tube",
+  "name": "Brass Antique Tube",
+  "desc": "Vintage look and charm.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Brass Antique Tube"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -8,
+    "label": "Brass Antique Tube"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Brass Antique Tube",
+    "state": {
+     "part_shots": {
+      "gte": 30
+     }
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 4,
+   "ads_mult": 1.15,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "cosmetic_bonus"
+  ],
+  "deferred": [
+   "part_shots` counts shots on this part",
+   "the bonus is lost when the part is moved to a different gun (the counter resets on install)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.5,
+  "rarity": 1,
+  "price": 300,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Worn in: gains +1 Acc after 30 shots on the same weapon.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1427,
+  "since": 1,
+  "part_family": "opt_fixed_power_scopes"
+ },
+ {
+  "id": "opt_lead_glass_bullseye",
+  "name": "Lead-Glass Bullseye",
+  "desc": "Super sharp, narrow field.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -32,
+    "label": "Lead-Glass Bullseye"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Lead-Glass Bullseye",
+    "state": {
+     "moving": true
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 6,
+   "ads_mult": 1.35,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": -3
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.5,
+  "rarity": 2,
+  "price": 450,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Tunnel sight: Acc bonus is lost while moving.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1428,
+  "since": 1,
+  "part_family": "opt_fixed_power_scopes"
+ },
+ {
+  "id": "opt_rimfire_tiny_scope",
+  "name": "Rimfire Tiny Scope",
+  "desc": "Light scope for small calibers.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Rimfire Tiny Scope"
+   }
+  ],
+  "optic": {
+   "zoom": 3,
+   "ads_mult": 1.15,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "rimfire_only"
+  ],
+  "deferred": [
+   "rimfire only, a hard requirement"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.3,
+  "rarity": 0,
+  "price": 200,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "fam:rim",
+    "scope": "fire_unit"
+   }
+  ],
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Light carry: lowest weight of any fixed scope.",
+  "category": "optic",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1429,
+  "since": 1,
+  "part_family": "opt_fixed_power_scopes"
+ },
+ {
+  "id": "opt_dovetail_fixed_hunter",
+  "name": "Dovetail Fixed Hunter",
+  "desc": "Built-in mount.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Dovetail Fixed Hunter"
+   }
+  ],
+  "optic": {
+   "zoom": 4,
+   "ads_mult": 1.15,
+   "eye_relief_tol_m": 0.03,
+   "prof_mm": -5
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "fixed_mount"
+  ],
+  "deferred": [
+   "no rings, zero never drifts, cannot be moved to another rail"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "dovetail",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 1,
+  "price": 300,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "No rings: zero never drifts, but it cannot be moved.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1430,
+  "since": 1,
+  "part_family": "opt_fixed_power_scopes"
+ },
+ {
+  "id": "opt_cam_marked_scope",
+  "name": "Cam-Marked Scope",
+  "desc": "Drop cams for three caliber families.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Cam-Marked Scope"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -10,
+    "label": "Cam-Marked Scope",
+    "state": {
+     "cam_family_match": false
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 4,
+   "ads_mult": 1.15,
+   "eye_relief_tol_m": 0.03,
+   "zero_profiles": [
+    "rim",
+    "inter",
+    "full"
+   ]
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "scope_tube",
+   "multi_cal",
+   "rings"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"cam_a\",\"default\":true},{\"id\":\"cam_b\"},{\"id\":\"cam_c\"}]",
+   "each setting maps to one caliber family (`zero_profiles` order)",
+   "cam_family_match` is true when the selected setting's family equals the active unit family, and that is when the Stats Rng +2 applies only while it is true"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.5,
+  "rarity": 2,
+  "price": 450,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   },
+   {
+    "id": "piggy",
+    "type": "optic",
+    "standard": "clamp_ring",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_piggy",
+    "role": "piggy"
+   }
+  ],
+  "special": "Multi-caliber: swap the active cam in 1 action. A matching family gets Rng +2.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1431,
+  "since": 1,
+  "part_family": "opt_fixed_power_scopes"
+ }
+]

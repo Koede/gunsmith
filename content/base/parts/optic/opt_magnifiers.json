@@ -1,0 +1,563 @@
+[
+ {
+  "id": "opt_swing_arm_magnifier",
+  "name": "Swing-Arm Magnifier",
+  "desc": "Swings out of the way.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom_mult": 3,
+   "ads_mult": 1.15,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "magnifier",
+   "swing_away"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"in\",\"default\":true},{\"id\":\"out\"}]",
+   "toggle in 0.3 s (`toggle_time_s` 0.3)",
+   "while `out` the magnifier has no optic effect"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.35,
+  "rarity": 1,
+  "price": 210,
+  "complexity": 1,
+  "span": 2,
+  "requires": [
+   "optic_unity"
+  ],
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Swing away: toggle in 0.3 s.",
+  "category": "optic",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "uid": 1488,
+  "since": 1,
+  "part_family": "opt_magnifiers"
+ },
+ {
+  "id": "opt_locked_behind_magnifier",
+  "name": "Locked-Behind Magnifier",
+  "desc": "Fixed behind the dot.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Locked-Behind Magnifier"
+   }
+  ],
+  "optic": {
+   "zoom_mult": 4,
+   "ads_mult": 1.15,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "magnifier",
+   "permanent"
+  ],
+  "deferred": [
+   "highest reliability",
+   "cannot be removed in the field (the Remove action is disabled while a range or drill is running)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.45,
+  "rarity": 0,
+  "price": 140,
+  "complexity": 1,
+  "span": 2,
+  "requires": [
+   "optic_unity"
+  ],
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Locked: highest Rel, but it cannot be removed in the field.",
+  "category": "optic",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "uid": 1489,
+  "since": 1,
+  "part_family": "opt_magnifiers"
+ },
+ {
+  "id": "opt_quick_detach_low",
+  "name": "Quick-Detach Low",
+  "desc": "Light magnifier.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom_mult": 2,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "zero_memory": true
+  },
+  "tags": [
+   "magnifier",
+   "quick_detach"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "rarity": 1,
+  "price": 210,
+  "complexity": 1,
+  "span": 2,
+  "requires": [
+   "optic_unity"
+  ],
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Quick detach: off in 1 action, with zero memory.",
+  "category": "optic",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "uid": 1490,
+  "since": 1,
+  "part_family": "opt_magnifiers"
+ },
+ {
+  "id": "opt_short_body_mid",
+  "name": "Short-Body Mid",
+  "desc": "Short body.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom_mult": 3,
+   "ads_mult": 1.15,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "magnifier"
+  ],
+  "deferred": [
+   "fits where other magnifiers do not (span 1)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_k",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "rarity": 1,
+  "price": 210,
+  "complexity": 1,
+  "span": 1,
+  "requires": [
+   "optic_unity"
+  ],
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Short body: ER +1, fits where others do not.",
+  "category": "optic",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "uid": 1491,
+  "since": 1,
+  "part_family": "opt_magnifiers"
+ },
+ {
+  "id": "opt_reach_magnifier_high",
+  "name": "Reach Magnifier High",
+  "desc": "High-power long-reach magnifier.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 15,
+    "label": "Reach Magnifier High"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -15,
+    "label": "Reach Magnifier High",
+    "state": {
+     "range_band": {
+      "ne": "long"
+     }
+    }
+   }
+  ],
+  "optic": {
+   "zoom_mult": 5,
+   "ads_mult": 1.25,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": -3
+  },
+  "tags": [
+   "magnifier"
+  ],
+  "deferred": [
+   "the Rng bonus applies only beyond mid range"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.3,
+  "rarity": 2,
+  "price": 315,
+  "complexity": 1,
+  "span": 2,
+  "requires": [
+   "optic_unity"
+  ],
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Narrow window: Rng bonus only against targets beyond mid range.",
+  "category": "optic",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "uid": 1492,
+  "since": 1,
+  "part_family": "opt_magnifiers"
+ },
+ {
+  "id": "opt_wide_view_mid",
+  "name": "Wide-View Mid",
+  "desc": "Wide window.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom_mult": 3,
+   "ads_mult": 1.15,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": 2
+  },
+  "tags": [
+   "magnifier",
+   "both_eyes_open"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.3,
+  "rarity": 1,
+  "price": 210,
+  "complexity": 1,
+  "span": 2,
+  "requires": [
+   "optic_unity"
+  ],
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Wide window: keeps both eyes open.",
+  "category": "optic",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "uid": 1493,
+  "since": 1,
+  "part_family": "opt_magnifiers"
+ },
+ {
+  "id": "opt_pivot_magnifier",
+  "name": "Pivot Magnifier",
+  "desc": "Pivots to the side.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom_mult": 3,
+   "ads_mult": 1.1,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "magnifier",
+   "pivot_out",
+   "side_stow"
+  ],
+  "deferred": [
+   "pivots out to the side and then serves as an offset aid"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.3,
+  "rarity": 1,
+  "price": 210,
+  "complexity": 1,
+  "span": 2,
+  "requires": [
+   "optic_unity"
+  ],
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Side-step: pivots out to the side slot and doubles as an offset aid.",
+  "category": "optic",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "uid": 1494,
+  "since": 1,
+  "part_family": "opt_magnifiers"
+ },
+ {
+  "id": "opt_night_magnifier",
+  "name": "Night Magnifier",
+  "desc": "NV-compatible.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Night Magnifier",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "optic": {
+   "zoom_mult": 2,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "none"
+  },
+  "malf": {
+   "immune": [
+    "flash_blind"
+   ]
+  },
+  "tags": [
+   "magnifier",
+   "nv_compatible",
+   "immune:flash_blind"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.3,
+  "rarity": 1,
+  "price": 210,
+  "complexity": 1,
+  "span": 2,
+  "requires": [
+   "optic_unity"
+  ],
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "NV-safe: no flash blind when used with NV.",
+  "category": "optic",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "uid": 1495,
+  "since": 1,
+  "part_family": "opt_magnifiers"
+ },
+ {
+  "id": "opt_auto_flip_magnifier",
+  "name": "Auto-Flip Magnifier",
+  "desc": "Spring-loaded flip.",
+  "impl": "D",
+  "modifiers": [],
+  "optic": {
+   "zoom_mult": 3,
+   "ads_mult": 1.15,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "magnifier",
+   "swing_away"
+  ],
+  "deferred": [
+   "deferred: flips away on each shot (state `flipped`), resetting costs 1 action"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.3,
+  "rarity": 2,
+  "price": 315,
+  "complexity": 1,
+  "span": 2,
+  "requires": [
+   "optic_unity"
+  ],
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Recoil flip: flips away on recoil, and resetting costs 1 action.",
+  "category": "optic",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "uid": 1496,
+  "since": 1,
+  "part_family": "opt_magnifiers"
+ },
+ {
+  "id": "opt_dial_magnifier",
+  "name": "Dial Magnifier",
+  "desc": "Variable ring.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom_mult_min": 2,
+   "zoom_mult_max": 5,
+   "ads_mult": 1.25,
+   "eye_relief_tol_m": 0.03,
+   "zoom_mult_step_s": 1.0
+  },
+  "tags": [
+   "magnifier"
+  ],
+  "deferred": [
+   "zoom change takes 1 s"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.5,
+  "rarity": 2,
+  "price": 315,
+  "complexity": 1,
+  "span": 2,
+  "requires": [
+   "optic_unity"
+  ],
+  "offers": [
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Slow ring: zoom change takes 1 s.",
+  "category": "optic",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "uid": 1497,
+  "since": 1,
+  "part_family": "opt_magnifiers"
+ }
+]

@@ -1,0 +1,355 @@
+[
+ {
+  "id": "pin_standard_hammer",
+  "name": "Standard Hammer",
+  "desc": "Baseline hammer",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "reference hammer, no quirks"
+  ],
+  "fits": {
+   "type": "firing_pin",
+   "standard": "pin_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 0,
+  "price": 50,
+  "complexity": 1,
+  "requires": [
+   "hammer_fired"
+  ],
+  "special": "Baseline: no bonus, no penalty",
+  "category": "firing_pin",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1723,
+  "since": 1,
+  "part_family": "pin_g_hammers_and_strikers"
+ },
+ {
+  "id": "pin_weighted_hammer",
+  "name": "Weighted Hammer",
+  "desc": "Hammer with swappable weights",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "swap_s": 0.5
+  },
+  "tags": [
+   "tuning_ui"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"light\",\"modifiers\":[\"fire_rate mul_pct +6\",\"reliability add -2\",\"cycle.lock_time_pct -10\"]},{\"id\":\"mid\",\"default\":true},{\"id\":\"heavy\",\"modifiers\":[\"reliability add +4\",\"fire_rate mul_pct -6\",\"malf.misfire_mult 0.5\"]}]"
+  ],
+  "fits": {
+   "type": "firing_pin",
+   "standard": "pin_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 0,
+  "price": 50,
+  "complexity": 1,
+  "requires": [
+   "hammer_fired"
+  ],
+  "special": "Weight Dial: light weight shortens lock time, heavy weight cuts misfires; set at the bench",
+  "category": "firing_pin",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1724,
+  "since": 1,
+  "part_family": "pin_g_hammers_and_strikers"
+ },
+ {
+  "id": "pin_dead_blow_hammer",
+  "name": "Dead-Blow Hammer",
+  "desc": "Shot-filled hammer that does not bounce",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 3,
+    "label": "Dead-Blow Hammer"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -2,
+    "label": "Dead-Blow Hammer"
+   }
+  ],
+  "malf": {
+   "misfire_mult": 0.7
+  },
+  "tags": [],
+  "fits": {
+   "type": "firing_pin",
+   "standard": "pin_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 0,
+  "price": 50,
+  "complexity": 1,
+  "requires": [
+   "hammer_fired"
+  ],
+  "special": "Dead Blow: misfire chance -30%",
+  "category": "firing_pin",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1725,
+  "since": 1,
+  "part_family": "pin_g_hammers_and_strikers"
+ },
+ {
+  "id": "pin_cock_and_fire_hammer",
+  "name": "Cock-And-Fire Hammer",
+  "desc": "Manual cocking for a clean first shot",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Cock-And-Fire Hammer"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 10,
+    "label": "Cock-And-Fire Hammer",
+    "state": {
+     "shot_in_string": {
+      "lte": 1
+     }
+    }
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 5,
+    "label": "Cock-And-Fire Hammer",
+    "state": {
+     "shot_in_string": {
+      "lte": 1
+     }
+    }
+   }
+  ],
+  "handling": {
+   "cock_s": 0.4
+  },
+  "tags": [],
+  "deferred": [
+   "deferred: the manual cock action is not in v1 (the bonus applies to the first shot of a string)"
+  ],
+  "fits": {
+   "type": "firing_pin",
+   "standard": "pin_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 0,
+  "price": 50,
+  "complexity": 1,
+  "requires": [
+   "hammer_fired"
+  ],
+  "special": "Cocked: first shot Stb+10 and Dmg +5% after cocking (0.4s)",
+  "category": "firing_pin",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1726,
+  "since": 1,
+  "part_family": "pin_g_hammers_and_strikers"
+ },
+ {
+  "id": "pin_double_action_pull",
+  "name": "Double-Action Pull",
+  "desc": "Long pull from rest",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Double-Action Pull",
+    "state": {
+     "shot_in_string": {
+      "lte": 1
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "no cocking step needed"
+  ],
+  "fits": {
+   "type": "firing_pin",
+   "standard": "pin_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 0,
+  "price": 50,
+  "complexity": 1,
+  "requires": [
+   "hammer_fired"
+  ],
+  "special": "Always Ready: no cocking step, safer carry",
+  "category": "firing_pin",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1727,
+  "since": 1,
+  "part_family": "pin_g_hammers_and_strikers"
+ },
+ {
+  "id": "pin_spurless_hammer",
+  "name": "Spurless Hammer",
+  "desc": "Smooth, snag-free hammer",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1.5,
+    "label": "Spurless Hammer"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: no draw snag (no holster in v1)"
+  ],
+  "fits": {
+   "type": "firing_pin",
+   "standard": "pin_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 0,
+  "price": 50,
+  "complexity": 1,
+  "requires": [
+   "hammer_fired"
+  ],
+  "special": "Snag-Free: no snag on draw, but cannot be cocked by hand",
+  "category": "firing_pin",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1728,
+  "since": 1,
+  "part_family": "pin_g_hammers_and_strikers"
+ },
+ {
+  "id": "pin_floating_striker",
+  "name": "Floating Striker",
+  "desc": "Free-moving striker",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 5,
+    "label": "Floating Striker"
+   }
+  ],
+  "malf": {
+   "misfire_mult": 0.7
+  },
+  "tags": [],
+  "fits": {
+   "type": "firing_pin",
+   "standard": "pin_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 0,
+  "price": 50,
+  "complexity": 1,
+  "special": "Dent-Proof: dirty or dented ammo misfire chance -30%",
+  "category": "firing_pin",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1729,
+  "since": 1,
+  "part_family": "pin_g_hammers_and_strikers"
+ },
+ {
+  "id": "pin_striker_block",
+  "name": "Striker Block",
+  "desc": "Blocks until the trigger moves",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 2,
+    "label": "Striker Block"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "drop_fire"
+   ]
+  },
+  "tags": [],
+  "fits": {
+   "type": "firing_pin",
+   "standard": "pin_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 0,
+  "price": 50,
+  "complexity": 1,
+  "special": "Safe Carry: dropped weapon cannot fire",
+  "category": "firing_pin",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1730,
+  "since": 1,
+  "part_family": "pin_g_hammers_and_strikers"
+ }
+]

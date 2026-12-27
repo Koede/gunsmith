@@ -1,0 +1,1128 @@
+[
+ {
+  "id": "brl_ridge_10",
+  "name": "Ridge 10 Short Barrel",
+  "desc": "Stubby and quick to swing. Loud without a muzzle device.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 5,
+    "label": "Ridge 10 Short Barrel"
+   },
+   {
+    "stat": "range",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Ridge 10 Short Barrel"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 2,
+    "label": "Ridge 10 Short Barrel"
+   }
+  ],
+  "ammo": {
+   "accepts": [
+    "cal_ridge",
+    "cal_plover"
+   ],
+   "length_mm": 254,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_m",
+   "also_fits": []
+  },
+  "tags": [
+   "barrel:short",
+   "threaded"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle",
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.62,
+  "price": 95,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "ridge_barrel",
+  "asset": {
+   "builder": "barrel",
+   "variant": "b10",
+   "anchors": {
+    "slot_muzzle": "slot:muzzle"
+   }
+  },
+  "uid": 2207,
+  "since": 2
+ },
+ {
+  "id": "brl_ridge_16",
+  "name": "Ridge 16 Line Barrel",
+  "desc": "The default. Balanced profile with a front gas block.",
+  "modifiers": [],
+  "ammo": {
+   "accepts": [
+    "cal_ridge"
+   ],
+   "length_mm": 406,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_l",
+   "also_fits": []
+  },
+  "tags": [
+   "barrel:standard",
+   "threaded"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle",
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.95,
+  "price": 120,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "ridge_barrel",
+  "asset": {
+   "builder": "barrel",
+   "variant": "b16",
+   "anchors": {
+    "slot_muzzle": "slot:muzzle"
+   }
+  },
+  "uid": 2208,
+  "since": 2
+ },
+ {
+  "id": "brl_strake_20",
+  "name": "Strake 20 Match Barrel",
+  "desc": "Heavy, cooling-banded match barrel. Takes the long Strake 6.0 round.",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "mul_pct",
+    "value": 25,
+    "label": "Strake 20 Match Barrel"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -6,
+    "label": "Strake 20 Match Barrel"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Strake 20 Match Barrel"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Strake 20 Match Barrel"
+   }
+  ],
+  "ammo": {
+   "accepts": [
+    "cal_strake",
+    "cal_ridge"
+   ],
+   "length_mm": 508,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_l",
+   "also_fits": []
+  },
+  "tags": [
+   "barrel:long",
+   "barrel:heavy",
+   "threaded"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle",
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 1.45,
+  "price": 260,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "strake_barrel",
+  "asset": {
+   "builder": "barrel",
+   "variant": "b20",
+   "anchors": {
+    "slot_muzzle": "slot:muzzle"
+   }
+  },
+  "uid": 2209,
+  "since": 2
+ },
+ {
+  "id": "brl_helix_14",
+  "name": "Helix 14 Spiral Barrel",
+  "desc": "Six spiral flutes, a half turn over the exposed length. Lighter and cools faster.",
+  "modifiers": [
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Helix 14 Spiral Barrel"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Helix 14 Spiral Barrel"
+   }
+  ],
+  "ammo": {
+   "accepts": [
+    "cal_ridge"
+   ],
+   "length_mm": 356,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_l",
+   "also_fits": []
+  },
+  "tags": [
+   "barrel:standard",
+   "threaded",
+   "barrel:fluted"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle",
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.78,
+  "price": 240,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "helix_barrel",
+  "asset": {
+   "builder": "barrel",
+   "variant": "b14_helix",
+   "anchors": {
+    "slot_muzzle": "slot:muzzle"
+   }
+  },
+  "uid": 2210,
+  "since": 2
+ },
+ {
+  "id": "brl_vent_12",
+  "name": "Vent 12 Jacketed Barrel",
+  "desc": "Perforated cooling jacket over the front third.",
+  "modifiers": [
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Vent 12 Jacketed Barrel"
+   },
+   {
+    "stat": "range",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Vent 12 Jacketed Barrel"
+   }
+  ],
+  "ammo": {
+   "accepts": [
+    "cal_ridge",
+    "cal_plover"
+   ],
+   "length_mm": 305,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_m",
+   "also_fits": []
+  },
+  "tags": [
+   "barrel:short",
+   "threaded",
+   "barrel:jacketed"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle",
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.8,
+  "price": 180,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "vent_barrel",
+  "asset": {
+   "builder": "barrel",
+   "variant": "b12_jacket",
+   "anchors": {
+    "slot_muzzle": "slot:muzzle"
+   }
+  },
+  "uid": 2211,
+  "since": 2
+ },
+ {
+  "id": "brl_anvil_18",
+  "name": "Anvil 18 Bull Barrel",
+  "desc": "Straight bull contour, no flutes. Heavy, stiff and slow to heat.",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Anvil 18 Bull Barrel"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Anvil 18 Bull Barrel"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -6,
+    "label": "Anvil 18 Bull Barrel"
+   }
+  ],
+  "ammo": {
+   "accepts": [
+    "cal_ridge",
+    "cal_strake"
+   ],
+   "length_mm": 457,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_l",
+   "also_fits": []
+  },
+  "tags": [
+   "barrel:long",
+   "barrel:heavy",
+   "threaded"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle",
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 1.35,
+  "price": 280,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "ridge_barrel",
+  "asset": {
+   "builder": "barrel",
+   "variant": "b18_bull",
+   "anchors": {
+    "slot_muzzle": "slot:muzzle"
+   }
+  },
+  "uid": 2212,
+  "since": 2
+ },
+ {
+  "id": "brl_gill_11",
+  "name": "Gill 11 Ported Barrel",
+  "desc": "Short barrel with three pairs of ports through the top near the muzzle to hold it down.",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Gill 11 Ported Barrel"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Gill 11 Ported Barrel"
+   }
+  ],
+  "physics": {
+   "flash_scale": 1.2
+  },
+  "ammo": {
+   "accepts": [
+    "cal_ridge",
+    "cal_plover"
+   ],
+   "length_mm": 279,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_m",
+   "also_fits": []
+  },
+  "tags": [
+   "barrel:short",
+   "threaded",
+   "barrel:ported"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle",
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.62,
+  "price": 190,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "ridge_barrel",
+  "asset": {
+   "builder": "barrel",
+   "variant": "b11_ported",
+   "anchors": {
+    "slot_muzzle": "slot:muzzle"
+   }
+  },
+  "uid": 2213,
+  "since": 2
+ },
+ {
+  "id": "brl_dimple_15",
+  "name": "Dimple 15 Barrel",
+  "desc": "Golf-ball dimpling over the exposed length. Lighter, with more surface to shed heat.",
+  "modifiers": [
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Dimple 15 Barrel"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2,
+    "label": "Dimple 15 Barrel"
+   }
+  ],
+  "ammo": {
+   "accepts": [
+    "cal_ridge"
+   ],
+   "length_mm": 381,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_l",
+   "also_fits": []
+  },
+  "tags": [
+   "barrel:standard",
+   "threaded",
+   "barrel:dimpled"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle",
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.74,
+  "price": 230,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "ridge_barrel",
+  "asset": {
+   "builder": "barrel",
+   "variant": "b15_dimple",
+   "anchors": {
+    "slot_muzzle": "slot:muzzle"
+   }
+  },
+  "uid": 2214,
+  "since": 2
+ },
+ {
+  "id": "brl_weave_16",
+  "name": "Weave 16 Carbon-Wrapped Barrel",
+  "desc": "Slim steel liner wrapped in carbon fibre. Very light, but holds heat longer.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 5,
+    "label": "Weave 16 Carbon-Wrapped Barrel"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Weave 16 Carbon-Wrapped Barrel"
+   }
+  ],
+  "ammo": {
+   "accepts": [
+    "cal_ridge"
+   ],
+   "length_mm": 406,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_l",
+   "also_fits": []
+  },
+  "tags": [
+   "barrel:standard",
+   "threaded",
+   "barrel:carbon"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle",
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.55,
+  "price": 340,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "ridge_barrel",
+  "asset": {
+   "builder": "barrel",
+   "variant": "b16_carbon",
+   "anchors": {
+    "slot_muzzle": "slot:muzzle"
+   }
+  },
+  "uid": 2215,
+  "since": 2
+ },
+ {
+  "id": "brl_sporter_20",
+  "name": "Ribbed Sporter 20",
+  "desc": "Slim sporter taper with a ventilated sighting rib and a brass-bright bead.",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Ribbed Sporter 20"
+   },
+   {
+    "stat": "range",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Ribbed Sporter 20"
+   }
+  ],
+  "ammo": {
+   "accepts": [
+    "cal_ridge",
+    "cal_strake"
+   ],
+   "length_mm": 508,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_l",
+   "also_fits": []
+  },
+  "tags": [
+   "barrel:long",
+   "threaded",
+   "barrel:rib"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle",
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.82,
+  "price": 260,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "ridge_barrel",
+  "asset": {
+   "builder": "barrel",
+   "variant": "b20_rib",
+   "anchors": {
+    "slot_muzzle": "slot:muzzle"
+   }
+  },
+  "uid": 2216,
+  "since": 2
+ },
+ {
+  "id": "brl_stub_8",
+  "name": "Stub 8 Heat-Ring Barrel",
+  "desc": "Very short heavy barrel ringed with machined heat-sink grooves.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 6,
+    "label": "Stub 8 Heat-Ring Barrel"
+   },
+   {
+    "stat": "range",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Stub 8 Heat-Ring Barrel"
+   }
+  ],
+  "physics": {
+   "flash_scale": 1.3
+  },
+  "ammo": {
+   "accepts": [
+    "cal_ridge",
+    "cal_plover"
+   ],
+   "length_mm": 203,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_m",
+   "also_fits": []
+  },
+  "tags": [
+   "barrel:short",
+   "threaded"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle",
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.48,
+  "price": 150,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "ridge_barrel",
+  "asset": {
+   "builder": "barrel",
+   "variant": "b8_stub",
+   "anchors": {
+    "slot_muzzle": "slot:muzzle"
+   }
+  },
+  "uid": 2217,
+  "since": 2
+ },
+ {
+  "id": "brl_octa_14",
+  "name": "Octa 14 Octagonal Barrel",
+  "desc": "Classic octagonal barrel, round at the shoulder, flats down its length.",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Octa 14 Octagonal Barrel"
+   }
+  ],
+  "ammo": {
+   "accepts": [
+    "cal_ridge"
+   ],
+   "length_mm": 356,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_l",
+   "also_fits": []
+  },
+  "tags": [
+   "barrel:standard",
+   "threaded",
+   "barrel:octagonal"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle",
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.92,
+  "price": 210,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "ridge_barrel",
+  "asset": {
+   "builder": "barrel",
+   "variant": "b14_octa",
+   "anchors": {
+    "slot_muzzle": "slot:muzzle"
+   }
+  },
+  "uid": 2218,
+  "since": 2
+ },
+ {
+  "id": "brl_pencil_16",
+  "name": "Pencil 16 Stainless",
+  "desc": "Ultra-slim lightweight profile in bright stainless. Quick to swing, quick to heat.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 6,
+    "label": "Pencil 16 Stainless"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": 15,
+    "label": "Pencil 16 Stainless"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 4,
+    "label": "Pencil 16 Stainless"
+   }
+  ],
+  "ammo": {
+   "accepts": [
+    "cal_ridge"
+   ],
+   "length_mm": 406,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_l",
+   "also_fits": []
+  },
+  "tags": [
+   "barrel:standard",
+   "threaded",
+   "barrel:light"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle",
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.52,
+  "price": 170,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "ridge_barrel",
+  "asset": {
+   "builder": "barrel",
+   "variant": "b16_pencil",
+   "anchors": {
+    "slot_muzzle": "slot:muzzle"
+   }
+  },
+  "uid": 2219,
+  "since": 2
+ },
+ {
+  "id": "brl_bracket_18",
+  "name": "Bracket 18 Heat-Sink Barrel",
+  "desc": "Barrel carrying a clamp-on aluminium heat sink of long radial fins.",
+  "modifiers": [
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -25,
+    "label": "Bracket 18 Heat-Sink Barrel"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Bracket 18 Heat-Sink Barrel"
+   }
+  ],
+  "ammo": {
+   "accepts": [
+    "cal_ridge",
+    "cal_strake"
+   ],
+   "length_mm": 457,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_l",
+   "also_fits": []
+  },
+  "tags": [
+   "barrel:long",
+   "threaded",
+   "barrel:heatsink"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle",
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 1.05,
+  "price": 310,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "ridge_barrel",
+  "asset": {
+   "builder": "barrel",
+   "variant": "b18_sink",
+   "anchors": {
+    "slot_muzzle": "slot:muzzle"
+   }
+  },
+  "uid": 2220,
+  "since": 2
+ },
+ {
+  "id": "brl_tiger_13",
+  "name": "Tiger 13 Scalloped Barrel",
+  "desc": "Staggered oval scallops milled down all four sides.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Tiger 13 Scalloped Barrel"
+   }
+  ],
+  "ammo": {
+   "accepts": [
+    "cal_ridge"
+   ],
+   "length_mm": 330,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_m",
+   "also_fits": []
+  },
+  "tags": [
+   "barrel:standard",
+   "threaded",
+   "barrel:scalloped"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle",
+    "explode": [
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.66,
+  "price": 220,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "ridge_barrel",
+  "asset": {
+   "builder": "barrel",
+   "variant": "b13_scallop",
+   "anchors": {
+    "slot_muzzle": "slot:muzzle"
+   }
+  },
+  "uid": 2221,
+  "since": 2
+ }
+]

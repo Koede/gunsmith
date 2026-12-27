@@ -1,0 +1,583 @@
+[
+ {
+  "id": "chg_standard_t_latch",
+  "name": "Standard T-Latch",
+  "desc": "Baseline",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "reference handle, no quirks"
+  ],
+  "fits": {
+   "type": "charging_handle",
+   "standard": "chg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Baseline: no bonus, no penalty",
+  "category": "charging_handle",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1732,
+  "since": 1,
+  "part_family": "chg_charging_handles_chg"
+ },
+ {
+  "id": "chg_ambi_dual_latch",
+  "name": "Ambi Dual-Latch",
+  "desc": "Reach with either hand",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Ambi Dual-Latch"
+   }
+  ],
+  "tags": [
+   "ambi_controls"
+  ],
+  "deferred": [
+   "left and right swap costs nothing"
+  ],
+  "fits": {
+   "type": "charging_handle",
+   "standard": "chg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Swap-Free: left/right swap costs nothing",
+  "category": "charging_handle",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1733,
+  "since": 1,
+  "part_family": "chg_charging_handles_chg"
+ },
+ {
+  "id": "chg_oversized_gripper",
+  "name": "Oversized Gripper",
+  "desc": "Big paddle, glove-friendly",
+  "impl": "D",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "deferred: no gloves in v1"
+  ],
+  "fits": {
+   "type": "charging_handle",
+   "standard": "chg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Glove-Ready: no glove charging penalty",
+  "category": "charging_handle",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1734,
+  "since": 1,
+  "part_family": "chg_charging_handles_chg"
+ },
+ {
+  "id": "chg_compact_nub",
+  "name": "Compact Nub",
+  "desc": "Tiny, snag-free",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1.5,
+    "label": "Compact Nub"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: no snag (no holster in v1)"
+  ],
+  "fits": {
+   "type": "charging_handle",
+   "standard": "chg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Snag-Free: cannot catch on gear",
+  "category": "charging_handle",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1735,
+  "since": 1,
+  "part_family": "chg_charging_handles_chg"
+ },
+ {
+  "id": "chg_side_charge",
+  "name": "Side-Charge",
+  "desc": "Side handle, off the optics",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2.25,
+    "label": "Side-Charge"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 2,
+    "label": "Side-Charge"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "no optic obstruction while charging (the charging animation uses the side clip)"
+  ],
+  "fits": {
+   "type": "charging_handle",
+   "standard": "chg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "requires": [
+   "side_charge_receiver"
+  ],
+  "special": "Clear Top: no optic obstruction when charging",
+  "category": "charging_handle",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1736,
+  "since": 1,
+  "part_family": "chg_charging_handles_chg"
+ },
+ {
+  "id": "chg_fixed_fold_handle",
+  "name": "Fixed-Fold Handle",
+  "desc": "Folds flat, stays out of the way",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Fixed-Fold Handle"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "stays folded while the action cycles"
+  ],
+  "fits": {
+   "type": "charging_handle",
+   "standard": "chg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.16,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Locked Fold: stays folded while the action cycles",
+  "category": "charging_handle",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1737,
+  "since": 1,
+  "part_family": "chg_charging_handles_chg"
+ },
+ {
+  "id": "chg_seat_press_handle",
+  "name": "Seat-Press Handle",
+  "desc": "Press-to-seat extra",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 7,
+    "label": "Seat-Press Handle"
+   }
+  ],
+  "malf": {
+   "free_clears_per_mag": 1
+  },
+  "tags": [],
+  "fits": {
+   "type": "charging_handle",
+   "standard": "chg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.16,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Seat Press: clears one jam instantly per magazine",
+  "category": "charging_handle",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1738,
+  "since": 1,
+  "part_family": "chg_charging_handles_chg"
+ },
+ {
+  "id": "chg_hold_open_latch",
+  "name": "Hold-Open Latch",
+  "desc": "Latch holds the bolt open",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1.5,
+    "label": "Hold-Open Latch"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -3,
+    "label": "Hold-Open Latch"
+   }
+  ],
+  "tags": [
+   "hold_open"
+  ],
+  "fits": {
+   "type": "charging_handle",
+   "standard": "chg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Bolt Hold: reload time -3%",
+  "category": "charging_handle",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1740,
+  "since": 1,
+  "part_family": "chg_charging_handles_chg"
+ },
+ {
+  "id": "chg_quiet_charge",
+  "name": "Quiet-Charge",
+  "desc": "Cushioned, whisper return",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -5,
+    "label": "Quiet-Charge"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -2,
+    "label": "Quiet-Charge"
+   }
+  ],
+  "cycle": {
+   "noise_cycle_pct": -50
+  },
+  "tags": [],
+  "fits": {
+   "type": "charging_handle",
+   "standard": "chg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Hush Cycle: cycle noise -50%",
+  "category": "charging_handle",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1741,
+  "since": 1,
+  "part_family": "chg_charging_handles_chg"
+ },
+ {
+  "id": "chg_weighted_knob",
+  "name": "Weighted Knob",
+  "desc": "Mass-added knob",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 3,
+    "label": "Weighted Knob"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 2,
+    "label": "Weighted Knob"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 2,
+    "label": "Weighted Knob",
+    "state": {
+     "shot_in_string": {
+      "lte": 1
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "charging_handle",
+   "standard": "chg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.36,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Kick-Back: knob mass cuts the first-shot bolt rattle",
+  "category": "charging_handle",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1742,
+  "since": 1,
+  "part_family": "chg_charging_handles_chg"
+ },
+ {
+  "id": "chg_mirror_lever",
+  "name": "Mirror Lever",
+  "desc": "Pure left side",
+  "impl": "D",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "deferred: handedness is not modeled in v1"
+  ],
+  "fits": {
+   "type": "charging_handle",
+   "standard": "chg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Left Edge: left-handed Hnd+3",
+  "category": "charging_handle",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1743,
+  "since": 1,
+  "part_family": "chg_charging_handles_chg"
+ },
+ {
+  "id": "chg_pump_cycle_handle",
+  "name": "Pump-Cycle Handle",
+  "desc": "Tuned for pump actions",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Pump-Cycle Handle"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Pump-Cycle Handle",
+    "state": {
+     "shot_in_string": {
+      "gte": 2
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "charging_handle",
+   "standard": "chg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "requires": [
+   "pump_class"
+  ],
+  "special": "Slide Rhythm: back-to-back racks Rate+3",
+  "category": "charging_handle",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1744,
+  "since": 1,
+  "part_family": "chg_charging_handles_chg"
+ },
+ {
+  "id": "chg_bolt_knob_match",
+  "name": "Bolt-Knob Match",
+  "desc": "Bolt-action knob",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 0.75,
+    "label": "Bolt-Knob Match"
+   }
+  ],
+  "cycle": {
+   "cycle_time_pct": -8
+  },
+  "tags": [],
+  "fits": {
+   "type": "charging_handle",
+   "standard": "chg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "requires": [
+   "bolt_class"
+  ],
+  "special": "Smooth Cycle: cycle time -8%",
+  "category": "charging_handle",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1745,
+  "since": 1,
+  "part_family": "chg_charging_handles_chg"
+ },
+ {
+  "id": "chg_ratchet_handle",
+  "name": "Ratchet Handle",
+  "desc": "Two-step half-charge",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -6,
+    "label": "Ratchet Handle"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -6,
+    "label": "Ratchet Handle",
+    "state": {
+     "action": "half_charge`"
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: silent half-charge cannot clear jams"
+  ],
+  "fits": {
+   "type": "charging_handle",
+   "standard": "chg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 0,
+  "price": 40,
+  "complexity": 1,
+  "special": "Half-Cycle: silent half-charge, but cannot clear jams",
+  "category": "charging_handle",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1746,
+  "since": 1,
+  "part_family": "chg_charging_handles_chg"
+ }
+]

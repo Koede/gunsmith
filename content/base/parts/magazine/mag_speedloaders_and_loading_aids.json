@@ -1,0 +1,461 @@
+[
+ {
+  "id": "mag_twist_release_speedloader",
+  "name": "Twist-Release Speedloader",
+  "desc": "Twist-release ring",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -30,
+    "label": "Twist-Release Speedloader"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "a full cylinder loads in 1 beat",
+   "interrupted, the loaded rounds are lost"
+  ],
+  "fits": {
+   "type": "loader",
+   "standard": "loader_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   {
+    "tag": "speedloader_slot",
+    "scope": "host"
+   }
+  ],
+  "special": "Full cylinder in one beat; wasted if interrupted",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1256,
+  "since": 1,
+  "part_family": "mag_speedloaders_and_loading_aids"
+ },
+ {
+  "id": "mag_moon_clip",
+  "name": "Moon Clip",
+  "desc": "Thin flat clip, quick and cheap",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Moon Clip"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "spent rounds eject together as a ring (one `eject` event)"
+  ],
+  "fits": {
+   "type": "loader",
+   "standard": "loader_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   {
+    "tag": "speedloader_slot",
+    "scope": "host"
+   }
+  ],
+  "special": "Spent rounds eject together as a ring",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1257,
+  "since": 1,
+  "part_family": "mag_speedloaders_and_loading_aids"
+ },
+ {
+  "id": "mag_half_moon_clip",
+  "name": "Half-Moon Clip",
+  "desc": "Half-clip, easy to carry",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Half-Moon Clip"
+   }
+  ],
+  "extra": {
+   "stealth": 2
+  },
+  "tags": [],
+  "deferred": [
+   "allows partial reloads of 3 rounds"
+  ],
+  "fits": {
+   "type": "loader",
+   "standard": "loader_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "requires": [
+   {
+    "tag": "speedloader_slot",
+    "scope": "host"
+   }
+  ],
+  "special": "Allows partial reloads of 3 rounds",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1258,
+  "since": 1,
+  "part_family": "mag_speedloaders_and_loading_aids"
+ },
+ {
+  "id": "mag_strip_loader",
+  "name": "Strip Loader",
+  "desc": "Strip with flick-off feed",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Strip Loader"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Strip Loader"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "loads a tube with a single flick (1 beat for up to 5 rounds)"
+  ],
+  "fits": {
+   "type": "loader",
+   "standard": "loader_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "requires": [
+   {
+    "tag": "tube_under",
+    "scope": "host"
+   }
+  ],
+  "special": "Loads a tube with a single flick",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1259,
+  "since": 1,
+  "part_family": "mag_speedloaders_and_loading_aids"
+ },
+ {
+  "id": "mag_forearm_shell_sleeve",
+  "name": "Forearm Shell Sleeve",
+  "desc": "Sleeve holding shells on the forearm",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Forearm Shell Sleeve"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Forearm Shell Sleeve"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "reload from the sleeve without drawing from a pouch"
+  ],
+  "fits": {
+   "type": "loader",
+   "standard": "loader_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "requires": [
+   {
+    "tag": "tube_under",
+    "scope": "host"
+   }
+  ],
+  "special": "Reload from the sleeve without drawing from a pouch",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1260,
+  "since": 1,
+  "part_family": "mag_speedloaders_and_loading_aids"
+ },
+ {
+  "id": "mag_mag_fill_tool",
+  "name": "Mag Fill Tool",
+  "desc": "Hand tool to fill a mag",
+  "impl": "E",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Mag Fill Tool"
+   }
+  ],
+  "economy": {
+   "cost_step": 1
+  },
+  "tags": [
+   "fast_fill"
+  ],
+  "deferred": [
+   "economy hook: out of combat only, instantly fills any magazine (a build-screen action)"
+  ],
+  "fits": {
+   "type": "loader",
+   "standard": "loader_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "special": "Out of combat only: instantly fills any mag",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1261,
+  "since": 1,
+  "part_family": "mag_speedloaders_and_loading_aids"
+ },
+ {
+  "id": "mag_loader_block",
+  "name": "Loader Block",
+  "desc": "Single-motion block",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Loader Block"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "stackable, carry up to 3 per pouch slot"
+  ],
+  "fits": {
+   "type": "loader",
+   "standard": "loader_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "requires": [
+   {
+    "tag": "speedloader_slot",
+    "scope": "host"
+   }
+  ],
+  "special": "Stackable: carry up to 3 in one pocket",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1262,
+  "since": 1,
+  "part_family": "mag_speedloaders_and_loading_aids"
+ },
+ {
+  "id": "mag_funnel_dump_pouch",
+  "name": "Funnel Dump Pouch",
+  "desc": "Drop loose rounds through a funnel",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Funnel Dump Pouch"
+   }
+  ],
+  "extra": {
+   "stealth": 2
+  },
+  "tags": [],
+  "deferred": [
+   "works with loose ammo only"
+  ],
+  "fits": {
+   "type": "loader",
+   "standard": "loader_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "requires": [
+   {
+    "tag": "speedloader_slot",
+    "scope": "host"
+   }
+  ],
+  "special": "Works with loose ammo only",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1263,
+  "since": 1,
+  "part_family": "mag_speedloaders_and_loading_aids"
+ },
+ {
+  "id": "mag_loader_belt",
+  "name": "Loader Belt",
+  "desc": "Belt of pre-cut cylinder rounds",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Loader Belt"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "feeds rounds in sequence"
+  ],
+  "fits": {
+   "type": "loader",
+   "standard": "loader_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "requires": [
+   {
+    "tag": "feed:cylinder",
+    "scope": "host"
+   }
+  ],
+  "special": "Feeds rounds in sequence",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1264,
+  "since": 1,
+  "part_family": "mag_speedloaders_and_loading_aids"
+ },
+ {
+  "id": "mag_triple_loader",
+  "name": "Triple Loader",
+  "desc": "Three loads in one pack",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -40,
+    "label": "Triple Loader"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "uses all three loads at once: it loads three cylinders' worth in 1 beat (cycle.partial_reload true)"
+  ],
+  "fits": {
+   "type": "loader",
+   "standard": "loader_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "requires": [
+   {
+    "tag": "speedloader_slot",
+    "scope": "host"
+   }
+  ],
+  "special": "Uses all three loads at once",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1265,
+  "since": 1,
+  "part_family": "mag_speedloaders_and_loading_aids"
+ }
+]

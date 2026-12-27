@@ -1,0 +1,477 @@
+[
+ {
+  "id": "ext_barrel_extension_sleeve",
+  "name": "Barrel Extension Sleeve",
+  "desc": "Slides over the muzzle to lengthen the tube",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Barrel Extension Sleeve"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Barrel Extension Sleeve"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "counts as one extra length class for the velocity formula (+40 mm)",
+   "subtype connector_adapter",
+   "counts toward `ext_depth_cap`"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   }
+  ],
+  "mass_kg": 0.12,
+  "extra": {
+   "length_add_mm": 40
+  },
+  "complexity": 1,
+  "special": "Counts as one extra length class",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1166,
+  "since": 1,
+  "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
+ },
+ {
+  "id": "ext_telescoping_extender",
+  "name": "Telescoping Extender",
+  "desc": "Extends and collapses on demand",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "toggle_time_s": 2
+  },
+  "tags": [],
+  "deferred": [
+   "settings [{\"id\":\"deployed\",\"label\":\"Deployed\",\"default\":true,\"modifiers\":[\"range add +10\"],\"length_add_mm\":60},{\"id\":\"collapsed\",\"label\":\"Collapsed\",\"modifiers\":[\"handling add +3\"],\"length_add_mm\":0}]",
+   "counts toward `ext_depth_cap`"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   }
+  ],
+  "mass_kg": 0.1,
+  "extra": {
+   "length_add_mm": 60
+  },
+  "complexity": 1,
+  "special": "Deploy or collapse takes 2s",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1167,
+  "since": 1,
+  "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
+ },
+ {
+  "id": "ext_standoff_extender",
+  "name": "Standoff Extender",
+  "desc": "Moves muzzle devices forward",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Standoff Extender"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -4,
+    "label": "Standoff Extender"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "blast reaching the shooter is halved (presentation only)",
+   "subtype connector_adapter",
+   "counts toward `ext_depth_cap`"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   }
+  ],
+  "mass_kg": 0.1,
+  "extra": {
+   "length_add_mm": 50
+  },
+  "complexity": 1,
+  "special": "Blast reaching the shooter is halved",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1168,
+  "since": 1,
+  "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
+ },
+ {
+  "id": "ext_stacked_pair",
+  "name": "Stacked Pair",
+  "desc": "Two vertical barrels",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Stacked Pair"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "fire_unit_adapter offering `unit_a` and `unit_b",
+   "\"Bores 2\" means two bores. A pull fires `mode` \"both\" or \"single\" via `link",
+   "net unit slots added = 1 (loader computes it)",
+   "each unit offers `choke`/`choke_thread`"
+  ],
+  "kind": "extender",
+  "subtype": "fire_unit_adapter",
+  "fits": {
+   "type": "fire_unit",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "offers": [],
+  "mass_kg": 0.7,
+  "complexity": 2,
+  "special": "Fires one or both barrels per pull",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1169,
+  "since": 1,
+  "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
+ },
+ {
+  "id": "ext_parallel_pair",
+  "name": "Parallel Pair",
+  "desc": "Two side-by-side barrels",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Parallel Pair"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "fire_unit_adapter",
+   "both barrels reload together (one `reload_time` for the pair: the cycle `shared_reload` true)",
+   "net unit slots added = 1 (loader computes it)",
+   "each unit offers `choke`/`choke_thread`"
+  ],
+  "kind": "extender",
+  "subtype": "fire_unit_adapter",
+  "fits": {
+   "type": "fire_unit",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "offers": [],
+  "mass_kg": 0.7,
+  "complexity": 2,
+  "special": "Reloads both barrels at once",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1170,
+  "since": 1,
+  "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
+ },
+ {
+  "id": "ext_triple_cluster",
+  "name": "Triple Cluster",
+  "desc": "Two shot barrels and one rifle barrel",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "fire_unit_adapter with three unit slots `unit_a`, `unit_b` (shot) and `unit_c` (inter). Each slot's barrel decides its own family",
+   "net unit slots added = 2 (loader computes it)"
+  ],
+  "kind": "extender",
+  "subtype": "fire_unit_adapter",
+  "fits": {
+   "type": "fire_unit",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "offers": [],
+  "mass_kg": 1.36,
+  "complexity": 3,
+  "special": "Select the barrel; rifle bore is a separate family",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1171,
+  "since": 1,
+  "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
+ },
+ {
+  "id": "ext_hunter_break_pair",
+  "name": "Hunter Break Pair",
+  "desc": "Rifle plus shotgun break-action",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "fire_unit_adapter, two slots (`unit_a` rifle, `unit_b` shell). Fires in sequence, `link` mode \"seq\"",
+   "net unit slots added = 1 (loader computes it)"
+  ],
+  "kind": "extender",
+  "subtype": "fire_unit_adapter",
+  "fits": {
+   "type": "fire_unit",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "offers": [],
+  "mass_kg": 0.7,
+  "complexity": 2,
+  "special": "Rifle and shell bores fire one after the other",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1172,
+  "since": 1,
+  "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
+ },
+ {
+  "id": "ext_coach_pair",
+  "name": "Coach Pair",
+  "desc": "Short double barrel for point-blank use",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 9,
+    "label": "Coach Pair"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Coach Pair"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -15,
+    "label": "Coach Pair"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Coach Pair",
+    "state": {
+     "link": "both"
+    }
+   }
+  ],
+  "physics": {
+   "flash_scale": 1.69
+  },
+  "tags": [],
+  "deferred": [
+   "fire_unit_adapter two slots",
+   "both barrels together add Dmg+2 on the pair",
+   "net unit slots added = 1 (loader computes it)"
+  ],
+  "kind": "extender",
+  "subtype": "fire_unit_adapter",
+  "fits": {
+   "type": "fire_unit",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "offers": [],
+  "mass_kg": 0.7,
+  "complexity": 2,
+  "special": "Both barrels together: Dmg+2",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1175,
+  "since": 1,
+  "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
+ },
+ {
+  "id": "ext_pepperbox_cluster",
+  "name": "Pepperbox Cluster",
+  "desc": "Four short rotating barrels",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Pepperbox Cluster"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Pepperbox Cluster"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "fire_unit_adapter with four slots",
+   "fires each bore in turn (`link` mode \"seq\", no reload between)",
+   "net unit slots added = 3 (loader computes it)"
+  ],
+  "kind": "extender",
+  "subtype": "fire_unit_adapter",
+  "fits": {
+   "type": "fire_unit",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "offers": [],
+  "mass_kg": 1.4,
+  "complexity": 4,
+  "special": "Fires each bore in turn without reload",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1176,
+  "since": 1,
+  "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
+ },
+ {
+  "id": "ext_rimfire_duet",
+  "name": "Rimfire Duet",
+  "desc": "Two stacked rimfire bores",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "fire_unit_adapter with two slots",
+   "cheap two-shot volley",
+   "net unit slots added = 1 (loader computes it)"
+  ],
+  "kind": "extender",
+  "subtype": "fire_unit_adapter",
+  "fits": {
+   "type": "fire_unit",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "offers": [],
+  "mass_kg": 0.59,
+  "complexity": 2,
+  "special": "Cheap two-shot volley",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1177,
+  "since": 1,
+  "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
+ }
+]

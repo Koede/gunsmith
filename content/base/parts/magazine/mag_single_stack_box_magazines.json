@@ -1,0 +1,1277 @@
+[
+ {
+  "id": "mag_harrowgate_slimline",
+  "name": "Harrowgate Slimline",
+  "desc": "Classic slim sidearm mag that vanishes in the grip",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 8,
+    "label": "Harrowgate Slimline"
+   }
+  ],
+  "extra": {
+   "stealth": 2
+  },
+  "tags": [
+   "flush_fit",
+   "feed:box",
+   "well_s"
+  ],
+  "deferred": [
+   "negative `handling` modifiers of this magazine's `base` child are ignored"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Seats fully flush: no Hnd penalty from any base plate",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1178,
+  "since": 1,
+  "part_family": "mag_single_stack_box_magazines"
+ },
+ {
+  "id": "mag_palm_stub",
+  "name": "Palm Stub Mag",
+  "desc": "Tiny backup mag, stubby and flush",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 6,
+    "label": "Palm Stub Mag"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Palm Stub Mag"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Palm Stub Mag"
+   }
+  ],
+  "extra": {
+   "stealth": 3
+  },
+  "tags": [
+   "feed:box",
+   "well_s",
+   "flush_fit"
+  ],
+  "deferred": [
+   "offers no `base` slot, so no extender plate fits"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Cannot take an Ext base plate",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1179,
+  "since": 1,
+  "part_family": "mag_single_stack_box_magazines"
+ },
+ {
+  "id": "mag_steelhand_service",
+  "name": "Steelhand Service",
+  "desc": "Steel workhorse, balanced everything",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 10,
+    "label": "Steelhand Service"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Steelhand Service"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 10,
+    "label": "Steelhand Service"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "drop"
+   ]
+  },
+  "tags": [
+   "feed:box",
+   "well_s"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.12,
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Dent-proof: ignores the Rel penalty from drops",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1180,
+  "since": 1,
+  "part_family": "mag_single_stack_box_magazines"
+ },
+ {
+  "id": "mag_long_throat_heavy_box",
+  "name": "Long-Throat Heavy Box",
+  "desc": "Long-throated mag for heavy cartridges",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 7,
+    "label": "Long-Throat Heavy Box"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Long-Throat Heavy Box",
+    "when": {
+     "has": "fam:mag",
+     "scope": "fire_unit"
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Long-Throat Heavy Box",
+    "when": {
+     "has": "fam:mag",
+     "scope": "fire_unit"
+    }
+   }
+  ],
+  "tags": [
+   "feed:box",
+   "well_s"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "mag"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Rec - only on Fam Mag guns; no effect otherwise",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1181,
+  "since": 1,
+  "part_family": "mag_single_stack_box_magazines"
+ },
+ {
+  "id": "mag_needle_column",
+  "name": "Needle Column",
+  "desc": "Extra-long single column, lots of length",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 12,
+    "label": "Needle Column"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Needle Column"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Needle Column"
+   }
+  ],
+  "tags": [
+   "feed:box",
+   "well_s"
+  ],
+  "deferred": [
+   "deferred: extra.stealth -2 while the gun is lowered (no holster state in v1)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.12,
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Protrudes below the grip: Con -- while holstered, no penalty while in hand",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1182,
+  "since": 1,
+  "part_family": "mag_single_stack_box_magazines"
+ },
+ {
+  "id": "mag_match_lip_single",
+  "name": "Match-Lip Single",
+  "desc": "Hand-polished feed lips, tight tolerances",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 12,
+    "label": "Match-Lip Single"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Match-Lip Single"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Match-Lip Single",
+    "state": {
+     "first_after": "reload"
+    }
+   }
+  ],
+  "economy": {
+   "cost_step": 2
+  },
+  "tags": [
+   "feed:box",
+   "well_s"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.16,
+  "requires": [
+   "precision"
+  ],
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "First shot after each reload gets Acc +",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1183,
+  "since": 1,
+  "part_family": "mag_single_stack_box_magazines"
+ },
+ {
+  "id": "mag_bolt_single_stack",
+  "name": "Bolt Single Stack",
+  "desc": "Rifle single-stack, slim and reliable",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 5,
+    "label": "Bolt Single Stack"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Bolt Single Stack"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Bolt Single Stack"
+   }
+  ],
+  "tags": [
+   "feed:box",
+   "well_r"
+  ],
+  "deferred": [
+   "no reload-time penalty on bolt-fed guns (`cycle:manual`)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.07,
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "No Rld penalty on bolt-fed guns",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1184,
+  "since": 1,
+  "part_family": "mag_single_stack_box_magazines"
+ },
+ {
+  "id": "mag_hunter_quiet_box",
+  "name": "Hunter Quiet Box",
+  "desc": "Compact hunting box with felt-lined guides",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 4,
+    "label": "Hunter Quiet Box"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -4,
+    "label": "Hunter Quiet Box"
+   }
+  ],
+  "extra": {
+   "stealth": 1
+  },
+  "tags": [
+   "feed:box",
+   "well_r"
+  ],
+  "deferred": [
+   "cycling makes no noise event (`cycle.noise_cycle` 0)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Cycling makes no noise event",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1185,
+  "since": 1,
+  "part_family": "mag_single_stack_box_magazines"
+ },
+ {
+  "id": "mag_rim_guide_mag",
+  "name": "Rim-Guide Mag",
+  "desc": "Shaped for rimmed rounds",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 6,
+    "label": "Rim-Guide Mag"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Rim-Guide Mag"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -8,
+    "label": "Rim-Guide Mag",
+    "when": {
+     "none": [
+      "fam:rim"
+     ],
+     "scope": "fire_unit"
+    }
+   }
+  ],
+  "conditional_blocks": [
+   {
+    "path": "malf.immune",
+    "value": [
+     "double_feed"
+    ],
+    "when": {
+     "has": "fam:rim",
+     "scope": "fire_unit"
+    }
+   }
+  ],
+  "tags": [
+   "feed:box",
+   "well_r"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "rim"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Immune to double-feeds with Fam Rim ammo; Rel -- with any other ammo",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1186,
+  "since": 1,
+  "part_family": "mag_single_stack_box_magazines"
+ },
+ {
+  "id": "mag_bantam_chamber_ready",
+  "name": "Bantam Chamber-Ready",
+  "desc": "Mini mag for precision builds",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 3,
+    "label": "Bantam Chamber-Ready"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 6,
+    "label": "Bantam Chamber-Ready"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Bantam Chamber-Ready"
+   }
+  ],
+  "tags": [
+   "feed:box",
+   "well_r"
+  ],
+  "deferred": [
+   "the first round after a reload is chambered with no cycle delay (`cycle.first_round_delay_s` 0)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "requires": [
+   "precision"
+  ],
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "First round fires with no cycling delay",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1187,
+  "since": 1,
+  "part_family": "mag_single_stack_box_magazines"
+ },
+ {
+  "id": "mag_hush_hybrid_single",
+  "name": "Hush-Hybrid Single",
+  "desc": "Steel body, polymer lips, hush-rattle",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 9,
+    "label": "Hush-Hybrid Single"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Hush-Hybrid Single"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 5,
+    "label": "Hush-Hybrid Single"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -4,
+    "label": "Hush-Hybrid Single",
+    "state": {
+     "moving": true
+    }
+   }
+  ],
+  "tags": [
+   "feed:box",
+   "well_s"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Noi + only while the wielder is moving",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1188,
+  "since": 1,
+  "part_family": "mag_single_stack_box_magazines"
+ },
+ {
+  "id": "mag_sealed_trench_box",
+  "name": "Sealed Trench Box",
+  "desc": "Dirt-proof sealed single-stack, slow to seat",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 20,
+    "label": "Sealed Trench Box"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "mud",
+    "dust"
+   ]
+  },
+  "tags": [
+   "feed:box",
+   "well_r",
+   "sealed"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Immune to mud and dust Rel penalties",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1189,
+  "since": 1,
+  "part_family": "mag_single_stack_box_magazines"
+ }
+]

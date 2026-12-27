@@ -1,0 +1,462 @@
+[
+ {
+  "id": "mz_brake_flash_combo",
+  "name": "Brake-Flash Combo",
+  "desc": "Brake plus hider",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Brake-Flash Combo"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Brake-Flash Combo"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 4,
+    "label": "Brake-Flash Combo"
+   }
+  ],
+  "physics": {
+   "flash_scale": 0.77
+  },
+  "tags": [],
+  "deferred": [
+   "each half is half as strong as the pure device (Rcl-1 and Fls-1 already halved in Stats)"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "special": "Each half is half as strong as the pure device",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1156,
+  "since": 1,
+  "part_family": "mz_hybrids_and_utility_muzzle_devices"
+ },
+ {
+  "id": "mz_comp_can_mount",
+  "name": "Comp-Can Mount",
+  "desc": "Compensator that accepts a can",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Comp-Can Mount"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Comp-Can Mount"
+   }
+  ],
+  "tags": [
+   "over_mount"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   }
+  ],
+  "special": "Lets a can mount over the comp",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1157,
+  "since": 1,
+  "part_family": "mz_hybrids_and_utility_muzzle_devices"
+ },
+ {
+  "id": "mz_training_adapter",
+  "name": "Training Adapter",
+  "desc": "Practice-only muzzle fitting",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "training mode: the unit fires blanks (`fx` none, damage set to 0, `economy` ammo cost 0) and the HUD shows TRAINING"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "special": "No live fire; training mode enabled",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1158,
+  "since": 1,
+  "part_family": "mz_hybrids_and_utility_muzzle_devices"
+ },
+ {
+  "id": "mz_muzzle_dust_cover",
+  "name": "Muzzle Dust Cover",
+  "desc": "Protects the bore",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 5,
+    "label": "Muzzle Dust Cover"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "pops off on the first shot (cosmetic flip, then removed)"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "special": "Pops off on the first shot",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1159,
+  "since": 1,
+  "part_family": "mz_hybrids_and_utility_muzzle_devices"
+ },
+ {
+  "id": "mz_barrel_weight_sleeve",
+  "name": "Barrel Weight Sleeve",
+  "desc": "Weighted sleeve",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Barrel Weight Sleeve"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Barrel Weight Sleeve"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 8,
+    "label": "Barrel Weight Sleeve",
+    "state": {
+     "braced": true
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "holds steady aim longer (steadiness bonus)"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "special": "Holds a steady aim longer",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1160,
+  "since": 1,
+  "part_family": "mz_hybrids_and_utility_muzzle_devices"
+ },
+ {
+  "id": "mz_harmonic_tuner",
+  "name": "Harmonic Tuner",
+  "desc": "Adjustable weight, accuracy up",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Harmonic Tuner"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "tuning takes 5 s per ammo type (settings `tune_<cal>_<load>` store the tuned pair; with a tuned pair the Acc+2 applies, else Acc+0)"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "special": "Tuning takes 5s per ammo type",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1161,
+  "since": 1,
+  "part_family": "mz_hybrids_and_utility_muzzle_devices"
+ },
+ {
+  "id": "mz_barrel_damper_ring",
+  "name": "Barrel Damper Ring",
+  "desc": "Reduces vibration",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Barrel Damper Ring"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Barrel Damper Ring",
+    "state": {
+     "stance": "prone"
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.12,
+  "special": "Bonus doubles when prone",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1162,
+  "since": 1,
+  "part_family": "mz_hybrids_and_utility_muzzle_devices"
+ },
+ {
+  "id": "mz_hydraulic_muzzle_damper",
+  "name": "Hydraulic Muzzle Damper",
+  "desc": "Fluid-filled buffer at the muzzle",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Hydraulic Muzzle Damper",
+    "state": {
+     "first_after": "pause"
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Hydraulic Muzzle Damper",
+    "state": {
+     "first_after": "pause"
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "recharges in 4 s (the `first_after pause` trigger needs 4 s since the last shot)"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.12,
+  "special": "First shot Rcl-2; recharges in 4s",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1163,
+  "since": 1,
+  "part_family": "mz_hybrids_and_utility_muzzle_devices"
+ },
+ {
+  "id": "mz_switch_cap_device",
+  "name": "Switch-Cap Device",
+  "desc": "Rotating cap with two devices",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "toggle_time_s": 1
+  },
+  "tags": [],
+  "deferred": [
+   "settings [{\"id\":\"brake\",\"label\":\"Brake\",\"default\":true,\"modifiers\":[\"recoil_v mul_pct -12\",\"recoil_h mul_pct -12\",\"noise add +8\"]},{\"id\":\"hider\",\"label\":\"Hider\",\"modifiers\":[\"physics.flash_scale x0.62\"]}]"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.12,
+  "special": "Toggle between brake and hider in 1s",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1164,
+  "since": 1,
+  "part_family": "mz_hybrids_and_utility_muzzle_devices"
+ },
+ {
+  "id": "mz_venturi_gas_assist",
+  "name": "Venturi Gas-Assist",
+  "desc": "Gas port that boosts cycling",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Venturi Gas-Assist"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Venturi Gas-Assist"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Venturi Gas-Assist"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 4,
+    "label": "Venturi Gas-Assist"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "cycles weak ammo reliably: removes the reliability penalty of loads with `power` hush"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "special": "Cycles weak ammo reliably",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1165,
+  "since": 1,
+  "part_family": "mz_hybrids_and_utility_muzzle_devices"
+ }
+]

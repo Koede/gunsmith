@@ -1,0 +1,43 @@
+[
+ {
+  "id": "mz_proof_cap_protector",
+  "name": "Proof Cap Protector",
+  "desc": "Keeps threads from damage",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 5,
+    "label": "Proof Cap Protector"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "thread_damage"
+   ]
+  },
+  "tags": [],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "special": "Thread damage ignored from drops",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1126,
+  "since": 1,
+  "part_family": "mz_thread_adapters_and_mounts"
+ }
+]

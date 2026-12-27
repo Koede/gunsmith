@@ -1,0 +1,43 @@
+[
+ {
+  "id": "lsr_pinpoint_module",
+  "name": "Pinpoint Laser Module",
+  "desc": "Red laser plus an IR illuminator.",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Pinpoint Laser Module"
+   }
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "tags": [
+   "acc:laser",
+   "aim_laser"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.1,
+  "price": 85,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "laser",
+  "kind": "part",
+  "part_family": "pinpoint_acc",
+  "asset": {
+   "builder": "accessory",
+   "variant": "laser"
+  },
+  "uid": 2315,
+  "since": 2
+ }
+]

@@ -1,0 +1,1909 @@
+[
+ {
+  "id": "load_native",
+  "name": "Native Charge",
+  "desc": "Implicit load of every specialty caliber. No strengths, no weaknesses",
+  "modifiers": [],
+  "impl": "S",
+  "special": "Native Fit: the only load a `fam:special` caliber accepts; `ammo_state.load` is set to it automatically",
+  "power": "std",
+  "tags": [
+   "load:native"
+  ],
+  "requires_families": [
+   "special"
+  ]
+ },
+ {
+  "id": "load_ball",
+  "name": "Ball Standard",
+  "desc": "Baseline",
+  "modifiers": [],
+  "impl": "S",
+  "special": "Honest Round: no weakness, no strength",
+  "power": "std",
+  "tags": [
+   "load:ball"
+  ],
+  "requires_families": [
+   "centerfire"
+  ]
+ },
+ {
+  "id": "load_hp",
+  "name": "Hollow Expanding",
+  "desc": "Opens up. Great against unarmored, poor against armor",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Hollow Expanding"
+   },
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": -12,
+    "label": "Hollow Expanding"
+   }
+  ],
+  "impl": "S",
+  "special": "Expands: the bonus applies only when the target has no armor",
+  "power": "std",
+  "tags": [
+   "load:hp"
+  ],
+  "requires_families": [
+   "centerfire"
+  ],
+  "deferred": [
+   "fx` over_pen -1"
+  ]
+ },
+ {
+  "id": "load_sp",
+  "name": "Soft-Point",
+  "desc": "Between ball and hollow",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Soft-Point"
+   },
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": -6,
+    "label": "Soft-Point"
+   }
+  ],
+  "impl": "S",
+  "special": "Keeps Form: no falloff penalty at long range",
+  "power": "std",
+  "tags": [
+   "load:sp"
+  ],
+  "requires_families": [
+   "centerfire"
+  ]
+ },
+ {
+  "id": "load_ap",
+  "name": "Piercer Core",
+  "desc": "Hard core that defeats vests",
+  "modifiers": [
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": 18,
+    "label": "Piercer Core"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Piercer Core"
+   }
+  ],
+  "impl": "S",
+  "special": "Soft Miss: Dmg-2 against unarmored targets",
+  "power": "std",
+  "tags": [
+   "load:ap"
+  ],
+  "requires_families": [
+   "centerfire"
+  ],
+  "deferred": [
+   "economy.cost_step` +2"
+  ]
+ },
+ {
+  "id": "load_plate",
+  "name": "Plate-Breaker",
+  "desc": "Shatters armor plates",
+  "modifiers": [
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": 6,
+    "label": "Plate-Breaker"
+   }
+  ],
+  "impl": "D",
+  "special": "Plate Crack: an armor stack that this load strips stays removed until the target set resets",
+  "power": "std",
+  "tags": [
+   "load:plate"
+  ],
+  "requires_families": [
+   "centerfire"
+  ],
+  "deferred": [
+   "fx` armor_shred +2",
+   "economy.cost_step` +2"
+  ]
+ },
+ {
+  "id": "load_match",
+  "name": "Match Grade",
+  "desc": "Tight tolerances. Accuracy first",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Match Grade"
+   }
+  ],
+  "impl": "S",
+  "special": "Held Shot: first shot after a pause deals Dmg+1",
+  "power": "std",
+  "tags": [
+   "load:match"
+  ],
+  "requires_families": [
+   "centerfire"
+  ],
+  "deferred": [
+   "economy.cost_step` +1"
+  ]
+ },
+ {
+  "id": "load_subsonic",
+  "name": "Subsonic",
+  "desc": "Slow and quiet",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -8,
+    "label": "Subsonic"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Subsonic"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Subsonic"
+   }
+  ],
+  "impl": "S",
+  "special": "Native Skip: Subsonic-Native calibers lose none of this penalty",
+  "power": "hush",
+  "tags": [
+   "load:subsonic"
+  ],
+  "requires_families": [
+   "centerfire"
+  ]
+ },
+ {
+  "id": "load_hot",
+  "name": "Overpressure",
+  "desc": "Pushed pressure. Hard and loud",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Overpressure"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Overpressure"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Overpressure"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": 20,
+    "label": "Overpressure"
+   }
+  ],
+  "impl": "S",
+  "special": "Hot Burst: after 5 shots without a reinforced barrel, Rel-2",
+  "power": "hot",
+  "tags": [
+   "load:hot"
+  ],
+  "requires_families": [
+   "centerfire"
+  ]
+ },
+ {
+  "id": "load_frangible",
+  "name": "Frangible",
+  "desc": "Disintegrates on hard surfaces",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Frangible"
+   },
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": -18,
+    "label": "Frangible"
+   }
+  ],
+  "impl": "S",
+  "special": "Safe Indoors: the round never penetrates `mat_*` materials of class wall (set `over_pen` to -3 on walls)",
+  "power": "std",
+  "tags": [
+   "load:frangible"
+  ],
+  "requires_families": [
+   "centerfire"
+  ],
+  "deferred": [
+   "fx` ricochet -3 (no ricochet)"
+  ]
+ },
+ {
+  "id": "load_tracer",
+  "name": "Tracer",
+  "desc": "Glow trail aids fire correction",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Tracer"
+   }
+  ],
+  "impl": "S",
+  "special": "Trace Line: every third round spawns a tracer streak (`ballistic.tracer` true for that round)",
+  "power": "std",
+  "tags": [
+   "load:tracer"
+  ],
+  "requires_families": [
+   "centerfire"
+  ],
+  "deferred": [
+   "fx` visible +3"
+  ]
+ },
+ {
+  "id": "load_low",
+  "name": "Reduced Charge",
+  "desc": "Light charge. Faster follow-ups",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Reduced Charge"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Reduced Charge"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Reduced Charge"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Reduced Charge"
+   }
+  ],
+  "impl": "S",
+  "special": "Quick Reset: Rate+1 on tap-fire",
+  "power": "hush",
+  "tags": [
+   "load:low"
+  ],
+  "requires_families": [
+   "centerfire"
+  ]
+ },
+ {
+  "id": "load_impact",
+  "name": "Impact Round",
+  "desc": "Less-lethal. Stun and stagger",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Impact Round"
+   }
+  ],
+  "impl": "D",
+  "special": "Subdue: a downed target is subdued, not killed",
+  "power": "std",
+  "tags": [
+   "load:impact"
+  ],
+  "requires_families": [
+   "centerfire"
+  ],
+  "deferred": [
+   "fx` stun +2"
+  ]
+ },
+ {
+  "id": "load_frag",
+  "name": "Fragmenting",
+  "desc": "Breaks into small shards",
+  "modifiers": [
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": -12,
+    "label": "Fragmenting"
+   }
+  ],
+  "impl": "D",
+  "special": "Shard Spray: Splash+1 on the target and the one behind it",
+  "power": "std",
+  "tags": [
+   "load:frag"
+  ],
+  "requires_families": [
+   "centerfire"
+  ],
+  "deferred": [
+   "fx` bleed +2"
+  ]
+ },
+ {
+  "id": "load_barrier",
+  "name": "Barrier-Blind",
+  "desc": "Punches glass and doors",
+  "modifiers": [
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": 12,
+    "label": "Barrier-Blind",
+    "state": {
+     "hit_class": "barrier"
+    }
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Barrier-Blind",
+    "state": {
+     "hit_class": "target"
+    }
+   }
+  ],
+  "impl": "S",
+  "special": "Door Pass: always passes through the first barrier",
+  "power": "std",
+  "tags": [
+   "load:barrier"
+  ],
+  "requires_families": [
+   "centerfire"
+  ]
+ },
+ {
+  "id": "load_train",
+  "name": "Training Round",
+  "desc": "Cheap and weak",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Training Round"
+   }
+  ],
+  "impl": "E",
+  "special": "Free Stock: unlimited supply (economy hook; with `ammo_supply` off every load is unlimited anyway)",
+  "power": "std",
+  "tags": [
+   "load:train"
+  ],
+  "requires_families": [
+   "centerfire"
+  ],
+  "deferred": [
+   "economy.cost_step` -3"
+  ]
+ },
+ {
+  "id": "load_flat",
+  "name": "Flat-Face",
+  "desc": "Flat nose. Heavy bruising, no pen",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Flat-Face"
+   },
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": -12,
+    "label": "Flat-Face"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Flat-Face"
+   }
+  ],
+  "impl": "S",
+  "special": "Bruiser: Stagger+1 on light targets",
+  "power": "std",
+  "tags": [
+   "load:flat"
+  ],
+  "requires_families": [
+   "pistol",
+   "smg"
+  ]
+ },
+ {
+  "id": "load_straight",
+  "name": "Hard Straight",
+  "desc": "Hard-cast slug that goes straight through",
+  "modifiers": [
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": 6,
+    "label": "Hard Straight"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Hard Straight"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Hard Straight"
+   }
+  ],
+  "impl": "S",
+  "special": "Through-And-Through: pierces one thin target and keeps 50% Dmg",
+  "power": "std",
+  "tags": [
+   "load:straight"
+  ],
+  "requires_families": [
+   "pistol",
+   "smg"
+  ]
+ },
+ {
+  "id": "load_cavity",
+  "name": "Cavity Maker",
+  "desc": "Soft hollow with wide wound",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Cavity Maker"
+   },
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": -6,
+    "label": "Cavity Maker"
+   }
+  ],
+  "impl": "D",
+  "special": "Wide Wound: wound grows by Bleed+1 after 2 seconds",
+  "power": "std",
+  "tags": [
+   "load:cavity"
+  ],
+  "requires_families": [
+   "pistol",
+   "smg"
+  ],
+  "deferred": [
+   "fx` over_pen -2"
+  ]
+ },
+ {
+  "id": "load_snake",
+  "name": "Snake Capsule",
+  "desc": "Tiny shot in a pistol case",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Snake Capsule"
+   }
+  ],
+  "impl": "S",
+  "special": "Point-Blank Only: no effect beyond close range",
+  "power": "std",
+  "tags": [
+   "load:snake"
+  ],
+  "requires_families": [
+   "pistol",
+   "smg"
+  ],
+  "deferred": [
+   "fx` spread_pattern +2, pellets +2"
+  ]
+ },
+ {
+  "id": "load_slap",
+  "name": "Slap Jacket",
+  "desc": "Padded jacket for knockback",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Slap Jacket"
+   }
+  ],
+  "impl": "S",
+  "special": "Trip Up: a staggered target drops what it holds",
+  "power": "std",
+  "tags": [
+   "load:slap"
+  ],
+  "requires_families": [
+   "pistol",
+   "smg"
+  ],
+  "deferred": [
+   "fx` stagger +2"
+  ]
+ },
+ {
+  "id": "load_cycle",
+  "name": "Cycle Assist",
+  "desc": "Light case that helps tricky actions cycle",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Cycle Assist"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Cycle Assist"
+   }
+  ],
+  "impl": "S",
+  "special": "Short-Barrel Friend: Rel+1 more on short barrels",
+  "power": "std",
+  "tags": [
+   "load:cycle"
+  ],
+  "requires_families": [
+   "pistol",
+   "smg"
+  ]
+ },
+ {
+  "id": "load_cold",
+  "name": "Cold Powder",
+  "desc": "Burns clean and cool",
+  "modifiers": [
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Cold Powder"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Cold Powder"
+   }
+  ],
+  "impl": "S",
+  "special": "Cool Run: no Hvy stacking for the first 30 shots",
+  "power": "std",
+  "tags": [
+   "load:cold"
+  ],
+  "requires_families": [
+   "pistol",
+   "smg"
+  ]
+ },
+ {
+  "id": "load_duel",
+  "name": "Duelist Round",
+  "desc": "Primed for a single decisive shot",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Duelist Round"
+   }
+  ],
+  "impl": "S",
+  "special": "Quick Draw: the first shot after a draw deals Dmg+2",
+  "power": "std",
+  "tags": [
+   "load:duel"
+  ],
+  "requires_families": [
+   "pistol",
+   "smg"
+  ]
+ },
+ {
+  "id": "load_otm",
+  "name": "Open-Tip Precision",
+  "desc": "Precision at distance. Fragile up close",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Open-Tip Precision"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Open-Tip Precision"
+   }
+  ],
+  "impl": "S",
+  "special": "Far Only: Dmg-1 in close range",
+  "power": "std",
+  "tags": [
+   "load:otm"
+  ],
+  "requires_families": [
+   "inter",
+   "full"
+  ]
+ },
+ {
+  "id": "load_longrod",
+  "name": "Long-Rod Penetrator",
+  "desc": "Long rod, ultra-high pen",
+  "modifiers": [
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": 24,
+    "label": "Long-Rod Penetrator"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Long-Rod Penetrator"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Long-Rod Penetrator"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Long-Rod Penetrator"
+   }
+  ],
+  "impl": "S",
+  "special": "Rod Cut: Dmg halves against unarmored targets",
+  "power": "std",
+  "tags": [
+   "load:longrod"
+  ],
+  "requires_families": [
+   "inter",
+   "full"
+  ]
+ },
+ {
+  "id": "load_tumble",
+  "name": "Tumble Round",
+  "desc": "Tumbles on impact. Heavier bleeding",
+  "modifiers": [
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": -6,
+    "label": "Tumble Round"
+   }
+  ],
+  "impl": "D",
+  "special": "Range Wound: Bleed rises with distance",
+  "power": "std",
+  "tags": [
+   "load:tumble"
+  ],
+  "requires_families": [
+   "inter",
+   "full"
+  ],
+  "deferred": [
+   "fx` bleed +2"
+  ]
+ },
+ {
+  "id": "load_boattail",
+  "name": "Boat-Tail Long",
+  "desc": "Slim tail for long shots",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Boat-Tail Long"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Boat-Tail Long"
+   }
+  ],
+  "impl": "S",
+  "special": "Wind Proof: drift ignored",
+  "power": "std",
+  "tags": [
+   "load:boattail"
+  ],
+  "requires_families": [
+   "inter",
+   "full"
+  ]
+ },
+ {
+  "id": "load_beltrated",
+  "name": "Belt-Rated Ball",
+  "desc": "Rated for sustained fire",
+  "modifiers": [
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Belt-Rated Ball"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Belt-Rated Ball"
+   }
+  ],
+  "impl": "S",
+  "special": "Long Burst: no Hvy stacking after the 20th shot of a burst",
+  "power": "std",
+  "tags": [
+   "load:beltrated"
+  ],
+  "requires_families": [
+   "inter",
+   "full"
+  ]
+ },
+ {
+  "id": "load_wedge",
+  "name": "Wedge Penetrator",
+  "desc": "Wedge nose that punches thin cover",
+  "modifiers": [
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": 12,
+    "label": "Wedge Penetrator"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Wedge Penetrator"
+   }
+  ],
+  "impl": "S",
+  "special": "Thin Cover Pass: keeps 75% Dmg after passing thin cover",
+  "power": "std",
+  "tags": [
+   "load:wedge"
+  ],
+  "requires_families": [
+   "inter",
+   "full"
+  ]
+ },
+ {
+  "id": "load_lowglare",
+  "name": "Low-Glare Powder",
+  "desc": "Clean muzzle bloom",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Low-Glare Powder"
+   }
+  ],
+  "impl": "S",
+  "special": "No Bloom: removes the screen flash from your own muzzle",
+  "power": "std",
+  "tags": [
+   "load:lowglare"
+  ],
+  "requires_families": [
+   "inter",
+   "full"
+  ],
+  "deferred": [
+   "fx` visible -2"
+  ]
+ },
+ {
+  "id": "load_shock",
+  "name": "Shock-Nose",
+  "desc": "Blunt nose that hits shields hard",
+  "modifiers": [
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": -6,
+    "label": "Shock-Nose"
+   }
+  ],
+  "impl": "S",
+  "special": "Shield Breaker: Dmg+2 against shields",
+  "power": "std",
+  "tags": [
+   "load:shock"
+  ],
+  "requires_families": [
+   "inter",
+   "full"
+  ],
+  "deferred": [
+   "fx` stagger +1"
+  ]
+ },
+ {
+  "id": "load_splinter",
+  "name": "Splinter Core",
+  "desc": "Splits on hit and hurts nearby targets",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Splinter Core"
+   }
+  ],
+  "impl": "S",
+  "special": "Behind Hit: damages the target behind the first",
+  "power": "std",
+  "tags": [
+   "load:splinter"
+  ],
+  "requires_families": [
+   "inter",
+   "full"
+  ],
+  "deferred": [
+   "fx` splash +1"
+  ]
+ },
+ {
+  "id": "load_cast",
+  "name": "Heavy Cast",
+  "desc": "Hard-cast penetration",
+  "modifiers": [
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": 12,
+    "label": "Heavy Cast"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Heavy Cast"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Heavy Cast"
+   }
+  ],
+  "impl": "S",
+  "special": "Plate Pierce: ignores one stack of cover",
+  "power": "std",
+  "tags": [
+   "load:cast"
+  ],
+  "requires_families": [
+   "mag"
+  ]
+ },
+ {
+  "id": "load_jhp",
+  "name": "Jacketed Cavity",
+  "desc": "Deep expansion",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Jacketed Cavity"
+   },
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": -6,
+    "label": "Jacketed Cavity"
+   }
+  ],
+  "impl": "D",
+  "special": "Deep Cavity: bonus Bleed+1 on large targets",
+  "power": "std",
+  "tags": [
+   "load:jhp"
+  ],
+  "requires_families": [
+   "mag"
+  ]
+ },
+ {
+  "id": "load_special",
+  "name": "Gentle Mag",
+  "desc": "Low-pressure plinking",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Gentle Mag"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Gentle Mag"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Gentle Mag"
+   }
+  ],
+  "impl": "S",
+  "special": "Gentle Cycle: Hnd+1 when fired one-handed",
+  "power": "hush",
+  "tags": [
+   "load:special"
+  ],
+  "requires_families": [
+   "mag"
+  ]
+ },
+ {
+  "id": "load_brush",
+  "name": "Hot Brush",
+  "desc": "Fast, heavy, built for dense cover",
+  "modifiers": [
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": 6,
+    "label": "Hot Brush"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Hot Brush"
+   }
+  ],
+  "impl": "S",
+  "special": "Brush Bore: bullets are not deflected by thin cover",
+  "power": "hot",
+  "tags": [
+   "load:brush"
+  ],
+  "requires_families": [
+   "mag"
+  ]
+ },
+ {
+  "id": "load_capsule",
+  "name": "Shot Capsule",
+  "desc": "Short-range shot load",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Shot Capsule"
+   }
+  ],
+  "impl": "S",
+  "special": "Close Only: bonus Dmg inside close range",
+  "power": "std",
+  "tags": [
+   "load:capsule"
+  ],
+  "requires_families": [
+   "mag"
+  ],
+  "deferred": [
+   "fx` spread_pattern +2"
+  ]
+ },
+ {
+  "id": "load_flatpt",
+  "name": "Flat-Point",
+  "desc": "Wide cavity",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Flat-Point"
+   }
+  ],
+  "impl": "S",
+  "special": "Heavy Hand: staggers heavy targets once",
+  "power": "std",
+  "tags": [
+   "load:flatpt"
+  ],
+  "requires_families": [
+   "mag"
+  ],
+  "deferred": [
+   "fx` stagger +1"
+  ]
+ },
+ {
+  "id": "load_bear",
+  "name": "Bear Load",
+  "desc": "Hardest-hitting and slowest",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Bear Load"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Bear Load"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Bear Load"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Bear Load"
+   }
+  ],
+  "impl": "D",
+  "special": "Slow Kill: the target is slowed for 1 second after the hit",
+  "power": "std",
+  "tags": [
+   "load:bear"
+  ],
+  "requires_families": [
+   "mag"
+  ]
+ },
+ {
+  "id": "load_rebound",
+  "name": "Rebound Load",
+  "desc": "Rebounds off hard cover once",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Rebound Load"
+   }
+  ],
+  "impl": "S",
+  "special": "Bank Shot: a rebound can hit a target around a corner",
+  "power": "std",
+  "tags": [
+   "load:rebound"
+  ],
+  "requires_families": [
+   "mag"
+  ],
+  "deferred": [
+   "fx` chain +1"
+  ]
+ },
+ {
+  "id": "load_stopper",
+  "name": "Stopper Load",
+  "desc": "Built to hit hard on the first shot",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Stopper Load"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Stopper Load"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Stopper Load"
+   }
+  ],
+  "impl": "S",
+  "special": "First Hit: the stagger applies only to the first hit on a given prop in a string",
+  "power": "std",
+  "tags": [
+   "load:stopper"
+  ],
+  "requires_families": [
+   "mag"
+  ],
+  "deferred": [
+   "fx` stagger +2"
+  ]
+ },
+ {
+  "id": "load_rn",
+  "name": "Round-Nose",
+  "desc": "Baseline",
+  "modifiers": [],
+  "impl": "S",
+  "special": "Honest Round: no weakness",
+  "power": "std",
+  "tags": [
+   "load:rn"
+  ],
+  "requires_families": [
+   "rim"
+  ]
+ },
+ {
+  "id": "load_hvhp",
+  "name": "High-Velocity Hollow",
+  "desc": "Quick, bigger mess",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "High-Velocity Hollow"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 4,
+    "label": "High-Velocity Hollow"
+   }
+  ],
+  "impl": "D",
+  "special": "Messy: bonus Bleed+1 on unarmored targets",
+  "power": "std",
+  "tags": [
+   "load:hvhp"
+  ],
+  "requires_families": [
+   "rim"
+  ]
+ },
+ {
+  "id": "load_qcap",
+  "name": "Quiet Cap",
+  "desc": "Practically a toy",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -12,
+    "label": "Quiet Cap"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Quiet Cap"
+   }
+  ],
+  "impl": "S",
+  "special": "Pocket Shot: only audible at close range",
+  "power": "hush",
+  "tags": [
+   "load:qcap"
+  ],
+  "requires_families": [
+   "rim"
+  ]
+ },
+ {
+  "id": "load_target",
+  "name": "Target Tight",
+  "desc": "Super tight",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Target Tight"
+   }
+  ],
+  "impl": "S",
+  "special": "Held Shot: Dmg+1 on the first shot after a pause",
+  "power": "std",
+  "tags": [
+   "load:target"
+  ],
+  "requires_families": [
+   "rim"
+  ]
+ },
+ {
+  "id": "load_seg",
+  "name": "Segmented Pellet",
+  "desc": "Splits into pieces",
+  "modifiers": [
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": -6,
+    "label": "Segmented Pellet"
+   }
+  ],
+  "impl": "S",
+  "special": "Pieces: three small hits instead of one",
+  "power": "std",
+  "tags": [
+   "load:seg"
+  ],
+  "requires_families": [
+   "rim"
+  ],
+  "deferred": [
+   "fx` bleed +1"
+  ]
+ },
+ {
+  "id": "load_mouse",
+  "name": "Mouse Shot",
+  "desc": "Tiny shot. Vermin clearing",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Mouse Shot"
+   }
+  ],
+  "impl": "S",
+  "special": "Pest Control: Dmg+2 against small targets",
+  "power": "std",
+  "tags": [
+   "load:mouse"
+  ],
+  "requires_families": [
+   "rim"
+  ],
+  "deferred": [
+   "fx` spread_pattern +1"
+  ]
+ },
+ {
+  "id": "load_poly",
+  "name": "Poly-Tip",
+  "desc": "Light, fast, flat",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Poly-Tip"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Poly-Tip"
+   }
+  ],
+  "impl": "S",
+  "special": "Clean Flight: no Rng loss from wind",
+  "power": "std",
+  "tags": [
+   "load:poly"
+  ],
+  "requires_families": [
+   "rim"
+  ]
+ },
+ {
+  "id": "load_bulk",
+  "name": "Bulk Box",
+  "desc": "Cheap bulk",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Bulk Box"
+   }
+  ],
+  "impl": "S",
+  "special": "Dirty Box: Rel penalty doubles when Hvy is high",
+  "power": "std",
+  "tags": [
+   "load:bulk"
+  ],
+  "needs_text": "`cheap` (hard)",
+  "requires_families": [
+   "rim"
+  ],
+  "deferred": [
+   "economy.cost_step` -2"
+  ]
+ },
+ {
+  "id": "load_waxed",
+  "name": "Waxed Auto",
+  "desc": "Waxed for semi-auto cycling",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Waxed Auto"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Waxed Auto"
+   }
+  ],
+  "impl": "S",
+  "special": "Slick Cycle: no fouling penalty",
+  "power": "std",
+  "tags": [
+   "load:waxed"
+  ],
+  "requires_families": [
+   "rim"
+  ]
+ },
+ {
+  "id": "load_needletip",
+  "name": "Needle Tip",
+  "desc": "Narrow tip that punches thin armor",
+  "modifiers": [
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": 6,
+    "label": "Needle Tip"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Needle Tip"
+   }
+  ],
+  "impl": "S",
+  "special": "Thin Gap: ignores one armor stack on a weak spot",
+  "power": "std",
+  "tags": [
+   "load:needletip"
+  ],
+  "requires_families": [
+   "rim"
+  ]
+ },
+ {
+  "id": "load_bird",
+  "name": "Birdshot",
+  "desc": "Many tiny pellets, weak at distance",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Birdshot"
+   }
+  ],
+  "impl": "S",
+  "special": "Wide Cloud: near-guaranteed hit on small targets",
+  "power": "std",
+  "tags": [
+   "load:bird"
+  ],
+  "requires_families": [
+   "shot"
+  ],
+  "deferred": [
+   "fx` spread_pattern +2, pellets +3"
+  ]
+ },
+ {
+  "id": "load_buck",
+  "name": "Buckshot",
+  "desc": "The default shotgun load",
+  "modifiers": [],
+  "impl": "S",
+  "special": "Honest Shell: no weakness",
+  "power": "std",
+  "tags": [
+   "load:buck"
+  ],
+  "requires_families": [
+   "shot"
+  ],
+  "deferred": [
+   "fx` pellets = 9 (literal)",
+   "no other modifiers"
+  ]
+ },
+ {
+  "id": "load_hbuck",
+  "name": "Heavy Buck",
+  "desc": "Larger pellets, fewer, farther",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Heavy Buck"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Heavy Buck"
+   }
+  ],
+  "impl": "S",
+  "special": "Hard Pellets: Pen+1 per pellet",
+  "power": "std",
+  "tags": [
+   "load:hbuck"
+  ],
+  "requires_families": [
+   "shot"
+  ],
+  "deferred": [
+   "fx` pellets -2"
+  ]
+ },
+ {
+  "id": "load_tamed",
+  "name": "Tamed Pattern",
+  "desc": "Softer pattern for control",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Tamed Pattern"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Tamed Pattern"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Tamed Pattern"
+   }
+  ],
+  "impl": "S",
+  "special": "Quick Follow-Up: Rate+1",
+  "power": "std",
+  "tags": [
+   "load:tamed"
+  ],
+  "requires_families": [
+   "shot"
+  ]
+ },
+ {
+  "id": "load_slug",
+  "name": "Heavy Slug",
+  "desc": "One heavy hit",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Heavy Slug"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Heavy Slug"
+   }
+  ],
+  "impl": "S",
+  "special": "Single Hit: no spread at all",
+  "power": "std",
+  "tags": [
+   "load:slug"
+  ],
+  "requires_families": [
+   "shot"
+  ]
+ },
+ {
+  "id": "load_sleeve",
+  "name": "Sleeve Slug",
+  "desc": "Long-range, loves rifled bores",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 15,
+    "label": "Sleeve Slug"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Sleeve Slug"
+   }
+  ],
+  "impl": "S",
+  "special": "Rifled Only: unusable without a rifled bore",
+  "power": "std",
+  "tags": [
+   "load:sleeve"
+  ],
+  "needs_text": "`rifled_bore` (hard)",
+  "requires_families": [
+   "shot"
+  ]
+ },
+ {
+  "id": "load_flech",
+  "name": "Flechette Bundle",
+  "desc": "Dart bundle with deep pen",
+  "modifiers": [
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": 12,
+    "label": "Flechette Bundle"
+   }
+  ],
+  "impl": "S",
+  "special": "Needle Pierce: ignores one cover stack",
+  "power": "std",
+  "tags": [
+   "load:flech"
+  ],
+  "requires_families": [
+   "shot"
+  ],
+  "deferred": [
+   "fx` spread_pattern -1"
+  ]
+ },
+ {
+  "id": "load_flamejet",
+  "name": "Flame-Jet Shell",
+  "desc": "Flame jet, short range",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Flame-Jet Shell"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -15,
+    "label": "Flame-Jet Shell"
+   }
+  ],
+  "impl": "D",
+  "special": "Cone Burn: sets a cone alight but not the target at range",
+  "power": "std",
+  "tags": [
+   "load:flamejet"
+  ],
+  "requires_families": [
+   "shot"
+  ],
+  "deferred": [
+   "fx` burn +3"
+  ]
+ },
+ {
+  "id": "load_doorbreak",
+  "name": "Door-Breaker Shell",
+  "desc": "Smashes locks and hinges",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Door-Breaker Shell"
+   }
+  ],
+  "impl": "D",
+  "special": "Hinge Pop: opens a locked door in one hit",
+  "power": "std",
+  "tags": [
+   "load:doorbreak"
+  ],
+  "requires_families": [
+   "shot"
+  ],
+  "deferred": [
+   "fx` door_dmg +4"
+  ]
+ },
+ {
+  "id": "load_beanbag",
+  "name": "Bean Bag",
+  "desc": "Less-lethal stun",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Bean Bag"
+   }
+  ],
+  "impl": "D",
+  "special": "Single Stun: stuns one target for 2 seconds",
+  "power": "std",
+  "tags": [
+   "load:beanbag"
+  ],
+  "requires_families": [
+   "shot"
+  ],
+  "deferred": [
+   "fx` stun +3"
+  ]
+ },
+ {
+  "id": "load_rbuck",
+  "name": "Rubber Buck",
+  "desc": "Less-lethal spread",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Rubber Buck"
+   }
+  ],
+  "impl": "D",
+  "special": "Crowd Sting: stuns up to three nearby targets briefly",
+  "power": "std",
+  "tags": [
+   "load:rbuck"
+  ],
+  "requires_families": [
+   "shot"
+  ],
+  "deferred": [
+   "fx` stun +2"
+  ]
+ },
+ {
+  "id": "load_net",
+  "name": "Net Shell",
+  "desc": "Entangles targets",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Net Shell"
+   }
+  ],
+  "impl": "D",
+  "special": "Snare: a hit target cannot sprint for 3 seconds",
+  "power": "std",
+  "tags": [
+   "load:net"
+  ],
+  "requires_families": [
+   "shot"
+  ],
+  "deferred": [
+   "fx` slow +3"
+  ]
+ },
+ {
+  "id": "load_gas",
+  "name": "Gas Shell",
+  "desc": "Short cloud effect",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Gas Shell"
+   }
+  ],
+  "impl": "D",
+  "special": "Cloud Zone: leaves a lingering cloud at the point of impact",
+  "power": "std",
+  "tags": [
+   "load:gas"
+  ],
+  "requires_families": [
+   "shot"
+  ],
+  "deferred": [
+   "fx` cloud +3"
+  ]
+ },
+ {
+  "id": "load_magbird",
+  "name": "Magnum Birdshot",
+  "desc": "Fast and wide",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Magnum Birdshot"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Magnum Birdshot"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Magnum Birdshot"
+   }
+  ],
+  "impl": "S",
+  "special": "Wide Reach: Rng+1 more on small targets",
+  "power": "std",
+  "tags": [
+   "load:magbird"
+  ],
+  "requires_families": [
+   "shot"
+  ]
+ },
+ {
+  "id": "load_sting",
+  "name": "Sting Salt",
+  "desc": "Cheap folk-ward load",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Sting Salt"
+   }
+  ],
+  "impl": "S",
+  "special": "Stinger: hit targets are marked for a second",
+  "power": "std",
+  "tags": [
+   "load:sting"
+  ],
+  "needs_text": "`cheap` (hard)",
+  "requires_families": [
+   "shot"
+  ],
+  "deferred": [
+   "fx` stun +1"
+  ]
+ },
+ {
+  "id": "load_scatrico",
+  "name": "Scatter Ricochet",
+  "desc": "Pellets that bounce",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Scatter Ricochet"
+   }
+  ],
+  "impl": "S",
+  "special": "Bounce Pattern: pellets bounce around corners",
+  "power": "std",
+  "tags": [
+   "load:scatrico"
+  ],
+  "requires_families": [
+   "shot"
+  ],
+  "deferred": [
+   "fx` ricochet +2"
+  ]
+ }
+]

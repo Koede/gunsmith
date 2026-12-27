@@ -1,0 +1,247 @@
+[
+ {
+  "id": "acc_mag_translucent_window",
+  "name": "Translucent Window",
+  "desc": "See-through window, rounds-left display",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": -5,
+    "label": "Translucent Window"
+   }
+  ],
+  "tags": [
+   "ammo_count_visible"
+  ],
+  "deferred": [
+   "shows the exact count on the magazine model"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "mag_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "special": "Shows exact rounds at a glance",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1300,
+  "since": 1,
+  "part_family": "acc_capacity_indicators"
+ },
+ {
+  "id": "acc_mag_click_counter_plate",
+  "name": "Click Counter Plate",
+  "desc": "Mechanical click per shot",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 4,
+    "label": "Click Counter Plate"
+   }
+  ],
+  "tags": [
+   "ammo_count"
+  ],
+  "deferred": [
+   "each shot clicks (noise event 8 points, silent to the noise map beyond 2 m)"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "mag_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "requires": [
+   {
+    "tag": "feed:box",
+    "scope": "host"
+   }
+  ],
+  "special": "Each shot clicks and counts",
+  "category": "accessory",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1302,
+  "since": 1,
+  "part_family": "acc_capacity_indicators"
+ },
+ {
+  "id": "acc_mag_digital_counter",
+  "name": "Digital Counter",
+  "desc": "Electronic readout",
+  "impl": "S",
+  "modifiers": [],
+  "economy": {
+   "cost_step": 2
+  },
+  "tags": [
+   "ammo_count"
+  ],
+  "deferred": [
+   "battery drains (E: v1 has no battery, ignored)"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "mag_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "requires": [
+   {
+    "tag": "mag_rail_slot",
+    "scope": "host"
+   }
+  ],
+  "special": "Exact count; battery drains over time",
+  "category": "accessory",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1303,
+  "since": 1,
+  "part_family": "acc_capacity_indicators"
+ },
+ {
+  "id": "acc_mag_tracer_counter",
+  "name": "Tracer Counter",
+  "desc": "Last-3 tracer rounds",
+  "impl": "S",
+  "modifiers": [],
+  "economy": {
+   "cost_step": 1
+  },
+  "tags": [
+   "last_round_warning"
+  ],
+  "deferred": [
+   "the final three rounds are tracers (`ballistic.tracer` true)"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "mag_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "requires": [
+   {
+    "tag": "mag_rail_slot",
+    "scope": "host"
+   }
+  ],
+  "special": "Final three rounds are tracers and leave a visible streak",
+  "category": "accessory",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1304,
+  "since": 1,
+  "part_family": "acc_capacity_indicators"
+ },
+ {
+  "id": "acc_mag_notch_gauge",
+  "name": "Notch Gauge",
+  "desc": "Tactile notches on the body",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [
+   "ammo_count"
+  ],
+  "deferred": [
+   "count by touch"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "mag_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "special": "Count by touch with no screen cost",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1305,
+  "since": 1,
+  "part_family": "acc_capacity_indicators"
+ },
+ {
+  "id": "acc_mag_colour_band_tab",
+  "name": "Colour-Band Tab",
+  "desc": "Colour band marks the loaded ammo type",
+  "impl": "S",
+  "modifiers": [],
+  "economy": {
+   "cost_step": -1
+  },
+  "tags": [],
+  "deferred": [
+   "shows which load is active on the magazine model"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "mag_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "requires": [
+   {
+    "tag": "dual_ammo",
+    "scope": "host"
+   }
+  ],
+  "special": "Shows which ammo type is loaded",
+  "category": "accessory",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1307,
+  "since": 1,
+  "part_family": "acc_capacity_indicators"
+ }
+]

@@ -1,0 +1,372 @@
+[
+ {
+  "id": "acc_mag_muffle_sleeve",
+  "name": "Muffle Sleeve",
+  "desc": "Muffles mag clatter",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -4,
+    "label": "Muffle Sleeve"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "stacks with Silent Release"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "mag_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   {
+    "tag": "feed:box",
+    "scope": "host"
+   }
+  ],
+  "special": "Stacks with Silent Release",
+  "category": "accessory",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1334,
+  "since": 1,
+  "part_family": "acc_sleeves_covers_and_tethers"
+ },
+ {
+  "id": "acc_mag_armour_sleeve",
+  "name": "Armour Sleeve",
+  "desc": "Reinforced shell",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 15,
+    "label": "Armour Sleeve"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "absorbs the first drop or impact wear event (`malf.absorb_first_wear` true)"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "mag_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   {
+    "tag": "feed:box",
+    "scope": "host"
+   }
+  ],
+  "special": "Absorbs the first drop or impact wear event",
+  "category": "accessory",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1335,
+  "since": 1,
+  "part_family": "acc_sleeves_covers_and_tethers"
+ },
+ {
+  "id": "acc_mag_tether_lanyard",
+  "name": "Tether Lanyard",
+  "desc": "Never drop the mag",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Tether Lanyard"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Tether Lanyard"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "a dropped magazine stays attached (nothing is lost)"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "mag_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   {
+    "tag": "feed:box",
+    "scope": "host"
+   }
+  ],
+  "special": "Dropped mags stay attached",
+  "category": "accessory",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1336,
+  "since": 1,
+  "part_family": "acc_sleeves_covers_and_tethers"
+ },
+ {
+  "id": "acc_mag_dust_cap",
+  "name": "Dust Cap",
+  "desc": "Covers the feed lips",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Dust Cap"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "remove it for 1 beat before use"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "mag_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   {
+    "tag": "feed:box",
+    "scope": "host"
+   }
+  ],
+  "special": "Remove it for one beat before use",
+  "category": "accessory",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1337,
+  "since": 1,
+  "part_family": "acc_sleeves_covers_and_tethers"
+ },
+ {
+  "id": "acc_mag_rail_sleeve",
+  "name": "Rail Sleeve",
+  "desc": "Slides over the body to add a rail",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [
+   "mag_rail_slot"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "mag_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   {
+    "tag": "feed:box",
+    "scope": "host"
+   }
+  ],
+  "offers": [
+   {
+    "id": "rail_mag",
+    "type": "accessory",
+    "standard": "rail_k",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_mag",
+    "role": "rail_mag"
+   }
+  ],
+  "special": "Provides an accessory slot (`mag_rail_slot`)",
+  "category": "accessory",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1338,
+  "since": 1,
+  "part_family": "acc_sleeves_covers_and_tethers"
+ },
+ {
+  "id": "acc_mag_heat_shield_sleeve",
+  "name": "Heat-Shield Sleeve",
+  "desc": "Shields from heat",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 5,
+    "label": "Heat-Shield Sleeve"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "heat_wear"
+   ]
+  },
+  "tags": [],
+  "fits": {
+   "type": "accessory",
+   "standard": "mag_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   {
+    "tag": "feed:box",
+    "scope": "host"
+   }
+  ],
+  "special": "Ignores sustained-fire heat damage",
+  "category": "accessory",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1339,
+  "since": 1,
+  "part_family": "acc_sleeves_covers_and_tethers"
+ },
+ {
+  "id": "acc_mag_grip_tread_sleeve",
+  "name": "Grip-Tread Sleeve",
+  "desc": "Textured tread",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Grip-Tread Sleeve"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Grip-Tread Sleeve"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "removes wet-hand penalties (`malf.immune [\"wet_hands\"]`)"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "mag_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   {
+    "tag": "feed:box",
+    "scope": "host"
+   }
+  ],
+  "special": "Removes wet-hand penalties",
+  "category": "accessory",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1340,
+  "since": 1,
+  "part_family": "acc_sleeves_covers_and_tethers"
+ },
+ {
+  "id": "acc_mag_waterproof_sleeve",
+  "name": "Waterproof Sleeve",
+  "desc": "Sealed fabric sleeve",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Waterproof Sleeve"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "wet"
+   ]
+  },
+  "tags": [],
+  "fits": {
+   "type": "accessory",
+   "standard": "mag_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   {
+    "tag": "feed:box",
+    "scope": "host"
+   }
+  ],
+  "special": "Immune to Wet penalties",
+  "category": "accessory",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1341,
+  "since": 1,
+  "part_family": "acc_sleeves_covers_and_tethers"
+ }
+]

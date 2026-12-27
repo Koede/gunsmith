@@ -1,0 +1,880 @@
+[
+ {
+  "id": "opt_halo_standard",
+  "name": "Halo Standard",
+  "desc": "Big window, big circle-dot.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 0.92,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": 4
+  },
+  "power": {
+   "draw": "high"
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "holographic",
+   "window_tolerant"
+  ],
+  "deferred": [
+   "the reticle still shows through a cracked or obscured window (no `blank` event)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.3,
+  "rarity": 1,
+  "price": 330,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Damage-tolerant image: the reticle still shows through a cracked or obscured window.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1397,
+  "since": 1,
+  "part_family": "opt_holographic_sights"
+ },
+ {
+  "id": "opt_halo_slim",
+  "name": "Halo Slim",
+  "desc": "Smaller and lighter.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": 2
+  },
+  "power": {
+   "draw": "high",
+   "cell_mult": 0.7
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "holographic"
+  ],
+  "deferred": [
+   "the cell lasts 30 percent less"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_k",
+   "also_fits": []
+  },
+  "mass_kg": 0.2,
+  "rarity": 1,
+  "price": 330,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Slim frame: battery lasts 30 percent less.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1398,
+  "since": 1,
+  "part_family": "opt_holographic_sights"
+ },
+ {
+  "id": "opt_bulkhead_sealed_holo",
+  "name": "Bulkhead Sealed Holo",
+  "desc": "Armored sealed holo.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 12,
+    "label": "Bulkhead Sealed Holo"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "malf": {
+   "immune": [
+    "dust",
+    "rain",
+    "impact"
+   ]
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "holographic",
+   "weatherproof",
+   "sealed",
+   "immune:dust",
+   "immune:rain",
+   "immune:impact"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.4,
+  "rarity": 2,
+  "price": 495,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Armored shell: immune to dust, rain and one impact event.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1399,
+  "since": 1,
+  "part_family": "opt_holographic_sights"
+ },
+ {
+  "id": "opt_wide_eye_holo",
+  "name": "Wide Eye Holo",
+  "desc": "Ultra-wide window, closest to an unlimited field.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 0.88,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": 5
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "holographic",
+   "both_eyes_open"
+  ],
+  "deferred": [
+   "no FOV loss when stacked with a magnifier"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.45,
+  "rarity": 2,
+  "price": 495,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Both eyes open: no FOV loss when stacked with a magnifier.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1400,
+  "since": 1,
+  "part_family": "opt_holographic_sights"
+ },
+ {
+  "id": "opt_crisp_line_holo",
+  "name": "Crisp-Line Holo",
+  "desc": "Crisp lines instead of a dot.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Crisp-Line Holo"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Crisp-Line Holo",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "holographic",
+   "mod_accessibility",
+   "accessibility_clean"
+  ],
+  "deferred": [
+   "cancels blur and flare overlays in the sight view (`fx.reticle_clean` true)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.35,
+  "rarity": 1,
+  "price": 330,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Clean lines: cancels the blurred-eye penalty and flare.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1401,
+  "since": 1,
+  "part_family": "opt_holographic_sights"
+ },
+ {
+  "id": "opt_dusk_fade_holo",
+  "name": "Dusk Fade Holo",
+  "desc": "NV-aware dimming.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Dusk Fade Holo",
+    "state": {
+     "nv": true
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "high"
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "holographic",
+   "nv_compatible"
+  ],
+  "deferred": [
+   "deferred: nv: dims to the lowest levels automatically"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.35,
+  "rarity": 1,
+  "price": 330,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Night fade: dims to the lowest levels automatically.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1402,
+  "since": 1,
+  "part_family": "opt_holographic_sights"
+ },
+ {
+  "id": "opt_long_life_holo",
+  "name": "Long-Life Holo",
+  "desc": "No frills, longer battery.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Long-Life Holo"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "medium",
+   "idle_dim_s": 5,
+   "relight_s": 0.3
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "holographic"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.35,
+  "rarity": 0,
+  "price": 220,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Eco mode: dims after 5 s idle, with 0.3 s to relight.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1403,
+  "since": 1,
+  "part_family": "opt_holographic_sights"
+ },
+ {
+  "id": "opt_dual_reticle_holo",
+  "name": "Dual Reticle Holo",
+  "desc": "Swap two reticle sets.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Dual Reticle Holo"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 0.96,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "holographic",
+   "reticle_toggle"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"close\",\"default\":true,\"modifiers\":[\"handling add +2\"]},{\"id\":\"long\",\"modifiers\":[\"spread mul_pct -8\"]}]",
+   "switching takes 1 action"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.35,
+  "rarity": 1,
+  "price": 330,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Reticle toggle: pick the close or the long set in 1 action.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1404,
+  "since": 1,
+  "part_family": "opt_holographic_sights"
+ },
+ {
+  "id": "opt_hot_swap_tray_holo",
+  "name": "Hot-Swap Tray Holo",
+  "desc": "Side-load battery tray.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Hot-Swap Tray Holo"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "holographic",
+   "quick_battery",
+   "hot_swap"
+  ],
+  "deferred": [
+   "deferred: field battery swap in 1 action with no reboot"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 1,
+  "price": 330,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Hot swap: change the battery in 1 action with no reboot.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1405,
+  "since": 1,
+  "part_family": "opt_holographic_sights"
+ },
+ {
+  "id": "opt_carbine_mini_holo",
+  "name": "Carbine Mini Holo",
+  "desc": "Slim holo for pistol-caliber carbines.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Carbine Mini Holo"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Carbine Mini Holo",
+    "when": {
+     "none": [
+      "fam:pistol"
+     ],
+     "scope": "fire_unit"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "holographic",
+   "tuned:pistol"
+  ],
+  "deferred": [
+   "lightest holographic sight",
+   "tuned to `fam:pistol`: provides `tuned:pistol`",
+   "wrong-family penalty `spread mul_pct +8 when {\"none\":[\"fam:pistol\"],\"scope\":\"fire_unit\"}`"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.2,
+  "rarity": 0,
+  "price": 220,
+  "complexity": 2,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Light carry: the lowest weight of any holo.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1406,
+  "since": 1,
+  "part_family": "opt_holographic_sights"
+ },
+ {
+  "id": "opt_heat_soak_holo",
+  "name": "Heat-Soak Holo",
+  "desc": "Reticle sharpens as it warms.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Heat-Soak Holo",
+    "state": {
+     "warm_s": {
+      "lt": 10
+     }
+    }
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Heat-Soak Holo",
+    "state": {
+     "warm_s": {
+      "gte": 10
+     }
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "high"
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "holographic"
+  ],
+  "deferred": [
+   "warm_s` counts seconds since the sight was woken"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.35,
+  "rarity": 1,
+  "price": 330,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Warm-up: Acc -1 for the first 10 s, then Acc +1 for the rest.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1407,
+  "since": 1,
+  "part_family": "opt_holographic_sights"
+ },
+ {
+  "id": "opt_overdrive_holo",
+  "name": "Overdrive Holo",
+  "desc": "Can boost brightness for a short burst.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Overdrive Holo"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "high"
+  },
+  "tags": [
+   "optic_unity",
+   "rk_dot",
+   "reticle_slot",
+   "holographic"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"normal\",\"default\":true},{\"id\":\"overdrive\",\"modifiers\":[\"spread mul_pct -8 @light_level=dim\",\"power.draw_delta 2\"]}]",
+   "deferred: overdrive lasts 10 s, then a cooldown of 10 s at doubled draw"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.35,
+  "rarity": 2,
+  "price": 495,
+  "complexity": 3,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Overdrive: 10 s of full brightness, then a cooldown that doubles Pwr drain.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1408,
+  "since": 1,
+  "part_family": "opt_holographic_sights"
+ }
+]

@@ -1,0 +1,654 @@
+[
+ {
+  "id": "mz_choke_open_bore",
+  "name": "Open Bore",
+  "desc": "No constriction, widest pattern",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Open Bore"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -10,
+    "label": "Open Bore"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Open Bore",
+    "state": {
+     "range_m": {
+      "lte": 3
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "choke",
+   "standard": "choke_thread",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "Dmg+1 inside 3m",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1142,
+  "since": 1,
+  "part_family": "mz_choke_tubes"
+ },
+ {
+  "id": "mz_choke_tight_turkey",
+  "name": "Tight Turkey",
+  "desc": "Very tight, long reach",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Tight Turkey"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Tight Turkey"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": -5,
+    "label": "Tight Turkey"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Tight Turkey",
+    "state": {
+     "target_moving": true
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "choke",
+   "standard": "choke_thread",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "Acc-1 against moving targets",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1143,
+  "since": 1,
+  "part_family": "mz_choke_tubes"
+ },
+ {
+  "id": "mz_choke_adjustable_dial_choke",
+  "name": "Adjustable Dial Choke",
+  "desc": "Rotates through seven constrictions",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "toggle_time_s": 1
+  },
+  "tags": [],
+  "deferred": [
+   "settings [{\"id\":\"open\",\"label\":\"Open\",\"modifiers\":[\"spread mul_pct +24\"]},{\"id\":\"wide\",\"label\":\"Wide\",\"modifiers\":[\"spread mul_pct +16\"]},{\"id\":\"loose\",\"label\":\"Loose\",\"modifiers\":[\"spread mul_pct +8\"]},{\"id\":\"modified\",\"label\":\"Modified\",\"default\":true,\"modifiers\":[]},{\"id\":\"improved\",\"label\":\"Improved\",\"modifiers\":[\"spread mul_pct -8\"]},{\"id\":\"tight\",\"label\":\"Tight\",\"modifiers\":[\"spread mul_pct -16\"]},{\"id\":\"full\",\"label\":\"Full\",\"modifiers\":[\"spread mul_pct -24\"]}]"
+  ],
+  "fits": {
+   "type": "choke",
+   "standard": "choke_thread",
+   "also_fits": []
+  },
+  "mass_kg": 0.07,
+  "special": "Dial takes 1s",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1144,
+  "since": 1,
+  "part_family": "mz_choke_tubes"
+ },
+ {
+  "id": "mz_choke_steel_safe_waterfowl",
+  "name": "Steel-Safe Waterfowl",
+  "desc": "Rated for hard shot",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Steel-Safe Waterfowl"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 10,
+    "label": "Steel-Safe Waterfowl"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "steel and bismuth loads allowed: provides tag `steel_safe",
+   "a load with tag `steel_shot` requires it"
+  ],
+  "fits": {
+   "type": "choke",
+   "standard": "choke_thread",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "Steel and bismuth loads allowed",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1145,
+  "since": 1,
+  "part_family": "mz_choke_tubes"
+ },
+ {
+  "id": "mz_choke_ported_choke",
+  "name": "Ported Choke",
+  "desc": "Vent holes tame rise",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Ported Choke"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Ported Choke"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Ported Choke"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 4,
+    "label": "Ported Choke"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "vents upward (`recoil_v` only: Rcl-1 applies to `recoil_v` only)"
+  ],
+  "fits": {
+   "type": "choke",
+   "standard": "choke_thread",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "Vents upward",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1146,
+  "since": 1,
+  "part_family": "mz_choke_tubes"
+ },
+ {
+  "id": "mz_choke_extended_choke",
+  "name": "Extended Choke",
+  "desc": "Sticks out of the muzzle",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Extended Choke"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Extended Choke"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 5,
+    "label": "Extended Choke"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Extended Choke"
+   }
+  ],
+  "tags": [
+   "length_add_mm"
+  ],
+  "deferred": [
+   "sticks out of the muzzle: `length_add_mm` 30",
+   "usable as a club (`extra.mel` +1, deferred)"
+  ],
+  "fits": {
+   "type": "choke",
+   "standard": "choke_thread",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "Mel+1 as a club",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1147,
+  "since": 1,
+  "part_family": "mz_choke_tubes"
+ },
+ {
+  "id": "mz_choke_rifled_slug_choke",
+  "name": "Rifled Slug Choke",
+  "desc": "Spins slugs",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -40,
+    "label": "Rifled Slug Choke"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "slug loads only (same rule as Full-Rifled Slug)"
+  ],
+  "fits": {
+   "type": "choke",
+   "standard": "choke_thread",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "Slug loads only",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1148,
+  "since": 1,
+  "part_family": "mz_choke_tubes"
+ },
+ {
+  "id": "mz_choke_duckbill_spreader",
+  "name": "Duckbill Spreader",
+  "desc": "Flattened horizontal pattern",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Duckbill Spreader"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Duckbill Spreader"
+   }
+  ],
+  "physics": {
+   "spread_aspect": 3.0
+  },
+  "tags": [],
+  "fits": {
+   "type": "choke",
+   "standard": "choke_thread",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "Hits multiple targets in a line",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1149,
+  "since": 1,
+  "part_family": "mz_choke_tubes"
+ },
+ {
+  "id": "mz_choke_cross_cut_diffuser",
+  "name": "Cross-Cut Diffuser",
+  "desc": "Cross-shaped pattern fills gaps",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Cross-Cut Diffuser"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -15,
+    "label": "Cross-Cut Diffuser"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "a hit on a single target within 5 m always lands every pellet (pattern hit probability set to 1.0 for `range_m` <= 5)"
+  ],
+  "fits": {
+   "type": "choke",
+   "standard": "choke_thread",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "Auto-hit single targets inside 5m",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1150,
+  "since": 1,
+  "part_family": "mz_choke_tubes"
+ },
+ {
+  "id": "mz_choke_hi_vis_tube",
+  "name": "Hi-Vis Tube",
+  "desc": "Colored for aiming",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Hi-Vis Tube",
+    "state": {
+     "sight": "iron"
+    }
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Hi-Vis Tube",
+    "state": {
+     "light_level": "dusk"
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "choke",
+   "standard": "choke_thread",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "Acc+1 in low light",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1151,
+  "since": 1,
+  "part_family": "mz_choke_tubes"
+ },
+ {
+  "id": "mz_choke_tungsten_rated_heavy_shot",
+  "name": "Tungsten-Rated Heavy Shot",
+  "desc": "Heavy-shot tube",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Tungsten-Rated Heavy Shot"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Tungsten-Rated Heavy Shot"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "heavy shot loads only (load tag `heavy_shot`)",
+   "with others the Dmg+1 is lost"
+  ],
+  "fits": {
+   "type": "choke",
+   "standard": "choke_thread",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "Heavy shot loads only",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1152,
+  "since": 1,
+  "part_family": "mz_choke_tubes"
+ },
+ {
+  "id": "mz_choke_can_ready_choke",
+  "name": "Can-Ready Choke",
+  "desc": "Mount for a shell can",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [
+   "over_mount"
+  ],
+  "deferred": [
+   "it does not set `suppressor_ready"
+  ],
+  "fits": {
+   "type": "choke",
+   "standard": "choke_thread",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   }
+  ],
+  "special": "Accepts a suppressor",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1153,
+  "since": 1,
+  "part_family": "mz_choke_tubes"
+ },
+ {
+  "id": "mz_choke_flash_choke",
+  "name": "Flash Choke",
+  "desc": "Dampens flash",
+  "impl": "S",
+  "modifiers": [],
+  "physics": {
+   "flash_scale": 0.59
+  },
+  "tags": [],
+  "deferred": [
+   "adds no length"
+  ],
+  "fits": {
+   "type": "choke",
+   "standard": "choke_thread",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "Adds no length",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1154,
+  "since": 1,
+  "part_family": "mz_choke_tubes"
+ },
+ {
+  "id": "mz_choke_breach_standoff_choke",
+  "name": "Breach Standoff Choke",
+  "desc": "Breaching tool",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Breach Standoff Choke"
+   }
+  ],
+  "extra": {
+   "breach": 2
+  },
+  "tags": [],
+  "deferred": [
+   "deferred: breach"
+  ],
+  "fits": {
+   "type": "choke",
+   "standard": "choke_thread",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "special": "Opens locks and hinges",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1155,
+  "since": 1,
+  "part_family": "mz_choke_tubes"
+ }
+]

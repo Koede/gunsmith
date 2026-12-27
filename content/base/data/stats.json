@@ -1,0 +1,288 @@
+{
+ "stats": [
+  {
+   "id": "damage",
+   "abbr": "DMG",
+   "label": "Damage",
+   "unit": "pts",
+   "min": 1,
+   "max": 300,
+   "good": "up",
+   "decimals": 0,
+   "level": "unit",
+   "group": "firepower",
+   "hidden": false
+  },
+  {
+   "id": "fire_rate",
+   "abbr": "ROF",
+   "label": "Fire rate",
+   "unit": "rpm",
+   "min": 10,
+   "max": 1800,
+   "good": "up",
+   "decimals": 0,
+   "level": "unit",
+   "group": "firepower",
+   "hidden": false
+  },
+  {
+   "id": "velocity",
+   "abbr": "VEL",
+   "label": "Muzzle velocity",
+   "unit": "m/s",
+   "min": 50,
+   "max": 1500,
+   "good": "up",
+   "decimals": 0,
+   "level": "unit",
+   "group": "firepower",
+   "hidden": false
+  },
+  {
+   "id": "spread",
+   "abbr": "SPR",
+   "label": "Spread",
+   "unit": "mrad",
+   "min": 0.2,
+   "max": 60,
+   "good": "down",
+   "decimals": 1,
+   "level": "unit",
+   "group": "control",
+   "hidden": false
+  },
+  {
+   "id": "recoil_v",
+   "abbr": "RCV",
+   "label": "Recoil vertical",
+   "unit": "pts",
+   "min": 0,
+   "max": 100,
+   "good": "down",
+   "decimals": 1,
+   "level": "unit",
+   "group": "control",
+   "hidden": false
+  },
+  {
+   "id": "recoil_h",
+   "abbr": "RCH",
+   "label": "Recoil horizontal",
+   "unit": "pts",
+   "min": 0,
+   "max": 100,
+   "good": "down",
+   "decimals": 1,
+   "level": "unit",
+   "group": "control",
+   "hidden": false
+  },
+  {
+   "id": "range",
+   "abbr": "RNG",
+   "label": "Effective range",
+   "unit": "pts",
+   "min": 0,
+   "max": 100,
+   "good": "up",
+   "decimals": 0,
+   "level": "unit",
+   "group": "firepower",
+   "hidden": false
+  },
+  {
+   "id": "penetration",
+   "abbr": "PEN",
+   "label": "Penetration",
+   "unit": "pts",
+   "min": 0,
+   "max": 100,
+   "good": "up",
+   "decimals": 0,
+   "level": "unit",
+   "group": "firepower",
+   "hidden": false
+  },
+  {
+   "id": "noise",
+   "abbr": "NSE",
+   "label": "Noise",
+   "unit": "pts",
+   "min": 0,
+   "max": 100,
+   "good": "down",
+   "decimals": 0,
+   "level": "unit",
+   "group": "function",
+   "hidden": false
+  },
+  {
+   "id": "heat_gain",
+   "abbr": "HOT",
+   "label": "Heat per shot",
+   "unit": "pts",
+   "min": 0,
+   "max": 100,
+   "good": "down",
+   "decimals": 0,
+   "level": "unit",
+   "group": "function",
+   "hidden": true
+  },
+  {
+   "id": "durability",
+   "abbr": "DUR",
+   "label": "Durability",
+   "unit": "pts",
+   "min": 1,
+   "max": 100,
+   "good": "up",
+   "decimals": 0,
+   "level": "unit",
+   "group": "function",
+   "hidden": true
+  },
+  {
+   "id": "reliability",
+   "abbr": "REL",
+   "label": "Reliability",
+   "unit": "pts",
+   "min": 20,
+   "max": 100,
+   "good": "up",
+   "decimals": 0,
+   "level": "unit",
+   "group": "function",
+   "hidden": false
+  },
+  {
+   "id": "magazine_size",
+   "abbr": "CAP",
+   "label": "Magazine size",
+   "unit": "rounds",
+   "min": 1,
+   "max": 999,
+   "good": "up",
+   "decimals": 0,
+   "level": "unit",
+   "group": "function",
+   "hidden": false
+  },
+  {
+   "id": "reload_time",
+   "abbr": "RLD",
+   "label": "Reload time",
+   "unit": "s",
+   "min": 0.5,
+   "max": 15,
+   "good": "down",
+   "decimals": 1,
+   "level": "unit",
+   "group": "handling",
+   "hidden": false
+  },
+  {
+   "id": "weight",
+   "abbr": "WGT",
+   "label": "Weight",
+   "unit": "kg",
+   "min": 0.05,
+   "max": 60,
+   "good": "down",
+   "decimals": 2,
+   "level": "build",
+   "group": "handling",
+   "hidden": false
+  },
+  {
+   "id": "handling",
+   "abbr": "HND",
+   "label": "Handling",
+   "unit": "pts",
+   "min": 0,
+   "max": 100,
+   "good": "up",
+   "decimals": 1,
+   "level": "build",
+   "group": "handling",
+   "hidden": false
+  },
+  {
+   "id": "steadiness",
+   "abbr": "STB",
+   "label": "Steadiness",
+   "unit": "pts",
+   "min": 0,
+   "max": 100,
+   "good": "up",
+   "decimals": 0,
+   "level": "build",
+   "group": "handling",
+   "hidden": true
+  },
+  {
+   "id": "complexity",
+   "abbr": "CPX",
+   "label": "Complexity",
+   "unit": "pts",
+   "min": 0,
+   "max": 999,
+   "good": "down",
+   "decimals": 0,
+   "level": "build",
+   "group": "meta",
+   "hidden": true
+  },
+  {
+   "id": "price",
+   "abbr": "PRC",
+   "label": "Price",
+   "unit": "credits",
+   "min": 0,
+   "max": 99999999,
+   "good": "down",
+   "decimals": 0,
+   "level": "build",
+   "group": "meta",
+   "hidden": false
+  }
+ ],
+ "family_base": {
+  "rim": {
+   "damage": 12,
+   "velocity": 330
+  },
+  "pistol": {
+   "damage": 22,
+   "velocity": 380
+  },
+  "smg": {
+   "damage": 20,
+   "velocity": 400
+  },
+  "inter": {
+   "damage": 30,
+   "velocity": 780
+  },
+  "full": {
+   "damage": 45,
+   "velocity": 850
+  },
+  "mag": {
+   "damage": 60,
+   "velocity": 450
+  },
+  "shot": {
+   "damage": 70,
+   "velocity": 400
+  },
+  "special": {
+   "damage": 15,
+   "velocity": 200
+  }
+ },
+ "weakest_link_weight": 0.8,
+ "handling_weight_k": 5.0,
+ "rel_floor": 20
+}

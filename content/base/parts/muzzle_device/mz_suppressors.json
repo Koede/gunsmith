@@ -1,0 +1,888 @@
+[
+ {
+  "id": "mz_pocket_thimble",
+  "name": "Pocket Thimble",
+  "desc": "Tiny pocket can",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -8,
+    "label": "Pocket Thimble"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Pocket Thimble"
+   }
+  ],
+  "tags": [
+   "suppressor"
+  ],
+  "deferred": [
+   "no handling loss on any pistol"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.12,
+  "requires": [
+   {
+    "tag": "fam:pistol",
+    "scope": "fire_unit"
+   }
+  ],
+  "special": "Fits any pistol with no Hnd loss",
+  "category": "muzzle_device",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1100,
+  "since": 1,
+  "part_family": "mz_suppressors"
+ },
+ {
+  "id": "mz_piston_assist_pistol_can",
+  "name": "Piston-Assist Pistol Can",
+  "desc": "Pistol can with a booster piston",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -12,
+    "label": "Piston-Assist Pistol Can"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Piston-Assist Pistol Can"
+   }
+  ],
+  "tags": [
+   "suppressor"
+  ],
+  "deferred": [
+   "keeps the slide cycling: removes the cycle-reliability penalty a suppressor adds (`reliability add +4` when `suppressor` is mounted on the same unit)"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "requires": [
+   {
+    "tag": "fam:pistol",
+    "scope": "fire_unit"
+   }
+  ],
+  "special": "Keeps slide cycling reliable",
+  "category": "muzzle_device",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1101,
+  "since": 1,
+  "part_family": "mz_suppressors"
+ },
+ {
+  "id": "mz_needle_titanium",
+  "name": "Needle Titanium",
+  "desc": "Light rimfire tube",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -12,
+    "label": "Needle Titanium"
+   }
+  ],
+  "tags": [
+   "suppressor"
+  ],
+  "deferred": [
+   "wears out after 2000 shots: the part counter reaches 2000, then `noise add 0` (the suppression modifier is removed) and the part is marked worn"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.07,
+  "requires": [
+   {
+    "tag": "fam:rim",
+    "scope": "fire_unit"
+   }
+  ],
+  "special": "Wears out after 2000 shots",
+  "category": "muzzle_device",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1102,
+  "since": 1,
+  "part_family": "mz_suppressors"
+ },
+ {
+  "id": "mz_carbine_compact_can",
+  "name": "Carbine Compact Can",
+  "desc": "Short carbine can",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -8,
+    "label": "Carbine Compact Can"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Carbine Compact Can"
+   }
+  ],
+  "tags": [
+   "suppressor"
+  ],
+  "deferred": [
+   "easy to carry on a sling: no extra effect"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.35,
+  "requires": [
+   {
+    "tag": "fam:inter",
+    "scope": "fire_unit"
+   }
+  ],
+  "special": "Easy to carry on a sling",
+  "category": "muzzle_device",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1103,
+  "since": 1,
+  "part_family": "mz_suppressors"
+ },
+ {
+  "id": "mz_standard_rifle_can",
+  "name": "Standard Rifle Can",
+  "desc": "Reference rifle can",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -12,
+    "label": "Standard Rifle Can"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Standard Rifle Can"
+   }
+  ],
+  "tags": [
+   "suppressor"
+  ],
+  "deferred": [
+   "baseline suppressor, no extra effect"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.5,
+  "requires": [
+   {
+    "tag": "fam:full",
+    "scope": "fire_unit"
+   },
+   {
+    "tag": "fam:inter",
+    "scope": "fire_unit"
+   }
+  ],
+  "special": "None; the baseline",
+  "category": "muzzle_device",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1104,
+  "since": 1,
+  "part_family": "mz_suppressors"
+ },
+ {
+  "id": "mz_cathedral_high_cap",
+  "name": "Cathedral High-Cap",
+  "desc": "Large volume, deep silence",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -16,
+    "label": "Cathedral High-Cap"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -9,
+    "label": "Cathedral High-Cap"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Cathedral High-Cap",
+    "state": {
+     "shot_in_string": {
+      "lte": 6
+     }
+    }
+   }
+  ],
+  "tags": [
+   "suppressor"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_l",
+   "also_fits": []
+  },
+  "mass_kg": 1.22,
+  "requires": [
+   {
+    "tag": "fam:full",
+    "scope": "fire_unit"
+   }
+  ],
+  "special": "Heat builds slowly",
+  "category": "muzzle_device",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1105,
+  "since": 1,
+  "part_family": "mz_suppressors"
+ },
+ {
+  "id": "mz_chameleon_modular",
+  "name": "Chameleon Modular",
+  "desc": "Adjustable-length can",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "toggle_time_s": 3
+  },
+  "tags": [
+   "suppressor"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"short\",\"label\":\"Short\",\"modifiers\":[\"noise add -8\"],\"mass_kg\":0.22},{\"id\":\"mid\",\"label\":\"Mid\",\"default\":true,\"modifiers\":[\"noise add -12\"],\"mass_kg\":0.32},{\"id\":\"long\",\"label\":\"Long\",\"modifiers\":[\"noise add -16\"],\"mass_kg\":0.44}]"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.32,
+  "special": "Reconfigure takes 3s; Wgt follows length",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1106,
+  "since": 1,
+  "part_family": "mz_suppressors"
+ },
+ {
+  "id": "mz_dew_wet_can",
+  "name": "Dew Wet-Can",
+  "desc": "Liquid-filled, extra quiet at first",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -16,
+    "label": "Dew Wet-Can",
+    "state": {
+     "part_shots": {
+      "lte": 3
+     }
+    }
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -8,
+    "label": "Dew Wet-Can",
+    "state": {
+     "part_shots": {
+      "gte": 4
+     }
+    }
+   }
+  ],
+  "tags": [
+   "suppressor"
+  ],
+  "deferred": [
+   "refill action takes 5 s and resets the shot counter used by `part_shots` to 0"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.45,
+  "special": "Refill takes 5s",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1107,
+  "since": 1,
+  "part_family": "mz_suppressors"
+ },
+ {
+  "id": "mz_spine_monocore",
+  "name": "Spine Monocore",
+  "desc": "Single-core, low back-pressure design",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -12,
+    "label": "Spine Monocore"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Spine Monocore"
+   }
+  ],
+  "tags": [
+   "suppressor"
+  ],
+  "deferred": [
+   "cuts gas blowback to the shooter (presentation only)"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.26,
+  "special": "Cuts gas blowback to the shooter",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1108,
+  "since": 1,
+  "part_family": "mz_suppressors"
+ },
+ {
+  "id": "mz_chimney_stack",
+  "name": "Chimney Stack",
+  "desc": "Stacked sections",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -12,
+    "label": "Chimney Stack"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Chimney Stack"
+   }
+  ],
+  "tags": [
+   "suppressor"
+  ],
+  "deferred": [
+   "settles bullet flight (Acc+1 in Stats)"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_l",
+   "also_fits": []
+  },
+  "mass_kg": 0.75,
+  "special": "Settles bullet flight",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1109,
+  "since": 1,
+  "part_family": "mz_suppressors"
+ },
+ {
+  "id": "mz_shell_can",
+  "name": "Shell Can",
+  "desc": "Large-diameter can for shells",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -12,
+    "label": "Shell Can"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Shell Can"
+   }
+  ],
+  "tags": [
+   "suppressor"
+  ],
+  "deferred": [
+   "pellet patterns open a little (Spr+1)"
+  ],
+  "fits": {
+   "type": "choke",
+   "standard": "choke_thread",
+   "also_fits": []
+  },
+  "mass_kg": 1.05,
+  "special": "Pellet patterns open a little",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1110,
+  "since": 1,
+  "part_family": "mz_suppressors"
+ },
+ {
+  "id": "mz_drumroll_support",
+  "name": "Drumroll Support",
+  "desc": "Heavy sustained-fire can",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -12,
+    "label": "Drumroll Support"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": 20,
+    "label": "Drumroll Support"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 10,
+    "label": "Drumroll Support"
+   }
+  ],
+  "tags": [
+   "suppressor"
+  ],
+  "deferred": [
+   "no durability loss at high heat: the `heat` band penalty to `durability` is 0 (`malf.immune [\"heat_wear\"]`)"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_l",
+   "also_fits": []
+  },
+  "mass_kg": 1.4,
+  "requires": [
+   {
+    "tag": "fam:full",
+    "scope": "fire_unit"
+   }
+  ],
+  "special": "No Dur loss at high heat",
+  "category": "muzzle_device",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1111,
+  "since": 1,
+  "part_family": "mz_suppressors"
+ },
+ {
+  "id": "mz_colossus_thunder_can",
+  "name": "Colossus Thunder Can",
+  "desc": "Anti-materiel suppressor",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -16,
+    "label": "Colossus Thunder Can"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Colossus Thunder Can"
+   }
+  ],
+  "tags": [
+   "suppressor"
+  ],
+  "deferred": [
+   "tolerates heavy loads: `ammo.pressure_rating` \"heavy\""
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 2.2,
+  "requires": [
+   {
+    "tag": "fam:full",
+    "scope": "fire_unit"
+   },
+   {
+    "tag": "heavy_bullet",
+    "scope": "fire_unit"
+   }
+  ],
+  "special": "Heavy-load shots tolerated",
+  "category": "muzzle_device",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1112,
+  "since": 1,
+  "part_family": "mz_suppressors"
+ },
+ {
+  "id": "mz_shroud_can_handguard",
+  "name": "Shroud-Can Handguard",
+  "desc": "Suppressor over the barrel, doubling as a handguard",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -12,
+    "label": "Shroud-Can Handguard"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Shroud-Can Handguard"
+   }
+  ],
+  "tags": [
+   "tag",
+   "suppressor"
+  ],
+  "deferred": [
+   "the host's `handguard` slot becomes optional-hidden"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 1.35,
+  "offers": [
+   {
+    "id": "rail_under",
+    "type": "accessory",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_under",
+    "role": "rail_under"
+   }
+  ],
+  "special": "Frees the handguard slot",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1113,
+  "since": 1,
+  "part_family": "mz_suppressors"
+ },
+ {
+  "id": "mz_field_wrap_can",
+  "name": "Field Wrap-Can",
+  "desc": "One-use disposable can",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -8,
+    "label": "Field Wrap-Can"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": -15,
+    "label": "Field Wrap-Can"
+   }
+  ],
+  "tags": [
+   "suppressor"
+  ],
+  "deferred": [
+   "spent after 150 shots: at 150 shots the `noise` modifier is removed"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "special": "Spent after 150 shots",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1114,
+  "since": 1,
+  "part_family": "mz_suppressors"
+ },
+ {
+  "id": "mz_overwatch_long_silencer",
+  "name": "Overwatch Long Silencer",
+  "desc": "Thin and long for snipers",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -16,
+    "label": "Overwatch Long Silencer"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Overwatch Long Silencer"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -9,
+    "label": "Overwatch Long Silencer"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -4,
+    "label": "Overwatch Long Silencer",
+    "state": {
+     "first_after": "pause"
+    }
+   }
+  ],
+  "tags": [
+   "suppressor"
+  ],
+  "deferred": [
+   "the first shot after a pause of 3 s or more gets a further `noise add -4"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_l",
+   "also_fits": []
+  },
+  "mass_kg": 0.83,
+  "requires": [
+   {
+    "tag": "fam:full",
+    "scope": "fire_unit"
+   }
+  ],
+  "special": "First shot after a 3s pause is a further 4 points quieter",
+  "category": "muzzle_device",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1115,
+  "since": 1,
+  "part_family": "mz_suppressors"
+ },
+ {
+  "id": "mz_lantern_glow",
+  "name": "Lantern Glow",
+  "desc": "Reduces flash and noise together",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -12,
+    "label": "Lantern Glow"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Lantern Glow"
+   }
+  ],
+  "physics": {
+   "flash_scale": 0.59
+  },
+  "tags": [
+   "suppressor"
+  ],
+  "fits": {
+   "type": "muzzle",
+   "standard": "thr_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.68,
+  "special": "Hot+1 from combined baffles",
+  "category": "muzzle_device",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1116,
+  "since": 1,
+  "part_family": "mz_suppressors"
+ }
+]

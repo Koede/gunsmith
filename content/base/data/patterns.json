@@ -1,0 +1,227 @@
+[
+ {
+  "id": "pp_twin",
+  "name": "Twin-Slug Pair",
+  "desc": "Two bullets per pull",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Twin-Slug Pair"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Twin-Slug Pair"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Twin-Slug Pair"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Twin-Slug Pair"
+   }
+  ],
+  "impl": "S",
+  "special": "Second Round Strays: the second bullet has Acc-2",
+  "tags": [
+   "pp:twin"
+  ],
+  "requires_families": [
+   "centerfire"
+  ]
+ },
+ {
+  "id": "pp_triple",
+  "name": "Triple-Stack",
+  "desc": "Three bullets in a tight line",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Triple-Stack"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Triple-Stack"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Triple-Stack"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Triple-Stack"
+   }
+  ],
+  "impl": "S",
+  "special": "Single Kick: all three bullets add one Rcl hit",
+  "tags": [
+   "pp:triple"
+  ],
+  "requires_families": [
+   "centerfire"
+  ]
+ },
+ {
+  "id": "pp_cluster",
+  "name": "Cluster Scatter",
+  "desc": "A burst of small fragments",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Cluster Scatter"
+   }
+  ],
+  "impl": "S",
+  "special": "Wide Fan: wide area but weak at distance",
+  "tags": [
+   "pp:cluster"
+  ],
+  "requires_families": [
+   "centerfire"
+  ],
+  "deferred": [
+   "fx` pellets +3"
+  ]
+ },
+ {
+  "id": "pp_linked",
+  "name": "Forked Pair",
+  "desc": "Two bullets tied to different targets",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Forked Pair"
+   }
+  ],
+  "impl": "D",
+  "special": "Pair Lock: the second bullet is aimed at a different target inside a 10 degree cone, if one exists (otherwise it follows the first)",
+  "tags": [
+   "pp:linked"
+  ],
+  "requires_families": [
+   "centerfire"
+  ],
+  "deferred": [
+   "fx` chain +1"
+  ]
+ },
+ {
+  "id": "pp_delay",
+  "name": "Delayed Echo Unit",
+  "desc": "One bullet now, a second 0.5 seconds later",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Delayed Echo Unit"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Delayed Echo Unit"
+   }
+  ],
+  "impl": "S",
+  "special": "Late Hit: the second bullet leaves 0.5 s later along the aim line the gun has at that moment",
+  "tags": [
+   "pp:delay"
+  ],
+  "requires_families": [
+   "centerfire"
+  ]
+ },
+ {
+  "id": "pp_pulse",
+  "name": "Pulse Charge",
+  "desc": "Hold to increase the payload",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Pulse Charge"
+   }
+  ],
+  "impl": "S",
+  "special": "Hold Fire: each second held adds one extra bullet (max 3)",
+  "tags": [
+   "pp:pulse"
+  ],
+  "requires_families": [
+   "centerfire"
+  ]
+ },
+ {
+  "id": "pp_lob",
+  "name": "Arc Lob",
+  "desc": "Lobs over cover",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Arc Lob"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Arc Lob"
+   }
+  ],
+  "impl": "S",
+  "special": "Over The Top: arcs over low cover but cannot hit a flat shot",
+  "tags": [
+   "pp:lob"
+  ],
+  "requires_families": [
+   "centerfire"
+  ]
+ },
+ {
+  "id": "pp_ladder",
+  "name": "Ladder Stack",
+  "desc": "Projectiles in a vertical line",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Ladder Stack"
+   }
+  ],
+  "impl": "S",
+  "special": "Head To Toe: the hit zone covers a taller target area",
+  "tags": [
+   "pp:ladder"
+  ],
+  "requires_families": [
+   "centerfire"
+  ],
+  "deferred": [
+   "fx` pellets +2"
+  ]
+ }
+]

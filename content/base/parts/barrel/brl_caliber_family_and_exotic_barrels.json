@@ -1,0 +1,751 @@
+[
+ {
+  "id": "brl_plinker_thin",
+  "name": "Plinker Thin",
+  "desc": "Ultra-light barrel for cheap plinking",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 15,
+    "label": "Plinker Thin"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -18,
+    "label": "Plinker Thin"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -18,
+    "label": "Plinker Thin"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -4,
+    "label": "Plinker Thin"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Plinker Thin"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "cal_sparrow` ammo cost step -1 (economy hook)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "rim"
+   ],
+   "length_mm": 450,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   },
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "special": "`cal_sparrow` rounds are cheap and quiet",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1052,
+  "since": 1,
+  "part_family": "brl_caliber_family_and_exotic_barrels"
+ },
+ {
+  "id": "brl_target_bull_rimfire",
+  "name": "Target Bull Rimfire",
+  "desc": "Bull-profile rimfire for target work",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 30,
+    "label": "Target Bull Rimfire"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Target Bull Rimfire"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Target Bull Rimfire",
+    "when": {
+     "has": "load:match",
+     "scope": "fire_unit"
+    }
+   }
+  ],
+  "tags": [],
+  "ammo": {
+   "accepts_families": [
+    "rim"
+   ],
+   "length_mm": 500,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.46,
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   },
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "special": "Acc+1 more with match-lot rimfire",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1053,
+  "since": 1,
+  "part_family": "brl_caliber_family_and_exotic_barrels"
+ },
+ {
+  "id": "brl_thickwall_magnum",
+  "name": "Thickwall Magnum",
+  "desc": "Heavy-walled magnum rifle barrel",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 22,
+    "label": "Thickwall Magnum"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Thickwall Magnum"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Thickwall Magnum"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Thickwall Magnum"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 4,
+    "label": "Thickwall Magnum"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "hot loads add no wear: `load_hot` wear multiplier 0"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "mag"
+   ],
+   "length_mm": 560,
+   "pressure_rating": "plus_p",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_l",
+   "also_fits": []
+  },
+  "mass_kg": 1.12,
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   },
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "special": "Hot loads add no wear",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1054,
+  "since": 1,
+  "part_family": "brl_caliber_family_and_exotic_barrels"
+ },
+ {
+  "id": "brl_colossus_tube",
+  "name": "Colossus Tube",
+  "desc": "Anti-materiel monster",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 58,
+    "label": "Colossus Tube"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 20,
+    "label": "Colossus Tube"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Colossus Tube"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -12,
+    "label": "Colossus Tube"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -6,
+    "label": "Colossus Tube",
+    "state": {
+     "braced": false
+    }
+   }
+  ],
+  "tags": [],
+  "ammo": {
+   "accepts": [
+    "cal_rampart",
+    "cal_titan"
+   ],
+   "length_mm": 740,
+   "pressure_rating": "plus_p",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_l",
+   "also_fits": []
+  },
+  "mass_kg": 3.55,
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_l",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   },
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "special": "Hnd-2 more when fired unbraced",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1055,
+  "since": 1,
+  "part_family": "brl_caliber_family_and_exotic_barrels"
+ },
+ {
+  "id": "brl_lever_bigbore",
+  "name": "Lever Bigbore",
+  "desc": "Big, slow lever-action barrel",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 22,
+    "label": "Lever Bigbore"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Lever Bigbore"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Lever Bigbore"
+   }
+  ],
+  "tags": [
+   "tag"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "mag"
+   ],
+   "length_mm": 560,
+   "pressure_rating": "plus_p",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_l",
+   "also_fits": []
+  },
+  "mass_kg": 1.29,
+  "requires": [
+   {
+    "tag": "cycle:lever",
+    "scope": "host"
+   }
+  ],
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   },
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "special": "No recoil penalty for lever follow-ups",
+  "category": "barrel",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1056,
+  "since": 1,
+  "part_family": "brl_caliber_family_and_exotic_barrels"
+ },
+ {
+  "id": "brl_gambler_experimental_bore",
+  "name": "Gambler Experimental Bore",
+  "desc": "Unproven experimental design",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 13,
+    "label": "Gambler Experimental Bore"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Gambler Experimental Bore"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "on every reload the unit RNG rolls damage mul_pct +16 or -8 (50/50)",
+   "the roll is stored in the unit state and shown on the HUD"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "full"
+   ],
+   "length_mm": 560,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_l",
+   "also_fits": []
+  },
+  "mass_kg": 0.95,
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   },
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "special": "Each reload rolls Dmg+2 or Dmg-1 from the unit RNG",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1057,
+  "since": 1,
+  "part_family": "brl_caliber_family_and_exotic_barrels"
+ },
+ {
+  "id": "brl_needlefire_fine_bore",
+  "name": "Needlefire Fine-Bore",
+  "desc": "Ridge Standard (`cal_ridge`) at very high velocity",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 42,
+    "label": "Needlefire Fine-Bore"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Needlefire Fine-Bore"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Needlefire Fine-Bore"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Needlefire Fine-Bore"
+   },
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": 6,
+    "label": "Needlefire Fine-Bore",
+    "state": {
+     "hit_class": "barrier"
+    }
+   }
+  ],
+  "tags": [],
+  "ammo": {
+   "accepts_families": [
+    "inter"
+   ],
+   "length_mm": 520,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_l",
+   "also_fits": []
+  },
+  "mass_kg": 0.73,
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   },
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "special": "Pierces light cover",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1058,
+  "since": 1,
+  "part_family": "brl_caliber_family_and_exotic_barrels"
+ },
+ {
+  "id": "brl_cinder_thermal_bore",
+  "name": "Cinder Thermal Bore",
+  "desc": "Superheated bore that ignites fuel",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 13,
+    "label": "Cinder Thermal Bore"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": 20,
+    "label": "Cinder Thermal Bore"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": -10,
+    "label": "Cinder Thermal Bore"
+   }
+  ],
+  "fx": {
+   "burn": 1
+  },
+  "tags": [],
+  "deferred": [
+   "deferred: lights flammable surfaces (no fire model)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "full"
+   ],
+   "length_mm": 560,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_l",
+   "also_fits": []
+  },
+  "mass_kg": 0.95,
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   },
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "special": "Lights flammable surfaces on hit",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1059,
+  "since": 1,
+  "part_family": "brl_caliber_family_and_exotic_barrels"
+ },
+ {
+  "id": "brl_pressure_relief_bore",
+  "name": "Pressure-Relief Bore",
+  "desc": "Bore built to vent overpressure",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 13,
+    "label": "Pressure-Relief Bore"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Pressure-Relief Bore"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "ignores the overpressure penalty: `ammo.pressure_rating` is raised one step for soft checks"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "full",
+    "mag"
+   ],
+   "length_mm": 560,
+   "pressure_rating": "plus_p",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_l",
+   "also_fits": []
+  },
+  "mass_kg": 1.09,
+  "offers": [
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle"
+   },
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "special": "Immune to overpressure ammo penalties",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1060,
+  "since": 1,
+  "part_family": "brl_caliber_family_and_exotic_barrels"
+ }
+]

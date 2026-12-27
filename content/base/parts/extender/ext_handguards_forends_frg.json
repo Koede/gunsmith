@@ -1,0 +1,88 @@
+[
+ {
+  "id": "ext_extension_sleeve",
+  "name": "Extension Sleeve",
+  "desc": "Clip-on sleeve that lengthens the guard",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 3.75,
+    "label": "Extension Sleeve"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 3,
+    "label": "Extension Sleeve"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Extension Sleeve"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "adds one rail position, and the modifiers share `stack_group` `guard_ext",
+   "modifiers carry `stack_group` `extension_ext`"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "handguard",
+    "type": "handguard",
+    "standard": "hg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_handguard",
+    "role": "handguard"
+   },
+   {
+    "id": "rail_cover",
+    "type": "rail_cover",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 4,
+    "anchor": "slot_rail_cover",
+    "role": "rail_cover"
+   },
+   {
+    "id": "rail_top",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_top",
+    "role": "rail_top"
+   }
+  ],
+  "mass_kg": 0.45,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "cat:handguard",
+    "scope": "host"
+   }
+  ],
+  "special": "Adds one slot; does not stack",
+  "category": "extender",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1652,
+  "since": 1,
+  "part_family": "ext_handguards_forends_frg"
+ }
+]

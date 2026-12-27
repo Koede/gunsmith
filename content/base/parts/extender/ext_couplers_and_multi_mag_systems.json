@@ -1,0 +1,509 @@
+[
+ {
+  "id": "ext_parallel_clamp",
+  "name": "Parallel Clamp",
+  "desc": "Two mags side by side, flip to reload",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -30,
+    "label": "Parallel Clamp"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Parallel Clamp"
+   }
+  ],
+  "tags": [
+   "dual_mag"
+  ],
+  "deferred": [
+   "swaps mags in 1 beat"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "magazine_well",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_magazine_well",
+    "role": "mag"
+   }
+  ],
+  "mass_kg": 0.1,
+  "complexity": 1,
+  "special": "Swap mags in one beat",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1278,
+  "since": 1,
+  "part_family": "ext_couplers_and_multi_mag_systems"
+ },
+ {
+  "id": "ext_strap_link",
+  "name": "Strap Link",
+  "desc": "Cheap strap joins two mags",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Strap Link"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Strap Link"
+   }
+  ],
+  "economy": {
+   "cost_step": -2
+  },
+  "tags": [],
+  "deferred": [
+   "may drop the second magazine while sprinting (E: economy hook; v1 ignores the drop)"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "magazine_well",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_magazine_well",
+    "role": "mag"
+   }
+  ],
+  "mass_kg": 0.08,
+  "complexity": 1,
+  "special": "Slips: may drop the second mag while sprinting",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1279,
+  "since": 1,
+  "part_family": "ext_couplers_and_multi_mag_systems"
+ },
+ {
+  "id": "ext_swing_coupler",
+  "name": "Swing-Coupler",
+  "desc": "Swings to a fresh mag",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Swing-Coupler"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Swing-Coupler"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "each swing costs 1 beat"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "magazine_well",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_magazine_well",
+    "role": "mag"
+   }
+  ],
+  "mass_kg": 0.08,
+  "complexity": 1,
+  "special": "Each swing costs one beat",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1280,
+  "since": 1,
+  "part_family": "ext_couplers_and_multi_mag_systems"
+ },
+ {
+  "id": "ext_slide_coupler",
+  "name": "Slide-Coupler",
+  "desc": "Slides left or right",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -30,
+    "label": "Slide-Coupler"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Slide-Coupler"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "slides left or right"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "magazine_well",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_magazine_well",
+    "role": "mag"
+   }
+  ],
+  "mass_kg": 0.09,
+  "complexity": 1,
+  "special": "Slides in either direction",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1281,
+  "since": 1,
+  "part_family": "ext_couplers_and_multi_mag_systems"
+ },
+ {
+  "id": "ext_three_mag_rack",
+  "name": "Three-Mag Rack",
+  "desc": "Fixed three-mag rack",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -40,
+    "label": "Three-Mag Rack"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "no moving parts (reliability add +4)"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "magazine_well",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 3,
+    "anchor": "slot_magazine_well",
+    "role": "mag"
+   }
+  ],
+  "mass_kg": 0.12,
+  "complexity": 1,
+  "special": "No moving parts; Rel +",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1282,
+  "since": 1,
+  "part_family": "ext_couplers_and_multi_mag_systems"
+ },
+ {
+  "id": "ext_carousel_mount",
+  "name": "Carousel Mount",
+  "desc": "Rotating wheel of mags",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -30,
+    "label": "Carousel Mount"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -6,
+    "label": "Carousel Mount"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "each rotation costs 1 beat"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "magazine_well",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_magazine_well",
+    "role": "mag"
+   }
+  ],
+  "mass_kg": 0.1,
+  "complexity": 1,
+  "special": "Each rotation costs one beat",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1283,
+  "since": 1,
+  "part_family": "ext_couplers_and_multi_mag_systems"
+ },
+ {
+  "id": "ext_auto_cycle_coupler",
+  "name": "Auto-Cycle Coupler",
+  "desc": "Switches mags on its own",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Auto-Cycle Coupler"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Auto-Cycle Coupler"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "switches to the next mag the instant the current one runs dry (0.3 s)"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "magazine_well",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_magazine_well",
+    "role": "mag"
+   }
+  ],
+  "mass_kg": 0.1,
+  "complexity": 1,
+  "special": "Switches to the next mag the instant one runs dry",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1284,
+  "since": 1,
+  "part_family": "ext_couplers_and_multi_mag_systems"
+ },
+ {
+  "id": "ext_end_to_end_pistol_link",
+  "name": "End-to-End Pistol Link",
+  "desc": "Pistol mag joined end to end",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -9,
+    "label": "End-to-End Pistol Link"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": 100,
+    "label": "End-to-End Pistol Link"
+   }
+  ],
+  "tags": [
+   "mag_ext"
+  ],
+  "deferred": [
+   "sidearm only (`requires well_s`)"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_s",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "magazine_well",
+    "type": "magazine_well",
+    "standard": "well_s",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_magazine_well",
+    "role": "magazine_well"
+   }
+  ],
+  "mass_kg": 0.08,
+  "complexity": 1,
+  "special": "Ext: sidearm only",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1285,
+  "since": 1,
+  "part_family": "ext_couplers_and_multi_mag_systems"
+ },
+ {
+  "id": "ext_magwell_funnel",
+  "name": "Magwell Funnel",
+  "desc": "Funnel-shaped well for fast insert",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Magwell Funnel"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Magwell Funnel"
+   }
+  ],
+  "tags": [
+   "funnel_well"
+  ],
+  "deferred": [
+   "removes the seat-time penalty of big magazines"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "magazine_well",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_magazine_well",
+    "role": "mag"
+   }
+  ],
+  "mass_kg": 0.08,
+  "complexity": 1,
+  "special": "Removes the seat-time penalty from big mags",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1286,
+  "since": 1,
+  "part_family": "ext_couplers_and_multi_mag_systems"
+ }
+]

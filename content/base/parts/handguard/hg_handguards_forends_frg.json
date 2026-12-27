@@ -1,0 +1,1016 @@
+[
+ {
+  "id": "hg_wood_slab_forend",
+  "name": "Wood Slab Forend",
+  "desc": "Hunter-style wood forend",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 8,
+    "label": "Wood Slab Forend"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -2.25,
+    "label": "Wood Slab Forend"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "hand_heat",
+    "cold_stiff"
+   ]
+  },
+  "tags": [],
+  "deferred": [
+   "few attachments: no side rails and no top rail"
+  ],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.75,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "rail_cover",
+    "type": "rail_cover",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 4,
+    "anchor": "slot_rail_cover",
+    "role": "rail_cover"
+   },
+   {
+    "id": "rail_under",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_under",
+    "role": "rail_under"
+   }
+  ],
+  "special": "Warm Hold: immune to hand-heat and cold-hand penalties",
+  "category": "handguard",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1639,
+  "since": 1,
+  "part_family": "hg_handguards_forends_frg"
+ },
+ {
+  "id": "hg_slim_round_guard",
+  "name": "Slim Round Guard",
+  "desc": "Light and sleek, a rail stub below",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 4.5,
+    "label": "Slim Round Guard"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: wide view while aiming (no FOV model for the gun body)"
+  ],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_b",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "foregrip",
+    "type": "foregrip",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_foregrip",
+    "role": "foregrip"
+   },
+   {
+    "id": "rail_cover",
+    "type": "rail_cover",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 4,
+    "anchor": "slot_rail_cover",
+    "role": "rail_cover"
+   }
+  ],
+  "special": "Low Profile: no snag, wide view while aiming",
+  "category": "handguard",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1640,
+  "since": 1,
+  "part_family": "hg_handguards_forends_frg"
+ },
+ {
+  "id": "hg_free_float_tube",
+  "name": "Free-Float Tube",
+  "desc": "Rigid tube that isolates the barrel",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 7.5,
+    "label": "Free-Float Tube"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 5,
+    "label": "Free-Float Tube"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Free-Float Tube"
+   }
+  ],
+  "tags": [
+   "free_float"
+  ],
+  "deferred": [
+   "attachments on a non-free-float handguard add `spread mul_pct +2` each beyond 2",
+   "a free-float tube removes that (stored as the tag, no stat)"
+  ],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.45,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "requires": [
+   "barrel_nut"
+  ],
+  "offers": [
+   {
+    "id": "rail_top",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 3,
+    "anchor": "slot_rail_top",
+    "role": "rail_top"
+   },
+   {
+    "id": "rail_cover",
+    "type": "rail_cover",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 4,
+    "anchor": "slot_rail_cover",
+    "role": "rail_cover"
+   }
+  ],
+  "special": "Isolated Barrel: attachments add no accuracy penalty",
+  "category": "handguard",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1641,
+  "since": 1,
+  "part_family": "hg_handguards_forends_frg"
+ },
+ {
+  "id": "hg_quad_rail_block",
+  "name": "Quad-Rail Block",
+  "desc": "Rail on all four sides, a bolt-on bazaar",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Quad-Rail Block"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -0.75,
+    "label": "Quad-Rail Block",
+    "state": {
+     "rail_attachments": {
+      "gte": 5
+     }
+    }
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -0.75,
+    "label": "Quad-Rail Block",
+    "state": {
+     "rail_attachments": {
+      "gte": 6
+     }
+    }
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -0.75,
+    "label": "Quad-Rail Block",
+    "state": {
+     "rail_attachments": {
+      "gte": 7
+     }
+    }
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -0.75,
+    "label": "Quad-Rail Block",
+    "state": {
+     "rail_attachments": {
+      "gte": 8
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.95,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "rail_top",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 3,
+    "anchor": "slot_rail_top",
+    "role": "rail_top"
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side_l"
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side_r"
+   },
+   {
+    "id": "foregrip",
+    "type": "foregrip",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_foregrip",
+    "role": "foregrip"
+   },
+   {
+    "id": "rail_cover",
+    "type": "rail_cover",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 4,
+    "anchor": "slot_rail_cover",
+    "role": "rail_cover"
+   }
+  ],
+  "special": "Overloaded: each attachment past the 4th adds Hnd-1",
+  "category": "handguard",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1642,
+  "since": 1,
+  "part_family": "hg_handguards_forends_frg"
+ },
+ {
+  "id": "hg_lattice_slot_l_mod",
+  "name": "Lattice-Slot (L-Mod)",
+  "desc": "Lattice cutouts for modular slots",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [
+   "rail_lattice"
+  ],
+  "deferred": [
+   "attachments mount at any lattice position with no side restriction"
+  ],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.35,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "rail_lattice",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 3,
+    "anchor": "slot_rail_lattice",
+    "role": "rail_lattice"
+   },
+   {
+    "id": "rail_cover",
+    "type": "rail_cover",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 4,
+    "anchor": "slot_rail_cover",
+    "role": "rail_cover"
+   }
+  ],
+  "special": "Slot Freedom: attachments mount at any lattice position, no side limits",
+  "category": "handguard",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1643,
+  "since": 1,
+  "part_family": "hg_handguards_forends_frg"
+ },
+ {
+  "id": "hg_vented_heat_shield",
+  "name": "Vented Heat-Shield",
+  "desc": "Vented shell carries heat away",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -45,
+    "label": "Vented Heat-Shield"
+   }
+  ],
+  "conditional_blocks": [
+   {
+    "path": "physics.heat_decay_pct",
+    "value": 25,
+    "state": {
+     "still_s": {
+      "gte": 0.5
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.65,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "rail_cover",
+    "type": "rail_cover",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 4,
+    "anchor": "slot_rail_cover",
+    "role": "rail_cover"
+   }
+  ],
+  "special": "Chimney: Hat recovery +25% while stationary",
+  "category": "handguard",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1644,
+  "since": 1,
+  "part_family": "hg_handguards_forends_frg"
+ },
+ {
+  "id": "hg_carbine_short_guard",
+  "name": "Carbine Short Guard",
+  "desc": "Short and quick",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 9.75,
+    "label": "Carbine Short Guard"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Carbine Short Guard"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 6.75,
+    "label": "Carbine Short Guard",
+    "state": {
+     "indoors": true
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_b",
+   "also_fits": []
+  },
+  "mass_kg": 0.45,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "foregrip",
+    "type": "foregrip",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_foregrip",
+    "role": "foregrip"
+   },
+   {
+    "id": "rail_cover",
+    "type": "rail_cover",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 4,
+    "anchor": "slot_rail_cover",
+    "role": "rail_cover"
+   }
+  ],
+  "special": "Corner-Cut: Hnd bonus doubled indoors",
+  "category": "handguard",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1645,
+  "since": 1,
+  "part_family": "hg_handguards_forends_frg"
+ },
+ {
+  "id": "hg_long_rifle_guard",
+  "name": "Long-Rifle Guard",
+  "desc": "Long forend boosts range stability",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Long-Rifle Guard"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 10,
+    "label": "Long-Rifle Guard"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -6.75,
+    "label": "Long-Rifle Guard"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 10,
+    "label": "Long-Rifle Guard",
+    "state": {
+     "stance": "prone"
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.45,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "rail_top",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 3,
+    "anchor": "slot_rail_top",
+    "role": "rail_top"
+   },
+   {
+    "id": "rail_cover",
+    "type": "rail_cover",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 4,
+    "anchor": "slot_rail_cover",
+    "role": "rail_cover"
+   }
+  ],
+  "special": "Long Lever: Stb bonus doubled while prone",
+  "category": "handguard",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1646,
+  "since": 1,
+  "part_family": "hg_handguards_forends_frg"
+ },
+ {
+  "id": "hg_armored_ballistic_guard",
+  "name": "Armored Ballistic Guard",
+  "desc": "Plates protect the hands",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3.75,
+    "label": "Armored Ballistic Guard"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: hand-hit damage is not simulated (no hit model)"
+  ],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_heavy",
+   "also_fits": []
+  },
+  "mass_kg": 1.15,
+  "rarity": 2,
+  "price": 202,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "rail_cover",
+    "type": "rail_cover",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 4,
+    "anchor": "slot_rail_cover",
+    "role": "rail_cover"
+   }
+  ],
+  "special": "Hand Shield: immune to hand-hit damage",
+  "category": "handguard",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1647,
+  "since": 1,
+  "part_family": "hg_handguards_forends_frg"
+ },
+ {
+  "id": "hg_insulated_wrap",
+  "name": "Insulated Wrap",
+  "desc": "Rubber wrap for a hot hold",
+  "impl": "D",
+  "modifiers": [],
+  "malf": {
+   "immune": [
+    "hand_heat"
+   ]
+  },
+  "tags": [],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.45,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "rail_cover",
+    "type": "rail_cover",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 4,
+    "anchor": "slot_rail_cover",
+    "role": "rail_cover"
+   }
+  ],
+  "special": "Hot Hold: an overheating barrel no longer hurts handling (the heat is still there)",
+  "category": "handguard",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1648,
+  "since": 1,
+  "part_family": "hg_handguards_forends_frg"
+ },
+ {
+  "id": "hg_skeletal_cutaway",
+  "name": "Skeletal Cutaway",
+  "desc": "Open skeleton, super light",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 6,
+    "label": "Skeletal Cutaway"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": 20,
+    "label": "Skeletal Cutaway"
+   }
+  ],
+  "physics": {
+   "heat_decay_pct": 30
+  },
+  "tags": [],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "rail_cover",
+    "type": "rail_cover",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 4,
+    "anchor": "slot_rail_cover",
+    "role": "rail_cover"
+   }
+  ],
+  "special": "Open Air: Hat recovery +30% when cooling, but heats faster",
+  "category": "handguard",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1649,
+  "since": 1,
+  "part_family": "hg_handguards_forends_frg"
+ },
+ {
+  "id": "hg_rail_cam_transformer",
+  "name": "Rail-Cam Transformer",
+  "desc": "Rail sections swap between slim and full",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "settings [{\"id\":\"slim\",\"default\":true,\"modifiers\":[\"mass_kg -0.1\"]},{\"id\":\"full\",\"modifiers\":[\"handling add -2.25\"]}]",
+   "toggling takes 1 s (`handling.swap_s` 1.0)"
+  ],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.45,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "rail_cover",
+    "type": "rail_cover",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 4,
+    "anchor": "slot_rail_cover",
+    "role": "rail_cover"
+   },
+   {
+    "id": "rail_lattice",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_rail_lattice",
+    "role": "rail_lattice"
+   }
+  ],
+  "special": "Toggle 1s: slim (Wt-0.1) or full (slots 4, Hnd-3)",
+  "category": "handguard",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1650,
+  "since": 1,
+  "part_family": "hg_handguards_forends_frg"
+ },
+ {
+  "id": "hg_pump_slide_forend",
+  "name": "Pump-Slide Forend",
+  "desc": "Slide-action forend",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Pump-Slide Forend"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 3,
+    "label": "Pump-Slide Forend"
+   }
+  ],
+  "cycle": {
+   "rack_bonus_pct": 15
+  },
+  "tags": [],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.45,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "requires": [
+   "pump_class"
+  ],
+  "offers": [
+   {
+    "id": "rail_cover",
+    "type": "rail_cover",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 4,
+    "anchor": "slot_rail_cover",
+    "role": "rail_cover"
+   }
+  ],
+  "special": "Rack Rhythm: a timed rack cycles the action 15% faster",
+  "category": "handguard",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1651,
+  "since": 1,
+  "part_family": "hg_handguards_forends_frg"
+ },
+ {
+  "id": "hg_tool_less_swap_guard",
+  "name": "Tool-less Swap Guard",
+  "desc": "Latch-lock handguard",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "swap_s": 2.0
+  },
+  "tags": [
+   "tool_less"
+  ],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.55,
+  "rarity": 1,
+  "price": 211,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "rail_cover",
+    "type": "rail_cover",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 4,
+    "anchor": "slot_rail_cover",
+    "role": "rail_cover"
+   }
+  ],
+  "special": "Quick Swap: change guards at the workbench in 2s",
+  "category": "handguard",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1653,
+  "since": 1,
+  "part_family": "hg_handguards_forends_frg"
+ },
+ {
+  "id": "hg_storm_skirt",
+  "name": "Storm Skirt",
+  "desc": "Weather-sealed guard",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Storm Skirt"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "weather",
+    "dust",
+    "mud"
+   ]
+  },
+  "tags": [],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.75,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "rail_cover",
+    "type": "rail_cover",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 4,
+    "anchor": "slot_rail_cover",
+    "role": "rail_cover"
+   }
+  ],
+  "special": "Weather Seal: rain, mud and dust Rel penalties ignored",
+  "category": "handguard",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1654,
+  "since": 1,
+  "part_family": "hg_handguards_forends_frg"
+ },
+ {
+  "id": "hg_counterweight_guard",
+  "name": "Counterweight Guard",
+  "desc": "Muzzle-down mass",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -9,
+    "label": "Counterweight Guard"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -9,
+    "label": "Counterweight Guard"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 4,
+    "label": "Counterweight Guard"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -4.5,
+    "label": "Counterweight Guard"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Counterweight Guard",
+    "state": {
+     "shot_in_string": {
+      "gte": 5
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_heavy",
+   "also_fits": []
+  },
+  "mass_kg": 0.95,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "rail_cover",
+    "type": "rail_cover",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 4,
+    "anchor": "slot_rail_cover",
+    "role": "rail_cover"
+   }
+  ],
+  "special": "Muzzle Anchor: sustained-fire muzzle climb -12%",
+  "category": "handguard",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1655,
+  "since": 1,
+  "part_family": "hg_handguards_forends_frg"
+ }
+]

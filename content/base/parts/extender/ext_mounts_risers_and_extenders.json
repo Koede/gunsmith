@@ -1,0 +1,225 @@
+[
+ {
+  "id": "ext_pistol_plate_adapter",
+  "name": "Pistol Plate Adapter",
+  "desc": "Pistol optic plate.",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "converts a slide cut (`cut_s`) into a micro rail (`rail_m`) so a micro-rail dot fits"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "optic",
+   "standard": "cut_s",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "optic_mount",
+    "type": "optic_mount",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_mount",
+    "role": "optic"
+   }
+  ],
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 50,
+  "complexity": 1,
+  "special": "Plate transfer: converts one slide cut footprint to another.",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1543,
+  "since": 1,
+  "part_family": "ext_mounts_risers_and_extenders"
+ },
+ {
+  "id": "ext_direct_cut_adapter",
+  "name": "Direct-Cut Adapter",
+  "desc": "Cut-S to Cut-M.",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "lets a `cut_m` optic sit in a `cut_s` cut"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "optic",
+   "standard": "cut_s",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "optic",
+    "type": "optic",
+    "standard": "cut_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic",
+    "role": "optic"
+   }
+  ],
+  "mass_kg": 0.04,
+  "rarity": 0,
+  "price": 50,
+  "complexity": 1,
+  "special": "Footprint adapter: changes optic size class.",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1544,
+  "since": 1,
+  "part_family": "ext_mounts_risers_and_extenders"
+ },
+ {
+  "id": "ext_thermal_stack_mount",
+  "name": "Thermal Stack Mount",
+  "desc": "Stacks thermal and day.",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "holds a day optic and a thermal optic in two slots at once"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "optic_mount",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_optic_mount",
+    "role": "stack"
+   }
+  ],
+  "mass_kg": 0.4,
+  "rarity": 2,
+  "price": 112,
+  "complexity": 1,
+  "span": 2,
+  "special": "Stack bridge: holds two optics, a day optic and a thermal.",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "uid": 1546,
+  "since": 1,
+  "part_family": "ext_mounts_risers_and_extenders"
+ },
+ {
+  "id": "ext_forward_rail_extender",
+  "name": "Forward Rail Extender",
+  "desc": "Adds a forward rail slot.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Forward Rail Extender"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "adds one forward position on the parent rail",
+   "the flex penalty is in Modifiers"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "optic_mount",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_mount",
+    "role": "forward"
+   }
+  ],
+  "mass_kg": 0.1,
+  "rarity": 1,
+  "price": 75,
+  "complexity": 1,
+  "special": "Extender: +1 forward slot, with flex.",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1547,
+  "since": 1,
+  "part_family": "ext_mounts_risers_and_extenders"
+ },
+ {
+  "id": "ext_bridge_extender_rail",
+  "name": "Bridge Extender Rail",
+  "desc": "Spans a gap on the receiver.",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "bridges a gap in the receiver rail and loses no position (`span` 0)"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "optic_mount",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_mount",
+    "role": "bridge"
+   }
+  ],
+  "mass_kg": 0.15,
+  "rarity": 1,
+  "price": 75,
+  "complexity": 1,
+  "special": "Extender: bridges a gap with no slot loss.",
+  "category": "extender",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1548,
+  "since": 1,
+  "part_family": "ext_mounts_risers_and_extenders"
+ }
+]

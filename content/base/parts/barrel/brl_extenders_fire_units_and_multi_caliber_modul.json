@@ -1,0 +1,138 @@
+[
+ {
+  "id": "brl_dual_caliber_swap",
+  "name": "Dual-Caliber Swap",
+  "desc": "Two bores and a sleeve",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": -11,
+    "label": "Dual-Caliber Swap"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Dual-Caliber Swap"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "ammo.multi` {\"switch_penalty\":{\"delay_s\":2.0,\"handling\":-1}}, two accepted calibers chosen from the host family"
+  ],
+  "ammo": {
+   "accepts": [
+    "cal_ridge",
+    "cal_bastion"
+   ],
+   "length_mm": 450,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_l",
+   "also_fits": []
+  },
+  "mass_kg": 0.76,
+  "special": "Swap caliber in 2s",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1173,
+  "since": 1,
+  "part_family": "brl_extenders_fire_units_and_multi_caliber_modul"
+ },
+ {
+  "id": "brl_subcaliber_insert_liner",
+  "name": "Subcaliber Insert Liner",
+  "desc": "Lets a battle barrel fire lighter family loads",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 0,
+    "label": "Subcaliber Insert Liner"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -10,
+    "label": "Subcaliber Insert Liner"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Subcaliber Insert Liner"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "ammo.multi` {\"switch_penalty\":{\"delay_s\":2.0,\"handling\":0}}",
+   "accepts the lighter family loads",
+   "removing returns to the base caliber"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "full",
+    "inter"
+   ],
+   "length_mm": 500,
+   "pressure_rating": "std",
+   "bore": "rifled"
+  },
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_l",
+   "also_fits": []
+  },
+  "mass_kg": 0.85,
+  "special": "Swap in 2s; drops back to base caliber when removed",
+  "category": "barrel",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1174,
+  "since": 1,
+  "part_family": "brl_extenders_fire_units_and_multi_caliber_modul"
+ }
+]

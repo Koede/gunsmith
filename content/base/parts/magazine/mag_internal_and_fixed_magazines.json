@@ -1,0 +1,551 @@
+[
+ {
+  "id": "mag_fixed_box_mag",
+  "name": "Fixed Box Mag",
+  "desc": "Fixed box magazine, load from the top",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 5,
+    "label": "Fixed Box Mag"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Fixed Box Mag"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Fixed Box Mag"
+   }
+  ],
+  "tags": [
+   "feed:internal"
+  ],
+  "deferred": [
+   "loads only through the top (`loader` stripper clip)",
+   "cycle.reload_mode` \"top\""
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.07,
+  "requires": [
+   {
+    "tag": "feed:internal",
+    "scope": "host"
+   }
+  ],
+  "special": "Loads only through the top; pairs with a stripper clip",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1239,
+  "since": 1,
+  "part_family": "mag_internal_and_fixed_magazines"
+ },
+ {
+  "id": "mag_staggered_fixed_box",
+  "name": "Staggered Fixed Box",
+  "desc": "Double-column fixed box",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 10,
+    "label": "Staggered Fixed Box"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Staggered Fixed Box"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 20,
+    "label": "Staggered Fixed Box"
+   }
+  ],
+  "tags": [
+   "feed:internal"
+  ],
+  "deferred": [
+   "top-load only",
+   "the bolt holds open when empty (tag `bolt_hold`)"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "requires": [
+   {
+    "tag": "feed:internal",
+    "scope": "host"
+   }
+  ],
+  "special": "Top-load only; hold-open when empty",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1240,
+  "since": 1,
+  "part_family": "mag_internal_and_fixed_magazines"
+ },
+ {
+  "id": "mag_hinged_floor_plate_mag",
+  "name": "Hinged Floor-Plate Mag",
+  "desc": "Drops open from below for rapid unloading",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 5,
+    "label": "Hinged Floor-Plate Mag"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Hinged Floor-Plate Mag"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Hinged Floor-Plate Mag"
+   }
+  ],
+  "tags": [
+   "feed:internal"
+  ],
+  "deferred": [
+   "unloading all rounds takes 1 beat"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "requires": [
+   {
+    "tag": "feed:internal",
+    "scope": "host"
+   }
+  ],
+  "special": "Unload all rounds in one beat",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1241,
+  "since": 1,
+  "part_family": "mag_internal_and_fixed_magazines"
+ },
+ {
+  "id": "mag_internal_rotary",
+  "name": "Internal Rotary",
+  "desc": "Rotating internal feed spool",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 6,
+    "label": "Internal Rotary"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Internal Rotary"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 20,
+    "label": "Internal Rotary"
+   }
+  ],
+  "tags": [
+   "feed:internal"
+  ],
+  "deferred": [
+   "after a misfire the feed rotates to a fresh round (jam clear 0.5 s)"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "requires": [
+   {
+    "tag": "feed:internal",
+    "scope": "host"
+   }
+  ],
+  "special": "Rotates to a fresh round after a misfire",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1242,
+  "since": 1,
+  "part_family": "mag_internal_and_fixed_magazines"
+ },
+ {
+  "id": "mag_gate_loaded_rotary",
+  "name": "Gate-Loaded Rotary",
+  "desc": "Side-gate feed on a rotary",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 7,
+    "label": "Gate-Loaded Rotary"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Gate-Loaded Rotary"
+   }
+  ],
+  "tags": [
+   "feed:internal"
+  ],
+  "deferred": [
+   "top up one round at a time without emptying (`cycle.partial_reload` true)"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.09,
+  "requires": [
+   {
+    "tag": "feed:internal",
+    "scope": "host"
+   }
+  ],
+  "special": "Top up one round at a time without emptying",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1243,
+  "since": 1,
+  "part_family": "mag_internal_and_fixed_magazines"
+ },
+ {
+  "id": "mag_revolving_cylinder",
+  "name": "Revolving Cylinder",
+  "desc": "Classic cylinder, speedloader ready",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 6,
+    "label": "Revolving Cylinder"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 12,
+    "label": "Revolving Cylinder"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "misfire_jam"
+   ]
+  },
+  "tags": [
+   "feed:internal",
+   "speedloader_slot"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "requires": [
+   {
+    "tag": "feed:cylinder",
+    "scope": "host"
+   }
+  ],
+  "offers": [
+   {
+    "id": "loader",
+    "type": "loader",
+    "standard": "loader_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_loader",
+    "role": "loader"
+   }
+  ],
+  "special": "Misfires never jam: rotate to the next chamber",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1244,
+  "since": 1,
+  "part_family": "mag_internal_and_fixed_magazines"
+ },
+ {
+  "id": "mag_magnum_cylinder",
+  "name": "Magnum Cylinder",
+  "desc": "Thick-wall cylinder for heavy rounds",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 5,
+    "label": "Magnum Cylinder"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 15,
+    "label": "Magnum Cylinder"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Magnum Cylinder",
+    "when": {
+     "has": "fam:mag",
+     "scope": "fire_unit"
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Magnum Cylinder",
+    "when": {
+     "has": "fam:mag",
+     "scope": "fire_unit"
+    }
+   }
+  ],
+  "tags": [
+   "feed:internal",
+   "speedloader_slot"
+  ],
+  "deferred": [
+   "accepts only `fam:mag` calibers"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "mag"
+   ]
+  },
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "requires": [
+   {
+    "tag": "feed:cylinder",
+    "scope": "host"
+   }
+  ],
+  "offers": [
+   {
+    "id": "loader",
+    "type": "loader",
+    "standard": "loader_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_loader",
+    "role": "loader"
+   }
+  ],
+  "special": "Fam Mag only; Rec - (absorbs the kick)",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1245,
+  "since": 1,
+  "part_family": "mag_internal_and_fixed_magazines"
+ },
+ {
+  "id": "mag_feed_cut_off_box",
+  "name": "Feed Cut-Off Box",
+  "desc": "Switch between feed and single-shot",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 7,
+    "label": "Feed Cut-Off Box"
+   }
+  ],
+  "tags": [
+   "single_shot_mode",
+   "feed:internal"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.09,
+  "requires": [
+   {
+    "tag": "feed:internal",
+    "scope": "host"
+   }
+  ],
+  "special": "Hold the box in reserve while firing single rounds",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1246,
+  "since": 1,
+  "part_family": "mag_internal_and_fixed_magazines"
+ },
+ {
+  "id": "mag_tilt_block_mag",
+  "name": "Tilt-Block Mag",
+  "desc": "Falling-block internal",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 4,
+    "label": "Tilt-Block Mag"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Tilt-Block Mag"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Tilt-Block Mag"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Tilt-Block Mag"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "tilt_jam"
+   ]
+  },
+  "tags": [
+   "feed:internal"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.07,
+  "requires": [
+   {
+    "tag": "feed:internal",
+    "scope": "host"
+   }
+  ],
+  "special": "Immune to tilt jams",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1247,
+  "since": 1,
+  "part_family": "mag_internal_and_fixed_magazines"
+ }
+]

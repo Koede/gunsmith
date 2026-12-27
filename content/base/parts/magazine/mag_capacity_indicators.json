@@ -1,0 +1,80 @@
+[
+ {
+  "id": "mag_fol_glow",
+  "name": "Glow Follower",
+  "desc": "Glowing last-round warning",
+  "impl": "S",
+  "modifiers": [],
+  "economy": {
+   "cost_step": 1
+  },
+  "tags": [
+   "last_round_warning"
+  ],
+  "deferred": [
+   "glows when 3 rounds or fewer remain"
+  ],
+  "fits": {
+   "type": "mag_follower",
+   "standard": "mag_fol_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "special": "Glows when only a few rounds remain",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1301,
+  "since": 1,
+  "part_family": "mag_capacity_indicators"
+ },
+ {
+  "id": "mag_spg_chime",
+  "name": "Chime Spring",
+  "desc": "Rings when low",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 4,
+    "label": "Chime Spring"
+   }
+  ],
+  "tags": [
+   "last_round_warning"
+  ],
+  "deferred": [
+   "a chime plays at 25 percent remaining"
+  ],
+  "fits": {
+   "type": "mag_spring",
+   "standard": "mag_spg_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "special": "Audible warning at 25 percent",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1306,
+  "since": 1,
+  "part_family": "mag_capacity_indicators"
+ }
+]

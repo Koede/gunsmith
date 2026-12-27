@@ -1,0 +1,755 @@
+[
+ {
+  "id": "opt_notch_rear",
+  "name": "Notch Rear",
+  "desc": "Simple U-notch.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "iron_sight",
+   "iron_rear",
+   "notch_rear"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "rarity": 0,
+  "price": 20,
+  "complexity": 1,
+  "special": "Counts as a notch type for front-sight pairings.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1356,
+  "since": 1,
+  "part_family": "opt_rear_iron_sights"
+ },
+ {
+  "id": "opt_peep_aperture",
+  "name": "Peep Aperture",
+  "desc": "Small ring, very sharp picture.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Peep Aperture"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Peep Aperture",
+    "state": {
+     "light_level": "dim"
+    }
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Peep Aperture",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": -2
+  },
+  "tags": [
+   "iron_sight",
+   "iron_rear",
+   "aperture_rear"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "rarity": 1,
+  "price": 30,
+  "complexity": 1,
+  "special": "Tunnel focus: the Acc bonus is lost in low light.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1357,
+  "since": 1,
+  "part_family": "opt_rear_iron_sights"
+ },
+ {
+  "id": "opt_ghost_ring_wide",
+  "name": "Ghost Ring Wide",
+  "desc": "Thin wide ring, fast and forgiving.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Ghost Ring Wide"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2,
+    "label": "Ghost Ring Wide",
+    "when": {
+     "has": "ring_pairing",
+     "scope": "build"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 0.92,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": 1
+  },
+  "tags": [
+   "iron_sight",
+   "iron_rear"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "rarity": 1,
+  "price": 30,
+  "complexity": 1,
+  "special": "Ring pair: +1 ADS more with a ring front.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1358,
+  "since": 1,
+  "part_family": "opt_rear_iron_sights"
+ },
+ {
+  "id": "opt_buckhorn_classic",
+  "name": "Buckhorn Classic",
+  "desc": "Wide horns frame the target.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Buckhorn Classic"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Buckhorn Classic",
+    "state": {
+     "target_size": "large"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": 2
+  },
+  "tags": [
+   "iron_sight",
+   "iron_rear",
+   "notch_rear"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 20,
+  "complexity": 1,
+  "special": "Frames the target: +1 Acc against large targets.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1359,
+  "since": 1,
+  "part_family": "opt_rear_iron_sights"
+ },
+ {
+  "id": "opt_express_leaf",
+  "name": "Express Leaf",
+  "desc": "Folding leaves marked for three ranges.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.04,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "iron_sight",
+   "iron_rear",
+   "range_steps_x3"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"close\",\"default\":true,\"modifiers\":[\"range add +5 @range_band=close\",\"spread mul_pct -8 @range_band=close\",\"spread mul_pct +8 @range_band=ne:close\"]},{\"id\":\"mid\",\"modifiers\":[\"range add +5 @range_band=mid\",\"spread mul_pct -8 @range_band=mid\",\"spread mul_pct +8 @range_band=ne:mid\"]},{\"id\":\"long\",\"modifiers\":[\"range add +5 @range_band=long\",\"spread mul_pct -8 @range_band=long\",\"spread mul_pct +8 @range_band=ne:long\"]}]",
+   "switching the step takes 1 action"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "rarity": 1,
+  "price": 30,
+  "complexity": 1,
+  "special": "Stepped range: pick a step. The right step gives Rng +1 and Acc +1, the wrong one Acc -1.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1360,
+  "since": 1,
+  "part_family": "opt_rear_iron_sights"
+ },
+ {
+  "id": "opt_tangent_ladder",
+  "name": "Tangent Ladder",
+  "desc": "Tall elevated ladder for long shots.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Tangent Ladder"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 15,
+    "label": "Tangent Ladder"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -15,
+    "label": "Tangent Ladder",
+    "state": {
+     "braced": false
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.12,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "iron_sight",
+   "iron_rear",
+   "blocks_hip"
+  ],
+  "deferred": [
+   "tag `blocks_hip` disables the hip pose, so the gun can only be fired aimed"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 2,
+  "price": 45,
+  "complexity": 1,
+  "special": "Raised ladder: the Rng bonus works only when braced, and it blocks hip fire.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1361,
+  "since": 1,
+  "part_family": "opt_rear_iron_sights"
+ },
+ {
+  "id": "opt_glowvial_night_notch",
+  "name": "Glowvial Night Notch",
+  "desc": "Glowing dots flank the notch.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Glowvial Night Notch",
+    "state": {
+     "light_level": "dim"
+    }
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Glowvial Night Notch",
+    "when": {
+     "has": "glow_front",
+     "scope": "build"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 0.96,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "iron_sight",
+   "iron_rear",
+   "glow"
+  ],
+  "deferred": [
+   "deferred: extra.sig 1 in darkness"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "rarity": 1,
+  "price": 30,
+  "complexity": 1,
+  "special": "Three-dot align: +1 Acc more with a Glowvial Dot Post front. Sig +1 in darkness.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1362,
+  "since": 1,
+  "part_family": "opt_rear_iron_sights"
+ },
+ {
+  "id": "opt_windage_micro_dial",
+  "name": "Windage Micro-Dial",
+  "desc": "Clicky dial for wind and elevation.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Windage Micro-Dial"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Windage Micro-Dial"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "zero_slots": 2
+  },
+  "tags": [
+   "iron_sight",
+   "iron_rear",
+   "adjustment_dials",
+   "fragile",
+   "adjustable_zero"
+  ],
+  "deferred": [
+   "stores two zero distances",
+   "changing the active zero takes 1 action",
+   "deferred: fragile: a hard drop shifts the dial (zero_drift)"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.08,
+  "rarity": 2,
+  "price": 45,
+  "complexity": 1,
+  "special": "Click zero: stores two zero distances. Re-zero takes 1 action, and a hard hit can knock the dial.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1363,
+  "since": 1,
+  "part_family": "opt_rear_iron_sights"
+ },
+ {
+  "id": "opt_wedge_cut_fast",
+  "name": "Wedge-Cut Fast",
+  "desc": "Wide wedge with cut sides.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Wedge-Cut Fast"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2,
+    "label": "Wedge-Cut Fast",
+    "state": {
+     "ads_s": {
+      "lte": 1
+     }
+    }
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Wedge-Cut Fast",
+    "state": {
+     "range_band": "long"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 0.88,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "iron_sight",
+   "iron_rear",
+   "notch_rear"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "rarity": 0,
+  "price": 20,
+  "complexity": 1,
+  "special": "Snap pickup: the first shot after raising the weapon gets extra ADS. Acc falls off at long range.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1364,
+  "since": 1,
+  "part_family": "opt_rear_iron_sights"
+ },
+ {
+  "id": "opt_armor_peep_hood",
+  "name": "Armor Peep Hood",
+  "desc": "Hooded aperture, ignores glare.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Armor Peep Hood"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": -2,
+   "glare_step": -3
+  },
+  "malf": {
+   "absorb": {
+    "lens_damage": 1
+   },
+   "immune": [
+    "glare"
+   ]
+  },
+  "tags": [
+   "iron_sight",
+   "iron_rear",
+   "hood",
+   "immune:glare"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "rarity": 1,
+  "price": 30,
+  "complexity": 1,
+  "special": "Glare immune and hit-proof: absorbs one lens or sight damage event.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1365,
+  "since": 1,
+  "part_family": "opt_rear_iron_sights"
+ },
+ {
+  "id": "opt_dual_aperture_flip",
+  "name": "Dual-Aperture Flip",
+  "desc": "Flip between a large and a tiny aperture.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "iron_sight",
+   "iron_rear",
+   "toggle"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"large\",\"default\":true,\"modifiers\":[\"handling add +4\"]},{\"id\":\"small\",\"modifiers\":[\"spread mul_pct -24\"]}]",
+   "switching takes 1 action"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 2,
+  "price": 45,
+  "complexity": 1,
+  "special": "Toggle: large gives ADS +2, small gives Acc +3. Switching takes 1 action.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1366,
+  "since": 1,
+  "part_family": "opt_rear_iron_sights"
+ },
+ {
+  "id": "opt_receiver_cheek_sight",
+  "name": "Receiver Cheek Sight",
+  "desc": "Mounted low on the receiver.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Receiver Cheek Sight",
+    "when": {
+     "has": "cheek_low",
+     "scope": "build"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": 1,
+   "prof_mm": -5
+  },
+  "tags": [
+   "iron_sight",
+   "iron_rear"
+  ],
+  "deferred": [
+   "cheek_low` comes from the stock cheek gap (feature 15 rule 13)",
+   "otherwise no bonus"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "dovetail",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "rarity": 1,
+  "price": 30,
+  "complexity": 1,
+  "special": "Hunter's line: +1 Acc when the stock has a low cheek weld. Otherwise no bonus.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1367,
+  "since": 1,
+  "part_family": "opt_rear_iron_sights"
+ },
+ {
+  "id": "opt_skeleton_notch",
+  "name": "Skeleton Notch",
+  "desc": "Open frame, minimal weight.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Skeleton Notch"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 0.96,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "iron_sight",
+   "iron_rear",
+   "notch_rear",
+   "fragile"
+  ],
+  "deferred": [
+   "deferred: fragile: a hard drop breaks it",
+   "lowest mass of any rear sight"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 0,
+  "price": 20,
+  "complexity": 1,
+  "special": "Light frame: lowest weight of any rear, but breaks on a hard drop.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1368,
+  "since": 1,
+  "part_family": "opt_rear_iron_sights"
+ },
+ {
+  "id": "opt_scope_clear_rear",
+  "name": "Scope-Clear Rear",
+  "desc": "Folds flat so a scope can sit above it.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Scope-Clear Rear"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "iron_sight",
+   "iron_rear",
+   "scope_clearance",
+   "cowitness_safe"
+  ],
+  "deferred": [
+   "folds flat so an optic can sit above it"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "rarity": 1,
+  "price": 30,
+  "complexity": 1,
+  "special": "Flat stow: provides scope clearance and is co-witness safe.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1369,
+  "since": 1,
+  "part_family": "opt_rear_iron_sights"
+ }
+]

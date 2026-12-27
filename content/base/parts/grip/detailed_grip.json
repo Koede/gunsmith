@@ -1,0 +1,597 @@
+[
+ {
+  "id": "grp_ridge_classic",
+  "name": "Ridge Classic Grip",
+  "desc": "Finger-grooved polymer grip.",
+  "modifiers": [],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "tags": [
+   "grip:standard"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.1,
+  "price": 15,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "grip",
+  "kind": "part",
+  "part_family": "ridge_grip",
+  "asset": {
+   "builder": "grip",
+   "variant": "g_classic"
+  },
+  "uid": 2257,
+  "since": 2
+ },
+ {
+  "id": "grp_ridge_slim",
+  "name": "Ridge Slim Angle Grip",
+  "desc": "Steeper angle, ribbed backstrap.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2,
+    "label": "Ridge Slim Angle Grip"
+   }
+  ],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "tags": [
+   "grip:slim"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.08,
+  "price": 25,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "grip",
+  "kind": "part",
+  "part_family": "ridge_grip",
+  "asset": {
+   "builder": "grip",
+   "variant": "g_slim"
+  },
+  "uid": 2258,
+  "since": 2
+ },
+ {
+  "id": "grp_ridge_palm",
+  "name": "Ridge Palm-Swell Grip",
+  "desc": "Overmolded palm shelf for recoil control.",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -7,
+    "label": "Ridge Palm-Swell Grip"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -7,
+    "label": "Ridge Palm-Swell Grip"
+   }
+  ],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "tags": [
+   "grip:swell"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.14,
+  "price": 40,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "grip",
+  "kind": "part",
+  "part_family": "ridge_grip",
+  "asset": {
+   "builder": "grip",
+   "variant": "g_palm"
+  },
+  "uid": 2259,
+  "since": 2
+ },
+ {
+  "id": "grp_walnut_target",
+  "name": "Old Grove Target Grip",
+  "desc": "Checkered walnut with a palm shelf and brass medallions.",
+  "modifiers": [],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "tags": [
+   "grip:swell",
+   "grip:wood"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.14,
+  "price": 70,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "grip",
+  "kind": "part",
+  "part_family": "grove_grip",
+  "asset": {
+   "builder": "grip",
+   "variant": "g_walnut"
+  },
+  "uid": 2260,
+  "since": 2
+ },
+ {
+  "id": "grp_lattice_skel",
+  "name": "Lattice Skeleton Grip",
+  "desc": "Open frame with a rubber backstrap insert.",
+  "modifiers": [],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "tags": [
+   "grip:slim",
+   "grip:skeleton"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.07,
+  "price": 60,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "grip",
+  "kind": "part",
+  "part_family": "lattice_grip",
+  "asset": {
+   "builder": "grip",
+   "variant": "g_lattice"
+  },
+  "uid": 2261,
+  "since": 2
+ },
+ {
+  "id": "grp_upright_90",
+  "name": "Upright 90 Vertical Grip",
+  "desc": "Near-vertical round grip ringed with grooves, on a hex base cap.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2,
+    "label": "Upright 90 Vertical Grip"
+   }
+  ],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "tags": [
+   "grip:vertical"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.09,
+  "price": 35,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "grip",
+  "kind": "part",
+  "part_family": "ridge_grip",
+  "asset": {
+   "builder": "grip",
+   "variant": "g_vertical"
+  },
+  "uid": 2262,
+  "since": 2
+ },
+ {
+  "id": "grp_beavertail_pro",
+  "name": "Beavertail Pro Grip",
+  "desc": "Long beavertail over the web of the hand, flared base, checkered sides.",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -5,
+    "label": "Beavertail Pro Grip"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -5,
+    "label": "Beavertail Pro Grip"
+   }
+  ],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "tags": [
+   "grip:standard"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.12,
+  "price": 55,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "grip",
+  "kind": "part",
+  "part_family": "ridge_grip",
+  "asset": {
+   "builder": "grip",
+   "variant": "g_beaver"
+  },
+  "uid": 2263,
+  "since": 2
+ },
+ {
+  "id": "grp_hook_shelf",
+  "name": "Hook Shelf Grip",
+  "desc": "Finger hook under the guard and a hinged storage trapdoor in the base.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Hook Shelf Grip"
+   }
+  ],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "tags": [
+   "grip:standard",
+   "grip:storage"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.11,
+  "price": 45,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "grip",
+  "kind": "part",
+  "part_family": "ridge_grip",
+  "asset": {
+   "builder": "grip",
+   "variant": "g_hook"
+  },
+  "uid": 2264,
+  "since": 2
+ },
+ {
+  "id": "grp_cord_wrap",
+  "name": "Cord Wrap Grip",
+  "desc": "Slim round core wound with cord between polymer end caps.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2,
+    "label": "Cord Wrap Grip"
+   }
+  ],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "tags": [
+   "grip:slim",
+   "grip:wrapped"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.08,
+  "price": 30,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "grip",
+  "kind": "part",
+  "part_family": "ridge_grip",
+  "asset": {
+   "builder": "grip",
+   "variant": "g_wrap"
+  },
+  "uid": 2265,
+  "since": 2
+ },
+ {
+  "id": "grp_monolith_block",
+  "name": "Monolith Block Grip",
+  "desc": "Squared-off section, straight sides, deep grooves across the front strap.",
+  "modifiers": [],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "tags": [
+   "grip:standard"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.12,
+  "price": 40,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "grip",
+  "kind": "part",
+  "part_family": "ridge_grip",
+  "asset": {
+   "builder": "grip",
+   "variant": "g_block"
+  },
+  "uid": 2266,
+  "since": 2
+ },
+ {
+  "id": "grp_billet_frame",
+  "name": "Billet Frame Grip",
+  "desc": "Machined aluminium with three milled pockets each side.",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Billet Frame Grip"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Billet Frame Grip"
+   }
+  ],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "tags": [
+   "grip:standard",
+   "grip:alu"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.16,
+  "price": 95,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "grip",
+  "kind": "part",
+  "part_family": "ridge_grip",
+  "asset": {
+   "builder": "grip",
+   "variant": "g_billet"
+  },
+  "uid": 2267,
+  "since": 2
+ },
+ {
+  "id": "grp_shark_fin",
+  "name": "Shark Fin Grip",
+  "desc": "Swept back, with a fin ridge down the backstrap and a pinky hook at the base.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Shark Fin Grip"
+   }
+  ],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "tags": [
+   "grip:slim"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.09,
+  "price": 60,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "grip",
+  "kind": "part",
+  "part_family": "ridge_grip",
+  "asset": {
+   "builder": "grip",
+   "variant": "g_fin"
+  },
+  "uid": 2268,
+  "since": 2
+ },
+ {
+  "id": "grp_soft_shell",
+  "name": "Soft Shell Grip",
+  "desc": "Fat, fully rubber-moulded grip ringed with deep ridges.",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Soft Shell Grip"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Soft Shell Grip"
+   }
+  ],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "tags": [
+   "grip:swell",
+   "grip:rubber"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.15,
+  "price": 50,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "grip",
+  "kind": "part",
+  "part_family": "ridge_grip",
+  "asset": {
+   "builder": "grip",
+   "variant": "g_soft"
+  },
+  "uid": 2269,
+  "since": 2
+ },
+ {
+  "id": "grp_birdshead",
+  "name": "Birdshead Walnut Grip",
+  "desc": "Old-style curved walnut grip that curls back into a round pommel, brass escutcheons.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Birdshead Walnut Grip"
+   }
+  ],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "tags": [
+   "grip:wood"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.13,
+  "price": 120,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "grip",
+  "kind": "part",
+  "part_family": "ridge_grip",
+  "asset": {
+   "builder": "grip",
+   "variant": "g_bird"
+  },
+  "uid": 2270,
+  "since": 2
+ },
+ {
+  "id": "grp_flute_line",
+  "name": "Flute Line Grip",
+  "desc": "Straight raked grip with long flutes down both sides.",
+  "modifiers": [],
+  "fits": {
+   "type": "grip",
+   "standard": "grip_a",
+   "also_fits": []
+  },
+  "tags": [
+   "grip:standard"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.1,
+  "price": 40,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "grip",
+  "kind": "part",
+  "part_family": "ridge_grip",
+  "asset": {
+   "builder": "grip",
+   "variant": "g_flute"
+  },
+  "uid": 2271,
+  "since": 2
+ }
+]

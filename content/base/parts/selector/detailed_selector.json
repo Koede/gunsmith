@@ -1,0 +1,35 @@
+[
+ {
+  "id": "saf_ridge_selector",
+  "name": "Ridge Selector",
+  "desc": "Safe / semi lever.",
+  "modifiers": [],
+  "fits": {
+   "type": "selector",
+   "standard": "saf_a",
+   "also_fits": []
+  },
+  "tags": [
+   "selector:standard"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.02,
+  "price": 15,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "selector",
+  "kind": "part",
+  "part_family": "ridge_fcg",
+  "asset": {
+   "builder": "internals",
+   "variant": "sel_std"
+  },
+  "uid": 2305,
+  "since": 2
+ }
+]

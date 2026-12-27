@@ -1,0 +1,389 @@
+[
+ {
+  "id": "acc_opt_flip_lens_caps",
+  "name": "Flip Lens Caps",
+  "desc": "Protective flip caps.",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [
+   "optic_addon"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"open\",\"default\":true},{\"id\":\"closed\",\"modifiers\":[\"malf.immune lens_damage\"]}]",
+   "opening or closing takes 1 action",
+   "closed blocks the sight view"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "opt_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 15,
+  "complexity": 1,
+  "special": "Protected: blocks lens damage while closed. Opening takes 1 action.",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1552,
+  "since": 1,
+  "part_family": "acc_optic_add_ons"
+ },
+ {
+  "id": "acc_opt_shade_hood",
+  "name": "Shade Hood",
+  "desc": "Extended sunshade.",
+  "impl": "D",
+  "modifiers": [],
+  "optic": {
+   "glare_step": -2
+  },
+  "malf": {
+   "immune": [
+    "glare"
+   ]
+  },
+  "tags": [
+   "optic_addon",
+   "immune:glare"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "opt_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 1,
+  "price": 22,
+  "complexity": 1,
+  "special": "Glare immune: cuts the sun-glare event.",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1553,
+  "since": 1,
+  "part_family": "acc_optic_add_ons"
+ },
+ {
+  "id": "acc_opt_glint_screen",
+  "name": "Glint Screen",
+  "desc": "Honeycomb screen over the lens.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 4,
+    "label": "Glint Screen",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "malf": {
+   "immune": [
+    "glint"
+   ]
+  },
+  "tags": [
+   "optic_addon",
+   "immune:glint"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "opt_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 1,
+  "price": 22,
+  "complexity": 1,
+  "special": "Glint block: removes the lens-glint event.",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1554,
+  "since": 1,
+  "part_family": "acc_optic_add_ons"
+ },
+ {
+  "id": "acc_opt_anti_fog_coat",
+  "name": "Anti-Fog Coat",
+  "desc": "Fog coating.",
+  "impl": "D",
+  "modifiers": [],
+  "malf": {
+   "immune": [
+    "fog"
+   ]
+  },
+  "tags": [
+   "optic_addon",
+   "immune:fog"
+  ],
+  "deferred": [
+   "deferred: wears off after 300 s of cumulative ADS time (`part_active_s`)"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "opt_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 0,
+  "price": 15,
+  "complexity": 1,
+  "special": "Fog proof: immune to fog for 5 minutes, then wears off.",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1555,
+  "since": 1,
+  "part_family": "acc_optic_add_ons"
+ },
+ {
+  "id": "acc_opt_rain_skirt",
+  "name": "Rain Skirt",
+  "desc": "Fabric sleeve.",
+  "impl": "D",
+  "modifiers": [],
+  "malf": {
+   "immune": [
+    "rain"
+   ]
+  },
+  "tags": [
+   "optic_addon",
+   "immune:rain"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "opt_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "rarity": 0,
+  "price": 15,
+  "complexity": 1,
+  "special": "Rain skirt: ignores rain blanking, but ADS -1.",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1556,
+  "since": 1,
+  "part_family": "acc_optic_add_ons"
+ },
+ {
+  "id": "acc_opt_scratch_shield",
+  "name": "Scratch Shield",
+  "desc": "Sacrificial film.",
+  "impl": "D",
+  "modifiers": [],
+  "malf": {
+   "absorb": {
+    "lens_damage": 1
+   }
+  },
+  "tags": [
+   "optic_addon"
+  ],
+  "deferred": [
+   "peels off (the part is consumed) after one absorbed event"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "opt_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "rarity": 0,
+  "price": 15,
+  "complexity": 1,
+  "special": "One-time: absorbs one lens-damage event, then peels off.",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1557,
+  "since": 1,
+  "part_family": "acc_optic_add_ons"
+ },
+ {
+  "id": "acc_opt_spare_cell_cap",
+  "name": "Spare Cell Cap",
+  "desc": "Cap that holds a spare battery.",
+  "impl": "D",
+  "modifiers": [],
+  "tags": [
+   "optic_addon",
+   "spare_cell"
+  ],
+  "deferred": [
+   "deferred: swap the cell of any electronic optic in 1 action (battery model is deferred, D-248)"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "opt_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.04,
+  "rarity": 1,
+  "price": 22,
+  "complexity": 1,
+  "special": "Spare cell: swap in 1 action for any electronic optic.",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1558,
+  "since": 1,
+  "part_family": "acc_optic_add_ons"
+ },
+ {
+  "id": "acc_opt_soft_eyecup",
+  "name": "Soft Eyecup",
+  "desc": "Rubber eyecup.",
+  "impl": "D",
+  "modifiers": [],
+  "optic": {
+   "eye_relief_tol_add_m": 0.01
+  },
+  "tags": [
+   "optic_addon"
+  ],
+  "deferred": [
+   "deferred: reduces recoil bite (no head-strike effect exists in v1)"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "opt_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 15,
+  "complexity": 1,
+  "special": "Soft eye: reduces recoil bite.",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1559,
+  "since": 1,
+  "part_family": "acc_optic_add_ons"
+ },
+ {
+  "id": "acc_opt_clear_cloth",
+  "name": "Clear Cloth",
+  "desc": "Wipe cloth.",
+  "impl": "D",
+  "modifiers": [],
+  "tags": [
+   "optic_addon",
+   "wipe"
+  ],
+  "deferred": [
+   "deferred: clears fog or dust from the view in 1 action"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "opt_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.01,
+  "rarity": 0,
+  "price": 15,
+  "complexity": 1,
+  "special": "Wipe: clears fog or dust in 1 action.",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1560,
+  "since": 1,
+  "part_family": "acc_optic_add_ons"
+ },
+ {
+  "id": "acc_opt_cant_level",
+  "name": "Cant Level",
+  "desc": "Small bubble level.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Cant Level",
+    "state": {
+     "range_band": "long"
+    }
+   }
+  ],
+  "tags": [
+   "optic_addon"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "opt_acc",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 1,
+  "price": 22,
+  "complexity": 1,
+  "special": "Cant warning: +1 Acc at long range for stable aim.",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1561,
+  "since": 1,
+  "part_family": "acc_optic_add_ons"
+ }
+]

@@ -1,15 +1,16 @@
-# Session notes (2026-12-12)
+# Session notes (2026-12-27)
 
 ## Where things stand
 
-- **Done:** parts workbench with 37 procedural AR-style parts, slot anchors, moving pieces, X-ray, explode view,
-  LODs, compatibility validator and four presets. Merged into `main` as pull request #1.
-- **Done:** fixed script errors when clicking a slot in the Build tree; added `tools/test_ui.gd`.
-- **Done:** the all-in-one design handoff is in [design/HANDOFF.md](design/HANDOFF.md) (decisions with defaults,
-  glossary, feature specs, part catalog, project-knowledge appendix). The other files in `docs/design/` are
-  earlier drafts. The workbench code predates the handoff and has not been reconciled with it.
-- **Not started:** firing range scene, stat calculator, physics and recoil, hold, reload and jam animations,
-  more parts and platforms.
+- **Done:** one workbench with 1,121 parts: 112 detailed ones (CAD and procedural models, moving pieces) and 1,009 from the
+  handoff catalog, on the handoff data model (build tree with fire units, validator with reasons and caliber chain, stats,
+  autofill, 92 calibers, 68 loads). 45 catalog parts borrow a detailed model, the other 964 are generated placeholders.
+  Seven example builds and 103 receivers to start from. See `docs/parts-format.md` and `docs/BUILD_NOTES.md`.
+- **Done:** web build and phone touch controls (`tools/build_web.sh`).
+- **In review:** Hilt Forge, the energy blade workbench (pull request #6, `lightsaber/`).
+- **Next:** firing range scene, then recoil, hold, reload and jam animations. The first milestone in the handoff is "One gun,
+  end to end".
+- **Open:** whether look-alike detailed and catalog parts should be folded into one; which placeholders get real models first.
 
 ## Running on the owner's Windows PC
 

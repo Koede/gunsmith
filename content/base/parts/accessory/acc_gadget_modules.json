@@ -1,0 +1,363 @@
+[
+ {
+  "id": "acc_ammo_counter",
+  "name": "Ammo Counter",
+  "desc": "Shows rounds",
+  "impl": "S",
+  "modifiers": [],
+  "extra": {
+   "util": 1
+  },
+  "fx": {
+   "counter": 1
+  },
+  "tags": [
+   "gadget",
+   "round_counter",
+   "hud_info"
+  ],
+  "deferred": [
+   "Count Display: shows the exact rounds in the active feed on the HUD"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_side"
+   ]
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "special": "Count Display: shows exact rounds",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1996,
+  "since": 1,
+  "part_family": "acc_gadget_modules"
+ },
+ {
+  "id": "acc_cleaning_pod",
+  "name": "Cleaning Pod",
+  "desc": "Auto-cleans",
+  "impl": "S",
+  "modifiers": [],
+  "physics": {
+   "foul_decay_per_s": 0.5
+  },
+  "tags": [
+   "gadget"
+  ],
+  "deferred": [
+   "Auto Clean: after 5 s without firing, `foul` falls by 0.5 points per second in every zone"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_side"
+   ]
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "special": "Auto Clean: restores Rel out of combat",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1997,
+  "since": 1,
+  "part_family": "acc_gadget_modules"
+ },
+ {
+  "id": "acc_wind_flag",
+  "name": "Wind Flag",
+  "desc": "Shows wind drift",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Wind Flag",
+    "state": {
+     "range_band": "long"
+    }
+   }
+  ],
+  "fx": {
+   "wind_readout": true
+  },
+  "tags": [
+   "gadget",
+   "hud_info"
+  ],
+  "deferred": [
+   "Wind Read: shows the wind drift of the range environment (decision D-413)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": [],
+   "roles": [
+    "rail_top"
+   ]
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "special": "Wind Read: shows drift",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1998,
+  "since": 1,
+  "part_family": "acc_gadget_modules"
+ },
+ {
+  "id": "acc_combo_tracker",
+  "name": "Combo Tracker",
+  "desc": "Style multiplier",
+  "impl": "D",
+  "modifiers": [],
+  "extra": {
+   "style": 2
+  },
+  "tags": [
+   "gadget"
+  ],
+  "deferred": [
+   "deferred: Chain Count: kills raise a score multiplier (no kills or score in v1)"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_side"
+   ]
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "special": "Chain Count: consecutive hits raise a combo counter",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1999,
+  "since": 1,
+  "part_family": "acc_gadget_modules"
+ },
+ {
+  "id": "acc_recoil_gyro",
+  "name": "Recoil Gyro",
+  "desc": "Stabilizer",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Recoil Gyro"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Recoil Gyro"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 12,
+    "label": "Recoil Gyro",
+    "state": {
+     "moving": true
+    }
+   }
+  ],
+  "tags": [
+   "gadget"
+  ],
+  "deferred": [
+   "Gyro: three Stb steps while `moving` is true"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_under"
+   ]
+  },
+  "mass_kg": 0.125,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "special": "Gyro: removes sway while moving",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 2000,
+  "since": 1,
+  "part_family": "acc_gadget_modules"
+ },
+ {
+  "id": "acc_cooler_pack",
+  "name": "Cooler Pack",
+  "desc": "Cooling",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Cooler Pack"
+   }
+  ],
+  "cycle": {
+   "vent_once": true
+  },
+  "tags": [
+   "gadget"
+  ],
+  "deferred": [
+   "Vent Once: an input sets `heat` to 30 once",
+   "it recharges at the workbench"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_side"
+   ]
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "special": "Vent Once: one emergency vent",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 2001,
+  "since": 1,
+  "part_family": "acc_gadget_modules"
+ },
+ {
+  "id": "acc_ping_scanner",
+  "name": "Ping Scanner",
+  "desc": "Highlights nearby",
+  "impl": "D",
+  "modifiers": [],
+  "tags": [
+   "gadget"
+  ],
+  "deferred": [
+   "deferred: Ping: reveals targets for 2 s every 15 s (no target reveal system in v1)",
+   "extra.util` 2 is stored"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_side"
+   ]
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "special": "Ping: reveals targets for 2s every 15s",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 2002,
+  "since": 1,
+  "part_family": "acc_gadget_modules"
+ },
+ {
+  "id": "acc_owner_lock",
+  "name": "Owner Lock",
+  "desc": "Locks the weapon to you",
+  "impl": "S",
+  "modifiers": [],
+  "economy": {
+   "cost_step": 1
+  },
+  "handling": {
+   "arm_s": 1.0
+  },
+  "tags": [
+   "gadget"
+  ],
+  "deferred": [
+   "Locked: the gun arms only after an Unlock action of 1.0 s (no other users exist in v1)"
+  ],
+  "fits": {
+   "type": "aux",
+   "standard": "aux_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 100,
+  "complexity": 1,
+  "special": "Locked: cannot be used by others",
+  "category": "accessory",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 2003,
+  "since": 1,
+  "part_family": "acc_gadget_modules"
+ }
+]

@@ -1,0 +1,384 @@
+[
+ {
+  "id": "carbine",
+  "name": "Carbine (red dot)",
+  "tree": {
+   "id": "rcv_ridge_r1",
+   "children": {
+    "fu_1": {
+     "id": "ext_bundle_std",
+     "children": {
+      "barrel": {
+       "id": "brl_ridge_16",
+       "children": {
+        "muzzle": {
+         "id": "mz_prong_flash"
+        }
+       }
+      },
+      "feed": {
+       "id": "mag_kestrel_30"
+      }
+     }
+    },
+    "handguard": {
+     "id": "hg_ridge_float9",
+     "children": {
+      "sight_front": {
+       "id": "opt_post_front"
+      }
+     }
+    },
+    "stock": {
+     "id": "stk_ridge_slide"
+    },
+    "grip": {
+     "id": "grp_ridge_classic"
+    },
+    "charging_handle": {
+     "id": "chg_ridge_std"
+    },
+    "bolt": {
+     "id": "bolt_ridge_std"
+    },
+    "trigger_group": {
+     "id": "trg_ridge_curve"
+    },
+    "hammer": {
+     "id": "pin_ridge_hammer"
+    },
+    "selector": {
+     "id": "saf_ridge_selector"
+    },
+    "rail_top": {
+     "id": "opt_ember_dot"
+    },
+    "sight_rear": {
+     "id": "opt_flip_rear"
+    }
+   }
+  }
+ },
+ {
+  "id": "marksman",
+  "name": "Marksman (4x, match barrel)",
+  "tree": {
+   "id": "rcv_ridge_r1",
+   "children": {
+    "fu_1": {
+     "id": "ext_bundle_std",
+     "children": {
+      "barrel": {
+       "id": "brl_strake_20",
+       "children": {
+        "muzzle": {
+         "id": "mz_port_brake"
+        }
+       }
+      },
+      "feed": {
+       "id": "mag_kestrel_20"
+      }
+     }
+    },
+    "handguard": {
+     "id": "hg_ridge_quad14",
+     "children": {
+      "sight_front": {
+       "id": "opt_post_front"
+      },
+      "foregrip": {
+       "id": "fgp_ridge_vertical"
+      }
+     }
+    },
+    "stock": {
+     "id": "stk_ridge_fixed"
+    },
+    "grip": {
+     "id": "grp_ridge_palm"
+    },
+    "charging_handle": {
+     "id": "chg_ridge_tac"
+    },
+    "bolt": {
+     "id": "bolt_ridge_skel"
+    },
+    "trigger_group": {
+     "id": "trg_ridge_flat"
+    },
+    "hammer": {
+     "id": "pin_ridge_hammer"
+    },
+    "selector": {
+     "id": "saf_ridge_selector"
+    },
+    "rail_top": {
+     "id": "opt_halcyon_4x"
+    }
+   }
+  }
+ },
+ {
+  "id": "compact",
+  "name": "Compact (suppressed)",
+  "tree": {
+   "id": "rcv_ridge_r1s",
+   "children": {
+    "fu_1": {
+     "id": "ext_bundle_std",
+     "children": {
+      "barrel": {
+       "id": "brl_ridge_10",
+       "children": {
+        "muzzle": {
+         "id": "mz_hush_can"
+        }
+       }
+      },
+      "feed": {
+       "id": "mag_kestrel_20"
+      }
+     }
+    },
+    "handguard": {
+     "id": "hg_ridge_short",
+     "children": {
+      "sight_front": {
+       "id": "opt_post_front"
+      }
+     }
+    },
+    "stock": {
+     "id": "stk_ridge_skel"
+    },
+    "grip": {
+     "id": "grp_ridge_slim"
+    },
+    "charging_handle": {
+     "id": "chg_ridge_std"
+    },
+    "bolt": {
+     "id": "bolt_ridge_std"
+    },
+    "trigger_group": {
+     "id": "trg_ridge_curve"
+    },
+    "hammer": {
+     "id": "pin_ridge_hammer"
+    },
+    "selector": {
+     "id": "saf_ridge_selector"
+    },
+    "rail_top": {
+     "id": "opt_lumen_prism"
+    },
+    "sight_rear": {
+     "id": "opt_flip_rear"
+    }
+   }
+  }
+ },
+ {
+  "id": "heavy",
+  "name": "Support (LPVO, drum, accessories)",
+  "tree": {
+   "id": "rcv_ridge_r1",
+   "children": {
+    "fu_1": {
+     "id": "ext_bundle_std",
+     "children": {
+      "barrel": {
+       "id": "brl_ridge_16",
+       "children": {
+        "muzzle": {
+         "id": "mz_port_brake"
+        }
+       }
+      },
+      "feed": {
+       "id": "mag_hopper_60"
+      }
+     }
+    },
+    "handguard": {
+     "id": "hg_ridge_quad14",
+     "children": {
+      "sight_front": {
+       "id": "opt_post_front"
+      },
+      "rail_under": {
+       "id": "lgt_beacon_lamp"
+      },
+      "rail_side_l": {
+       "id": "lsr_pinpoint_module"
+      },
+      "foregrip": {
+       "id": "fgp_ridge_vertical"
+      }
+     }
+    },
+    "stock": {
+     "id": "stk_ridge_slide"
+    },
+    "grip": {
+     "id": "grp_ridge_classic"
+    },
+    "charging_handle": {
+     "id": "chg_ridge_tac"
+    },
+    "bolt": {
+     "id": "bolt_ridge_std"
+    },
+    "trigger_group": {
+     "id": "trg_ridge_flat"
+    },
+    "hammer": {
+     "id": "pin_ridge_hammer"
+    },
+    "selector": {
+     "id": "saf_ridge_selector"
+    },
+    "rail_top": {
+     "id": "opt_oriel_lpvo"
+    },
+    "sight_rear": {
+     "id": "opt_flip_rear"
+    }
+   }
+  }
+ },
+ {
+  "id": "bare",
+  "name": "Bare receiver",
+  "tree": {
+   "id": "rcv_ridge_r1",
+   "children": {
+    "fu_1": {
+     "id": "ext_bundle_std",
+     "children": {}
+    }
+   }
+  }
+ },
+ {
+  "id": "grove",
+  "name": "Old Grove Hunter (walnut)",
+  "tree": {
+   "id": "rcv_ridge_r1",
+   "children": {
+    "fu_1": {
+     "id": "ext_bundle_std",
+     "children": {
+      "barrel": {
+       "id": "brl_vent_12",
+       "children": {
+        "muzzle": {
+         "id": "mz_lantern_cage"
+        }
+       }
+      },
+      "feed": {
+       "id": "mag_kestrel_20"
+      }
+     }
+    },
+    "handguard": {
+     "id": "hg_walnut_classic",
+     "children": {
+      "sight_front": {
+       "id": "opt_post_front"
+      }
+     }
+    },
+    "stock": {
+     "id": "stk_walnut_thumb"
+    },
+    "grip": {
+     "id": "grp_walnut_target"
+    },
+    "charging_handle": {
+     "id": "chg_ridge_std"
+    },
+    "bolt": {
+     "id": "bolt_ridge_std"
+    },
+    "trigger_group": {
+     "id": "trg_ridge_curve"
+    },
+    "hammer": {
+     "id": "pin_ridge_hammer"
+    },
+    "selector": {
+     "id": "saf_ridge_selector"
+    },
+    "rail_top": {
+     "id": "opt_halcyon_4x"
+    },
+    "sight_rear": {
+     "id": "opt_flip_rear"
+    }
+   }
+  }
+ },
+ {
+  "id": "hive",
+  "name": "Hive Custom (signature parts)",
+  "tree": {
+   "id": "rcv_ridge_r1",
+   "children": {
+    "fu_1": {
+     "id": "ext_bundle_std",
+     "children": {
+      "barrel": {
+       "id": "brl_helix_14",
+       "children": {
+        "muzzle": {
+         "id": "mz_kraken_comp"
+        }
+       }
+      },
+      "feed": {
+       "id": "mag_kestrel_clear30"
+      }
+     }
+    },
+    "handguard": {
+     "id": "hg_hive_10",
+     "children": {
+      "sight_front": {
+       "id": "opt_post_front"
+      }
+     }
+    },
+    "stock": {
+     "id": "stk_spine_prec"
+    },
+    "grip": {
+     "id": "grp_lattice_skel"
+    },
+    "charging_handle": {
+     "id": "chg_ridge_std"
+    },
+    "bolt": {
+     "id": "bolt_ridge_std"
+    },
+    "trigger_group": {
+     "id": "trg_ridge_curve"
+    },
+    "hammer": {
+     "id": "pin_ridge_hammer"
+    },
+    "selector": {
+     "id": "saf_ridge_selector"
+    },
+    "rail_top": {
+     "id": "opt_lumen_prism"
+    },
+    "sight_rear": {
+     "id": "opt_flip_rear"
+    }
+   }
+  }
+ }
+]

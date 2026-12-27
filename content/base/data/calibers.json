@@ -1,0 +1,4597 @@
+[
+ {
+  "id": "cal_serp",
+  "name": "Series-P Standard",
+  "desc": "The default. No strengths, no weaknesses",
+  "modifiers": [],
+  "impl": "E",
+  "special": "Resupply Magnet: pickups of this caliber drop twice as often",
+  "tags": [
+   "cal:serp",
+   "fam:pistol",
+   "ammo_common"
+  ],
+  "caliber_family": "pistol",
+  "ballistic": {
+   "case_profile": "std_pistol",
+   "mass_g": 8.0,
+   "charge_g": 0.32,
+   "gas_k": 1.0,
+   "drag_k": 0.00065,
+   "pen": 8,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2009
+ },
+ {
+  "id": "cal_wren",
+  "name": "Wren Micro",
+  "desc": "Tiny, snappy and cheap. Huge mags, thin damage",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Wren Micro"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Wren Micro"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Wren Micro"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": 30,
+    "label": "Wren Micro"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Wren Micro"
+   }
+  ],
+  "impl": "S",
+  "special": "Swarm Fire: each consecutive hit on one target adds Acc+1 (max +2)",
+  "tags": [
+   "cal:wren",
+   "fam:pistol",
+   "light_bullet"
+  ],
+  "caliber_family": "pistol",
+  "ballistic": {
+   "case_profile": "std_pistol",
+   "mass_g": 8.0,
+   "charge_g": 0.32,
+   "gas_k": 1.0,
+   "drag_k": 0.00065,
+   "pen": 8,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2010
+ },
+ {
+  "id": "cal_dray",
+  "name": "Dray Slow-Slug",
+  "desc": "Slow heavy slug that shoves light props",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Dray Slow-Slug"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Dray Slow-Slug"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Dray Slow-Slug"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": -30,
+    "label": "Dray Slow-Slug"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Dray Slow-Slug"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 4,
+    "label": "Dray Slow-Slug"
+   }
+  ],
+  "impl": "S",
+  "special": "Shove: stagger level +1 against light targets (rigid props under 20 kg); heavy targets ignore it",
+  "tags": [
+   "cal:dray",
+   "fam:pistol",
+   "stagger_plus"
+  ],
+  "caliber_family": "pistol",
+  "ballistic": {
+   "case_profile": "std_pistol",
+   "mass_g": 8.0,
+   "charge_g": 0.32,
+   "gas_k": 1.0,
+   "drag_k": 0.00065,
+   "pen": 8,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2011
+ },
+ {
+  "id": "cal_needle",
+  "name": "Needle Bottleneck",
+  "desc": "Small high-speed round that punches armor",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Needle Bottleneck"
+   },
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": 12,
+    "label": "Needle Bottleneck"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Needle Bottleneck"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Needle Bottleneck"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Needle Bottleneck"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Needle Bottleneck"
+   }
+  ],
+  "impl": "S",
+  "special": "Fragile Neck: Rel penalty doubles when Hvy is high",
+  "tags": [
+   "cal:needle",
+   "fam:pistol"
+  ],
+  "caliber_family": "pistol",
+  "ballistic": {
+   "case_profile": "std_pistol",
+   "mass_g": 8.0,
+   "charge_g": 0.32,
+   "gas_k": 1.0,
+   "drag_k": 0.00065,
+   "pen": 8,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2012
+ },
+ {
+  "id": "cal_sable",
+  "name": "Sable Midweight",
+  "desc": "Trades capacity for punch. Cult favorite",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Sable Midweight"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Sable Midweight"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Sable Midweight"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Sable Midweight"
+   }
+  ],
+  "impl": "S",
+  "special": "Two-Beat: the second shot of a quick pair gets Acc+1",
+  "tags": [
+   "cal:sable",
+   "fam:pistol"
+  ],
+  "caliber_family": "pistol",
+  "ballistic": {
+   "case_profile": "std_pistol",
+   "mass_g": 8.0,
+   "charge_g": 0.32,
+   "gas_k": 1.0,
+   "drag_k": 0.00065,
+   "pen": 8,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2013
+ },
+ {
+  "id": "cal_pocketw",
+  "name": "Pocket Whisper",
+  "desc": "Barely lethal pocket round. Quiet",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Pocket Whisper"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -8,
+    "label": "Pocket Whisper"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 8,
+    "label": "Pocket Whisper"
+   }
+  ],
+  "impl": "S",
+  "special": "Holster-Fast: after a swap or a sprint the raise time is halved (+9 handling for the first raise, `state {\"first_after\": \"sprint\"}`)",
+  "tags": [
+   "cal:pocketw",
+   "fam:pistol",
+   "light_bullet"
+  ],
+  "caliber_family": "pistol",
+  "ballistic": {
+   "case_profile": "std_pistol",
+   "mass_g": 8.0,
+   "charge_g": 0.32,
+   "gas_k": 1.0,
+   "drag_k": 0.00065,
+   "pen": 8,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2014
+ },
+ {
+  "id": "cal_lancer",
+  "name": "Lancer Overpressure",
+  "desc": "Hot, fast variant of the standard",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Lancer Overpressure"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Lancer Overpressure"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Lancer Overpressure"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Lancer Overpressure"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Lancer Overpressure"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Lancer Overpressure"
+   }
+  ],
+  "impl": "S",
+  "special": "Hot Streak: the first 6 shots of a string add no heat; later shots add double (`state {\"shot_in_string\": {\"lte\": 6}}`)",
+  "tags": [
+   "cal:lancer",
+   "fam:pistol"
+  ],
+  "needs_text": "`reinforced_slide` (hard)",
+  "caliber_family": "pistol",
+  "ballistic": {
+   "case_profile": "std_pistol",
+   "mass_g": 8.0,
+   "charge_g": 0.32,
+   "gas_k": 1.0,
+   "drag_k": 0.00065,
+   "pen": 8,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2015
+ },
+ {
+  "id": "cal_tumbler",
+  "name": "Tumbler Wide",
+  "desc": "Wide, slow, deliberate. Hits like a shove",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Tumbler Wide"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Tumbler Wide"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Tumbler Wide"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -10,
+    "label": "Tumbler Wide"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": -30,
+    "label": "Tumbler Wide"
+   }
+  ],
+  "impl": "D",
+  "special": "Wide Wound: +Bleed1 against unarmored targets",
+  "tags": [
+   "cal:tumbler",
+   "fam:pistol",
+   "stagger_plus"
+  ],
+  "caliber_family": "pistol",
+  "ballistic": {
+   "case_profile": "std_pistol",
+   "mass_g": 8.0,
+   "charge_g": 0.32,
+   "gas_k": 1.0,
+   "drag_k": 0.00065,
+   "pen": 8,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2016
+ },
+ {
+  "id": "cal_quill",
+  "name": "Quill Longneck",
+  "desc": "Long-necked round for long-barrel pistols. Flat shooting",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Quill Longneck"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Quill Longneck"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1,
+    "label": "Quill Longneck"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Quill Longneck"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Quill Longneck"
+   }
+  ],
+  "impl": "S",
+  "special": "Late Falloff: damage falloff starts 25% later",
+  "tags": [
+   "cal:quill",
+   "fam:pistol",
+   "heavy_bullet"
+  ],
+  "needs_text": "`long_barrel_pistol` (hard)",
+  "caliber_family": "pistol",
+  "ballistic": {
+   "case_profile": "std_pistol",
+   "mass_g": 8.0,
+   "charge_g": 0.32,
+   "gas_k": 1.0,
+   "drag_k": 0.00065,
+   "pen": 8,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2017
+ },
+ {
+  "id": "cal_dusk",
+  "name": "Dusk Subsonic",
+  "desc": "Born subsonic. Quiet with no help",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -8,
+    "label": "Dusk Subsonic"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Dusk Subsonic"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Dusk Subsonic"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Dusk Subsonic"
+   }
+  ],
+  "impl": "S",
+  "special": "Native Quiet: +1 Rel when suppressed, no subsonic load penalty",
+  "tags": [
+   "cal:dusk",
+   "fam:pistol",
+   "subsonic_native"
+  ],
+  "caliber_family": "pistol",
+  "ballistic": {
+   "case_profile": "std_pistol",
+   "mass_g": 8.0,
+   "charge_g": 0.32,
+   "gas_k": 1.0,
+   "drag_k": 0.00065,
+   "pen": 8,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2018
+ },
+ {
+  "id": "cal_brawler",
+  "name": "Brawler Stub",
+  "desc": "Short stubby round. Brutal in close",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Brawler Stub"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -10,
+    "label": "Brawler Stub"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Brawler Stub"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Brawler Stub"
+   }
+  ],
+  "impl": "S",
+  "special": "Close Quarters: Dmg+2 within arm's reach",
+  "tags": [
+   "cal:brawler",
+   "fam:pistol"
+  ],
+  "caliber_family": "pistol",
+  "ballistic": {
+   "case_profile": "std_pistol",
+   "mass_g": 8.0,
+   "charge_g": 0.32,
+   "gas_k": 1.0,
+   "drag_k": 0.00065,
+   "pen": 8,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2019
+ },
+ {
+  "id": "cal_fleet",
+  "name": "Fleet Rapid",
+  "desc": "Light kick, wins fast follow-ups",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Fleet Rapid"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Fleet Rapid"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Fleet Rapid"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": 15,
+    "label": "Fleet Rapid"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Fleet Rapid"
+   }
+  ],
+  "impl": "S",
+  "special": "Follow-Up: shots 2 and up in a one-second string add no extra Rcl buildup",
+  "tags": [
+   "cal:fleet",
+   "fam:pistol"
+  ],
+  "caliber_family": "pistol",
+  "ballistic": {
+   "case_profile": "std_pistol",
+   "mass_g": 8.0,
+   "charge_g": 0.32,
+   "gas_k": 1.0,
+   "drag_k": 0.00065,
+   "pen": 8,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2020
+ },
+ {
+  "id": "cal_mallet",
+  "name": "Mallet Hand-Cannon",
+  "desc": "Slow rate of fire, one-shots light targets",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Mallet Hand-Cannon"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 18,
+    "label": "Mallet Hand-Cannon"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 18,
+    "label": "Mallet Hand-Cannon"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": -45,
+    "label": "Mallet Hand-Cannon"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 8,
+    "label": "Mallet Hand-Cannon"
+   }
+  ],
+  "impl": "E",
+  "special": "Slow Cannon: Rate is capped; a kill on a light target refunds the round",
+  "tags": [
+   "cal:mallet",
+   "fam:pistol"
+  ],
+  "needs_text": "`heavy_frame` (hard)",
+  "caliber_family": "pistol",
+  "ballistic": {
+   "case_profile": "std_pistol",
+   "mass_g": 8.0,
+   "charge_g": 0.32,
+   "gas_k": 1.0,
+   "drag_k": 0.00065,
+   "pen": 8,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2021
+ },
+ {
+  "id": "cal_speck",
+  "name": "Speck Ultra-Micro",
+  "desc": "Wins on weight and capacity alone",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Speck Ultra-Micro"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 9,
+    "label": "Speck Ultra-Micro"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": 45,
+    "label": "Speck Ultra-Micro"
+   }
+  ],
+  "impl": "S",
+  "special": "Plink Pressure: each consecutive hit on a target adds Dmg+1 (max +3)",
+  "tags": [
+   "cal:speck",
+   "fam:pistol",
+   "cheap",
+   "light_bullet"
+  ],
+  "caliber_family": "pistol",
+  "ballistic": {
+   "case_profile": "std_pistol",
+   "mass_g": 8.0,
+   "charge_g": 0.32,
+   "gas_k": 1.0,
+   "drag_k": 0.00065,
+   "pen": 8,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2022
+ },
+ {
+  "id": "cal_bramble",
+  "name": "Bramble Longcase",
+  "desc": "Long-case SMG round. Hits harder at range than pistol rounds",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Bramble Longcase"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Bramble Longcase"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Bramble Longcase"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Bramble Longcase"
+   }
+  ],
+  "impl": "S",
+  "special": "Long Reach: pistol-family guns cannot chamber it",
+  "tags": [
+   "cal:bramble",
+   "fam:smg"
+  ],
+  "needs_text": "`smg_receiver` (hard)",
+  "caliber_family": "smg",
+  "ballistic": {
+   "case_profile": "std_smg",
+   "mass_g": 5.5,
+   "charge_g": 0.3,
+   "gas_k": 1.1,
+   "drag_k": 0.00055,
+   "pen": 12,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2023
+ },
+ {
+  "id": "cal_mote",
+  "name": "Mote PDW Needle",
+  "desc": "Light, flat, armor-friendly, soft damage",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Mote PDW Needle"
+   },
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": 12,
+    "label": "Mote PDW Needle"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Mote PDW Needle"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Mote PDW Needle"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2,
+    "label": "Mote PDW Needle"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": 30,
+    "label": "Mote PDW Needle"
+   }
+  ],
+  "impl": "D",
+  "special": "Armor Nibble: each hit on an armored target strips one armor stack",
+  "tags": [
+   "cal:mote",
+   "fam:smg",
+   "light_bullet"
+  ],
+  "caliber_family": "smg",
+  "ballistic": {
+   "case_profile": "std_smg",
+   "mass_g": 5.5,
+   "charge_g": 0.3,
+   "gas_k": 1.1,
+   "drag_k": 0.00055,
+   "pen": 12,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2024
+ },
+ {
+  "id": "cal_drift",
+  "name": "Drift PDW Soft",
+  "desc": "Sibling of Mote. More damage, less pen, more noise",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Drift PDW Soft"
+   },
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": 6,
+    "label": "Drift PDW Soft"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 4,
+    "label": "Drift PDW Soft"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Drift PDW Soft"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Drift PDW Soft"
+   }
+  ],
+  "impl": "D",
+  "special": "Ugly Tumble: Bleed+1 on unarmored targets",
+  "tags": [
+   "cal:drift",
+   "fam:smg"
+  ],
+  "caliber_family": "smg",
+  "ballistic": {
+   "case_profile": "std_smg",
+   "mass_g": 5.5,
+   "charge_g": 0.3,
+   "gas_k": 1.1,
+   "drag_k": 0.00055,
+   "pen": 12,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2025
+ },
+ {
+  "id": "cal_hush",
+  "name": "Hush Heavy-Sub",
+  "desc": "Slow, quiet SMG round",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Hush Heavy-Sub"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -12,
+    "label": "Hush Heavy-Sub"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Hush Heavy-Sub"
+   }
+  ],
+  "impl": "S",
+  "special": "Steady Quiet: Noi does not rise during sustained fire",
+  "tags": [
+   "cal:hush",
+   "fam:smg",
+   "subsonic_native"
+  ],
+  "caliber_family": "smg",
+  "ballistic": {
+   "case_profile": "std_smg",
+   "mass_g": 5.5,
+   "charge_g": 0.3,
+   "gas_k": 1.1,
+   "drag_k": 0.00055,
+   "pen": 12,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2026
+ },
+ {
+  "id": "cal_rattler",
+  "name": "Rattler Hot",
+  "desc": "Hot and fast. Climbs hard but shreds",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Rattler Hot"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Rattler Hot"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Rattler Hot"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Rattler Hot"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": 20,
+    "label": "Rattler Hot"
+   }
+  ],
+  "impl": "S",
+  "special": "Climb: Rcl rises by 1 for every 5 shots until the trigger is released",
+  "tags": [
+   "cal:rattler",
+   "fam:smg"
+  ],
+  "caliber_family": "smg",
+  "ballistic": {
+   "case_profile": "std_smg",
+   "mass_g": 5.5,
+   "charge_g": 0.3,
+   "gas_k": 1.1,
+   "drag_k": 0.00055,
+   "pen": 12,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2027
+ },
+ {
+  "id": "cal_fennel",
+  "name": "Fennel Whisper",
+  "desc": "Whisper-weight cartridge for big mags",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Fennel Whisper"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": 45,
+    "label": "Fennel Whisper"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2,
+    "label": "Fennel Whisper"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -4,
+    "label": "Fennel Whisper"
+   }
+  ],
+  "impl": "D",
+  "special": "Low Threat: stored as `extra.suppression -50`; no suppression model in v1",
+  "tags": [
+   "cal:fennel",
+   "fam:smg",
+   "light_bullet"
+  ],
+  "caliber_family": "smg",
+  "ballistic": {
+   "case_profile": "std_smg",
+   "mass_g": 5.5,
+   "charge_g": 0.3,
+   "gas_k": 1.1,
+   "drag_k": 0.00055,
+   "pen": 12,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2028
+ },
+ {
+  "id": "cal_hammer",
+  "name": "Close Hammer",
+  "desc": "Heavy-case SMG round. Short-range monster",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Close Hammer"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -10,
+    "label": "Close Hammer"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Close Hammer"
+   }
+  ],
+  "impl": "S",
+  "special": "Point-Blank Burst: Dmg+1 at close range",
+  "tags": [
+   "cal:hammer",
+   "fam:smg"
+  ],
+  "needs_text": "`blowback_action` (hard)",
+  "caliber_family": "smg",
+  "ballistic": {
+   "case_profile": "std_smg",
+   "mass_g": 5.5,
+   "charge_g": 0.3,
+   "gas_k": 1.1,
+   "drag_k": 0.00055,
+   "pen": 12,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2029
+ },
+ {
+  "id": "cal_skiff",
+  "name": "Skiff Bulk",
+  "desc": "Cheap bulk. Barely loses to any other option",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": 15,
+    "label": "Skiff Bulk"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Skiff Bulk"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Skiff Bulk"
+   }
+  ],
+  "impl": "E",
+  "special": "Salvage Case: 25% chance a spent round is refunded",
+  "tags": [
+   "cal:skiff",
+   "fam:smg",
+   "cheap"
+  ],
+  "deferred": [
+   "economy.cost_step` -2"
+  ],
+  "caliber_family": "smg",
+  "ballistic": {
+   "case_profile": "std_smg",
+   "mass_g": 5.5,
+   "charge_g": 0.3,
+   "gas_k": 1.1,
+   "drag_k": 0.00055,
+   "pen": 12,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2030
+ },
+ {
+  "id": "cal_whelk",
+  "name": "Whelk Carbine-Short",
+  "desc": "Carbine cartridge in an SMG body. Longest reach in class",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 15,
+    "label": "Whelk Carbine-Short"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1,
+    "label": "Whelk Carbine-Short"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Whelk Carbine-Short"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Whelk Carbine-Short"
+   }
+  ],
+  "impl": "S",
+  "special": "Dead Zone: Dmg-1 inside close range",
+  "tags": [
+   "cal:whelk",
+   "fam:smg",
+   "heavy_bullet"
+  ],
+  "caliber_family": "smg",
+  "ballistic": {
+   "case_profile": "std_smg",
+   "mass_g": 5.5,
+   "charge_g": 0.3,
+   "gas_k": 1.1,
+   "drag_k": 0.00055,
+   "pen": 12,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2031
+ },
+ {
+  "id": "cal_tern",
+  "name": "Tern Overdrive",
+  "desc": "Fast bullet, loud crack, short barrel life",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Tern Overdrive"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 8,
+    "label": "Tern Overdrive"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": 20,
+    "label": "Tern Overdrive"
+   }
+  ],
+  "impl": "S",
+  "special": "Shock Crack: the first shot of a burst adds stagger +1 to unarmored light props within 3 m of the muzzle line",
+  "tags": [
+   "cal:tern",
+   "fam:smg"
+  ],
+  "caliber_family": "smg",
+  "ballistic": {
+   "case_profile": "std_smg",
+   "mass_g": 5.5,
+   "charge_g": 0.3,
+   "gas_k": 1.1,
+   "drag_k": 0.00055,
+   "pen": 12,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2032
+ },
+ {
+  "id": "cal_loom",
+  "name": "Loom Balanced",
+  "desc": "Even-handed PDW round for steady shooters",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Loom Balanced"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Loom Balanced"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Loom Balanced"
+   }
+  ],
+  "impl": "S",
+  "special": "Settled Cycle: Acc+1 more after 3 consecutive hits",
+  "tags": [
+   "cal:loom",
+   "fam:smg"
+  ],
+  "deferred": [
+   "economy.cost_step` +1"
+  ],
+  "caliber_family": "smg",
+  "ballistic": {
+   "case_profile": "std_smg",
+   "mass_g": 5.5,
+   "charge_g": 0.3,
+   "gas_k": 1.1,
+   "drag_k": 0.00055,
+   "pen": 12,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2033
+ },
+ {
+  "id": "cal_cinder",
+  "name": "Cinder Case",
+  "desc": "Charred, heat-soaked round",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Cinder Case"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Cinder Case"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Cinder Case"
+   }
+  ],
+  "impl": "S",
+  "special": "Cool Chamber: every empty reload clears 2 Hvy",
+  "tags": [
+   "cal:cinder",
+   "fam:smg"
+  ],
+  "caliber_family": "smg",
+  "ballistic": {
+   "case_profile": "std_smg",
+   "mass_g": 5.5,
+   "charge_g": 0.3,
+   "gas_k": 1.1,
+   "drag_k": 0.00055,
+   "pen": 12,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2034
+ },
+ {
+  "id": "cal_ridge",
+  "name": "Ridge Standard",
+  "desc": "The standard. Light, flat, easy to control",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Ridge Standard"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Ridge Standard"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Ridge Standard"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": 15,
+    "label": "Ridge Standard"
+   }
+  ],
+  "impl": "E",
+  "special": "Resupply Magnet: pickups drop twice as often",
+  "tags": [
+   "cal:ridge",
+   "fam:inter",
+   "ammo_common",
+   "light_bullet"
+  ],
+  "caliber_family": "inter",
+  "ballistic": {
+   "case_profile": "std_mid",
+   "mass_g": 4.0,
+   "charge_g": 1.6,
+   "gas_k": 1.75,
+   "drag_k": 0.00042,
+   "pen": 24,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2035
+ },
+ {
+  "id": "cal_marrow",
+  "name": "Marrow Heavy-Inter",
+  "desc": "Heavy intermediate. Hits harder, shorter legs",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Marrow Heavy-Inter"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Marrow Heavy-Inter"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Marrow Heavy-Inter"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1,
+    "label": "Marrow Heavy-Inter"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Marrow Heavy-Inter"
+   }
+  ],
+  "impl": "S",
+  "special": "Brusher: Stagger+1 on a target already hit once this second",
+  "tags": [
+   "cal:marrow",
+   "fam:inter",
+   "heavy_bullet"
+  ],
+  "caliber_family": "inter",
+  "ballistic": {
+   "case_profile": "std_mid",
+   "mass_g": 4.0,
+   "charge_g": 1.6,
+   "gas_k": 1.75,
+   "drag_k": 0.00042,
+   "pen": 24,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2036
+ },
+ {
+  "id": "cal_strake",
+  "name": "Strake Wind-Cheat",
+  "desc": "Efficient long-range round",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Strake Wind-Cheat"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Strake Wind-Cheat"
+   }
+  ],
+  "impl": "S",
+  "special": "Wind-Immune: projectile drift is ignored",
+  "tags": [
+   "cal:strake",
+   "fam:inter"
+  ],
+  "caliber_family": "inter",
+  "ballistic": {
+   "case_profile": "std_mid",
+   "mass_g": 4.0,
+   "charge_g": 1.6,
+   "gas_k": 1.75,
+   "drag_k": 0.00042,
+   "pen": 24,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2037
+ },
+ {
+  "id": "cal_tarn",
+  "name": "Tarn Compromise",
+  "desc": "High pen, medium weight",
+  "modifiers": [
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": 6,
+    "label": "Tarn Compromise"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Tarn Compromise"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Tarn Compromise"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Tarn Compromise"
+   }
+  ],
+  "impl": "S",
+  "special": "Adaptive Core: the larger of Dmg or Pen applies as a bonus +1 on the next shot after a miss",
+  "tags": [
+   "cal:tarn",
+   "fam:inter"
+  ],
+  "caliber_family": "inter",
+  "ballistic": {
+   "case_profile": "std_mid",
+   "mass_g": 4.0,
+   "charge_g": 1.6,
+   "gas_k": 1.75,
+   "drag_k": 0.00042,
+   "pen": 24,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2038
+ },
+ {
+  "id": "cal_gimlet",
+  "name": "Gimlet Hyper-Small",
+  "desc": "Very small and fast. Wounds well, deflects poorly",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Gimlet Hyper-Small"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Gimlet Hyper-Small"
+   },
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": -6,
+    "label": "Gimlet Hyper-Small"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Gimlet Hyper-Small"
+   }
+  ],
+  "impl": "S",
+  "special": "Deflects: Dmg is halved against angled armor",
+  "tags": [
+   "cal:gimlet",
+   "fam:inter"
+  ],
+  "caliber_family": "inter",
+  "ballistic": {
+   "case_profile": "std_mid",
+   "mass_g": 4.0,
+   "charge_g": 1.6,
+   "gas_k": 1.75,
+   "drag_k": 0.00042,
+   "pen": 24,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2039
+ },
+ {
+  "id": "cal_plover",
+  "name": "Plover Short",
+  "desc": "Tiny carbine round for close-quarters builds",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 6,
+    "label": "Plover Short"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -10,
+    "label": "Plover Short"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -4,
+    "label": "Plover Short"
+   }
+  ],
+  "impl": "S",
+  "special": "Short-Barrel Fine: no Rng loss from short barrels",
+  "tags": [
+   "cal:plover",
+   "fam:inter"
+  ],
+  "caliber_family": "inter",
+  "ballistic": {
+   "case_profile": "std_mid",
+   "mass_g": 4.0,
+   "charge_g": 1.6,
+   "gas_k": 1.75,
+   "drag_k": 0.00042,
+   "pen": 24,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2040
+ },
+ {
+  "id": "cal_arden",
+  "name": "Arden Quiet-Heavy",
+  "desc": "Heavy round that stays calm",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -4,
+    "label": "Arden Quiet-Heavy"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Arden Quiet-Heavy"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Arden Quiet-Heavy"
+   }
+  ],
+  "impl": "S",
+  "special": "Soft Report: shot noise drops further while crouching",
+  "tags": [
+   "cal:arden",
+   "fam:inter"
+  ],
+  "caliber_family": "inter",
+  "ballistic": {
+   "case_profile": "std_mid",
+   "mass_g": 4.0,
+   "charge_g": 1.6,
+   "gas_k": 1.75,
+   "drag_k": 0.00042,
+   "pen": 24,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2041
+ },
+ {
+  "id": "cal_bellow",
+  "name": "Bellow Stub",
+  "desc": "Stub-case round. Smooth and gentle, hits like a hammer",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Bellow Stub"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Bellow Stub"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Bellow Stub"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Bellow Stub"
+   }
+  ],
+  "impl": "D",
+  "special": "Hammer Blow: a hit on a flinching target deals +1 Dmg",
+  "tags": [
+   "cal:bellow",
+   "fam:inter"
+  ],
+  "caliber_family": "inter",
+  "ballistic": {
+   "case_profile": "std_mid",
+   "mass_g": 4.0,
+   "charge_g": 1.6,
+   "gas_k": 1.75,
+   "drag_k": 0.00042,
+   "pen": 24,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2042
+ },
+ {
+  "id": "cal_crake",
+  "name": "Crake Hypervelocity",
+  "desc": "Long reach, barrel-eater",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Crake Hypervelocity"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": 20,
+    "label": "Crake Hypervelocity"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Crake Hypervelocity"
+   }
+  ],
+  "impl": "D",
+  "special": "Burnt Rifling: Acc drops by 1 per 30 rounds fired until the barrel cools",
+  "tags": [
+   "cal:crake",
+   "fam:inter"
+  ],
+  "needs_text": "`reinforced_barrel` (hard)",
+  "caliber_family": "inter",
+  "ballistic": {
+   "case_profile": "std_mid",
+   "mass_g": 4.0,
+   "charge_g": 1.6,
+   "gas_k": 1.75,
+   "drag_k": 0.00042,
+   "pen": 24,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2043
+ },
+ {
+  "id": "cal_precisa",
+  "name": "Precisa Match",
+  "desc": "Accuracy-first. Painful on the wallet",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Precisa Match"
+   }
+  ],
+  "impl": "S",
+  "special": "Settled Shot: Acc bonus applies only when you have been still for a second",
+  "tags": [
+   "cal:precisa",
+   "fam:inter"
+  ],
+  "deferred": [
+   "economy.cost_step` +2"
+  ],
+  "caliber_family": "inter",
+  "ballistic": {
+   "case_profile": "std_mid",
+   "mass_g": 4.0,
+   "charge_g": 1.6,
+   "gas_k": 1.75,
+   "drag_k": 0.00042,
+   "pen": 24,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2044
+ },
+ {
+  "id": "cal_dune",
+  "name": "Dune Grit",
+  "desc": "Handles dirt and sand better than any other",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 12,
+    "label": "Dune Grit"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1,
+    "label": "Dune Grit"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Dune Grit"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Dune Grit"
+   }
+  ],
+  "impl": "S",
+  "special": "Grit Proof: Rel does not drop in dusty, wet or dirty states",
+  "tags": [
+   "cal:dune",
+   "fam:inter",
+   "heavy_bullet"
+  ],
+  "caliber_family": "inter",
+  "ballistic": {
+   "case_profile": "std_mid",
+   "mass_g": 4.0,
+   "charge_g": 1.6,
+   "gas_k": 1.75,
+   "drag_k": 0.00042,
+   "pen": 24,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2045
+ },
+ {
+  "id": "cal_fable",
+  "name": "Fable Belt-Tuned",
+  "desc": "Tuned for belted feed. Barrel-friendly, cheap",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Fable Belt-Tuned"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Fable Belt-Tuned"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Fable Belt-Tuned"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Fable Belt-Tuned"
+   }
+  ],
+  "impl": "S",
+  "special": "Long Burst: Hvy stacks at half rate after the 20th shot of a burst",
+  "tags": [
+   "cal:fable",
+   "fam:inter"
+  ],
+  "caliber_family": "inter",
+  "ballistic": {
+   "case_profile": "std_mid",
+   "mass_g": 4.0,
+   "charge_g": 1.6,
+   "gas_k": 1.75,
+   "drag_k": 0.00042,
+   "pen": 24,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2046
+ },
+ {
+  "id": "cal_thorn",
+  "name": "Thorn Piercer",
+  "desc": "Armor-defeating, ugly kick",
+  "modifiers": [
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": 12,
+    "label": "Thorn Piercer"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Thorn Piercer"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Thorn Piercer"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1,
+    "label": "Thorn Piercer"
+   }
+  ],
+  "impl": "S",
+  "special": "Stripped Plate: a hit that damages armor adds ArmorShred+1 for the next shot",
+  "tags": [
+   "cal:thorn",
+   "fam:inter",
+   "heavy_bullet"
+  ],
+  "caliber_family": "inter",
+  "ballistic": {
+   "case_profile": "std_mid",
+   "mass_g": 4.0,
+   "charge_g": 1.6,
+   "gas_k": 1.75,
+   "drag_k": 0.00042,
+   "pen": 24,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2047
+ },
+ {
+  "id": "cal_bastion",
+  "name": "Bastion Standard",
+  "desc": "Battle-rifle standard. Reliable, hard, heavy",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Bastion Standard"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Bastion Standard"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Bastion Standard"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -2,
+    "label": "Bastion Standard"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Bastion Standard"
+   }
+  ],
+  "impl": "S",
+  "special": "Honest Round: no weakness against any target type",
+  "tags": [
+   "cal:bastion",
+   "fam:full",
+   "ammo_common",
+   "heavy_bullet"
+  ],
+  "caliber_family": "full",
+  "ballistic": {
+   "case_profile": "std_full",
+   "mass_g": 9.5,
+   "charge_g": 3.0,
+   "gas_k": 2.4,
+   "drag_k": 0.00036,
+   "pen": 32,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2048
+ },
+ {
+  "id": "cal_longshank",
+  "name": "Longshank Precision",
+  "desc": "Flat-shooting long-range round",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 15,
+    "label": "Longshank Precision"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Longshank Precision"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Longshank Precision"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Longshank Precision"
+   }
+  ],
+  "impl": "S",
+  "special": "Far Reach: Dmg rises by 1 beyond long range instead of dropping",
+  "tags": [
+   "cal:longshank",
+   "fam:full"
+  ],
+  "caliber_family": "full",
+  "ballistic": {
+   "case_profile": "std_full",
+   "mass_g": 9.5,
+   "charge_g": 3.0,
+   "gas_k": 2.4,
+   "drag_k": 0.00036,
+   "pen": 32,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2049
+ },
+ {
+  "id": "cal_gravel",
+  "name": "Gravel Old-World",
+  "desc": "Slow but brutal at midrange",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Gravel Old-World"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -2,
+    "label": "Gravel Old-World"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Gravel Old-World"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Gravel Old-World"
+   }
+  ],
+  "impl": "S",
+  "special": "Slow Mover: bullet travel time is longer, hitting moving targets is harder",
+  "tags": [
+   "cal:gravel",
+   "fam:full",
+   "heavy_bullet"
+  ],
+  "caliber_family": "full",
+  "ballistic": {
+   "case_profile": "std_full",
+   "mass_g": 9.5,
+   "charge_g": 3.0,
+   "gas_k": 2.4,
+   "drag_k": 0.00036,
+   "pen": 32,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2050
+ },
+ {
+  "id": "cal_glide",
+  "name": "Glide Soft-Heavy",
+  "desc": "Full-power with a gentle kick",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Glide Soft-Heavy"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Glide Soft-Heavy"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Glide Soft-Heavy"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Glide Soft-Heavy"
+   }
+  ],
+  "impl": "S",
+  "special": "Gentle Recovery: Rcl resets twice as fast between shots",
+  "tags": [
+   "cal:glide",
+   "fam:full"
+  ],
+  "caliber_family": "full",
+  "ballistic": {
+   "case_profile": "std_full",
+   "mass_g": 9.5,
+   "charge_g": 3.0,
+   "gas_k": 2.4,
+   "drag_k": 0.00036,
+   "pen": 32,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2051
+ },
+ {
+  "id": "cal_rampart",
+  "name": "Rampart Heavy-Reach",
+  "desc": "Long reach, huge noise",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Rampart Heavy-Reach"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 15,
+    "label": "Rampart Heavy-Reach"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Rampart Heavy-Reach"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 12,
+    "label": "Rampart Heavy-Reach"
+   }
+  ],
+  "impl": "S",
+  "special": "Light Armor Cut: ignores 2 armor stacks on armored props or doors",
+  "tags": [
+   "cal:rampart",
+   "fam:full",
+   "heavy_bullet"
+  ],
+  "needs_text": "`heavy_receiver` (hard)",
+  "caliber_family": "full",
+  "ballistic": {
+   "case_profile": "std_full",
+   "mass_g": 9.5,
+   "charge_g": 3.0,
+   "gas_k": 2.4,
+   "drag_k": 0.00036,
+   "pen": 32,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2052
+ },
+ {
+  "id": "cal_gale",
+  "name": "Gale Belted",
+  "desc": "Fast and furious, flat",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Gale Belted"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": 20,
+    "label": "Gale Belted"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Gale Belted"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Gale Belted"
+   }
+  ],
+  "impl": "S",
+  "special": "Overbelt: Hvy stacks twice as fast when fired full-length bursts",
+  "tags": [
+   "cal:gale",
+   "fam:full"
+  ],
+  "caliber_family": "full",
+  "ballistic": {
+   "case_profile": "std_full",
+   "mass_g": 9.5,
+   "charge_g": 3.0,
+   "gas_k": 2.4,
+   "drag_k": 0.00036,
+   "pen": 32,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2053
+ },
+ {
+  "id": "cal_cairn",
+  "name": "Cairn Heavy-Core",
+  "desc": "Great against heavy armored props",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Cairn Heavy-Core"
+   },
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": 12,
+    "label": "Cairn Heavy-Core"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Cairn Heavy-Core"
+   }
+  ],
+  "impl": "D",
+  "special": "Bruiser Pen: Pen counts double against large targets",
+  "tags": [
+   "cal:cairn",
+   "fam:full",
+   "heavy_bullet"
+  ],
+  "caliber_family": "full",
+  "ballistic": {
+   "case_profile": "std_full",
+   "mass_g": 9.5,
+   "charge_g": 3.0,
+   "gas_k": 2.4,
+   "drag_k": 0.00036,
+   "pen": 32,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2054
+ },
+ {
+  "id": "cal_veil",
+  "name": "Veil Subsonic",
+  "desc": "Silent heavy full-power round",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -12,
+    "label": "Veil Subsonic"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -10,
+    "label": "Veil Subsonic"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Veil Subsonic"
+   }
+  ],
+  "impl": "D",
+  "special": "Soft Crack: stored as `extra.alert_radius_pct -100`; no alert model in v1 (the hearing radius still follows `noise`)",
+  "tags": [
+   "cal:veil",
+   "fam:full",
+   "subsonic_native"
+  ],
+  "caliber_family": "full",
+  "ballistic": {
+   "case_profile": "std_full",
+   "mass_g": 9.5,
+   "charge_g": 3.0,
+   "gas_k": 2.4,
+   "drag_k": 0.00036,
+   "pen": 32,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2055
+ },
+ {
+  "id": "cal_hallow",
+  "name": "Hallow Rapid",
+  "desc": "Rapid-fire full-power. Light, ammo-hungry",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Hallow Rapid"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Hallow Rapid"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1,
+    "label": "Hallow Rapid"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": 15,
+    "label": "Hallow Rapid"
+   }
+  ],
+  "impl": "S",
+  "special": "Ammo-Hungry: Cost+1 per 3 rounds unless belt-fed",
+  "tags": [
+   "cal:hallow",
+   "fam:full",
+   "heavy_bullet"
+  ],
+  "caliber_family": "full",
+  "ballistic": {
+   "case_profile": "std_full",
+   "mass_g": 9.5,
+   "charge_g": 3.0,
+   "gas_k": 2.4,
+   "drag_k": 0.00036,
+   "pen": 32,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2056
+ },
+ {
+  "id": "cal_titan",
+  "name": "Titan Colossus",
+  "desc": "Hits like a thrown car",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 32,
+    "label": "Titan Colossus"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 15,
+    "label": "Titan Colossus"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -4,
+    "label": "Titan Colossus"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 16,
+    "label": "Titan Colossus"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Titan Colossus"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Titan Colossus"
+   }
+  ],
+  "impl": "S",
+  "special": "Mounted Only: a carried weapon takes Mobility-2 and Hnd-3",
+  "tags": [
+   "cal:titan",
+   "fam:full",
+   "heavy_bullet"
+  ],
+  "needs_text": "`mounted` (soft)",
+  "caliber_family": "full",
+  "ballistic": {
+   "case_profile": "std_full",
+   "mass_g": 9.5,
+   "charge_g": 3.0,
+   "gas_k": 2.4,
+   "drag_k": 0.00036,
+   "pen": 32,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2057
+ },
+ {
+  "id": "cal_fallow",
+  "name": "Fallow Brush-Cutter",
+  "desc": "Broad-nosed brush gun. Dense foliage, cheap",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Fallow Brush-Cutter"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Fallow Brush-Cutter"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Fallow Brush-Cutter"
+   }
+  ],
+  "impl": "S",
+  "special": "Brush Clear: bullets are not deflected by thin foliage",
+  "tags": [
+   "cal:fallow",
+   "fam:full",
+   "cheap"
+  ],
+  "caliber_family": "full",
+  "ballistic": {
+   "case_profile": "std_full",
+   "mass_g": 9.5,
+   "charge_g": 3.0,
+   "gas_k": 2.4,
+   "drag_k": 0.00036,
+   "pen": 32,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2058
+ },
+ {
+  "id": "cal_ember",
+  "name": "Ember Hotload",
+  "desc": "Great reach, great wear",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Ember Hotload"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Ember Hotload"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": 30,
+    "label": "Ember Hotload"
+   }
+  ],
+  "impl": "D",
+  "special": "Sizzle: the first shot of a string after a pause deals bonus Burn+1",
+  "tags": [
+   "cal:ember",
+   "fam:full"
+  ],
+  "caliber_family": "full",
+  "ballistic": {
+   "case_profile": "std_full",
+   "mass_g": 9.5,
+   "charge_g": 3.0,
+   "gas_k": 2.4,
+   "drag_k": 0.00036,
+   "pen": 32,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2059
+ },
+ {
+  "id": "cal_oak",
+  "name": "Oak Classic",
+  "desc": "Elegant hunting round. Quiet-ish, gorgeous",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Oak Classic"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -4,
+    "label": "Oak Classic"
+   }
+  ],
+  "impl": "D",
+  "special": "Clean Kill: the first shot from a braced position after a pause gets +1 Acc step and damage x1.2 (`state {\"braced\": true, \"first_after\": \"pause\"}`); no \"unaware\" state exists in v1",
+  "tags": [
+   "cal:oak",
+   "fam:full"
+  ],
+  "deferred": [
+   "economy.cost_step` +1"
+  ],
+  "caliber_family": "full",
+  "ballistic": {
+   "case_profile": "std_full",
+   "mass_g": 9.5,
+   "charge_g": 3.0,
+   "gas_k": 2.4,
+   "drag_k": 0.00036,
+   "pen": 32,
+   "pressure_class": "std",
+   "power_band": [
+    0.8,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2060
+ },
+ {
+  "id": "cal_ironside",
+  "name": "Ironside Hand-Cannon",
+  "desc": "Giant flash and huge kick",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Ironside Hand-Cannon"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 18,
+    "label": "Ironside Hand-Cannon"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 18,
+    "label": "Ironside Hand-Cannon"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 12,
+    "label": "Ironside Hand-Cannon"
+   }
+  ],
+  "impl": "S",
+  "special": "Thunderclap: the shot adds stagger +1 to light props within 2 m of the muzzle",
+  "tags": [
+   "cal:ironside",
+   "fam:mag"
+  ],
+  "caliber_family": "mag",
+  "ballistic": {
+   "case_profile": "std_mag",
+   "mass_g": 12.0,
+   "charge_g": 1.9,
+   "gas_k": 2.0,
+   "drag_k": 0.0005,
+   "pen": 36,
+   "pressure_class": "plus_p",
+   "power_band": [
+    0.9,
+    1.2
+   ],
+   "pellets": 1
+  },
+  "uid": 2061
+ },
+ {
+  "id": "cal_hearth",
+  "name": "Hearth Light-Mag",
+  "desc": "Lighter magnum. Flat and fast",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Hearth Light-Mag"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Hearth Light-Mag"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Hearth Light-Mag"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Hearth Light-Mag"
+   }
+  ],
+  "impl": "S",
+  "special": "Quick Return: Rcl recovers in half the time",
+  "tags": [
+   "cal:hearth",
+   "fam:mag"
+  ],
+  "caliber_family": "mag",
+  "ballistic": {
+   "case_profile": "std_mag",
+   "mass_g": 12.0,
+   "charge_g": 1.9,
+   "gas_k": 2.0,
+   "drag_k": 0.0005,
+   "pen": 36,
+   "pressure_class": "plus_p",
+   "power_band": [
+    0.9,
+    1.2
+   ],
+   "pellets": 1
+  },
+  "uid": 2062
+ },
+ {
+  "id": "cal_tusk",
+  "name": "Tusk Elephant",
+  "desc": "Walking-pace revolver round",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 32,
+    "label": "Tusk Elephant"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Tusk Elephant"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Tusk Elephant"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": -45,
+    "label": "Tusk Elephant"
+   }
+  ],
+  "impl": "S",
+  "special": "Elephant Kill: damage x1.5 against heavy targets on a hit in the target's `crit_zone` (tagged hit boxes, if the target has one)",
+  "tags": [
+   "cal:tusk",
+   "fam:mag"
+  ],
+  "needs_text": "`heavy_frame` (hard)",
+  "caliber_family": "mag",
+  "ballistic": {
+   "case_profile": "std_mag",
+   "mass_g": 12.0,
+   "charge_g": 1.9,
+   "gas_k": 2.0,
+   "drag_k": 0.0005,
+   "pen": 36,
+   "pressure_class": "plus_p",
+   "power_band": [
+    0.9,
+    1.2
+   ],
+   "pellets": 1
+  },
+  "uid": 2063
+ },
+ {
+  "id": "cal_pelt",
+  "name": "Pelt Compromise",
+  "desc": "Hits well for the recoil",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Pelt Compromise"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Pelt Compromise"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Pelt Compromise"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Pelt Compromise"
+   }
+  ],
+  "impl": "D",
+  "special": "Pelt Cut: Bleed+1 on every hit",
+  "tags": [
+   "cal:pelt",
+   "fam:mag"
+  ],
+  "caliber_family": "mag",
+  "ballistic": {
+   "case_profile": "std_mag",
+   "mass_g": 12.0,
+   "charge_g": 1.9,
+   "gas_k": 2.0,
+   "drag_k": 0.0005,
+   "pen": 36,
+   "pressure_class": "plus_p",
+   "power_band": [
+    0.9,
+    1.2
+   ],
+   "pellets": 1
+  },
+  "uid": 2064
+ },
+ {
+  "id": "cal_cobalt",
+  "name": "Cobalt Bright",
+  "desc": "Hot and flat, with a blinding muzzle bloom",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Cobalt Bright"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Cobalt Bright"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Cobalt Bright"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 12,
+    "label": "Cobalt Bright"
+   }
+  ],
+  "impl": "S",
+  "special": "Bloom Cost: in `light_level: night` the muzzle flash adds a 0.4 s screen flash overlay for the shooter",
+  "tags": [
+   "cal:cobalt",
+   "fam:mag"
+  ],
+  "deferred": [
+   "fx` visible +2"
+  ],
+  "caliber_family": "mag",
+  "ballistic": {
+   "case_profile": "std_mag",
+   "mass_g": 12.0,
+   "charge_g": 1.9,
+   "gas_k": 2.0,
+   "drag_k": 0.0005,
+   "pen": 36,
+   "pressure_class": "plus_p",
+   "power_band": [
+    0.9,
+    1.2
+   ],
+   "pellets": 1
+  },
+  "uid": 2065
+ },
+ {
+  "id": "cal_riven",
+  "name": "Riven Long-Mag",
+  "desc": "Rifle-length magnum. Strong pen",
+  "modifiers": [
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": 18,
+    "label": "Riven Long-Mag"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Riven Long-Mag"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -2,
+    "label": "Riven Long-Mag"
+   }
+  ],
+  "impl": "S",
+  "special": "Long Throw: Pen bonus doubles beyond mid range",
+  "tags": [
+   "cal:riven",
+   "fam:mag",
+   "heavy_bullet"
+  ],
+  "caliber_family": "mag",
+  "ballistic": {
+   "case_profile": "std_mag",
+   "mass_g": 12.0,
+   "charge_g": 1.9,
+   "gas_k": 2.0,
+   "drag_k": 0.0005,
+   "pen": 36,
+   "pressure_class": "plus_p",
+   "power_band": [
+    0.9,
+    1.2
+   ],
+   "pellets": 1
+  },
+  "uid": 2066
+ },
+ {
+  "id": "cal_gust",
+  "name": "Gust Swift-Mag",
+  "desc": "Compact magnum. Fast, light, many shots",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Gust Swift-Mag"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Gust Swift-Mag"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": 15,
+    "label": "Gust Swift-Mag"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Gust Swift-Mag"
+   }
+  ],
+  "impl": "S",
+  "special": "Quick Chain: each kill grants a free quick-reload to the next chamber",
+  "tags": [
+   "cal:gust",
+   "fam:mag"
+  ],
+  "caliber_family": "mag",
+  "ballistic": {
+   "case_profile": "std_mag",
+   "mass_g": 12.0,
+   "charge_g": 1.9,
+   "gas_k": 2.0,
+   "drag_k": 0.0005,
+   "pen": 36,
+   "pressure_class": "plus_p",
+   "power_band": [
+    0.9,
+    1.2
+   ],
+   "pellets": 1
+  },
+  "uid": 2067
+ },
+ {
+  "id": "cal_halcyon",
+  "name": "Halcyon Carbine-Mag",
+  "desc": "Carbine-sized magnum. Dual-use",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Halcyon Carbine-Mag"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Halcyon Carbine-Mag"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Halcyon Carbine-Mag"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Halcyon Carbine-Mag"
+   }
+  ],
+  "impl": "S",
+  "special": "Dual Handed: usable one-handed with no Hnd penalty",
+  "tags": [
+   "cal:halcyon",
+   "fam:mag"
+  ],
+  "caliber_family": "mag",
+  "ballistic": {
+   "case_profile": "std_mag",
+   "mass_g": 12.0,
+   "charge_g": 1.9,
+   "gas_k": 2.0,
+   "drag_k": 0.0005,
+   "pen": 36,
+   "pressure_class": "plus_p",
+   "power_band": [
+    0.9,
+    1.2
+   ],
+   "pellets": 1
+  },
+  "uid": 2068
+ },
+ {
+  "id": "cal_dirge",
+  "name": "Dirge Brute",
+  "desc": "Brutish, slow and extremely heavy",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 32,
+    "label": "Dirge Brute"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Dirge Brute"
+   }
+  ],
+  "impl": "S",
+  "special": "Pile Driver: a hit on a staggered target deals +2 Dmg",
+  "tags": [
+   "cal:dirge",
+   "fam:mag",
+   "stagger_plus"
+  ],
+  "deferred": [
+   "fx` stagger +2"
+  ],
+  "caliber_family": "mag",
+  "ballistic": {
+   "case_profile": "std_mag",
+   "mass_g": 12.0,
+   "charge_g": 1.9,
+   "gas_k": 2.0,
+   "drag_k": 0.0005,
+   "pen": 36,
+   "pressure_class": "plus_p",
+   "power_band": [
+    0.9,
+    1.2
+   ],
+   "pellets": 1
+  },
+  "uid": 2069
+ },
+ {
+  "id": "cal_spire",
+  "name": "Spire Needle-Mag",
+  "desc": "Tiny magnum for varmints. Needle-fast",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Spire Needle-Mag"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Spire Needle-Mag"
+   }
+  ],
+  "impl": "D",
+  "special": "Pinhole: Pen counts triple against targets with an exposed weak point",
+  "tags": [
+   "cal:spire",
+   "fam:mag"
+  ],
+  "caliber_family": "mag",
+  "ballistic": {
+   "case_profile": "std_mag",
+   "mass_g": 12.0,
+   "charge_g": 1.9,
+   "gas_k": 2.0,
+   "drag_k": 0.0005,
+   "pen": 36,
+   "pressure_class": "plus_p",
+   "power_band": [
+    0.9,
+    1.2
+   ],
+   "pellets": 1
+  },
+  "uid": 2070
+ },
+ {
+  "id": "cal_sparrow",
+  "name": "Sparrow Plinker",
+  "desc": "Plinking default. Cheap, quiet",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Sparrow Plinker"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -8,
+    "label": "Sparrow Plinker"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": 30,
+    "label": "Sparrow Plinker"
+   }
+  ],
+  "impl": "E",
+  "special": "Bulk Box: resupply crates hold 3x as many rounds",
+  "tags": [
+   "cal:sparrow",
+   "fam:rim",
+   "cheap"
+  ],
+  "deferred": [
+   "economy.cost_step` -3"
+  ],
+  "caliber_family": "rim",
+  "ballistic": {
+   "case_profile": "rim_small",
+   "mass_g": 2.6,
+   "charge_g": 0.1,
+   "gas_k": 0.3,
+   "drag_k": 0.0006,
+   "pen": 4,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2071
+ },
+ {
+  "id": "cal_finch",
+  "name": "Finch Hot-Rim",
+  "desc": "Hot rimfire. Flat, loud",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Finch Hot-Rim"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Finch Hot-Rim"
+   }
+  ],
+  "impl": "S",
+  "special": "Crack: Noi doubles when fired unsuppressed",
+  "tags": [
+   "cal:finch",
+   "fam:rim"
+  ],
+  "caliber_family": "rim",
+  "ballistic": {
+   "case_profile": "rim_small",
+   "mass_g": 2.6,
+   "charge_g": 0.1,
+   "gas_k": 0.3,
+   "drag_k": 0.0006,
+   "pen": 4,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2072
+ },
+ {
+  "id": "cal_sliver",
+  "name": "Sliver Needle-Rim",
+  "desc": "Needle-bullet rimfire, very flat",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Sliver Needle-Rim"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Sliver Needle-Rim"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Sliver Needle-Rim"
+   }
+  ],
+  "impl": "S",
+  "special": "Pin Point: shots hit the exact aim point, no spread",
+  "tags": [
+   "cal:sliver",
+   "fam:rim"
+  ],
+  "caliber_family": "rim",
+  "ballistic": {
+   "case_profile": "rim_small",
+   "mass_g": 2.6,
+   "charge_g": 0.1,
+   "gas_k": 0.3,
+   "drag_k": 0.0006,
+   "pen": 4,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2073
+ },
+ {
+  "id": "cal_linnet",
+  "name": "Linnet Hot-Needle",
+  "desc": "Fast and wind-sensitive",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 15,
+    "label": "Linnet Hot-Needle"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Linnet Hot-Needle"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Linnet Hot-Needle"
+   }
+  ],
+  "impl": "S",
+  "special": "Windy: bullet drift is doubled at long range",
+  "tags": [
+   "cal:linnet",
+   "fam:rim"
+  ],
+  "caliber_family": "rim",
+  "ballistic": {
+   "case_profile": "rim_small",
+   "mass_g": 2.6,
+   "charge_g": 0.1,
+   "gas_k": 0.3,
+   "drag_k": 0.0006,
+   "pen": 4,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2074
+ },
+ {
+  "id": "cal_thrush",
+  "name": "Thrush Short",
+  "desc": "Weak, ultra-quiet, trick-shot ammo",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -12,
+    "label": "Thrush Short"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Thrush Short"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -10,
+    "label": "Thrush Short"
+   }
+  ],
+  "impl": "D",
+  "special": "Trick Shot: stored as `extra.alert_radius_pct -100`; no alert model in v1",
+  "tags": [
+   "cal:thrush",
+   "fam:rim",
+   "subsonic_native"
+  ],
+  "caliber_family": "rim",
+  "ballistic": {
+   "case_profile": "rim_small",
+   "mass_g": 2.6,
+   "charge_g": 0.1,
+   "gas_k": 0.3,
+   "drag_k": 0.0006,
+   "pen": 4,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2075
+ },
+ {
+  "id": "cal_bantam",
+  "name": "Bantam Large-Rim",
+  "desc": "Larger rimfire. Better pen, scarce",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Bantam Large-Rim"
+   },
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": 6,
+    "label": "Bantam Large-Rim"
+   }
+  ],
+  "impl": "E",
+  "special": "Scarce: pickups are half as frequent",
+  "tags": [
+   "cal:bantam",
+   "fam:rim"
+  ],
+  "deferred": [
+   "economy.cost_step` +1"
+  ],
+  "caliber_family": "rim",
+  "ballistic": {
+   "case_profile": "rim_small",
+   "mass_g": 2.6,
+   "charge_g": 0.1,
+   "gas_k": 0.3,
+   "drag_k": 0.0006,
+   "pen": 4,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2076
+ },
+ {
+  "id": "cal_wick",
+  "name": "Wick Auto",
+  "desc": "Tuned for semi-auto. Cycles dirty ammo fine",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Wick Auto"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": 15,
+    "label": "Wick Auto"
+   }
+  ],
+  "impl": "S",
+  "special": "Dirty Tolerant: Rel does not drop in dirty states",
+  "tags": [
+   "cal:wick",
+   "fam:rim"
+  ],
+  "caliber_family": "rim",
+  "ballistic": {
+   "case_profile": "rim_small",
+   "mass_g": 2.6,
+   "charge_g": 0.1,
+   "gas_k": 0.3,
+   "drag_k": 0.0006,
+   "pen": 4,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2077
+ },
+ {
+  "id": "cal_raven",
+  "name": "Raven Heavy-Rim",
+  "desc": "Almost a centerfire",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Raven Heavy-Rim"
+   },
+   {
+    "stat": "penetration",
+    "op": "add",
+    "value": 6,
+    "label": "Raven Heavy-Rim"
+   }
+  ],
+  "impl": "S",
+  "special": "Rim Strain: +1 Hvy when fired at high Rate",
+  "tags": [
+   "cal:raven",
+   "fam:rim"
+  ],
+  "deferred": [
+   "economy.cost_step` +2"
+  ],
+  "caliber_family": "rim",
+  "ballistic": {
+   "case_profile": "rim_small",
+   "mass_g": 2.6,
+   "charge_g": 0.1,
+   "gas_k": 0.3,
+   "drag_k": 0.0006,
+   "pen": 4,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2078
+ },
+ {
+  "id": "cal_rook",
+  "name": "Rook Match-Rim",
+  "desc": "Competition rimfire",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Rook Match-Rim"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Rook Match-Rim"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Rook Match-Rim"
+   }
+  ],
+  "impl": "S",
+  "special": "Held Breath: Acc+1 more on the first shot after a pause",
+  "tags": [
+   "cal:rook",
+   "fam:rim"
+  ],
+  "deferred": [
+   "economy.cost_step` +1"
+  ],
+  "caliber_family": "rim",
+  "ballistic": {
+   "case_profile": "rim_small",
+   "mass_g": 2.6,
+   "charge_g": 0.1,
+   "gas_k": 0.3,
+   "drag_k": 0.0006,
+   "pen": 4,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2079
+ },
+ {
+  "id": "cal_stdbore",
+  "name": "Standard Bore",
+  "desc": "Default. Everything fits",
+  "modifiers": [],
+  "impl": "S",
+  "special": "Universal Fit: accepts every shotgun load without penalty",
+  "tags": [
+   "cal:stdbore",
+   "fam:shot",
+   "ammo_common"
+  ],
+  "caliber_family": "shot",
+  "ballistic": {
+   "case_profile": "std_shell",
+   "mass_g": 28.0,
+   "charge_g": 1.8,
+   "gas_k": 1.2,
+   "drag_k": 0.0009,
+   "pen": 6,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2080
+ },
+ {
+  "id": "cal_heavybore",
+  "name": "Heavy Bore",
+  "desc": "Huge payloads, big shoulder",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Heavy Bore"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 18,
+    "label": "Heavy Bore"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 18,
+    "label": "Heavy Bore"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Heavy Bore"
+   }
+  ],
+  "impl": "S",
+  "special": "Overload: pellet count +2 but Hnd-2",
+  "tags": [
+   "cal:heavybore",
+   "fam:shot",
+   "heavy_bullet"
+  ],
+  "needs_text": "`heavy_receiver` (hard)",
+  "caliber_family": "shot",
+  "ballistic": {
+   "case_profile": "std_shell",
+   "mass_g": 28.0,
+   "charge_g": 1.8,
+   "gas_k": 1.2,
+   "drag_k": 0.0009,
+   "pen": 6,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2081
+ },
+ {
+  "id": "cal_lightbore",
+  "name": "Light Bore",
+  "desc": "Easier on the shoulder",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Light Bore"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Light Bore"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Light Bore"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Light Bore"
+   }
+  ],
+  "impl": "S",
+  "special": "Fast Rack: pump and reload times are 20% quicker",
+  "tags": [
+   "cal:lightbore",
+   "fam:shot",
+   "light_bullet"
+  ],
+  "caliber_family": "shot",
+  "ballistic": {
+   "case_profile": "std_shell",
+   "mass_g": 28.0,
+   "charge_g": 1.8,
+   "gas_k": 1.2,
+   "drag_k": 0.0009,
+   "pen": 6,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2082
+ },
+ {
+  "id": "cal_pocketbore",
+  "name": "Pocket Bore",
+  "desc": "Smallest. Cute and weak",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -18,
+    "label": "Pocket Bore"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -18,
+    "label": "Pocket Bore"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Pocket Bore"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": 30,
+    "label": "Pocket Bore"
+   }
+  ],
+  "impl": "S",
+  "special": "Palm Fit: fires one-handed with no penalty",
+  "tags": [
+   "cal:pocketbore",
+   "fam:shot"
+  ],
+  "caliber_family": "shot",
+  "ballistic": {
+   "case_profile": "std_shell",
+   "mass_g": 28.0,
+   "charge_g": 1.8,
+   "gas_k": 1.2,
+   "drag_k": 0.0009,
+   "pen": 6,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2083
+ },
+ {
+  "id": "cal_stoutbore",
+  "name": "Stout Bore",
+  "desc": "Old-timer's balance. Tight patterns",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Stout Bore"
+   }
+  ],
+  "impl": "S",
+  "special": "Even Pattern: the pellet spread is more consistent, with no stray pellets",
+  "tags": [
+   "cal:stoutbore",
+   "fam:shot"
+  ],
+  "caliber_family": "shot",
+  "ballistic": {
+   "case_profile": "std_shell",
+   "mass_g": 28.0,
+   "charge_g": 1.8,
+   "gas_k": 1.2,
+   "drag_k": 0.0009,
+   "pen": 6,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2084
+ },
+ {
+  "id": "cal_siegebore",
+  "name": "Siege Bore",
+  "desc": "Fixed-mount only. Anti-vehicle blasts",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 32,
+    "label": "Siege Bore"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -4,
+    "label": "Siege Bore"
+   }
+  ],
+  "impl": "S",
+  "special": "Hull Cracker: ignores 2 armor stacks on armored props",
+  "tags": [
+   "cal:siegebore",
+   "fam:shot",
+   "heavy_bullet"
+  ],
+  "needs_text": "`mounted` (soft)",
+  "deferred": [
+   "extra` mobility -3"
+  ],
+  "caliber_family": "shot",
+  "ballistic": {
+   "case_profile": "std_shell",
+   "mass_g": 28.0,
+   "charge_g": 1.8,
+   "gas_k": 1.2,
+   "drag_k": 0.0009,
+   "pen": 6,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2085
+ },
+ {
+  "id": "cal_magnumbore",
+  "name": "Magnum Bore",
+  "desc": "More shells, more kick",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Magnum Bore"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Magnum Bore"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Magnum Bore"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Magnum Bore"
+   }
+  ],
+  "impl": "S",
+  "special": "Hard Hitter: Stagger+1 on a point-blank hit",
+  "tags": [
+   "cal:magnumbore",
+   "fam:shot"
+  ],
+  "caliber_family": "shot",
+  "ballistic": {
+   "case_profile": "std_shell",
+   "mass_g": 28.0,
+   "charge_g": 1.8,
+   "gas_k": 1.2,
+   "drag_k": 0.0009,
+   "pen": 6,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2086
+ },
+ {
+  "id": "cal_selfbore",
+  "name": "Self-Cycle Bore",
+  "desc": "Cheap, reliable cycling",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Self-Cycle Bore"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Self-Cycle Bore"
+   }
+  ],
+  "impl": "S",
+  "special": "Light Load Works: cycles even with low-power shells",
+  "tags": [
+   "cal:selfbore",
+   "fam:shot"
+  ],
+  "needs_text": "`gas_action` (hard)",
+  "caliber_family": "shot",
+  "ballistic": {
+   "case_profile": "std_shell",
+   "mass_g": 28.0,
+   "charge_g": 1.8,
+   "gas_k": 1.2,
+   "drag_k": 0.0009,
+   "pen": 6,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2087
+ },
+ {
+  "id": "cal_rifledbore",
+  "name": "Rifled Slug Bore",
+  "desc": "Slug-specific bore. Accurate, patterns poorly",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Rifled Slug Bore"
+   }
+  ],
+  "impl": "S",
+  "special": "Slug Only: pellet loads spread widely and lose Dmg",
+  "tags": [
+   "cal:rifledbore",
+   "fam:shot"
+  ],
+  "needs_text": "`rifled_bore` (hard)",
+  "deferred": [
+   "fx` spread_pattern +3"
+  ],
+  "caliber_family": "shot",
+  "ballistic": {
+   "case_profile": "std_shell",
+   "mass_g": 28.0,
+   "charge_g": 1.8,
+   "gas_k": 1.2,
+   "drag_k": 0.0009,
+   "pen": 6,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2088
+ },
+ {
+  "id": "cal_oddbore",
+  "name": "Odd Bore",
+  "desc": "Rare compromise. Collectible",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Odd Bore"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Odd Bore"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Odd Bore"
+   }
+  ],
+  "impl": "E",
+  "special": "Collector's Mark: Cost+2 (economy hook); no score system exists",
+  "tags": [
+   "cal:oddbore",
+   "fam:shot"
+  ],
+  "deferred": [
+   "economy.cost_step` +2"
+  ],
+  "caliber_family": "shot",
+  "ballistic": {
+   "case_profile": "std_shell",
+   "mass_g": 28.0,
+   "charge_g": 1.8,
+   "gas_k": 1.2,
+   "drag_k": 0.0009,
+   "pen": 6,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2089
+ },
+ {
+  "id": "cal_dartbore",
+  "name": "Dart Bore",
+  "desc": "Mini-bore for darts and stun",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Dart Bore"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -4,
+    "label": "Dart Bore"
+   }
+  ],
+  "impl": "D",
+  "special": "Stun Native: stun loads have +1 potency",
+  "tags": [
+   "cal:dartbore",
+   "fam:shot"
+  ],
+  "caliber_family": "shot",
+  "ballistic": {
+   "case_profile": "std_shell",
+   "mass_g": 28.0,
+   "charge_g": 1.8,
+   "gas_k": 1.2,
+   "drag_k": 0.0009,
+   "pen": 6,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2090
+ },
+ {
+  "id": "cal_flarebore",
+  "name": "Flare Bore",
+  "desc": "Wide mouth for payload shells",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Flare Bore"
+   }
+  ],
+  "impl": "S",
+  "special": "Payload Friendly: Cloud, Light and Net loads gain +1 potency",
+  "tags": [
+   "cal:flarebore",
+   "fam:shot"
+  ],
+  "deferred": [
+   "fx` spread_pattern +1"
+  ],
+  "caliber_family": "shot",
+  "ballistic": {
+   "case_profile": "std_shell",
+   "mass_g": 28.0,
+   "charge_g": 1.8,
+   "gas_k": 1.2,
+   "drag_k": 0.0009,
+   "pen": 6,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2091
+ },
+ {
+  "id": "cal_twinbore",
+  "name": "Twin Bore",
+  "desc": "Double-barrelled pairing. Fires two shells at once",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Twin Bore"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 18,
+    "label": "Twin Bore"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 18,
+    "label": "Twin Bore"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": -45,
+    "label": "Twin Bore"
+   }
+  ],
+  "impl": "S",
+  "special": "Double Pull: each pull fires two shells (two pellet clouds 2 mrad apart, one recoil hit; this is why the row has Dmg+2 and Cap-3) and `reload_time` is x1.5 (`reload_time mul_pct +50`)",
+  "tags": [
+   "cal:twinbore",
+   "fam:shot"
+  ],
+  "caliber_family": "shot",
+  "ballistic": {
+   "case_profile": "std_shell",
+   "mass_g": 28.0,
+   "charge_g": 1.8,
+   "gas_k": 1.2,
+   "drag_k": 0.0009,
+   "pen": 6,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2092
+ },
+ {
+  "id": "cal_cell",
+  "name": "Cell Pack",
+  "desc": "Charged cell, no brass. Heat is the limit",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -8,
+    "label": "Cell Pack"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Cell Pack"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Cell Pack"
+   }
+  ],
+  "impl": "S",
+  "special": "Vent: at max Hvy the weapon vents for 2 seconds",
+  "tags": [
+   "cal:cell",
+   "fam:special",
+   "light_bullet"
+  ],
+  "caliber_family": "special",
+  "ballistic": {
+   "case_profile": "std_special",
+   "mass_g": 5.0,
+   "charge_g": 0.2,
+   "gas_k": 0.5,
+   "drag_k": 0.0007,
+   "pen": 4,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2093
+ },
+ {
+  "id": "cal_caseless",
+  "name": "Caseless Block",
+  "desc": "No brass to eject. Cannot be recovered",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Caseless Block"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Caseless Block"
+   }
+  ],
+  "impl": "S",
+  "special": "Clean Loader: no ejected case (no case rigid body spawns); the unit also skips the `eject` cycle step",
+  "tags": [
+   "cal:caseless",
+   "fam:special",
+   "light_bullet"
+  ],
+  "caliber_family": "special",
+  "ballistic": {
+   "case_profile": "std_special",
+   "mass_g": 5.0,
+   "charge_g": 0.2,
+   "gas_k": 0.5,
+   "drag_k": 0.0007,
+   "pen": 4,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2094
+ },
+ {
+  "id": "cal_dartcap",
+  "name": "Dart Capsule",
+  "desc": "Sleep and stun darts",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Dart Capsule"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -8,
+    "label": "Dart Capsule"
+   }
+  ],
+  "impl": "D",
+  "special": "Two-Hit Sedate: the second hit on the same target puts it to sleep",
+  "tags": [
+   "cal:dartcap",
+   "fam:special"
+  ],
+  "caliber_family": "special",
+  "ballistic": {
+   "case_profile": "std_special",
+   "mass_g": 5.0,
+   "charge_g": 0.2,
+   "gas_k": 0.5,
+   "drag_k": 0.0007,
+   "pen": 4,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2095
+ },
+ {
+  "id": "cal_flarecart",
+  "name": "Flare Cartridge",
+  "desc": "Lights the area",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Flare Cartridge"
+   }
+  ],
+  "impl": "S",
+  "special": "Beacon: a hit surface lights a zone for 8 seconds",
+  "tags": [
+   "cal:flarecart",
+   "fam:special"
+  ],
+  "deferred": [
+   "fx` light +3"
+  ],
+  "caliber_family": "special",
+  "ballistic": {
+   "case_profile": "std_special",
+   "mass_g": 5.0,
+   "charge_g": 0.2,
+   "gas_k": 0.5,
+   "drag_k": 0.0007,
+   "pen": 4,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2096
+ },
+ {
+  "id": "cal_marker",
+  "name": "Marker Pellet",
+  "desc": "Paintball-style pellets that mark",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Marker Pellet"
+   }
+  ],
+  "impl": "D",
+  "special": "Marked Target: a hit target keeps a HUD outline through cover for 6 s",
+  "tags": [
+   "cal:marker",
+   "fam:special"
+  ],
+  "deferred": [
+   "fx` mark +2"
+  ],
+  "caliber_family": "special",
+  "ballistic": {
+   "case_profile": "std_special",
+   "mass_g": 5.0,
+   "charge_g": 0.2,
+   "gas_k": 0.5,
+   "drag_k": 0.0007,
+   "pen": 4,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2097
+ },
+ {
+  "id": "cal_coil",
+  "name": "Coil Slug",
+  "desc": "Magnetic slug. Silent but needs charge",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -12,
+    "label": "Coil Slug"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Coil Slug"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Coil Slug"
+   }
+  ],
+  "impl": "S",
+  "special": "Charge Up: holding fire for a second adds +1 Dmg",
+  "tags": [
+   "cal:coil",
+   "fam:special"
+  ],
+  "caliber_family": "special",
+  "ballistic": {
+   "case_profile": "std_special",
+   "mass_g": 5.0,
+   "charge_g": 0.2,
+   "gas_k": 0.5,
+   "drag_k": 0.0007,
+   "pen": 4,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2098
+ },
+ {
+  "id": "cal_tether",
+  "name": "Tether Shot",
+  "desc": "Barbed line round",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Tether Shot"
+   }
+  ],
+  "impl": "S",
+  "special": "Reel In: pulls a light target toward you",
+  "tags": [
+   "cal:tether",
+   "fam:special"
+  ],
+  "deferred": [
+   "fx` pull +2"
+  ],
+  "caliber_family": "special",
+  "ballistic": {
+   "case_profile": "std_special",
+   "mass_g": 5.0,
+   "charge_g": 0.2,
+   "gas_k": 0.5,
+   "drag_k": 0.0007,
+   "pen": 4,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2099
+ },
+ {
+  "id": "cal_salvage",
+  "name": "Salvage Mix",
+  "desc": "Junk-fed ammo of random quality",
+  "modifiers": [],
+  "impl": "S",
+  "special": "Roll The Dice: each reload draws one of five outcomes from the unit RNG, equal odds: Dmg+2, Dmg+1, nothing, Rel-1, Rel-2. The outcome lasts until the next reload and is saved with the unit state",
+  "tags": [
+   "cal:salvage",
+   "fam:special",
+   "cheap"
+  ],
+  "deferred": [
+   "economy.cost_step` -2"
+  ],
+  "caliber_family": "special",
+  "ballistic": {
+   "case_profile": "std_special",
+   "mass_g": 5.0,
+   "charge_g": 0.2,
+   "gas_k": 0.5,
+   "drag_k": 0.0007,
+   "pen": 4,
+   "pressure_class": "std",
+   "power_band": [
+    0.9,
+    1.1
+   ],
+   "pellets": 1
+  },
+  "uid": 2100
+ }
+]

@@ -1,0 +1,247 @@
+[
+ {
+  "id": "stk_ridge_fixed",
+  "name": "Ridge A-Frame Fixed Stock",
+  "desc": "Solid polymer stock. Fixed length, soft recoil.",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Ridge A-Frame Fixed Stock"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Ridge A-Frame Fixed Stock"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -2,
+    "label": "Ridge A-Frame Fixed Stock"
+   }
+  ],
+  "fits": {
+   "type": "stock",
+   "standard": "stk_a",
+   "also_fits": []
+  },
+  "tags": [
+   "stock:fixed"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.52,
+  "price": 60,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "stock",
+  "kind": "part",
+  "part_family": "ridge_stock",
+  "asset": {
+   "builder": "stock",
+   "variant": "st_fixed"
+  },
+  "uid": 2252,
+  "since": 2
+ },
+ {
+  "id": "stk_ridge_slide",
+  "name": "Ridge Slide 6-Position Stock",
+  "desc": "Telescoping stock on a six-notch tube. Animates when firing.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Ridge Slide 6-Position Stock"
+   }
+  ],
+  "fits": {
+   "type": "stock",
+   "standard": "stk_a",
+   "also_fits": []
+  },
+  "tags": [
+   "stock:adjustable"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.36,
+  "price": 85,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "stock",
+  "kind": "part",
+  "part_family": "ridge_stock",
+  "asset": {
+   "builder": "stock",
+   "variant": "st_collapse"
+  },
+  "uid": 2253,
+  "since": 2
+ },
+ {
+  "id": "stk_ridge_skel",
+  "name": "Ridge Skeleton Wire Stock",
+  "desc": "Light wire frame. Quick to shoulder, stiffer recoil.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 5,
+    "label": "Ridge Skeleton Wire Stock"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Ridge Skeleton Wire Stock"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Ridge Skeleton Wire Stock"
+   }
+  ],
+  "fits": {
+   "type": "stock",
+   "standard": "stk_a",
+   "also_fits": []
+  },
+  "tags": [
+   "stock:fixed",
+   "stock:light"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.22,
+  "price": 110,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "stock",
+  "kind": "part",
+  "part_family": "ridge_stock",
+  "asset": {
+   "builder": "stock",
+   "variant": "st_skel"
+  },
+  "uid": 2254,
+  "since": 2
+ },
+ {
+  "id": "stk_walnut_thumb",
+  "name": "Old Grove Thumbhole Stock",
+  "desc": "Walnut thumbhole stock with checkering and a brass inlay.",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Old Grove Thumbhole Stock"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Old Grove Thumbhole Stock"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -4,
+    "label": "Old Grove Thumbhole Stock"
+   }
+  ],
+  "fits": {
+   "type": "stock",
+   "standard": "stk_a",
+   "also_fits": []
+  },
+  "tags": [
+   "stock:fixed",
+   "stock:wood"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.85,
+  "price": 210,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "stock",
+  "kind": "part",
+  "part_family": "grove_stock",
+  "asset": {
+   "builder": "stock",
+   "variant": "st_thumb"
+  },
+  "uid": 2255,
+  "since": 2
+ },
+ {
+  "id": "stk_spine_prec",
+  "name": "Spine Precision Stock",
+  "desc": "Flat spine, adjustable cheek piece and butt plate, monopod leg.",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Spine Precision Stock"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Spine Precision Stock"
+   }
+  ],
+  "fits": {
+   "type": "stock",
+   "standard": "stk_a",
+   "also_fits": []
+  },
+  "tags": [
+   "stock:fixed",
+   "stock:precision"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.7,
+  "price": 260,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "stock",
+  "kind": "part",
+  "part_family": "spine_stock",
+  "asset": {
+   "builder": "stock",
+   "variant": "st_spine"
+  },
+  "uid": 2256,
+  "since": 2
+ }
+]

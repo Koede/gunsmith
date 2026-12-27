@@ -1,0 +1,725 @@
+[
+ {
+  "id": "mnt_fixed_ring_pair",
+  "name": "Fixed Ring Pair",
+  "desc": "Plain rings.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Fixed Ring Pair"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "zero_drift"
+   ]
+  },
+  "tags": [
+   "optic_mount_part",
+   "immune:zero_drift"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 50,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "optic_mount",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_mount",
+    "role": "optic"
+   }
+  ],
+  "special": "Rock solid: no zero drift.",
+  "category": "optic_mount",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1533,
+  "since": 1,
+  "part_family": "mnt_mounts_risers_and_extenders"
+ },
+ {
+  "id": "mnt_quick_detach_lever",
+  "name": "Quick-Detach Lever",
+  "desc": "Fast removal.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Quick-Detach Lever"
+   }
+  ],
+  "optic": {
+   "zero_memory": true
+  },
+  "tags": [
+   "optic_mount_part",
+   "quick_detach"
+  ],
+  "deferred": [
+   "deferred: each reattach has a 10 percent chance (unit RNG) to shift the zero by 0.5 mrad"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 1,
+  "price": 75,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "optic_mount",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_mount",
+    "role": "optic"
+   }
+  ],
+  "special": "Zero memory: reattach returns to zero, with a 10 percent drift chance.",
+  "category": "optic_mount",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1534,
+  "since": 1,
+  "part_family": "mnt_mounts_risers_and_extenders"
+ },
+ {
+  "id": "mnt_one_piece_cantilever",
+  "name": "One-Piece Cantilever",
+  "desc": "Forward mount.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 12,
+    "label": "One-Piece Cantilever"
+   }
+  ],
+  "tags": [
+   "optic_mount_part"
+  ],
+  "deferred": [
+   "pushes the optic forward by 2 cm (`optic.eye_relief_shift_m` 0.02)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.2,
+  "rarity": 1,
+  "price": 75,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "optic_mount",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_mount",
+    "role": "optic"
+   }
+  ],
+  "special": "Pushes the optic forward: ER +1.",
+  "category": "optic_mount",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1535,
+  "since": 1,
+  "part_family": "mnt_mounts_risers_and_extenders"
+ },
+ {
+  "id": "mnt_low_profile_mount",
+  "name": "Low Profile Mount",
+  "desc": "Hugs the rail.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "prof_mm": -5
+  },
+  "tags": [
+   "optic_mount_part",
+   "low_line"
+  ],
+  "deferred": [
+   "lowers the sight line, improving cheek weld on low stocks (rule 13 of feature 15 reads `optic.prof_mm`)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 50,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "optic_mount",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_mount",
+    "role": "optic"
+   }
+  ],
+  "special": "Low line: improves cheek weld on low stocks.",
+  "category": "optic_mount",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1536,
+  "since": 1,
+  "part_family": "mnt_mounts_risers_and_extenders"
+ },
+ {
+  "id": "mnt_high_riser",
+  "name": "High Riser",
+  "desc": "Raises the optic.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "prof_mm": 10
+  },
+  "conditional_blocks": [
+   {
+    "path": "handling.ads_mult",
+    "value": 1.04,
+    "when": {
+     "has": "cheek_low",
+     "scope": "build"
+    }
+   }
+  ],
+  "tags": [
+   "optic_mount_part",
+   "riser"
+  ],
+  "deferred": [
+   "raised line clears irons"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 50,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "optic_mount",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_mount",
+    "role": "optic"
+   }
+  ],
+  "special": "Raised line: clears irons, but ADS -1 on low stocks.",
+  "category": "optic_mount",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1537,
+  "since": 1,
+  "part_family": "mnt_mounts_risers_and_extenders"
+ },
+ {
+  "id": "mnt_alloy_light_mount",
+  "name": "Alloy Light Mount",
+  "desc": "Light.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Alloy Light Mount",
+    "when": {
+     "has": "heavy_optic",
+     "scope": "children"
+    }
+   }
+  ],
+  "tags": [
+   "optic_mount_part"
+  ],
+  "deferred": [
+   "heavy_optic` is a derived tag, true for an optic of 0.8 kg or more"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_k",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 0,
+  "price": 50,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "optic_mount",
+    "type": "optic_mount",
+    "standard": "rail_k",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_mount",
+    "role": "optic"
+   }
+  ],
+  "special": "Light: Rel -1 on heavy optics.",
+  "category": "optic_mount",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1538,
+  "since": 1,
+  "part_family": "mnt_mounts_risers_and_extenders"
+ },
+ {
+  "id": "mnt_heavy_steel_mount",
+  "name": "Heavy Steel Mount",
+  "desc": "Extra stiff.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 16,
+    "label": "Heavy Steel Mount"
+   }
+  ],
+  "malf": {
+   "immune": [
+    "zero_drift"
+   ]
+  },
+  "tags": [
+   "optic_mount_part",
+   "immune:zero_drift"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.3,
+  "rarity": 1,
+  "price": 75,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "optic_mount",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_mount",
+    "role": "optic"
+   }
+  ],
+  "special": "Stiff: holds any optic weight with no drift.",
+  "category": "optic_mount",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1539,
+  "since": 1,
+  "part_family": "mnt_mounts_risers_and_extenders"
+ },
+ {
+  "id": "mnt_tilt_mount",
+  "name": "Tilt Mount",
+  "desc": "Tilts for long range.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Tilt Mount"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Tilt Mount",
+    "state": {
+     "range_band": "close"
+    }
+   }
+  ],
+  "tags": [
+   "optic_mount_part",
+   "tilt"
+  ],
+  "deferred": [
+   "the elevation wedge shifts the zero for long range"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 1,
+  "price": 75,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "optic_mount",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_mount",
+    "role": "optic"
+   }
+  ],
+  "special": "Elevation wedge: shifts zero for long range, with close range Acc -1.",
+  "category": "optic_mount",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1540,
+  "since": 1,
+  "part_family": "mnt_mounts_risers_and_extenders"
+ },
+ {
+  "id": "mnt_absolute_co_witness_mount",
+  "name": "Absolute Co-Witness Mount",
+  "desc": "Aligns irons with the optic center.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "prof_mm": 5
+  },
+  "tags": [
+   "optic_mount_part",
+   "co_witness",
+   "cowitness"
+  ],
+  "deferred": [
+   "iron sights show through the optic center (needs a part with tag `iron_sight` in the same build)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 1,
+  "price": 75,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "optic_mount",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_mount",
+    "role": "optic"
+   }
+  ],
+  "special": "Iron line: irons show through the optic center.",
+  "category": "optic_mount",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1541,
+  "since": 1,
+  "part_family": "mnt_mounts_risers_and_extenders"
+ },
+ {
+  "id": "mnt_lower_third_mount",
+  "name": "Lower-Third Mount",
+  "desc": "Irons in the lower third of the optic.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "prof_mm": 5
+  },
+  "tags": [
+   "optic_mount_part",
+   "co_witness",
+   "cowitness",
+   "lower_third"
+  ],
+  "deferred": [
+   "irons sit in the lower third of the optic window"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 1,
+  "price": 75,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "optic_mount",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_mount",
+    "role": "optic"
+   }
+  ],
+  "special": "Clear window: irons sit out of the way.",
+  "category": "optic_mount",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1542,
+  "since": 1,
+  "part_family": "mnt_mounts_risers_and_extenders"
+ },
+ {
+  "id": "mnt_magnifier_pivot_mount",
+  "name": "Magnifier Pivot Mount",
+  "desc": "Pivot plate.",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [
+   "optic_mount_part",
+   "magnifier",
+   "pivot_out"
+  ],
+  "deferred": [
+   "swings the magnifier clear and back (`toggle_time_s` 0.3)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 1,
+  "price": 75,
+  "complexity": 1,
+  "span": 2,
+  "special": "Pivot: swings a magnifier clear and back.",
+  "category": "optic_mount",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "uid": 1545,
+  "since": 1,
+  "part_family": "mnt_mounts_risers_and_extenders"
+ },
+ {
+  "id": "mnt_linked_zero_mount",
+  "name": "Linked-Zero Mount",
+  "desc": "One optic, one zero per fire unit.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zero_per_fire_unit": true
+  },
+  "tags": [
+   "optic_mount_part",
+   "multi_zero"
+  ],
+  "deferred": [
+   "one optic with one zero per fire unit"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.2,
+  "rarity": 2,
+  "price": 112,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "optic_mount",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_mount",
+    "role": "optic"
+   }
+  ],
+  "special": "Fire-unit zero: swapping fire units swaps zero instantly.",
+  "category": "optic_mount",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1549,
+  "since": 1,
+  "part_family": "mnt_mounts_risers_and_extenders"
+ },
+ {
+  "id": "mnt_shock_isolator_mount",
+  "name": "Shock-Isolator Mount",
+  "desc": "Spring-isolated mount.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Shock-Isolator Mount",
+    "when": {
+     "has": "electronic",
+     "scope": "children"
+    }
+   }
+  ],
+  "handling": {
+   "ads_mult": 1.04
+  },
+  "tags": [
+   "optic_mount_part"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.2,
+  "rarity": 2,
+  "price": 112,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "optic_mount",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_mount",
+    "role": "optic"
+   }
+  ],
+  "special": "Isolator: Rel +2 for electronic optics.",
+  "category": "optic_mount",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1550,
+  "since": 1,
+  "part_family": "mnt_mounts_risers_and_extenders"
+ },
+ {
+  "id": "mnt_slide_adjust_mount",
+  "name": "Slide-Adjust Mount",
+  "desc": "Adjust the optic fore and aft.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "eye_relief_tol_add_m": 0.1,
+   "eye_relief_slide": true
+  },
+  "tags": [
+   "optic_mount_part"
+  ],
+  "deferred": [
+   "removes eye-relief penalties",
+   "sliding takes 1 action"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 2,
+  "price": 112,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "optic_mount",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_mount",
+    "role": "optic"
+   }
+  ],
+  "special": "Eye-relief slide: removes eye-relief penalties in 1 action.",
+  "category": "optic_mount",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1551,
+  "since": 1,
+  "part_family": "mnt_mounts_risers_and_extenders"
+ }
+]

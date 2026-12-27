@@ -1,0 +1,1693 @@
+[
+ {
+  "id": "rcv_dry_creek_lever",
+  "name": "Dry Creek Lever",
+  "desc": "Classic lever, steady and nostalgic",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Dry Creek Lever"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Dry Creek Lever"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Dry Creek Lever"
+   }
+  ],
+  "cycle": {
+   "modes": [
+    "manual"
+   ]
+  },
+  "tags": [
+   "class:lever",
+   "cycle:lever",
+   "fam:full",
+   "feed:tube",
+   "layout:lever",
+   "mode:manual",
+   "muzzle_mount",
+   "stock_mount",
+   "tube_under"
+  ],
+  "deferred": [
+   "Steady Cycle: cycling does not drop the ADS state"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "full"
+   ]
+  },
+  "class": "lever",
+  "fire_unit_slots": 1,
+  "weight_ref": 3.0,
+  "mass_kg": 1.1,
+  "rarity": 0,
+  "price": 420,
+  "complexity": 4,
+  "special": "Steady Cycle: cycling does not break ADS",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger"
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "stock",
+    "type": "stock",
+    "standard": "stk_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_stock",
+    "role": "stock",
+    "also_accepts": [
+     "stk_a"
+    ]
+   },
+   {
+    "id": "bolt",
+    "type": "bolt",
+    "standard": "bolt_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_bolt",
+    "role": "bolt"
+   },
+   {
+    "id": "ejection_port",
+    "type": "ejection_port",
+    "standard": "port_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_ejection_port",
+    "role": "port"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_l",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   }
+  ],
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 90,
+   "spread": 5.5,
+   "recoil_v": 42,
+   "recoil_h": 11,
+   "range": 50,
+   "noise": 72,
+   "heat_gain": 20,
+   "durability": 85,
+   "reliability": 84,
+   "handling": 68,
+   "steadiness": 50,
+   "reload_time": 3.4
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_tube"
+  },
+  "complexity_budget": 100,
+  "uid": 1859,
+  "since": 1,
+  "part_family": "rcv_lever_action_platforms"
+ },
+ {
+  "id": "rcv_copperhead_short",
+  "name": "Copperhead Short",
+  "desc": "Short barrel, close-range stopper",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 6,
+    "label": "Copperhead Short"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -5,
+    "label": "Copperhead Short"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Copperhead Short",
+    "state": {
+     "range_band": "close"
+    }
+   }
+  ],
+  "tags": [
+   "barrel_cap_short",
+   "class:lever",
+   "cycle:lever",
+   "fam:pistol",
+   "feed:tube",
+   "layout:lever",
+   "mode:manual",
+   "muzzle_mount",
+   "stock_mount",
+   "tube_under"
+  ],
+  "deferred": [
+   "Point-Blank Pop: close range is under 8 m"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ]
+  },
+  "class": "lever",
+  "fire_unit_slots": 1,
+  "weight_ref": 3.0,
+  "mass_kg": 1.1,
+  "rarity": 0,
+  "price": 420,
+  "complexity": 4,
+  "cycle": {
+   "modes": [
+    "manual"
+   ]
+  },
+  "forbids": [],
+  "special": "Point-Blank Pop: Dmg +1 within near range",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger"
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "stock",
+    "type": "stock",
+    "standard": "stk_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_stock",
+    "role": "stock",
+    "also_accepts": [
+     "stk_a"
+    ]
+   },
+   {
+    "id": "bolt",
+    "type": "bolt",
+    "standard": "bolt_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_bolt",
+    "role": "bolt"
+   },
+   {
+    "id": "ejection_port",
+    "type": "ejection_port",
+    "standard": "port_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_ejection_port",
+    "role": "port"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_l",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   }
+  ],
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 90,
+   "spread": 5.5,
+   "recoil_v": 42,
+   "recoil_h": 11,
+   "range": 50,
+   "noise": 72,
+   "heat_gain": 20,
+   "durability": 85,
+   "reliability": 84,
+   "handling": 68,
+   "steadiness": 50,
+   "reload_time": 3.4
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_tube"
+  },
+  "complexity_budget": 100,
+  "uid": 1860,
+  "since": 1,
+  "part_family": "rcv_lever_action_platforms"
+ },
+ {
+  "id": "rcv_highland_long_lever",
+  "name": "Highland Long Lever",
+  "desc": "Heavy and long-reaching",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Highland Long Lever"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Highland Long Lever"
+   }
+  ],
+  "physics": {
+   "falloff_start_mult": 1.25
+  },
+  "tags": [
+   "class:lever",
+   "cycle:lever",
+   "fam:full",
+   "feed:tube",
+   "layout:lever",
+   "mode:manual",
+   "muzzle_mount",
+   "rail_fwd",
+   "rail_top",
+   "stock_mount",
+   "tube_under"
+  ],
+  "deferred": [
+   "Reach: damage falloff starts 25 percent later"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "full"
+   ]
+  },
+  "class": "lever",
+  "fire_unit_slots": 1,
+  "weight_ref": 3.0,
+  "mass_kg": 1.265,
+  "rarity": 0,
+  "price": 420,
+  "complexity": 4,
+  "cycle": {
+   "modes": [
+    "manual"
+   ]
+  },
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger"
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "stock",
+    "type": "stock",
+    "standard": "stk_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_stock",
+    "role": "stock",
+    "also_accepts": [
+     "stk_a"
+    ]
+   },
+   {
+    "id": "bolt",
+    "type": "bolt",
+    "standard": "bolt_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_bolt",
+    "role": "bolt"
+   },
+   {
+    "id": "ejection_port",
+    "type": "ejection_port",
+    "standard": "port_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_ejection_port",
+    "role": "port"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_l",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   },
+   {
+    "id": "rail_top",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_top",
+    "role": "rail_top"
+   }
+  ],
+  "special": "Reach: damage falloff starts later",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 90,
+   "spread": 5.5,
+   "recoil_v": 42,
+   "recoil_h": 11,
+   "range": 50,
+   "noise": 72,
+   "heat_gain": 20,
+   "durability": 85,
+   "reliability": 84,
+   "handling": 68,
+   "steadiness": 50,
+   "reload_time": 3.4
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_tube"
+  },
+  "complexity_budget": 100,
+  "uid": 1861,
+  "since": 1,
+  "part_family": "rcv_lever_action_platforms"
+ },
+ {
+  "id": "rcv_brimstone_magnum_lever",
+  "name": "Brimstone Magnum Lever",
+  "desc": "High-power lever with a nasty kick",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Brimstone Magnum Lever"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Brimstone Magnum Lever"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Brimstone Magnum Lever"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Brimstone Magnum Lever",
+    "state": {
+     "since_shot_s": {
+      "lt": 1.0
+     }
+    }
+   }
+  ],
+  "tags": [
+   "class:lever",
+   "cycle:lever",
+   "fam:mag",
+   "feed:tube",
+   "layout:lever",
+   "mode:manual",
+   "muzzle_mount",
+   "stock_mount",
+   "tube_under"
+  ],
+  "deferred": [
+   "Bruising Kick: for 1.0 s after each shot Hnd is one step lower"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "mag"
+   ]
+  },
+  "class": "lever",
+  "fire_unit_slots": 1,
+  "weight_ref": 3.0,
+  "mass_kg": 1.1,
+  "rarity": 1,
+  "price": 630,
+  "complexity": 4,
+  "cycle": {
+   "modes": [
+    "manual"
+   ]
+  },
+  "special": "Bruising Kick: Hnd -1 for 1s after each shot",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger"
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "stock",
+    "type": "stock",
+    "standard": "stk_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_stock",
+    "role": "stock",
+    "also_accepts": [
+     "stk_a"
+    ]
+   },
+   {
+    "id": "bolt",
+    "type": "bolt",
+    "standard": "bolt_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_bolt",
+    "role": "bolt"
+   },
+   {
+    "id": "ejection_port",
+    "type": "ejection_port",
+    "standard": "port_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_ejection_port",
+    "role": "port"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_l",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   }
+  ],
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 90,
+   "spread": 5.5,
+   "recoil_v": 42,
+   "recoil_h": 11,
+   "range": 50,
+   "noise": 72,
+   "heat_gain": 20,
+   "durability": 85,
+   "reliability": 84,
+   "handling": 68,
+   "steadiness": 50,
+   "reload_time": 3.4
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_tube"
+  },
+  "complexity_budget": 100,
+  "uid": 1862,
+  "since": 1,
+  "part_family": "rcv_lever_action_platforms"
+ },
+ {
+  "id": "rcv_gunslinger_twin_action",
+  "name": "Gunslinger Twin-Action",
+  "desc": "Fast flip-lever trick gun",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Gunslinger Twin-Action"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Gunslinger Twin-Action"
+   }
+  ],
+  "extra": {
+   "style": 2
+  },
+  "tags": [
+   "class:lever",
+   "cycle:lever",
+   "fam:pistol",
+   "feed:tube",
+   "layout:lever",
+   "mode:manual",
+   "muzzle_mount",
+   "stock_mount",
+   "trick_reload",
+   "tube_under"
+  ],
+  "deferred": [
+   "deferred: a timed trick reload gives the next shot Dmg +1 (the trick-reload minigame is deferred)",
+   "extra.style` is stored"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ]
+  },
+  "class": "lever",
+  "fire_unit_slots": 1,
+  "weight_ref": 3.0,
+  "mass_kg": 1.1,
+  "rarity": 1,
+  "price": 630,
+  "complexity": 4,
+  "cycle": {
+   "modes": [
+    "manual"
+   ]
+  },
+  "special": "Flip-Cock Trick: a timed trick reload gives the next shot Dmg +1 (trick-reload minigame)",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger"
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "stock",
+    "type": "stock",
+    "standard": "stk_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_stock",
+    "role": "stock",
+    "also_accepts": [
+     "stk_a"
+    ]
+   },
+   {
+    "id": "bolt",
+    "type": "bolt",
+    "standard": "bolt_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_bolt",
+    "role": "bolt"
+   },
+   {
+    "id": "ejection_port",
+    "type": "ejection_port",
+    "standard": "port_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_ejection_port",
+    "role": "port"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_l",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   }
+  ],
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 90,
+   "spread": 5.5,
+   "recoil_v": 42,
+   "recoil_h": 11,
+   "range": 50,
+   "noise": 72,
+   "heat_gain": 20,
+   "durability": 85,
+   "reliability": 84,
+   "handling": 68,
+   "steadiness": 50,
+   "reload_time": 3.4
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_tube"
+  },
+  "complexity_budget": 100,
+  "uid": 1863,
+  "since": 1,
+  "part_family": "rcv_lever_action_platforms"
+ },
+ {
+  "id": "rcv_sidewinder_rail_lever",
+  "name": "Sidewinder Rail Lever",
+  "desc": "Rail-equipped modern lever",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Sidewinder Rail Lever"
+   }
+  ],
+  "tags": [
+   "class:lever",
+   "cycle:lever",
+   "extender_host",
+   "fam:full",
+   "feed:tube",
+   "layout:lever",
+   "mode:manual",
+   "muzzle_mount",
+   "rail_side",
+   "rail_top",
+   "stock_mount",
+   "tube_under"
+  ],
+  "deferred": [
+   "Modern Spine: the extra slots are the side rails, `aux_2` and the top rail",
+   "net slot change +2 (the offers below carry it)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "full"
+   ]
+  },
+  "class": "lever",
+  "fire_unit_slots": 1,
+  "weight_ref": 3.0,
+  "mass_kg": 1.1,
+  "rarity": 1,
+  "price": 630,
+  "complexity": 6,
+  "cycle": {
+   "modes": [
+    "manual"
+   ]
+  },
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger"
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "stock",
+    "type": "stock",
+    "standard": "stk_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_stock",
+    "role": "stock",
+    "also_accepts": [
+     "stk_a"
+    ]
+   },
+   {
+    "id": "bolt",
+    "type": "bolt",
+    "standard": "bolt_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_bolt",
+    "role": "bolt"
+   },
+   {
+    "id": "ejection_port",
+    "type": "ejection_port",
+    "standard": "port_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_ejection_port",
+    "role": "port"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_l",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side_l"
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side"
+   },
+   {
+    "id": "aux_2",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_2",
+    "role": "aux_point"
+   },
+   {
+    "id": "rail_top",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 3,
+    "anchor": "slot_rail_top",
+    "role": "rail_top"
+   }
+  ],
+  "special": "Modern Spine: adds side and top mounting room",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 90,
+   "spread": 5.5,
+   "recoil_v": 42,
+   "recoil_h": 11,
+   "range": 50,
+   "noise": 72,
+   "heat_gain": 20,
+   "durability": 85,
+   "reliability": 84,
+   "handling": 68,
+   "steadiness": 50,
+   "reload_time": 3.4
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_tube"
+  },
+  "complexity_budget": 100,
+  "uid": 1864,
+  "since": 1,
+  "part_family": "rcv_lever_action_platforms"
+ },
+ {
+  "id": "rcv_dustdevil_pistol_lever",
+  "name": "Dustdevil Pistol-Lever",
+  "desc": "Lever-action pistol",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 6,
+    "label": "Dustdevil Pistol-Lever"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Dustdevil Pistol-Lever"
+   }
+  ],
+  "handling": {
+   "one_hand_cycle": true
+  },
+  "tags": [
+   "class:lever",
+   "cycle:lever",
+   "fam:pistol",
+   "feed:tube",
+   "layout:lever",
+   "mode:manual",
+   "muzzle_mount",
+   "stock_mount",
+   "tube_under"
+  ],
+  "deferred": [
+   "One-Hand Cycle: the lever cycles while `hands` is `one` with no extra penalty"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ]
+  },
+  "class": "lever",
+  "fire_unit_slots": 1,
+  "weight_ref": 3.0,
+  "mass_kg": 1.1,
+  "rarity": 0,
+  "price": 420,
+  "complexity": 4,
+  "cycle": {
+   "modes": [
+    "manual"
+   ]
+  },
+  "special": "One-Hand Cycle: can be cycled while held in one hand",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger"
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "stock",
+    "type": "stock",
+    "standard": "stk_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_stock",
+    "role": "stock",
+    "also_accepts": [
+     "stk_a"
+    ]
+   },
+   {
+    "id": "bolt",
+    "type": "bolt",
+    "standard": "bolt_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_bolt",
+    "role": "bolt"
+   },
+   {
+    "id": "ejection_port",
+    "type": "ejection_port",
+    "standard": "port_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_ejection_port",
+    "role": "port"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_l",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   }
+  ],
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 90,
+   "spread": 5.5,
+   "recoil_v": 42,
+   "recoil_h": 11,
+   "range": 50,
+   "noise": 72,
+   "heat_gain": 20,
+   "durability": 85,
+   "reliability": 84,
+   "handling": 68,
+   "steadiness": 50,
+   "reload_time": 3.4
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_tube"
+  },
+  "complexity_budget": 100,
+  "uid": 1865,
+  "since": 1,
+  "part_family": "rcv_lever_action_platforms"
+ },
+ {
+  "id": "rcv_saltlick_ladder_sight",
+  "name": "Saltlick Ladder-Sight",
+  "desc": "Lever with a stepped range-ladder sight",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Saltlick Ladder-Sight"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Saltlick Ladder-Sight",
+    "state": {
+     "ladder_match": true
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 2.5,
+   "ads_mult": 1.0,
+   "eye_relief_m": 0.06,
+   "reticle_default": "ret_plain_crosshair"
+  },
+  "tags": [
+   "class:lever",
+   "cycle:lever",
+   "fam:full",
+   "feed:tube",
+   "layout:lever",
+   "mode:manual",
+   "muzzle_mount",
+   "optic_integral",
+   "stock_mount",
+   "tube_under"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"ladder_50\"},{\"id\":\"ladder_100\",\"default\":true},{\"id\":\"ladder_200\"}]",
+   "Ladder Set: `ladder_match` is true when the target range is within 20 m of the active setting",
+   "no slot: `sight_rear`"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "full"
+   ]
+  },
+  "class": "lever",
+  "fire_unit_slots": 1,
+  "weight_ref": 3.0,
+  "mass_kg": 1.1,
+  "rarity": 1,
+  "price": 630,
+  "complexity": 4,
+  "cycle": {
+   "modes": [
+    "manual"
+   ]
+  },
+  "forbids": [],
+  "special": "Ladder Set: hold to set range, bonus Acc at that range",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger"
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "stock",
+    "type": "stock",
+    "standard": "stk_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_stock",
+    "role": "stock",
+    "also_accepts": [
+     "stk_a"
+    ]
+   },
+   {
+    "id": "bolt",
+    "type": "bolt",
+    "standard": "bolt_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_bolt",
+    "role": "bolt"
+   },
+   {
+    "id": "ejection_port",
+    "type": "ejection_port",
+    "standard": "port_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_ejection_port",
+    "role": "port"
+   }
+  ],
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 90,
+   "spread": 5.5,
+   "recoil_v": 42,
+   "recoil_h": 11,
+   "range": 50,
+   "noise": 72,
+   "heat_gain": 20,
+   "durability": 85,
+   "reliability": 84,
+   "handling": 68,
+   "steadiness": 50,
+   "reload_time": 3.4
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_tube"
+  },
+  "complexity_budget": 100,
+  "uid": 1866,
+  "since": 1,
+  "part_family": "rcv_lever_action_platforms"
+ },
+ {
+  "id": "rcv_twin_tube_lever",
+  "name": "Twin-Tube Lever",
+  "desc": "Lever with two tube magazines",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Twin-Tube Lever"
+   }
+  ],
+  "handling": {
+   "swap_s": 1.0
+  },
+  "tags": [
+   "class:lever",
+   "cycle:lever",
+   "dual_ammo",
+   "fam:full",
+   "feed:tube",
+   "layout:lever",
+   "mode:manual",
+   "muzzle_mount",
+   "stock_mount",
+   "tube_side",
+   "tube_under"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"tube_a\",\"default\":true},{\"id\":\"tube_b\"}]",
+   "Dual Tube: the setting picks which tube feeds the chamber",
+   "the loads of the two tubes are stored separately in `ammo_state"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "full"
+   ]
+  },
+  "class": "lever",
+  "fire_unit_slots": 1,
+  "weight_ref": 3.0,
+  "mass_kg": 1.265,
+  "rarity": 0,
+  "price": 420,
+  "complexity": 4,
+  "cycle": {
+   "modes": [
+    "manual"
+   ]
+  },
+  "special": "Dual Tube: toggle between two loaded ammo types in 1s",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger"
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "stock",
+    "type": "stock",
+    "standard": "stk_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_stock",
+    "role": "stock",
+    "also_accepts": [
+     "stk_a"
+    ]
+   },
+   {
+    "id": "bolt",
+    "type": "bolt",
+    "standard": "bolt_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_bolt",
+    "role": "bolt"
+   },
+   {
+    "id": "ejection_port",
+    "type": "ejection_port",
+    "standard": "port_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_ejection_port",
+    "role": "port"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_l",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   }
+  ],
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 90,
+   "spread": 5.5,
+   "recoil_v": 42,
+   "recoil_h": 11,
+   "range": 50,
+   "noise": 72,
+   "heat_gain": 20,
+   "durability": 85,
+   "reliability": 84,
+   "handling": 68,
+   "steadiness": 50,
+   "reload_time": 3.4
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_tube"
+  },
+  "complexity_budget": 100,
+  "uid": 1867,
+  "since": 1,
+  "part_family": "rcv_lever_action_platforms"
+ }
+]

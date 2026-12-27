@@ -1,0 +1,466 @@
+[
+ {
+  "id": "ext_plug_cassette",
+  "name": "Plug Cassette",
+  "desc": "Plug-and-play baseline",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 3,
+    "label": "Plug Cassette"
+   }
+  ],
+  "handling": {
+   "install_time_pct": -70
+  },
+  "tags": [
+   "swappable"
+  ],
+  "deferred": [
+   "module.modes [\"semi\",\"auto\"]",
+   "module.link_capacity 1",
+   "any module can be exchanged at the workbench"
+  ],
+  "kind": "extender",
+  "subtype": "behavior_module",
+  "fits": {
+   "type": "behavior_module",
+   "standard": "bm_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 140,
+  "complexity": 2,
+  "requires": [
+   "fu_bay"
+  ],
+  "special": "Swappable: any module can be exchanged out of combat",
+  "category": "extender",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1713,
+  "since": 1,
+  "part_family": "ext_f_drop_in_fire_control_modules"
+ },
+ {
+  "id": "ext_match_cassette",
+  "name": "Match Cassette",
+  "desc": "Match-grade cassette",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 9,
+    "label": "Match Cassette"
+   }
+  ],
+  "handling": {
+   "install_time_pct": -70
+  },
+  "tags": [],
+  "deferred": [
+   "module.modes [\"semi\"]",
+   "module.link_capacity 1",
+   "the mode is locked to semi-auto"
+  ],
+  "kind": "extender",
+  "subtype": "behavior_module",
+  "fits": {
+   "type": "behavior_module",
+   "standard": "bm_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 140,
+  "complexity": 2,
+  "requires": [
+   "fu_bay"
+  ],
+  "special": "Semi-Locked: mode locked to semi-auto",
+  "category": "extender",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1714,
+  "since": 1,
+  "part_family": "ext_f_drop_in_fire_control_modules"
+ },
+ {
+  "id": "ext_sealed_rugged_cassette",
+  "name": "Sealed Rugged Cassette",
+  "desc": "Sealed for hard use",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Sealed Rugged Cassette"
+   }
+  ],
+  "handling": {
+   "clear_time_pct": -50
+  },
+  "tags": [],
+  "deferred": [
+   "module.modes [\"semi\",\"auto\"]",
+   "module.link_capacity 1"
+  ],
+  "kind": "extender",
+  "subtype": "behavior_module",
+  "fits": {
+   "type": "behavior_module",
+   "standard": "bm_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "rarity": 0,
+  "price": 140,
+  "complexity": 2,
+  "requires": [
+   "fu_bay"
+  ],
+  "special": "Quick Clear: jam-clear time -50%",
+  "category": "extender",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1715,
+  "since": 1,
+  "part_family": "ext_f_drop_in_fire_control_modules"
+ },
+ {
+  "id": "ext_poly_lite_cassette",
+  "name": "Poly Lite Cassette",
+  "desc": "Light polymer shell",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -2,
+    "label": "Poly Lite Cassette"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -3,
+    "label": "Poly Lite Cassette",
+    "state": {
+     "heat": {
+      "gte": 70
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "module.modes [\"semi\",\"auto\"]",
+   "module.link_capacity 1"
+  ],
+  "kind": "extender",
+  "subtype": "behavior_module",
+  "fits": {
+   "type": "behavior_module",
+   "standard": "bm_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 0,
+  "price": 140,
+  "complexity": 2,
+  "requires": [
+   "fu_bay"
+  ],
+  "special": "Heat-Soft: Rel-3 more above 70% heat",
+  "category": "extender",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1716,
+  "since": 1,
+  "part_family": "ext_f_drop_in_fire_control_modules"
+ },
+ {
+  "id": "ext_dual_mode_cassette",
+  "name": "Dual-Mode Cassette",
+  "desc": "Holds two modes",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "swap_s": 0.3
+  },
+  "tags": [
+   "mode_switch"
+  ],
+  "deferred": [
+   "module.modes [\"semi\",\"auto\"]",
+   "module.link_capacity 1",
+   "stores two fire modes"
+  ],
+  "kind": "extender",
+  "subtype": "behavior_module",
+  "fits": {
+   "type": "behavior_module",
+   "standard": "bm_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 140,
+  "complexity": 2,
+  "requires": [
+   "fu_bay"
+  ],
+  "special": "Mode Count 2: stores two fire modes",
+  "category": "extender",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1717,
+  "since": 1,
+  "part_family": "ext_f_drop_in_fire_control_modules"
+ },
+ {
+  "id": "ext_smart_cassette",
+  "name": "Smart Cassette",
+  "desc": "Display with shot counter",
+  "impl": "S",
+  "modifiers": [],
+  "fx": {
+   "counter": true
+  },
+  "tags": [
+   "round_counter",
+   "hud_info"
+  ],
+  "deferred": [
+   "module.modes [\"semi\",\"auto\"]",
+   "module.link_capacity 1"
+  ],
+  "kind": "extender",
+  "subtype": "behavior_module",
+  "fits": {
+   "type": "behavior_module",
+   "standard": "bm_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "rarity": 1,
+  "price": 328,
+  "complexity": 2,
+  "requires": [
+   "fu_bay"
+  ],
+  "special": "Counter: shows rounds fired and heat",
+  "category": "extender",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1718,
+  "since": 1,
+  "part_family": "ext_f_drop_in_fire_control_modules"
+ },
+ {
+  "id": "ext_hot_swap_cassette",
+  "name": "Hot-Swap Cassette",
+  "desc": "Swap at the workbench or between drills",
+  "impl": "D",
+  "modifiers": [],
+  "handling": {
+   "swap_s": 1.5
+  },
+  "tags": [],
+  "deferred": [
+   "module.modes [\"semi\",\"auto\"]",
+   "module.link_capacity 1",
+   "deferred: a spare cassette in a stash slot (no inventory in v1)"
+  ],
+  "kind": "extender",
+  "subtype": "behavior_module",
+  "fits": {
+   "type": "behavior_module",
+   "standard": "bm_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 1,
+  "price": 328,
+  "complexity": 2,
+  "requires": [
+   "fu_bay"
+  ],
+  "special": "Spare in Pocket: carry a spare cassette in a stash slot",
+  "category": "extender",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1719,
+  "since": 1,
+  "part_family": "ext_f_drop_in_fire_control_modules"
+ },
+ {
+  "id": "ext_magnum_cassette",
+  "name": "Magnum Cassette",
+  "desc": "Built for big rounds",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 6,
+    "label": "Magnum Cassette"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Magnum Cassette"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "module.modes [\"semi\",\"auto\"]",
+   "module.link_capacity 1",
+   "magnum family only (`mag`)",
+   "no penalty with heavy loads"
+  ],
+  "kind": "extender",
+  "subtype": "behavior_module",
+  "fits": {
+   "type": "behavior_module",
+   "standard": "bm_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 140,
+  "complexity": 2,
+  "requires": [
+   "fu_bay",
+   {
+    "tag": "fam:mag",
+    "scope": "fire_unit"
+   }
+  ],
+  "special": "Heavy Spec: only the `mag` family; no penalty with heavy loads",
+  "category": "extender",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1720,
+  "since": 1,
+  "part_family": "ext_f_drop_in_fire_control_modules"
+ },
+ {
+  "id": "ext_multi_frame_cassette",
+  "name": "Multi-Frame Cassette",
+  "desc": "Fits several frame classes",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": -2,
+    "label": "Multi-Frame Cassette"
+   }
+  ],
+  "tags": [
+   "multi_cal"
+  ],
+  "deferred": [
+   "module.modes [\"semi\",\"auto\"]",
+   "module.link_capacity 1",
+   "swaps between frame classes without re-tuning (no class requirement)",
+   "tuned families `[\"full\",\"inter\",\"mag\"]`"
+  ],
+  "kind": "extender",
+  "subtype": "behavior_module",
+  "fits": {
+   "type": "behavior_module",
+   "standard": "bm_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 1,
+  "price": 328,
+  "complexity": 2,
+  "requires": [
+   "fu_bay"
+  ],
+  "special": "Cross-Fit: swaps between frame classes without re-tuning",
+  "category": "extender",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1721,
+  "since": 1,
+  "part_family": "ext_f_drop_in_fire_control_modules"
+ },
+ {
+  "id": "ext_cadence_governor",
+  "name": "Cadence Governor",
+  "desc": "Three-position rate dial",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "swap_s": 0.3
+  },
+  "tags": [
+   "tuning_ui"
+  ],
+  "deferred": [
+   "module.modes [\"semi\",\"auto\"]",
+   "module.link_capacity 1",
+   "settings [{\"id\":\"slow\",\"modifiers\":[\"recoil_v mul_pct -9\",\"recoil_h mul_pct -9\",\"fire_rate mul_pct -10\"]},{\"id\":\"mid\",\"default\":true},{\"id\":\"fast\",\"modifiers\":[\"fire_rate mul_pct +10\",\"recoil_v mul_pct +6\",\"recoil_h mul_pct +6\"]}]"
+  ],
+  "kind": "extender",
+  "subtype": "behavior_module",
+  "fits": {
+   "type": "behavior_module",
+   "standard": "bm_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 140,
+  "complexity": 2,
+  "requires": [
+   "fu_bay"
+  ],
+  "special": "Rate Dial: slow (Ctl+6, Rate-5), mid, fast (Rate+5, Ctl-4)",
+  "category": "extender",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1722,
+  "since": 1,
+  "part_family": "ext_f_drop_in_fire_control_modules"
+ }
+]

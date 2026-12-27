@@ -1,0 +1,704 @@
+[
+ {
+  "id": "opt_etched_glass_low",
+  "name": "Etched Glass Low",
+  "desc": "Compact Low-power prism with an etched reticle.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 12,
+    "label": "Etched Glass Low"
+   }
+  ],
+  "optic": {
+   "zoom": 2,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "none"
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "prism",
+   "etched_reticle"
+  ],
+  "deferred": [
+   "the reticle works with no power"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.4,
+  "rarity": 0,
+  "price": 180,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Dead-battery safe: the reticle works unlit.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1409,
+  "since": 1,
+  "part_family": "opt_prism_sights"
+ },
+ {
+  "id": "opt_prism_brick_mid",
+  "name": "Prism Brick Mid",
+  "desc": "Heavy Mid-power prism, high glass quality.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Prism Brick Mid"
+   }
+  ],
+  "optic": {
+   "zoom": 4,
+   "ads_mult": 1.15,
+   "eye_relief_tol_m": 0.03
+  },
+  "malf": {
+   "immune": [
+    "glare"
+   ]
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "prism",
+   "immune:glare"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.45,
+  "rarity": 1,
+  "price": 270,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Clear glass: ignores the glare event.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1410,
+  "since": 1,
+  "part_family": "opt_prism_sights"
+ },
+ {
+  "id": "opt_slim_near_one",
+  "name": "Slim Near-One",
+  "desc": "Thin, nearly unity zoom.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1.5,
+   "ads_mult": 0.96,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "prism",
+   "both_eyes_open"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_k",
+   "also_fits": []
+  },
+  "mass_kg": 0.3,
+  "rarity": 1,
+  "price": 270,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Both eyes open: no FOV penalty from the zoom.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1411,
+  "since": 1,
+  "part_family": "opt_prism_sights"
+ },
+ {
+  "id": "opt_drop_ladder_prism",
+  "name": "Drop-Ladder Prism",
+  "desc": "Ladder marks out to long range.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Drop-Ladder Prism"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Drop-Ladder Prism",
+    "state": {
+     "range_marked": true
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 3,
+   "ads_mult": 1.15,
+   "eye_relief_tol_m": 0.03,
+   "mil_spacing_mrad": 1.0
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "prism",
+   "drop_ladder_reticle"
+  ],
+  "deferred": [
+   "range_marked` is true when the target distance is within 10 percent of a mark (marks at 100, 200 and 300 m)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.4,
+  "rarity": 1,
+  "price": 270,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Holdover marks: +2 Acc when the target is at a marked distance.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1412,
+  "since": 1,
+  "part_family": "opt_prism_sights"
+ },
+ {
+  "id": "opt_dusk_prism",
+  "name": "Dusk Prism",
+  "desc": "Illumination suited to NV.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Dusk Prism",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 2,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "power": {
+   "draw": "low"
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "prism",
+   "nv",
+   "nv_compatible"
+  ],
+  "deferred": [
+   "deferred: nv: the reticle stays visible with NV gear"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.4,
+  "rarity": 1,
+  "price": 270,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Night glow: the reticle stays visible with NV gear.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1413,
+  "since": 1,
+  "part_family": "opt_prism_sights"
+ },
+ {
+  "id": "opt_tank_prism_high",
+  "name": "Tank Prism High",
+  "desc": "Fixed High-power prism built like a tank.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 16,
+    "label": "Tank Prism High"
+   }
+  ],
+  "optic": {
+   "zoom": 5,
+   "ads_mult": 1.25,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": -2
+  },
+  "malf": {
+   "immune": [
+    "zero_drift"
+   ]
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "prism",
+   "shockproof",
+   "immune:zero_drift"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.6,
+  "rarity": 2,
+  "price": 405,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Shockproof: no zero drift from any impact or heavy fire.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1414,
+  "since": 1,
+  "part_family": "opt_prism_sights"
+ },
+ {
+  "id": "opt_carbine_prism",
+  "name": "Carbine Prism",
+  "desc": "Short prism for short barrels.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Carbine Prism",
+    "state": {
+     "range_band": {
+      "ne": "long"
+     }
+    }
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Carbine Prism",
+    "when": {
+     "none": [
+      "fam:pistol"
+     ],
+     "scope": "fire_unit"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 2,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "prism",
+   "tuned:pistol"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "mass_kg": 0.2,
+  "rarity": 0,
+  "price": 180,
+  "complexity": 1,
+  "deferred": [
+   "tuned to `fam:pistol`: provides `tuned:pistol`",
+   "wrong-family penalty `spread mul_pct +8 when {\"none\":[\"fam:pistol\"],\"scope\":\"fire_unit\"}`"
+  ],
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Short-range match: +1 Acc under mid range.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1415,
+  "since": 1,
+  "part_family": "opt_prism_sights"
+ },
+ {
+  "id": "opt_triple_reticle_prism",
+  "name": "Triple Reticle Prism",
+  "desc": "Pick from three reticles.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Triple Reticle Prism"
+   }
+  ],
+  "optic": {
+   "zoom": 3,
+   "ads_mult": 1.15,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "prism",
+   "reticle_toggle"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"a\",\"default\":true},{\"id\":\"b\"},{\"id\":\"c\"}]",
+   "each setting selects one reticle id from the optic `reticle_options",
+   "switching takes 1 action"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.4,
+  "rarity": 1,
+  "price": 270,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Reticle toggle: cycle three sets in 1 action.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1416,
+  "since": 1,
+  "part_family": "opt_prism_sights"
+ },
+ {
+  "id": "opt_fisheye_prism",
+  "name": "Fisheye Prism",
+  "desc": "Wide FOV, small distortion.",
+  "impl": "D",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1.5,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": 3
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "prism",
+   "wide_angle"
+  ],
+  "deferred": [
+   "deferred: edge distortion: spread mul_pct +8 per step off center (`aim_offset_steps`), shader-only in v1"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.4,
+  "rarity": 1,
+  "price": 270,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Edge distortion: Acc falls by 1 for each step off center.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1417,
+  "since": 1,
+  "part_family": "opt_prism_sights"
+ },
+ {
+  "id": "opt_loose_eye_prism",
+  "name": "Loose-Eye Prism",
+  "desc": "Forgiving eye position.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 3,
+   "ads_mult": 1.15,
+   "eye_relief_tol_m": 0.12
+  },
+  "tags": [
+   "rk_scope",
+   "reticle_slot",
+   "prism"
+  ],
+  "deferred": [
+   "ignores head-position penalties (no wrong-eye-relief flag)"
+  ],
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.4,
+  "rarity": 2,
+  "price": 405,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "reticle",
+    "type": "accessory",
+    "standard": "ret_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_reticle",
+    "role": "reticle"
+   },
+   {
+    "id": "opt_acc",
+    "type": "accessory",
+    "standard": "opt_acc",
+    "rule": "optional",
+    "capacity": 2,
+    "anchor": "slot_opt_acc",
+    "role": "opt_acc"
+   }
+  ],
+  "special": "Eye-relief free: ignores head-position penalties.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1418,
+  "since": 1,
+  "part_family": "opt_prism_sights"
+ }
+]

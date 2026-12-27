@@ -1,0 +1,591 @@
+[
+ {
+  "id": "rcv_ridge_r1",
+  "name": "Ridge R1 Receiver",
+  "desc": "",
+  "modifiers": [],
+  "ammo": {
+   "accepts": [
+    "cal_ridge"
+   ]
+  },
+  "class": "rifle",
+  "fire_unit_slots": 1,
+  "weight_ref": 3.0,
+  "base_stats": {
+   "fire_rate": 600,
+   "spread": 6.0,
+   "recoil_v": 40,
+   "recoil_h": 12,
+   "range": 55,
+   "noise": 70,
+   "heat_gain": 30,
+   "durability": 80,
+   "reliability": 78,
+   "handling": 70,
+   "steadiness": 50,
+   "reload_time": 2.4
+  },
+  "cycle": {
+   "modes": [
+    "semi",
+    "auto"
+   ]
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_std"
+  },
+  "complexity_budget": 100,
+  "shell": true,
+  "tags": [
+   "barrel_nut",
+   "buf_tube",
+   "class:rifle",
+   "cycle:gas",
+   "fam:inter",
+   "feed:box",
+   "hammer_fired",
+   "layout:conventional",
+   "mode:auto",
+   "mode:semi",
+   "muzzle_mount",
+   "platform:ridge",
+   "rail:top",
+   "rail_top",
+   "stock_mount"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger",
+    "explode": [
+     0.2,
+     -1,
+     0.3
+    ]
+   },
+   {
+    "id": "hammer",
+    "type": "firing_pin",
+    "standard": "pin_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_hammer",
+    "role": "pin",
+    "explode": [
+     -0.6,
+     -0.9,
+     0.2
+    ]
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "bolt",
+    "type": "bolt",
+    "standard": "bolt_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_bolt",
+    "role": "bolt",
+    "explode": [
+     0,
+     0.4,
+     1
+    ]
+   },
+   {
+    "id": "charging_handle",
+    "type": "charging_handle",
+    "standard": "chg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_charging_handle",
+    "role": "charging",
+    "explode": [
+     -1,
+     0.6,
+     0
+    ]
+   },
+   {
+    "id": "handguard",
+    "type": "handguard",
+    "standard": "hg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_handguard",
+    "role": "handguard",
+    "also_accepts": [
+     "hg_b",
+     "hg_heavy"
+    ]
+   },
+   {
+    "id": "stock",
+    "type": "stock",
+    "standard": "stk_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_stock",
+    "role": "stock",
+    "also_accepts": [
+     "stk_fold"
+    ],
+    "explode": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "grip",
+    "type": "grip",
+    "standard": "grip_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_grip",
+    "role": "grip",
+    "explode": [
+     -0.4,
+     -1,
+     0
+    ]
+   },
+   {
+    "id": "rail_top",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_top",
+    "role": "rail_top",
+    "also_accepts": [
+     "rail_k"
+    ],
+    "explode": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear",
+    "explode": [
+     -0.5,
+     1,
+     0
+    ]
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "buffer",
+    "type": "buffer",
+    "standard": "buf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_buffer",
+    "role": "buffer"
+   },
+   {
+    "id": "bolt_release",
+    "type": "bolt_release",
+    "standard": "rel_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_bolt_release",
+    "role": "release"
+   }
+  ],
+  "mass_kg": 0.95,
+  "price": 240,
+  "rarity": 0,
+  "complexity": 4,
+  "span": 1,
+  "category": "receiver",
+  "kind": "part",
+  "part_family": "ridge_receiver",
+  "asset": {
+   "builder": "receiver",
+   "variant": "r1",
+   "anchors": {
+    "slot_fu_1": "slot:barrel",
+    "slot_trigger_group": "slot:trigger",
+    "slot_hammer": "slot:hammer",
+    "slot_selector": "slot:selector",
+    "slot_bolt": "slot:bolt",
+    "slot_charging_handle": "slot:charging_handle",
+    "slot_handguard": "slot:handguard",
+    "slot_stock": "slot:stock",
+    "slot_grip": "slot:grip",
+    "slot_rail_top": "slot:optic",
+    "slot_sight_rear": "slot:rear_sight"
+   },
+   "points": {
+    "slot_spring": [
+     -0.16,
+     0,
+     0
+    ],
+    "slot_buffer": [
+     -0.205,
+     0,
+     0
+    ],
+    "slot_bolt_release": [
+     -0.07,
+     -0.012,
+     0.019
+    ]
+   },
+   "unit_anchors": {
+    "feed": "slot:magazine"
+   }
+  },
+  "uid": 2205,
+  "since": 2
+ },
+ {
+  "id": "rcv_ridge_r1s",
+  "name": "Ridge R1-S Slim Receiver",
+  "desc": "",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 4,
+    "label": "Ridge R1-S Slim Receiver"
+   }
+  ],
+  "ammo": {
+   "accepts": [
+    "cal_ridge",
+    "cal_plover"
+   ]
+  },
+  "class": "rifle",
+  "fire_unit_slots": 1,
+  "weight_ref": 3.0,
+  "base_stats": {
+   "fire_rate": 600,
+   "spread": 6.0,
+   "recoil_v": 40,
+   "recoil_h": 12,
+   "range": 55,
+   "noise": 70,
+   "heat_gain": 30,
+   "durability": 80,
+   "reliability": 78,
+   "handling": 70,
+   "steadiness": 50,
+   "reload_time": 2.4
+  },
+  "cycle": {
+   "modes": [
+    "semi",
+    "auto"
+   ]
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_std"
+  },
+  "complexity_budget": 100,
+  "shell": true,
+  "tags": [
+   "barrel_nut",
+   "buf_tube",
+   "class:rifle",
+   "cycle:gas",
+   "fam:inter",
+   "feed:box",
+   "hammer_fired",
+   "layout:conventional",
+   "light_frame",
+   "mode:auto",
+   "mode:semi",
+   "muzzle_mount",
+   "platform:ridge",
+   "rail:top",
+   "rail_top",
+   "stock_mount"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger",
+    "explode": [
+     0.2,
+     -1,
+     0.3
+    ]
+   },
+   {
+    "id": "hammer",
+    "type": "firing_pin",
+    "standard": "pin_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_hammer",
+    "role": "pin",
+    "explode": [
+     -0.6,
+     -0.9,
+     0.2
+    ]
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "bolt",
+    "type": "bolt",
+    "standard": "bolt_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_bolt",
+    "role": "bolt",
+    "explode": [
+     0,
+     0.4,
+     1
+    ]
+   },
+   {
+    "id": "charging_handle",
+    "type": "charging_handle",
+    "standard": "chg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_charging_handle",
+    "role": "charging",
+    "explode": [
+     -1,
+     0.6,
+     0
+    ]
+   },
+   {
+    "id": "handguard",
+    "type": "handguard",
+    "standard": "hg_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_handguard",
+    "role": "handguard",
+    "also_accepts": [
+     "hg_b",
+     "hg_heavy"
+    ]
+   },
+   {
+    "id": "stock",
+    "type": "stock",
+    "standard": "stk_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_stock",
+    "role": "stock",
+    "also_accepts": [
+     "stk_fold"
+    ],
+    "explode": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "grip",
+    "type": "grip",
+    "standard": "grip_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_grip",
+    "role": "grip",
+    "explode": [
+     -0.4,
+     -1,
+     0
+    ]
+   },
+   {
+    "id": "rail_top",
+    "type": "optic_mount",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_top",
+    "role": "rail_top",
+    "also_accepts": [
+     "rail_k"
+    ],
+    "explode": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear",
+    "explode": [
+     -0.5,
+     1,
+     0
+    ]
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "buffer",
+    "type": "buffer",
+    "standard": "buf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_buffer",
+    "role": "buffer"
+   },
+   {
+    "id": "bolt_release",
+    "type": "bolt_release",
+    "standard": "rel_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_bolt_release",
+    "role": "release"
+   }
+  ],
+  "mass_kg": 0.72,
+  "price": 310,
+  "rarity": 1,
+  "complexity": 4,
+  "span": 1,
+  "category": "receiver",
+  "kind": "part",
+  "part_family": "ridge_receiver",
+  "asset": {
+   "builder": "receiver",
+   "variant": "r1s",
+   "anchors": {
+    "slot_fu_1": "slot:barrel",
+    "slot_trigger_group": "slot:trigger",
+    "slot_hammer": "slot:hammer",
+    "slot_selector": "slot:selector",
+    "slot_bolt": "slot:bolt",
+    "slot_charging_handle": "slot:charging_handle",
+    "slot_handguard": "slot:handguard",
+    "slot_stock": "slot:stock",
+    "slot_grip": "slot:grip",
+    "slot_rail_top": "slot:optic",
+    "slot_sight_rear": "slot:rear_sight"
+   },
+   "points": {
+    "slot_spring": [
+     -0.16,
+     0,
+     0
+    ],
+    "slot_buffer": [
+     -0.205,
+     0,
+     0
+    ],
+    "slot_bolt_release": [
+     -0.07,
+     -0.012,
+     0.019
+    ]
+   },
+   "unit_anchors": {
+    "feed": "slot:magazine"
+   }
+  },
+  "uid": 2206,
+  "since": 2
+ }
+]

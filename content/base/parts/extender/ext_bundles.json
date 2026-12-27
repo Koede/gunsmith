@@ -1,0 +1,351 @@
+[
+ {
+  "id": "ext_bundle_std",
+  "name": "Standard Unit Bundle",
+  "category": "extender",
+  "kind": "part",
+  "part_family": "ext_bundles",
+  "desc": "Seats one barrel, chamber, firing pin and feed as a fire unit",
+  "fits": {
+   "type": "fire_unit",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "barrel",
+    "type": "barrel",
+    "standard": "shank_l",
+    "also_accepts": [
+     "shank_m",
+     "shank_s"
+    ],
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_barrel",
+    "role": "barrel"
+   },
+   {
+    "id": "chamber",
+    "type": "chamber",
+    "standard": "fu_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_chamber",
+    "role": "chamber"
+   },
+   {
+    "id": "pin",
+    "type": "firing_pin",
+    "standard": "fu_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_pin",
+    "role": "pin"
+   },
+   {
+    "id": "feed",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "also_accepts": [
+     "well_s",
+     "well_p",
+     "well_h"
+    ],
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_feed",
+    "role": "feed"
+   }
+  ],
+  "tags": [],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "modifiers": [],
+  "mass_kg": 0.0,
+  "complexity": 0,
+  "span": 1,
+  "price": 0,
+  "rarity": 0,
+  "uid": 2004,
+  "since": 1
+ },
+ {
+  "id": "ext_bundle_breech",
+  "name": "Breech Unit Bundle",
+  "category": "extender",
+  "kind": "part",
+  "part_family": "ext_bundles",
+  "desc": "Seats one barrel, chamber, firing pin and feed as a fire unit",
+  "fits": {
+   "type": "fire_unit",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "barrel",
+    "type": "barrel",
+    "standard": "shank_l",
+    "also_accepts": [
+     "shank_m",
+     "shank_s"
+    ],
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_barrel",
+    "role": "barrel"
+   },
+   {
+    "id": "chamber",
+    "type": "chamber",
+    "standard": "fu_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_chamber",
+    "role": "chamber"
+   },
+   {
+    "id": "pin",
+    "type": "firing_pin",
+    "standard": "fu_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_pin",
+    "role": "pin"
+   },
+   {
+    "id": "feed",
+    "type": "feed",
+    "standard": "fu_a",
+    "also_accepts": [],
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_feed",
+    "role": "feed"
+   }
+  ],
+  "tags": [],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "modifiers": [],
+  "mass_kg": 0.0,
+  "complexity": 0,
+  "span": 1,
+  "price": 0,
+  "rarity": 0,
+  "uid": 2005,
+  "since": 1
+ },
+ {
+  "id": "ext_bundle_tube",
+  "name": "Tube Unit Bundle",
+  "category": "extender",
+  "kind": "part",
+  "part_family": "ext_bundles",
+  "desc": "Seats one barrel, chamber, firing pin and feed as a fire unit",
+  "fits": {
+   "type": "fire_unit",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "barrel",
+    "type": "barrel",
+    "standard": "shank_l",
+    "also_accepts": [
+     "shank_m",
+     "shank_s"
+    ],
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_barrel",
+    "role": "barrel"
+   },
+   {
+    "id": "chamber",
+    "type": "chamber",
+    "standard": "fu_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_chamber",
+    "role": "chamber"
+   },
+   {
+    "id": "pin",
+    "type": "firing_pin",
+    "standard": "fu_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_pin",
+    "role": "pin"
+   },
+   {
+    "id": "feed",
+    "type": "feed",
+    "standard": "fu_a",
+    "also_accepts": [],
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_feed",
+    "role": "feed"
+   }
+  ],
+  "tags": [],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "modifiers": [],
+  "mass_kg": 0.0,
+  "complexity": 0,
+  "span": 1,
+  "price": 0,
+  "rarity": 0,
+  "uid": 2006,
+  "since": 1
+ },
+ {
+  "id": "ext_bundle_belt",
+  "name": "Belt Unit Bundle",
+  "category": "extender",
+  "kind": "part",
+  "part_family": "ext_bundles",
+  "desc": "Seats one barrel, chamber, firing pin and feed as a fire unit",
+  "fits": {
+   "type": "fire_unit",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "barrel",
+    "type": "barrel",
+    "standard": "shank_l",
+    "also_accepts": [
+     "shank_m",
+     "shank_s"
+    ],
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_barrel",
+    "role": "barrel"
+   },
+   {
+    "id": "chamber",
+    "type": "chamber",
+    "standard": "fu_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_chamber",
+    "role": "chamber"
+   },
+   {
+    "id": "pin",
+    "type": "firing_pin",
+    "standard": "fu_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_pin",
+    "role": "pin"
+   },
+   {
+    "id": "feed",
+    "type": "feed",
+    "standard": "fu_a",
+    "also_accepts": [],
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_feed",
+    "role": "feed"
+   }
+  ],
+  "tags": [],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "modifiers": [],
+  "mass_kg": 0.0,
+  "complexity": 0,
+  "span": 1,
+  "price": 0,
+  "rarity": 0,
+  "uid": 2007,
+  "since": 1
+ },
+ {
+  "id": "ext_bundle_revolver",
+  "name": "Cylinder Unit Bundle",
+  "category": "extender",
+  "kind": "part",
+  "part_family": "ext_bundles",
+  "desc": "Seats one barrel, chamber, firing pin and feed as a fire unit",
+  "fits": {
+   "type": "fire_unit",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "barrel",
+    "type": "barrel",
+    "standard": "shank_l",
+    "also_accepts": [
+     "shank_m",
+     "shank_s"
+    ],
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_barrel",
+    "role": "barrel"
+   },
+   {
+    "id": "chamber",
+    "type": "chamber",
+    "standard": "fu_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_chamber",
+    "role": "chamber"
+   },
+   {
+    "id": "pin",
+    "type": "firing_pin",
+    "standard": "fu_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_pin",
+    "role": "pin"
+   },
+   {
+    "id": "feed",
+    "type": "feed",
+    "standard": "fu_a",
+    "also_accepts": [],
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_feed",
+    "role": "feed"
+   }
+  ],
+  "tags": [],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "modifiers": [],
+  "mass_kg": 0.0,
+  "complexity": 0,
+  "span": 1,
+  "price": 0,
+  "rarity": 0,
+  "uid": 2008,
+  "since": 1
+ }
+]

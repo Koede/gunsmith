@@ -1,0 +1,1167 @@
+[
+ {
+  "id": "mag_harrowgate_stagger",
+  "name": "Harrowgate Stagger",
+  "desc": "Standard double-stack, the baseline everything is balanced against",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 15,
+    "label": "Harrowgate Stagger"
+   }
+  ],
+  "tags": [
+   "feed:box",
+   "well_s"
+  ],
+  "deferred": [
+   "reference part, no quirks"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.13,
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Reference part: no quirks",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1190,
+  "since": 1,
+  "part_family": "mag_double_stack_and_dual_feed_box_magazines"
+ },
+ {
+  "id": "mag_wide_body_stack",
+  "name": "Wide-Body Stack",
+  "desc": "Fat mag, huge capacity, grip bulks up",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 20,
+    "label": "Wide-Body Stack"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -6,
+    "label": "Wide-Body Stack"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Wide-Body Stack",
+    "state": {
+     "hands": "two"
+    }
+   }
+  ],
+  "extra": {
+   "stealth": -2
+  },
+  "tags": [
+   "feed:box",
+   "well_s"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Hnd penalty halved when firing two-handed",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1191,
+  "since": 1,
+  "part_family": "mag_double_stack_and_dual_feed_box_magazines"
+ },
+ {
+  "id": "mag_smg_curve_stack",
+  "name": "SMG Curve Stack",
+  "desc": "Short wide staggered mag, curved for SMGs",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 25,
+    "label": "SMG Curve Stack"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "SMG Curve Stack"
+   }
+  ],
+  "tags": [
+   "feed:box",
+   "well_p",
+   "curved"
+  ],
+  "deferred": [
+   "the feed ignores gun tilt (`malf.immune [\"tilt_jam\"]`)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "smg",
+    "pistol"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_p",
+   "also_fits": []
+  },
+  "mass_kg": 0.19,
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Feed ignores weapon tilt",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1192,
+  "since": 1,
+  "part_family": "mag_double_stack_and_dual_feed_box_magazines"
+ },
+ {
+  "id": "mag_burst_stick",
+  "name": "Burst Stick",
+  "desc": "Long stick for suppressive bursts",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 32,
+    "label": "Burst Stick"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Burst Stick"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 20,
+    "label": "Burst Stick"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Burst Stick",
+    "state": {
+     "mode": "burst"
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Burst Stick",
+    "state": {
+     "mode": "burst"
+    }
+   }
+  ],
+  "tags": [
+   "feed:box",
+   "well_p"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "smg",
+    "pistol"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_p",
+   "also_fits": []
+  },
+  "mass_kg": 0.23,
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Rec - during bursts only",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1193,
+  "since": 1,
+  "part_family": "mag_double_stack_and_dual_feed_box_magazines"
+ },
+ {
+  "id": "mag_straight_rifle_stick",
+  "name": "Straight Rifle Stick",
+  "desc": "Straight-sided rifle mag, the all-rounder",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 30,
+    "label": "Straight Rifle Stick"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Straight Rifle Stick"
+   }
+  ],
+  "tags": [
+   "feed:box",
+   "well_r"
+  ],
+  "deferred": [
+   "pairs with any coupler (section 11) at no reliability penalty"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Pairs with any Coupler at no Rel penalty",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1194,
+  "since": 1,
+  "part_family": "mag_double_stack_and_dual_feed_box_magazines"
+ },
+ {
+  "id": "mag_banana_curve",
+  "name": "Banana Curve",
+  "desc": "Curved dual-stack for a tilted feed angle",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 30,
+    "label": "Banana Curve"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Banana Curve"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Banana Curve"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Banana Curve",
+    "state": {
+     "stance": "prone"
+    }
+   }
+  ],
+  "tags": [
+   "feed:box",
+   "well_r",
+   "curved"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.21,
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Prone - (digs into the ground)",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1195,
+  "since": 1,
+  "part_family": "mag_double_stack_and_dual_feed_box_magazines"
+ },
+ {
+  "id": "mag_twin_tier_overstack",
+  "name": "Twin-Tier Overstack",
+  "desc": "Oversized dual-stack, near drum capacity",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 45,
+    "label": "Twin-Tier Overstack"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -6,
+    "label": "Twin-Tier Overstack"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -6,
+    "label": "Twin-Tier Overstack",
+    "state": {
+     "stance": "prone"
+    }
+   }
+  ],
+  "tags": [
+   "feed:box",
+   "well_r",
+   "mag_ext"
+  ],
+  "deferred": [
+   "counts as an extender part (tag `mag_ext`)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.39,
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Counts as an Ext part; Prone --",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1196,
+  "since": 1,
+  "part_family": "mag_double_stack_and_dual_feed_box_magazines"
+ },
+ {
+  "id": "mag_carbine_short_stack",
+  "name": "Carbine Short Stack",
+  "desc": "Short double-stack for carbines, hides under stocks",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 10,
+    "label": "Carbine Short Stack"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 6,
+    "label": "Carbine Short Stack"
+   }
+  ],
+  "extra": {
+   "stealth": 2
+  },
+  "tags": [
+   "feed:box",
+   "well_r"
+  ],
+  "deferred": [
+   "no conceal penalty while the stock is folded (conceal is stored only, `extra.stealth`)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "No Con penalty while the stock is folded",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1197,
+  "since": 1,
+  "part_family": "mag_double_stack_and_dual_feed_box_magazines"
+ },
+ {
+  "id": "mag_squad_mid_stack",
+  "name": "Squad Mid Stack",
+  "desc": "Mid-size, balanced prone and standing",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 24,
+    "label": "Squad Mid Stack"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Squad Mid Stack"
+   }
+  ],
+  "tags": [
+   "feed:box",
+   "well_r"
+  ],
+  "deferred": [
+   "ignores stance-swap time penalties (`handling.stance_swap_pct` 0)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.18,
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Ignores stance-swap penalties",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1198,
+  "since": 1,
+  "part_family": "mag_double_stack_and_dual_feed_box_magazines"
+ },
+ {
+  "id": "mag_heavy_shell_stack",
+  "name": "Heavy-Shell Stack",
+  "desc": "Shell-reinforced double-stack for heavy rounds",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 18,
+    "label": "Heavy-Shell Stack"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 15,
+    "label": "Heavy-Shell Stack"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Heavy-Shell Stack",
+    "when": {
+     "has": "fam:mag",
+     "scope": "fire_unit"
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Heavy-Shell Stack",
+    "when": {
+     "has": "fam:mag",
+     "scope": "fire_unit"
+    }
+   }
+  ],
+  "tags": [
+   "feed:box",
+   "well_h"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "mag"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_h",
+   "also_fits": []
+  },
+  "mass_kg": 0.19,
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Rec - on Fam Mag guns",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1199,
+  "since": 1,
+  "part_family": "mag_double_stack_and_dual_feed_box_magazines"
+ },
+ {
+  "id": "mag_split_dual_feed",
+  "name": "Split Dual-Feed",
+  "desc": "Two feed throats in one body",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 30,
+    "label": "Split Dual-Feed"
+   }
+  ],
+  "handling": {
+   "toggle_time_s": 0.5
+  },
+  "tags": [
+   "feed:box",
+   "well_r",
+   "dual_ammo"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"lane_a\",\"label\":\"Lane A\",\"default\":true},{\"id\":\"lane_b\",\"label\":\"Lane B\"}]",
+   "two feed lanes of 15 rounds, each holding its own load",
+   "the toggle selects which lane feeds the chamber"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "mass_kg": 0.17,
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "special": "Toggle between two ammo types; toggling costs one beat",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1200,
+  "since": 1,
+  "part_family": "mag_double_stack_and_dual_feed_box_magazines"
+ }
+]

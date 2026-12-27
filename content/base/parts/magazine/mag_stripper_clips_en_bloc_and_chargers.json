@@ -1,0 +1,416 @@
+[
+ {
+  "id": "mag_stripper_clip",
+  "name": "Stripper Clip",
+  "desc": "Standard clip, push-down load",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 5,
+    "label": "Stripper Clip"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Stripper Clip"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Stripper Clip"
+   }
+  ],
+  "tags": [
+   "clip_slot"
+  ],
+  "deferred": [
+   "loads two clips per reload",
+   "each clip beyond the first adds `reload_time mul_pct +10` (one Rld step)"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "requires": [
+   "clip_bridge"
+  ],
+  "offers": [
+   {
+    "id": "loader",
+    "type": "loader",
+    "standard": "loader_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_loader",
+    "role": "loader"
+   }
+  ],
+  "special": "Loads two clips per reload; each clip beyond the first costs one Rld step",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1248,
+  "since": 1,
+  "part_family": "mag_stripper_clips_en_bloc_and_chargers"
+ },
+ {
+  "id": "mag_en_bloc_clip",
+  "name": "En-Bloc Clip",
+  "desc": "Clip goes in with rounds, ejects when empty",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 8,
+    "label": "En-Bloc Clip"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "En-Bloc Clip"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "En-Bloc Clip"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "the clip ejects when empty, ready for the next"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   {
+    "tag": "feed:enbloc",
+    "scope": "host"
+   }
+  ],
+  "special": "Ejects on empty, ready for the next",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1249,
+  "since": 1,
+  "part_family": "mag_stripper_clips_en_bloc_and_chargers"
+ },
+ {
+  "id": "mag_chime_clip",
+  "name": "Chime Clip",
+  "desc": "En-bloc with a ringing ejection",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 8,
+    "label": "Chime Clip"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Chime Clip"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 12,
+    "label": "Chime Clip"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "on each ejection the unit emits a noise event of 60 points (the ring)"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   {
+    "tag": "feed:enbloc",
+    "scope": "host"
+   }
+  ],
+  "special": "Rld ++ but the ring adds a noise event of 60 points on each ejection",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1250,
+  "since": 1,
+  "part_family": "mag_stripper_clips_en_bloc_and_chargers"
+ },
+ {
+  "id": "mag_charger_strip",
+  "name": "Charger Strip",
+  "desc": "Pocket-friendly strip",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 6,
+    "label": "Charger Strip"
+   }
+  ],
+  "extra": {
+   "stealth": 2
+  },
+  "tags": [],
+  "deferred": [
+   "holds 6, takes no pouch slot (`economy.pouch_slots` 0)"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "requires": [
+   "clip_bridge"
+  ],
+  "special": "Holds only 6, but takes no slot",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1251,
+  "since": 1,
+  "part_family": "mag_stripper_clips_en_bloc_and_chargers"
+ },
+ {
+  "id": "mag_bandoleer_clips",
+  "name": "Bandoleer Clips",
+  "desc": "Pre-loaded clip belt",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 5,
+    "label": "Bandoleer Clips"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Bandoleer Clips"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "carries 6 clips",
+   "one clip is drawn per reload"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   "clip_bridge"
+  ],
+  "special": "Carries 6 clips; one clip drawn per reload",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1252,
+  "since": 1,
+  "part_family": "mag_stripper_clips_en_bloc_and_chargers"
+ },
+ {
+  "id": "mag_paper_packet",
+  "name": "Paper Packet",
+  "desc": "Single-use packet, cheap",
+  "impl": "E",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 5,
+    "label": "Paper Packet"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Paper Packet"
+   }
+  ],
+  "economy": {
+   "cost_step": -2
+  },
+  "tags": [],
+  "deferred": [
+   "economy hook: consumed on use (economy hook)"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   "clip_bridge"
+  ],
+  "special": "Consumed on use",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1253,
+  "since": 1,
+  "part_family": "mag_stripper_clips_en_bloc_and_chargers"
+ },
+ {
+  "id": "mag_twin_rail_guide",
+  "name": "Twin-Rail Guide",
+  "desc": "Dual-sided charger guide",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Twin-Rail Guide"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Twin-Rail Guide"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "load from either side"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   "clip_bridge"
+  ],
+  "special": "Load from either side",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1254,
+  "since": 1,
+  "part_family": "mag_stripper_clips_en_bloc_and_chargers"
+ },
+ {
+  "id": "mag_hopper_charger",
+  "name": "Hopper Charger",
+  "desc": "Loose-round hopper that feeds the receiver",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 10,
+    "label": "Hopper Charger"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Hopper Charger"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "two-beat reload that works with loose ammo"
+  ],
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "requires": [
+   "clip_bridge"
+  ],
+  "special": "Two-beat reload that works with loose ammo",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "uid": 1255,
+  "since": 1,
+  "part_family": "mag_stripper_clips_en_bloc_and_chargers"
+ }
+]

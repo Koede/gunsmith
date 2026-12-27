@@ -1,0 +1,87 @@
+[
+ {
+  "id": "bolt_ridge_std",
+  "name": "Ridge Bolt Carrier Group",
+  "desc": "Carrier, bolt head, gas key and cam pin.",
+  "modifiers": [],
+  "ammo": {
+   "accepts": [
+    "cal_ridge",
+    "cal_plover"
+   ]
+  },
+  "fits": {
+   "type": "bolt",
+   "standard": "bolt_a",
+   "also_fits": []
+  },
+  "tags": [
+   "bolt:standard"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.34,
+  "price": 90,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "bolt",
+  "kind": "part",
+  "part_family": "ridge_bcg",
+  "asset": {
+   "builder": "internals",
+   "variant": "bcg_std"
+  },
+  "uid": 2287,
+  "since": 2
+ },
+ {
+  "id": "bolt_ridge_skel",
+  "name": "Ridge Skeleton Carrier",
+  "desc": "Windowed carrier. Quicker cycling.",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Ridge Skeleton Carrier"
+   }
+  ],
+  "ammo": {
+   "accepts": [
+    "cal_ridge",
+    "cal_strake"
+   ]
+  },
+  "fits": {
+   "type": "bolt",
+   "standard": "bolt_a",
+   "also_fits": []
+  },
+  "tags": [
+   "bolt:light"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.29,
+  "price": 150,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "bolt",
+  "kind": "part",
+  "part_family": "ridge_bcg",
+  "asset": {
+   "builder": "internals",
+   "variant": "bcg_skel"
+  },
+  "uid": 2288,
+  "since": 2
+ }
+]

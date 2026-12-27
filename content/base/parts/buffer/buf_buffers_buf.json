@@ -1,0 +1,783 @@
+[
+ {
+  "id": "buf_standard_buffer",
+  "name": "Standard Buffer",
+  "desc": "Baseline",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [],
+  "deferred": [
+   "reference buffer, no quirks"
+  ],
+  "fits": {
+   "type": "buffer",
+   "standard": "buf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "special": "Baseline: no bonus, no penalty",
+  "category": "buffer",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1776,
+  "since": 1,
+  "part_family": "buf_buffers_buf"
+ },
+ {
+  "id": "buf_flywheel_buffer",
+  "name": "Flywheel Buffer",
+  "desc": "Heavy mass slows the cycle, then spins up",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Flywheel Buffer"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Flywheel Buffer"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Flywheel Buffer"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 3,
+    "label": "Flywheel Buffer"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Flywheel Buffer",
+    "state": {
+     "shot_in_string": {
+      "gte": 5
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "buffer",
+   "standard": "buf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "special": "Spin-Up: the rate penalty eases after the fourth shot of a string",
+  "category": "buffer",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1777,
+  "since": 1,
+  "part_family": "buf_buffers_buf"
+ },
+ {
+  "id": "buf_snap_buffer",
+  "name": "Snap Buffer",
+  "desc": "Fast cycle with a smooth first shot",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Snap Buffer"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 7.5,
+    "label": "Snap Buffer"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 7.5,
+    "label": "Snap Buffer"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -7.5,
+    "label": "Snap Buffer",
+    "state": {
+     "shot_in_string": {
+      "lte": 1
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -7.5,
+    "label": "Snap Buffer",
+    "state": {
+     "shot_in_string": {
+      "lte": 1
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "buffer",
+   "standard": "buf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "special": "Quick Cycle: faster cycle, rougher recoil, but the first shot of a string is smooth",
+  "category": "buffer",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1778,
+  "since": 1,
+  "part_family": "buf_buffers_buf"
+ },
+ {
+  "id": "buf_weight_stack_buffer",
+  "name": "Weight Stack Buffer",
+  "desc": "Add or remove weights; the one tunable buffer",
+  "impl": "S",
+  "modifiers": [],
+  "tags": [
+   "tuning_ui"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"heavy\",\"modifiers\":[\"recoil_v mul_pct -12\",\"recoil_h mul_pct -12\",\"fire_rate mul_pct -12\"]},{\"id\":\"mid\",\"default\":true},{\"id\":\"light\",\"modifiers\":[\"recoil_v mul_pct +9\",\"recoil_h mul_pct +9\",\"fire_rate mul_pct +12\"]}]",
+   "stage weights are set in the tuning UI at the workbench"
+  ],
+  "fits": {
+   "type": "buffer",
+   "standard": "buf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "special": "Dial: three weight steps (heavy, mid, light) trading Ctl for Rate, set at the bench",
+  "category": "buffer",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1779,
+  "since": 1,
+  "part_family": "buf_buffers_buf"
+ },
+ {
+  "id": "buf_hydraulic_buffer",
+  "name": "Hydraulic Buffer",
+  "desc": "Fluid-damped",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Hydraulic Buffer"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Hydraulic Buffer"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 2,
+    "label": "Hydraulic Buffer"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: the Ctl bonus holds in the cold (no cold penalty on Ctl exists in v1)"
+  ],
+  "fits": {
+   "type": "buffer",
+   "standard": "buf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "rarity": 1,
+  "price": 105,
+  "complexity": 1,
+  "special": "Fluid Cushion: Ctl bonus holds in the cold",
+  "category": "buffer",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1780,
+  "since": 1,
+  "part_family": "buf_buffers_buf"
+ },
+ {
+  "id": "buf_tungsten_core_buffer",
+  "name": "Tungsten Core Buffer",
+  "desc": "Densest core",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -18,
+    "label": "Tungsten Core Buffer"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -18,
+    "label": "Tungsten Core Buffer"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Tungsten Core Buffer"
+   }
+  ],
+  "tags": [
+   "premium"
+  ],
+  "deferred": [
+   "the biggest Ctl bonus of any buffer"
+  ],
+  "fits": {
+   "type": "buffer",
+   "standard": "buf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.35,
+  "rarity": 2,
+  "price": 247,
+  "complexity": 1,
+  "special": "Dense Core: the biggest Ctl bonus, with a sluggish rate",
+  "category": "buffer",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1781,
+  "since": 1,
+  "part_family": "buf_buffers_buf"
+ },
+ {
+  "id": "buf_dual_mass_buffer",
+  "name": "Dual-Mass Buffer",
+  "desc": "Two-mass design",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -13.5,
+    "label": "Dual-Mass Buffer"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -13.5,
+    "label": "Dual-Mass Buffer"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Dual-Mass Buffer"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Dual-Mass Buffer",
+    "state": {
+     "shot_in_string": {
+      "lte": 1
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Dual-Mass Buffer",
+    "state": {
+     "shot_in_string": {
+      "lte": 1
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "buffer",
+   "standard": "buf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "special": "Two Hits: first shot Ctl+4 more",
+  "category": "buffer",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1782,
+  "since": 1,
+  "part_family": "buf_buffers_buf"
+ },
+ {
+  "id": "buf_silent_buffer",
+  "name": "Silent Buffer",
+  "desc": "Soft stop",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -4,
+    "label": "Silent Buffer"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: action noise reduced",
+   "stored as Nz-4 above"
+  ],
+  "fits": {
+   "type": "buffer",
+   "standard": "buf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "special": "Soft Stop: action noise reduced",
+  "category": "buffer",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1783,
+  "since": 1,
+  "part_family": "buf_buffers_buf"
+ },
+ {
+  "id": "buf_carbon_eater_buffer",
+  "name": "Carbon-Eater Buffer",
+  "desc": "Scraper surface",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Carbon-Eater Buffer"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -1.5,
+    "label": "Carbon-Eater Buffer"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -1.5,
+    "label": "Carbon-Eater Buffer"
+   }
+  ],
+  "malf": {
+   "dirt_penalty_mult": 0.5
+  },
+  "tags": [],
+  "fits": {
+   "type": "buffer",
+   "standard": "buf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "special": "Self-Clean: dirt Rel penalties halved",
+  "category": "buffer",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1784,
+  "since": 1,
+  "part_family": "buf_buffers_buf"
+ },
+ {
+  "id": "buf_adaptive_sleeve_buffer",
+  "name": "Adaptive Sleeve Buffer",
+  "desc": "Self-tuning mass",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -4.5,
+    "label": "Adaptive Sleeve Buffer"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -4.5,
+    "label": "Adaptive Sleeve Buffer"
+   }
+  ],
+  "tags": [
+   "multi_cal"
+  ],
+  "deferred": [
+   "no ammo-swap penalties across families (no such penalty exists; `the part is the reference)",
+   "tuned families `[\"full\",\"inter\",\"mag\"]`"
+  ],
+  "fits": {
+   "type": "buffer",
+   "standard": "buf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 1,
+  "price": 105,
+  "complexity": 1,
+  "special": "Auto-Tune: no ammo-swap penalties across families",
+  "category": "buffer",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1785,
+  "since": 1,
+  "part_family": "buf_buffers_buf"
+ },
+ {
+  "id": "buf_stack_buffer",
+  "name": "Stack Buffer",
+  "desc": "Gains weight under sustained fire",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -1.5,
+    "label": "Stack Buffer",
+    "state": {
+     "shot_in_string": {
+      "gte": 1
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -1.5,
+    "label": "Stack Buffer",
+    "state": {
+     "shot_in_string": {
+      "gte": 1
+     }
+    }
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -1.5,
+    "label": "Stack Buffer",
+    "state": {
+     "shot_in_string": {
+      "gte": 2
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -1.5,
+    "label": "Stack Buffer",
+    "state": {
+     "shot_in_string": {
+      "gte": 2
+     }
+    }
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -1.5,
+    "label": "Stack Buffer",
+    "state": {
+     "shot_in_string": {
+      "gte": 3
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -1.5,
+    "label": "Stack Buffer",
+    "state": {
+     "shot_in_string": {
+      "gte": 3
+     }
+    }
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -1.5,
+    "label": "Stack Buffer",
+    "state": {
+     "shot_in_string": {
+      "gte": 4
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -1.5,
+    "label": "Stack Buffer",
+    "state": {
+     "shot_in_string": {
+      "gte": 4
+     }
+    }
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -1.5,
+    "label": "Stack Buffer",
+    "state": {
+     "shot_in_string": {
+      "gte": 5
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -1.5,
+    "label": "Stack Buffer",
+    "state": {
+     "shot_in_string": {
+      "gte": 5
+     }
+    }
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -1.5,
+    "label": "Stack Buffer",
+    "state": {
+     "shot_in_string": {
+      "gte": 6
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -1.5,
+    "label": "Stack Buffer",
+    "state": {
+     "shot_in_string": {
+      "gte": 6
+     }
+    }
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -1.5,
+    "label": "Stack Buffer",
+    "state": {
+     "shot_in_string": {
+      "gte": 7
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -1.5,
+    "label": "Stack Buffer",
+    "state": {
+     "shot_in_string": {
+      "gte": 7
+     }
+    }
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -1.5,
+    "label": "Stack Buffer",
+    "state": {
+     "shot_in_string": {
+      "gte": 8
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -1.5,
+    "label": "Stack Buffer",
+    "state": {
+     "shot_in_string": {
+      "gte": 8
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "buffer",
+   "standard": "buf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.25,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "special": "Stacking: Ctl+1 per shot up to +8, resets after 2s of rest",
+  "category": "buffer",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1786,
+  "since": 1,
+  "part_family": "buf_buffers_buf"
+ },
+ {
+  "id": "buf_burst_tuned_buffer",
+  "name": "Burst-Tuned Buffer",
+  "desc": "Tuned for short bursts",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Burst-Tuned Buffer"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Burst-Tuned Buffer",
+    "state": {
+     "mode": "burst",
+     "shot_in_string": {
+      "lte": 3
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Burst-Tuned Buffer",
+    "state": {
+     "mode": "burst",
+     "shot_in_string": {
+      "lte": 3
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "buffer",
+   "standard": "buf_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.15,
+  "rarity": 0,
+  "price": 45,
+  "complexity": 1,
+  "special": "Burst Smoothing: Ctl+8 on the first 3 shots of each burst",
+  "category": "buffer",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1787,
+  "since": 1,
+  "part_family": "buf_buffers_buf"
+ }
+]

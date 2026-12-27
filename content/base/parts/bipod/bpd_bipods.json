@@ -1,0 +1,400 @@
+[
+ {
+  "id": "bpd_folding_bipod",
+  "name": "Folding Bipod",
+  "desc": "Standard",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Folding Bipod",
+    "state": {
+     "stance": "prone"
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Folding Bipod",
+    "state": {
+     "stance": "prone"
+    }
+   }
+  ],
+  "handling": {
+   "deploy_time_s": 0.6
+  },
+  "tags": [
+   "bipod"
+  ],
+  "deferred": [
+   "Fold Away: the legs fold along the barrel",
+   "a deployed bipod sets the state `braced"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_under"
+   ]
+  },
+  "mass_kg": 0.438,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "special": "Fold Away: stows against the barrel",
+  "category": "bipod",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1955,
+  "since": 1,
+  "part_family": "bpd_bipods"
+ },
+ {
+  "id": "bpd_spring_legs",
+  "name": "Spring Legs",
+  "desc": "Quick deploy",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "deploy_time_pct": -20,
+   "auto_deploy_on_prone": true
+  },
+  "tags": [
+   "bipod"
+  ],
+  "deferred": [
+   "Auto-Deploy: the legs drop when the stance becomes prone"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_under"
+   ]
+  },
+  "mass_kg": 0.35,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "special": "Auto-Deploy: deploys when going prone",
+  "category": "bipod",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1956,
+  "since": 1,
+  "part_family": "bpd_bipods"
+ },
+ {
+  "id": "bpd_tall_reach_bipod",
+  "name": "Tall-Reach Bipod",
+  "desc": "High clearance",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Tall-Reach Bipod"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Tall-Reach Bipod",
+    "state": {
+     "deployed": true
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Tall-Reach Bipod",
+    "state": {
+     "deployed": true
+    }
+   }
+  ],
+  "handling": {
+   "deploy_height_cm": 45
+  },
+  "tags": [
+   "bipod"
+  ],
+  "deferred": [
+   "Clears Obstacles: deploys on cover up to 45 cm high (the standard bipod 30 cm)"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_under"
+   ]
+  },
+  "mass_kg": 0.35,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "special": "Clears Obstacles: deploys on high cover",
+  "category": "bipod",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1957,
+  "since": 1,
+  "part_family": "bpd_bipods"
+ },
+ {
+  "id": "bpd_stub_stand",
+  "name": "Stub Stand",
+  "desc": "Compact",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "deploy_surface": "cover"
+  },
+  "tags": [
+   "bipod"
+  ],
+  "deferred": [
+   "Cover Rest: deploys only against a cover edge (state `cover_rest`)"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_under"
+   ]
+  },
+  "mass_kg": 0.262,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "special": "Cover Rest: works only on cover",
+  "category": "bipod",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1958,
+  "since": 1,
+  "part_family": "bpd_bipods"
+ },
+ {
+  "id": "bpd_tripod_mount",
+  "name": "Tripod Mount",
+  "desc": "Heavy, steadiest",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -6,
+    "label": "Tripod Mount"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -18,
+    "label": "Tripod Mount",
+    "state": {
+     "deployed": true
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -18,
+    "label": "Tripod Mount",
+    "state": {
+     "deployed": true
+    }
+   }
+  ],
+  "cycle": {
+   "fire_blocked_unless_deployed": true
+  },
+  "tags": [
+   "bipod"
+  ],
+  "deferred": [
+   "Locked Down: the trigger is disabled until `deployed` is true",
+   "it fits the `aux_2` slot of a receiver with `bipod_ready"
+  ],
+  "fits": {
+   "type": "aux",
+   "standard": "aux_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.35,
+  "rarity": 1,
+  "price": 135,
+  "complexity": 1,
+  "requires": [
+   "bipod_ready"
+  ],
+  "special": "Locked Down: must deploy to fire",
+  "category": "bipod",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1959,
+  "since": 1,
+  "part_family": "bpd_bipods"
+ },
+ {
+  "id": "bpd_swivel_bipod",
+  "name": "Swivel Bipod",
+  "desc": "Pan angle",
+  "impl": "S",
+  "modifiers": [],
+  "handling": {
+   "traverse_deg": 30
+  },
+  "tags": [
+   "bipod"
+  ],
+  "deferred": [
+   "Pan: a deployed bipod lets the gun pan 30 degrees to each side"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_under"
+   ]
+  },
+  "mass_kg": 0.35,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "special": "Pan: 30-degree traverse when deployed",
+  "category": "bipod",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1960,
+  "since": 1,
+  "part_family": "bpd_bipods"
+ },
+ {
+  "id": "bpd_shield_bipod",
+  "name": "Shield Bipod",
+  "desc": "Cover",
+  "impl": "D",
+  "modifiers": [],
+  "extra": {
+   "def": 1
+  },
+  "tags": [
+   "bipod"
+  ],
+  "deferred": [
+   "deferred: Flip Plate: raises a small plate when deployed (no incoming damage in v1)",
+   "extra.def` 1 is stored"
+  ],
+  "fits": {
+   "type": "aux",
+   "standard": "aux_s",
+   "also_fits": []
+  },
+  "mass_kg": 0.35,
+  "rarity": 1,
+  "price": 135,
+  "complexity": 1,
+  "requires": [
+   "bipod_ready"
+  ],
+  "special": "Flip Plate: raises a small plate when deployed",
+  "category": "bipod",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1961,
+  "since": 1,
+  "part_family": "bpd_bipods"
+ },
+ {
+  "id": "bpd_canted_bipod",
+  "name": "Canted Bipod",
+  "desc": "Tilts on slopes",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Canted Bipod"
+   }
+  ],
+  "handling": {
+   "slope_tolerance_deg": 30
+  },
+  "tags": [
+   "bipod"
+  ],
+  "deferred": [
+   "Slope Legs: deploys on slopes up to 30 degrees (the standard bipod 15)"
+  ],
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_under"
+   ]
+  },
+  "mass_kg": 0.35,
+  "rarity": 0,
+  "price": 90,
+  "complexity": 1,
+  "special": "Slope Legs: stable on uneven ground",
+  "category": "bipod",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1962,
+  "since": 1,
+  "part_family": "bpd_bipods"
+ }
+]

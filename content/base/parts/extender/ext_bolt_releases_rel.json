@@ -1,0 +1,55 @@
+[
+ {
+  "id": "ext_slide_catch_extender",
+  "name": "Slide-Catch Extender",
+  "desc": "Pistol slide-catch extension",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Slide-Catch Extender"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "the modifiers share `stack_group` `catch_ext",
+   "modifiers carry `stack_group` `slide_catch_ext`"
+  ],
+  "kind": "extender",
+  "subtype": "connector_adapter",
+  "fits": {
+   "type": "bolt_release",
+   "standard": "rel_a",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "bolt_release",
+    "type": "bolt_release",
+    "standard": "rel_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_bolt_release",
+    "role": "bolt_release"
+   }
+  ],
+  "mass_kg": 0.02,
+  "rarity": 0,
+  "price": 25,
+  "complexity": 1,
+  "requires": [
+   "pistol_class"
+  ],
+  "special": "Slide Reach: reload time -4%; does not stack",
+  "category": "extender",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1772,
+  "since": 1,
+  "part_family": "ext_bolt_releases_rel"
+ }
+]

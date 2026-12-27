@@ -1,0 +1,476 @@
+[
+ {
+  "id": "mag_inter_sleeve_adapter",
+  "name": "Inter Sleeve Adapter",
+  "desc": "Lets rifle-well intermediate-family mags seat in an SMG well",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Inter Sleeve Adapter"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "add",
+    "value": -3,
+    "label": "Inter Sleeve Adapter",
+    "when": {
+     "has": "feed:box",
+     "scope": "children"
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "fits `well_p`, offers `well_r",
+   "rifle magazines of family `inter` seat in an SMG well (the penalty applies to the seated magazine)"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_p",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "magazine_well",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_magazine_well",
+    "role": "mag"
+   }
+  ],
+  "mass_kg": 0.06,
+  "complexity": 1,
+  "special": "Cap -3 on the adapted mag",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1317,
+  "since": 1,
+  "part_family": "mag_well_adapters_and_multi_caliber_feeds"
+ },
+ {
+  "id": "mag_dual_family_insert",
+  "name": "Dual-Family Insert",
+  "desc": "Flip the insert to change families",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 20,
+    "label": "Dual-Family Insert"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Dual-Family Insert"
+   }
+  ],
+  "handling": {
+   "toggle_time_s": 0.5
+  },
+  "tags": [],
+  "deferred": [
+   "settings [{\"id\":\"inter\",\"label\":\"Inter family\",\"default\":true},{\"id\":\"full\",\"label\":\"Full family\"}]",
+   "ammo.multi` {\"switch_penalty\":{\"delay_s\":0.5,\"handling\":0}}"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "inter",
+    "full"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "magazine_well",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_magazine_well",
+    "role": "mag"
+   }
+  ],
+  "mass_kg": 0.05,
+  "complexity": 1,
+  "special": "Flip in one beat to switch between Fam Inter and Fam Full",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1318,
+  "since": 1,
+  "part_family": "mag_well_adapters_and_multi_caliber_feeds"
+ },
+ {
+  "id": "mag_heavy_crossover_block",
+  "name": "Heavy Crossover Block",
+  "desc": "Magnum-family mags in a rifle well",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Heavy Crossover Block"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Heavy Crossover Block"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Heavy Crossover Block"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "fits `well_r`, offers `well_h",
+   "accepts `fam:mag` magazines in a rifle well"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "mag"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "magazine_well",
+    "type": "magazine_well",
+    "standard": "well_h",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_magazine_well",
+    "role": "mag"
+   }
+  ],
+  "mass_kg": 0.07,
+  "complexity": 1,
+  "special": "Fam Mag feeds in a rifle well; Hnd -",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1319,
+  "since": 1,
+  "part_family": "mag_well_adapters_and_multi_caliber_feeds"
+ },
+ {
+  "id": "mag_slim_well_adapter",
+  "name": "Slim-Well Adapter",
+  "desc": "Sidearm mags in a heavier well",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "add",
+    "value": -2,
+    "label": "Slim-Well Adapter"
+   }
+  ],
+  "extra": {
+   "stealth": 1
+  },
+  "tags": [],
+  "deferred": [
+   "fits `well_p`, offers `well_s"
+  ],
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_p",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "magazine_well",
+    "type": "magazine_well",
+    "standard": "well_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_magazine_well",
+    "role": "mag"
+   }
+  ],
+  "mass_kg": 0.05,
+  "complexity": 1,
+  "special": "Short mag keeps the grip trim",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1320,
+  "since": 1,
+  "part_family": "mag_well_adapters_and_multi_caliber_feeds"
+ },
+ {
+  "id": "mag_universal_well_plate",
+  "name": "Universal Well Plate",
+  "desc": "Accepts any well standard",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Universal Well Plate"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Universal Well Plate",
+    "when": "the"
+   }
+  ],
+  "economy": {
+   "cost_step": 2
+  },
+  "tags": [],
+  "deferred": [
+   "fits any well standard (also_fits `well_s`, `well_p`, `well_r`, `well_h`)"
+  ],
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "magazine_well",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_magazine_well",
+    "role": "mag"
+   }
+  ],
+  "mass_kg": 0.05,
+  "complexity": 1,
+  "special": "Any well size seats; Rel - on mismatched mags",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1321,
+  "since": 1,
+  "part_family": "mag_well_adapters_and_multi_caliber_feeds"
+ },
+ {
+  "id": "mag_locking_well_collar",
+  "name": "Locking Well Collar",
+  "desc": "Fixes mixed mags in place",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Locking Well Collar"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Locking Well Collar"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "reliability bonus applies when mixed standards are seated"
+  ],
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "magazine_well",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_magazine_well",
+    "role": "mag"
+   }
+  ],
+  "mass_kg": 0.05,
+  "complexity": 1,
+  "special": "Rel + when mixing mag sizes",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1322,
+  "since": 1,
+  "part_family": "mag_well_adapters_and_multi_caliber_feeds"
+ },
+ {
+  "id": "mag_shell_feed_throat",
+  "name": "Shell-Feed Throat",
+  "desc": "Lets shell tubes feed an extra family",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "add",
+    "value": -1,
+    "label": "Shell-Feed Throat"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "ammo.multi` {\"switch_penalty\":{\"delay_s\":0.5,\"handling\":0}}",
+   "the tube feeds `shot` and `full` families"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "shot",
+    "full"
+   ]
+  },
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "complexity": 1,
+  "requires": [
+   {
+    "tag": "tube_under",
+    "scope": "host"
+   }
+  ],
+  "special": "Tube feeds both Fam Shot and Fam Full",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1323,
+  "since": 1,
+  "part_family": "mag_well_adapters_and_multi_caliber_feeds"
+ },
+ {
+  "id": "mag_rimmed_round_guide",
+  "name": "Rimmed-Round Guide",
+  "desc": "Guide for rimmed rounds in standard wells",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Rimmed-Round Guide"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Rimmed-Round Guide"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "lets `rim` family rounds seat reliably in wells of other families"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "rim"
+   ]
+  },
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "offers": [
+   {
+    "id": "magazine_well",
+    "type": "magazine_well",
+    "standard": "well_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_magazine_well",
+    "role": "mag"
+   }
+  ],
+  "mass_kg": 0.05,
+  "complexity": 1,
+  "special": "Fam Rim seat reliably in non-rimmed wells",
+  "category": "magazine",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "price": 100,
+  "rarity": 0,
+  "span": 1,
+  "uid": 1324,
+  "since": 1,
+  "part_family": "mag_well_adapters_and_multi_caliber_feeds"
+ }
+]

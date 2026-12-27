@@ -1,0 +1,767 @@
+[
+ {
+  "id": "opt_blade_post",
+  "name": "Blade Post",
+  "desc": "Plain thin post, the default.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Blade Post"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 4,
+    "label": "Blade Post",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "iron_sight",
+   "iron_front"
+  ],
+  "deferred": [
+   "reference front sight, no quirks"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_f",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 0,
+  "price": 20,
+  "complexity": 1,
+  "special": "Honest baseline: no bonus, no penalty.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1342,
+  "since": 1,
+  "part_family": "opt_front_iron_sights"
+ },
+ {
+  "id": "opt_fat_hunter_bead",
+  "name": "Fat Hunter Bead",
+  "desc": "Big brass bead, quick in brush and timber.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Fat Hunter Bead"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Fat Hunter Bead",
+    "state": {
+     "cover": "light"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 0.92,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": 1
+  },
+  "tags": [
+   "iron_sight",
+   "iron_front"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_f",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 0,
+  "price": 20,
+  "complexity": 1,
+  "special": "Foliage eye: +1 Acc when aiming through light cover.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1343,
+  "since": 1,
+  "part_family": "opt_front_iron_sights"
+ },
+ {
+  "id": "opt_glowvial_dot_post",
+  "name": "Glowvial Dot Post",
+  "desc": "Post with a faint glowing dot.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Glowvial Dot Post",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "iron_sight",
+   "iron_front",
+   "glow",
+   "glow_front"
+  ],
+  "deferred": [
+   "deferred: extra.sig 1 while the glow is visible in darkness"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_f",
+   "also_fits": []
+  },
+  "mass_kg": 0.02,
+  "rarity": 1,
+  "price": 30,
+  "complexity": 1,
+  "special": "Passive glow, no power. Sig +1 in darkness while lit.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1344,
+  "since": 1,
+  "part_family": "opt_front_iron_sights"
+ },
+ {
+  "id": "opt_fiber_chaser",
+  "name": "Fiber Chaser",
+  "desc": "Light-gathering fiber rod, bright by day.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Fiber Chaser",
+    "state": {
+     "light_level": "day"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "iron_sight",
+   "iron_front",
+   "fragile"
+  ],
+  "deferred": [
+   "deferred: fragile: a hard drop breaks the rod and its Vis bonus is ignored until the Service action"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_f",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 0,
+  "price": 20,
+  "complexity": 1,
+  "special": "Snap risk: a hard hit snaps the rod and removes the bonus until repaired.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1345,
+  "since": 1,
+  "part_family": "opt_front_iron_sights"
+ },
+ {
+  "id": "opt_ring_ghost_front",
+  "name": "Ring Ghost Front",
+  "desc": "Open ring that pairs with an aperture rear.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Ring Ghost Front"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 16,
+    "label": "Ring Ghost Front",
+    "when": {
+     "none": [
+      "aperture_rear"
+     ],
+     "scope": "build"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.08,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "iron_sight",
+   "iron_front",
+   "ring_pairing"
+  ],
+  "deferred": [
+   "the full bonus needs a rear sight with tag `aperture_rear",
+   "alone the net bonus is Acc +1"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_f",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 1,
+  "price": 30,
+  "complexity": 1,
+  "special": "Full match: bonus only with an aperture rear. Alone it gives Acc +1.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1346,
+  "since": 1,
+  "part_family": "opt_front_iron_sights"
+ },
+ {
+  "id": "opt_winged_guard_post",
+  "name": "Winged Guard Post",
+  "desc": "Armored wings protect the post.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 12,
+    "label": "Winged Guard Post"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": -1
+  },
+  "malf": {
+   "immune": [
+    "bend",
+    "snap"
+   ]
+  },
+  "tags": [
+   "iron_sight",
+   "iron_front",
+   "immune:bend",
+   "immune:snap"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_f",
+   "also_fits": []
+  },
+  "mass_kg": 0.05,
+  "rarity": 1,
+  "price": 30,
+  "complexity": 1,
+  "special": "Shrug hit: immune to snap and bend events.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1347,
+  "since": 1,
+  "part_family": "opt_front_iron_sights"
+ },
+ {
+  "id": "opt_knife_edge_match",
+  "name": "Knife-Edge Match",
+  "desc": "Razor-thin blade for precision.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -32,
+    "label": "Knife-Edge Match"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Knife-Edge Match",
+    "state": {
+     "light_level": "dim"
+    }
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Knife-Edge Match",
+    "state": {
+     "braced": true
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.04,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "iron_sight",
+   "iron_front"
+  ],
+  "deferred": [
+   "a prone stance sets `braced"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_f",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 2,
+  "price": 45,
+  "complexity": 1,
+  "special": "Braced bonus: +1 Acc more while prone or braced.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1348,
+  "since": 1,
+  "part_family": "opt_front_iron_sights"
+ },
+ {
+  "id": "opt_fused_post",
+  "name": "Fused Post",
+  "desc": "Front sight fused into its base.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Fused Post"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "iron_sight",
+   "iron_front",
+   "fused_base",
+   "permanent"
+  ],
+  "deferred": [
+   "the install is permanent in the build (the Remove action is disabled, replace the barrel to change it) and the zero never loosens",
+   "deferred: height adjustment is not offered"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_f",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 1,
+  "price": 30,
+  "complexity": 1,
+  "special": "Fixed: never loosens, but cannot be swapped or height-adjusted.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1349,
+  "since": 1,
+  "part_family": "opt_front_iron_sights"
+ },
+ {
+  "id": "opt_insert_globe",
+  "name": "Insert Globe",
+  "desc": "Hooded globe with swappable inserts.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Insert Globe"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Insert Globe",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.04,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "iron_sight",
+   "iron_front",
+   "insert_slots_x3"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"precision\",\"default\":true,\"modifiers\":[\"spread mul_pct -8\"]},{\"id\":\"bright\",\"modifiers\":[\"spread mul_pct -4 @light_level=dim\"]},{\"id\":\"fast\",\"modifiers\":[\"handling add +4\"]}]",
+   "switching insert takes 1 action (`toggle_time_s` 1.0) and each insert is a stored option, not three parts"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_f",
+   "also_fits": []
+  },
+  "mass_kg": 0.06,
+  "rarity": 2,
+  "price": 45,
+  "complexity": 1,
+  "special": "Insert swap: carry three inserts (precision, bright, fast) and switch in 1 action.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1350,
+  "since": 1,
+  "part_family": "opt_front_iron_sights"
+ },
+ {
+  "id": "opt_square_tower",
+  "name": "Square Tower",
+  "desc": "Wide square post for notch rears.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Square Tower"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Square Tower",
+    "when": {
+     "has": "notch_rear",
+     "scope": "build"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 0.96,
+   "eye_relief_tol_m": 0.03
+  },
+  "tags": [
+   "iron_sight",
+   "iron_front",
+   "notch_pairing"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_f",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 0,
+  "price": 20,
+  "complexity": 1,
+  "special": "Notch pair: +1 Acc with a notch, wedge or buckhorn rear.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1351,
+  "since": 1,
+  "part_family": "opt_front_iron_sights"
+ },
+ {
+  "id": "opt_band_ramp",
+  "name": "Band Ramp",
+  "desc": "Ramped band-mounted front for long barrels.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Band Ramp"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Band Ramp",
+    "when": {
+     "has": "long_barrel",
+     "scope": "fire_unit"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "prof_mm": 5
+  },
+  "tags": [
+   "iron_sight",
+   "iron_front"
+  ],
+  "deferred": [
+   "long_barrel` is derived by the loader when the barrel `ammo.length_mm` is 500 or more",
+   "the row needs no other requirement"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_f",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 1,
+  "price": 30,
+  "complexity": 1,
+  "special": "Long base: +1 Rng on long-barrel setups, no effect on short ones.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1352,
+  "since": 1,
+  "part_family": "opt_front_iron_sights"
+ },
+ {
+  "id": "opt_hairline_pin",
+  "name": "Hairline Pin",
+  "desc": "Minimal pin, almost no weight.",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Hairline Pin"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 4,
+    "label": "Hairline Pin",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "fov_step": 2
+  },
+  "tags": [
+   "iron_sight",
+   "iron_front"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_f",
+   "also_fits": []
+  },
+  "mass_kg": 0.005,
+  "rarity": 0,
+  "price": 20,
+  "complexity": 1,
+  "special": "Open field: leaves the view clear, but Vis -1 in dim light.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1353,
+  "since": 1,
+  "part_family": "opt_front_iron_sights"
+ },
+ {
+  "id": "opt_folding_tall_front",
+  "name": "Folding Tall Front",
+  "desc": "Tall flip-up front for optic stacks.",
+  "impl": "S",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "prof_mm": 10
+  },
+  "tags": [
+   "iron_sight",
+   "iron_front",
+   "co_witness_helper"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"raised\",\"default\":true},{\"id\":\"stowed\",\"modifiers\":[\"optic.prof_mm -10\"]}]",
+   "stowing under an optic takes 1 action"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_f",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 1,
+  "price": 30,
+  "complexity": 1,
+  "special": "Fold-down: stows under an optic and serves as a co-witness helper when raised.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1354,
+  "since": 1,
+  "part_family": "opt_front_iron_sights"
+ },
+ {
+  "id": "opt_shadow_post",
+  "name": "Shadow Post",
+  "desc": "Shadow-cut post that shades glare.",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Shadow Post",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03,
+   "glare_step": -2
+  },
+  "malf": {
+   "immune": [
+    "glare"
+   ]
+  },
+  "tags": [
+   "iron_sight",
+   "iron_front",
+   "immune:glare"
+  ],
+  "fits": {
+   "type": "optic",
+   "standard": "iron_f",
+   "also_fits": []
+  },
+  "mass_kg": 0.03,
+  "rarity": 1,
+  "price": 30,
+  "complexity": 1,
+  "special": "Glare immune: ignores the sun-glare event.",
+  "category": "optic",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1355,
+  "since": 1,
+  "part_family": "opt_front_iron_sights"
+ }
+]

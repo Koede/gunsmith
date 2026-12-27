@@ -1,0 +1,1288 @@
+[
+ {
+  "id": "stk_ironwood_settle",
+  "name": "Ironwood Settle",
+  "desc": "Fixed hardwood, heavy and calm",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Ironwood Settle"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Ironwood Settle"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 12,
+    "label": "Ironwood Settle"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -9,
+    "label": "Ironwood Settle"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 4,
+    "label": "Ironwood Settle",
+    "state": {
+     "still_s": {
+      "gte": 1.5
+     }
+    }
+   }
+  ],
+  "tags": [
+   "cheek_rest"
+  ],
+  "deferred": [
+   "the bonus is lost the moment `moving` is true (`still_s` resets)"
+  ],
+  "fits": {
+   "type": "stock",
+   "standard": "stk_a",
+   "also_fits": []
+  },
+  "mass_kg": 1.1,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "forbids": [
+   "compact_state"
+  ],
+  "offers": [
+   {
+    "id": "butt_pad",
+    "type": "butt_pad",
+    "standard": "btp_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_butt_pad",
+    "role": "butt_pad"
+   }
+  ],
+  "special": "Settle: +4 Stb after 1.5s motionless, lost on moving",
+  "category": "stock",
+  "kind": "part",
+  "requires": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1572,
+  "since": 1,
+  "part_family": "stk_stocks_stk"
+ },
+ {
+  "id": "stk_sixfold_tube",
+  "name": "Sixfold Tube",
+  "desc": "Telescoping tube, the jack-of-all-trades",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -3,
+    "label": "Sixfold Tube"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -3,
+    "label": "Sixfold Tube"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1.5,
+    "label": "Sixfold Tube"
+   }
+  ],
+  "handling": {
+   "swap_s": 0.5,
+   "pull_cm_by_setting": {
+    "short": -2,
+    "mid": 0,
+    "long": 2
+   }
+  },
+  "tags": [
+   "cheek_slot"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"short\",\"modifiers\":[\"handling add +4.5\",\"recoil_v mul_pct +6\",\"recoil_h mul_pct +6\"]},{\"id\":\"mid\",\"default\":true},{\"id\":\"long\",\"modifiers\":[\"recoil_v mul_pct -9\",\"recoil_h mul_pct -9\",\"handling add -3.75\"]}]"
+  ],
+  "fits": {
+   "type": "stock",
+   "standard": "stk_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.5,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "requires": [
+   "buf_tube"
+  ],
+  "offers": [
+   {
+    "id": "cheek",
+    "type": "cheek_rest",
+    "standard": "chk_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_cheek",
+    "role": "cheek"
+   },
+   {
+    "id": "butt_pad",
+    "type": "butt_pad",
+    "standard": "btp_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_butt_pad",
+    "role": "butt_pad"
+   }
+  ],
+  "special": "Length presets: short (Hnd+6, Ctl-4), mid (neutral), long (Ctl+6, Hnd-5); swap 0.5s",
+  "category": "stock",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1573,
+  "since": 1,
+  "part_family": "stk_stocks_stk"
+ },
+ {
+  "id": "stk_wirebone_skeleton",
+  "name": "Wirebone Skeleton",
+  "desc": "Wire frame, very light",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 11.5,
+    "label": "Wirebone Skeleton"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Wirebone Skeleton"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Wirebone Skeleton"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": -6,
+    "label": "Wirebone Skeleton"
+   }
+  ],
+  "conditional_blocks": [
+   {
+    "path": "handling.ads_mult",
+    "value": 0.8,
+    "state": {
+     "first_after": "sprint"
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "stock",
+   "standard": "stk_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.1,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "special": "Sprint Snap: ADS time -20% on the first aim after a sprint",
+  "category": "stock",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1574,
+  "since": 1,
+  "part_family": "stk_stocks_stk"
+ },
+ {
+  "id": "stk_slabback_block",
+  "name": "Slabback Block",
+  "desc": "Weighted slab with a hydraulic pad",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Slabback Block"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -24,
+    "label": "Slabback Block"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 10,
+    "label": "Slabback Block"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -9,
+    "label": "Slabback Block"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Slabback Block",
+    "state": {
+     "moving": true,
+     "stance": {
+      "ne": "crouch"
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Slabback Block",
+    "state": {
+     "moving": true,
+     "stance": {
+      "ne": "crouch"
+     }
+    }
+   }
+  ],
+  "tags": [
+   "cheek_slot"
+  ],
+  "deferred": [
+   "the full Ctl bonus holds when stationary or crouched",
+   "moving upright halves it"
+  ],
+  "fits": {
+   "type": "stock",
+   "standard": "stk_a",
+   "also_fits": []
+  },
+  "mass_kg": 1.4,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "requires": [
+   "heavy_class"
+  ],
+  "offers": [
+   {
+    "id": "cheek",
+    "type": "cheek_rest",
+    "standard": "chk_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_cheek",
+    "role": "cheek"
+   },
+   {
+    "id": "butt_pad",
+    "type": "butt_pad",
+    "standard": "btp_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_butt_pad",
+    "role": "butt_pad"
+   }
+  ],
+  "special": "Anchored: full Ctl bonus only when stationary or crouched, halved while moving",
+  "category": "stock",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1575,
+  "since": 1,
+  "part_family": "stk_stocks_stk"
+ },
+ {
+  "id": "stk_sidehinge_fold",
+  "name": "Sidehinge Fold",
+  "desc": "Folds beside the receiver",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Sidehinge Fold"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": -5,
+    "label": "Sidehinge Fold"
+   }
+  ],
+  "handling": {
+   "pack_length_pct": -35,
+   "swap_s": 0.4
+  },
+  "cycle": {
+   "fire_blocked_when_folded": true
+  },
+  "tags": [
+   "compact_state"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"unfolded\",\"default\":true},{\"id\":\"folded\"}]",
+   "the trigger is disabled while state `fold` is `folded",
+   "pack_length_pct` applies only while folded"
+  ],
+  "fits": {
+   "type": "stock",
+   "standard": "stk_fold",
+   "also_fits": []
+  },
+  "mass_kg": 0.5,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "requires": [
+   "fold_hinge"
+  ],
+  "special": "Cannot fire while folded; fold or unfold takes 0.4s",
+  "category": "stock",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1576,
+  "since": 1,
+  "part_family": "stk_stocks_stk"
+ },
+ {
+  "id": "stk_underfold_skeleton",
+  "name": "Underfold Skeleton",
+  "desc": "Folds beneath, top rail stays clear",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 5.25,
+    "label": "Underfold Skeleton"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Underfold Skeleton"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Underfold Skeleton"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 18,
+    "label": "Underfold Skeleton",
+    "state": {
+     "fold": "folded"
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 18,
+    "label": "Underfold Skeleton",
+    "state": {
+     "fold": "folded"
+    }
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": -10,
+    "label": "Underfold Skeleton",
+    "state": {
+     "fold": "folded"
+    }
+   }
+  ],
+  "tags": [
+   "compact_state"
+  ],
+  "deferred": [
+   "settings [{\"id\":\"unfolded\",\"default\":true},{\"id\":\"folded\"}]",
+   "unlike the side hinge, firing folded is allowed at the listed penalties",
+   "folded provides tag `compact_state"
+  ],
+  "fits": {
+   "type": "stock",
+   "standard": "stk_fold",
+   "also_fits": []
+  },
+  "mass_kg": 0.3,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "requires": [
+   "fold_hinge"
+  ],
+  "special": "Fire-Folded: can fire folded at Ctl-12 and Stb-10",
+  "category": "stock",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1577,
+  "since": 1,
+  "part_family": "stk_stocks_stk"
+ },
+ {
+  "id": "stk_forearm_cuff",
+  "name": "Forearm Cuff",
+  "desc": "Strap cuff that braces on the forearm",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 9,
+    "label": "Forearm Cuff"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 9,
+    "label": "Forearm Cuff"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": -8,
+    "label": "Forearm Cuff"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 4.5,
+    "label": "Forearm Cuff"
+   }
+  ],
+  "handling": {
+   "one_hand_spread_mult": 0.5
+  },
+  "tags": [],
+  "deferred": [
+   "halves the one-handed spread penalty (state `hands` `one`)",
+   "no effect two-handed"
+  ],
+  "fits": {
+   "type": "stock",
+   "standard": "stk_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.5,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "requires": [
+   "pistol_class"
+  ],
+  "special": "One-Hand Steady: one-handed spread penalty -50%, no benefit two-handed",
+  "category": "stock",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1578,
+  "since": 1,
+  "part_family": "stk_stocks_stk"
+ },
+ {
+  "id": "stk_combmaster",
+  "name": "Combmaster",
+  "desc": "Cheek riser plus length-of-pull dial",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 14,
+    "label": "Combmaster"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 7.5,
+    "label": "Combmaster"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -2,
+    "label": "Combmaster"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 1.5,
+    "label": "Combmaster",
+    "state": {
+     "zoom": {
+      "gte": 8
+     }
+    }
+   }
+  ],
+  "tags": [
+   "cheek_rest"
+  ],
+  "deferred": [
+   "the Zoom Lock bonus applies while the aimed optic is in the High or Extreme tier (the optic block `zoom` is 8 or more; optics catalog 0.6)"
+  ],
+  "fits": {
+   "type": "stock",
+   "standard": "stk_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.8,
+  "rarity": 1,
+  "price": 188,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "butt_pad",
+    "type": "butt_pad",
+    "standard": "btp_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_butt_pad",
+    "role": "butt_pad"
+   }
+  ],
+  "special": "Zoom Lock: small extra steadiness while aiming an optic in the High or Extreme zoom tier",
+  "category": "stock",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1579,
+  "since": 1,
+  "part_family": "stk_stocks_stk"
+ },
+ {
+  "id": "stk_thumbhole_sporter",
+  "name": "Thumbhole Sporter",
+  "desc": "Thumbhole frame that locks the hand in",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 8,
+    "label": "Thumbhole Sporter"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -7.5,
+    "label": "Thumbhole Sporter"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -7.5,
+    "label": "Thumbhole Sporter"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -2.25,
+    "label": "Thumbhole Sporter"
+   }
+  ],
+  "tags": [
+   "cheek_slot"
+  ],
+  "deferred": [
+   "deferred: no stamina sway while aiming (v1 has no stamina)",
+   "handling.stamina_sway_mult` 0 is stored"
+  ],
+  "fits": {
+   "type": "stock",
+   "standard": "stk_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.5,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "forbids": [
+   "vertical_grip"
+  ],
+  "offers": [
+   {
+    "id": "cheek",
+    "type": "cheek_rest",
+    "standard": "chk_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_cheek",
+    "role": "cheek"
+   },
+   {
+    "id": "butt_pad",
+    "type": "butt_pad",
+    "standard": "btp_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_butt_pad",
+    "role": "butt_pad"
+   }
+  ],
+  "special": "Locked Hand: no stamina sway while aiming, but no foregrip allowed",
+  "category": "stock",
+  "kind": "part",
+  "requires": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1580,
+  "since": 1,
+  "part_family": "stk_stocks_stk"
+ },
+ {
+  "id": "stk_gel_core_stock",
+  "name": "Gel-Core Stock",
+  "desc": "Gel-filled butt that takes the hit",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -18,
+    "label": "Gel-Core Stock"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -18,
+    "label": "Gel-Core Stock"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1.5,
+    "label": "Gel-Core Stock"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -9,
+    "label": "Gel-Core Stock",
+    "when": {
+     "has": "fam:mag",
+     "scope": "fire_unit"
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -9,
+    "label": "Gel-Core Stock",
+    "when": {
+     "has": "fam:mag",
+     "scope": "fire_unit"
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "x1.5 total on `mag` family loads"
+  ],
+  "fits": {
+   "type": "stock",
+   "standard": "stk_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.8,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "butt_pad",
+    "type": "butt_pad",
+    "standard": "btp_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_butt_pad",
+    "role": "butt_pad"
+   }
+  ],
+  "special": "Big-Round Soak: Ctl bonus x1.5 with `fam:mag` loads",
+  "category": "stock",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1581,
+  "since": 1,
+  "part_family": "stk_stocks_stk"
+ },
+ {
+  "id": "stk_piston_sleeve",
+  "name": "Piston Sleeve",
+  "desc": "Internal piston sleeve smooths bursts",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -3,
+    "label": "Piston Sleeve"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -13.5,
+    "label": "Piston Sleeve",
+    "state": {
+     "mode": "burst",
+     "shot_in_string": {
+      "lte": 4
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -13.5,
+    "label": "Piston Sleeve",
+    "state": {
+     "mode": "burst",
+     "shot_in_string": {
+      "lte": 4
+     }
+    }
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -4.5,
+    "label": "Piston Sleeve",
+    "state": {
+     "mode": "auto",
+     "shot_in_string": {
+      "lte": 4
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -4.5,
+    "label": "Piston Sleeve",
+    "state": {
+     "mode": "auto",
+     "shot_in_string": {
+      "lte": 4
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "the bonus applies only to the first 4 shots of a trigger hold"
+  ],
+  "fits": {
+   "type": "stock",
+   "standard": "stk_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.5,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "requires": [
+   "buf_tube"
+  ],
+  "offers": [
+   {
+    "id": "butt_pad",
+    "type": "butt_pad",
+    "standard": "btp_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_butt_pad",
+    "role": "butt_pad"
+   }
+  ],
+  "special": "Burst Absorb: bonus applies only to the first 4 shots of a trigger hold",
+  "category": "stock",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1582,
+  "since": 1,
+  "part_family": "stk_stocks_stk"
+ },
+ {
+  "id": "stk_hushpad_cheek",
+  "name": "Hushpad Cheek",
+  "desc": "Padded, noise-damped, bump-proof",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -8,
+    "label": "Hushpad Cheek"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Hushpad Cheek"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -4,
+    "label": "Hushpad Cheek",
+    "when": {
+     "has": "suppressor",
+     "scope": "build"
+    }
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: moving and bumping make no noise (no handling noise in v1)"
+  ],
+  "fits": {
+   "type": "stock",
+   "standard": "stk_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.5,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "butt_pad",
+    "type": "butt_pad",
+    "standard": "btp_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_butt_pad",
+    "role": "butt_pad"
+   }
+  ],
+  "special": "Bump-Proof: moving and bumping make no noise",
+  "category": "stock",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1583,
+  "since": 1,
+  "part_family": "stk_stocks_stk"
+ },
+ {
+  "id": "stk_clubfoot_butt",
+  "name": "Clubfoot Butt",
+  "desc": "Hardened butt built for melee",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -4.5,
+    "label": "Clubfoot Butt"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: melee butt-strike unlocks a melee move with Dmg +30 percent (no melee in v1)",
+   "extra.mel` 2"
+  ],
+  "fits": {
+   "type": "stock",
+   "standard": "stk_a",
+   "also_fits": []
+  },
+  "mass_kg": 1.0,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "special": "Butt-Strike: unlocks a melee move, melee Dmg +30%",
+  "category": "stock",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1584,
+  "since": 1,
+  "part_family": "stk_stocks_stk"
+ },
+ {
+  "id": "stk_rodline_collapse",
+  "name": "Rodline Collapse",
+  "desc": "Ultra-compact rod stock",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": -12,
+    "label": "Rodline Collapse"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 15,
+    "label": "Rodline Collapse"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 15,
+    "label": "Rodline Collapse"
+   }
+  ],
+  "handling": {
+   "pack_length_pct": -50
+  },
+  "tags": [],
+  "deferred": [
+   "deferred: counts as a small item (no inventory in v1)",
+   "extra.carry` 2"
+  ],
+  "fits": {
+   "type": "stock",
+   "standard": "stk_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.5,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "requires": [
+   "pdw_class"
+  ],
+  "special": "Pocket-Size: weapon counts as a small item in inventory",
+  "category": "stock",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1585,
+  "since": 1,
+  "part_family": "stk_stocks_stk"
+ },
+ {
+  "id": "stk_cache_stock",
+  "name": "Cache Stock",
+  "desc": "Hollow stock with a lid",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -2.25,
+    "label": "Cache Stock"
+   }
+  ],
+  "tags": [
+   "stash_slot"
+  ],
+  "deferred": [
+   "deferred: holds one small item (no inventory in v1)"
+  ],
+  "fits": {
+   "type": "stock",
+   "standard": "stk_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.8,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "special": "Stash: holds one small item (battery, kit or note)",
+  "category": "stock",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1586,
+  "since": 1,
+  "part_family": "stk_stocks_stk"
+ },
+ {
+  "id": "stk_rampart_plate",
+  "name": "Rampart Plate",
+  "desc": "Armor-plated butt shields the shoulder",
+  "impl": "D",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 4,
+    "label": "Rampart Plate"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -6,
+    "label": "Rampart Plate"
+   }
+  ],
+  "tags": [],
+  "deferred": [
+   "deferred: flinch resistance +5 percent (no hit reaction in v1)",
+   "extra.flinch_resist` 5"
+  ],
+  "fits": {
+   "type": "stock",
+   "standard": "stk_a",
+   "also_fits": []
+  },
+  "mass_kg": 1.3,
+  "rarity": 0,
+  "price": 80,
+  "complexity": 1,
+  "special": "Shoulder Guard: flinch resistance +5% when hit",
+  "category": "stock",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [],
+  "span": 1,
+  "uid": 1587,
+  "since": 1,
+  "part_family": "stk_stocks_stk"
+ },
+ {
+  "id": "stk_pendulum_stock",
+  "name": "Pendulum Stock",
+  "desc": "Sliding counterweight inside the butt",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -2.25,
+    "label": "Pendulum Stock"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Pendulum Stock",
+    "state": {
+     "mode": "burst",
+     "shot_in_string": {
+      "lte": 1
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Pendulum Stock",
+    "state": {
+     "mode": "burst",
+     "shot_in_string": {
+      "lte": 1
+     }
+    }
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Pendulum Stock",
+    "state": {
+     "mode": "burst",
+     "shot_in_string": {
+      "gte": 2
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Pendulum Stock",
+    "state": {
+     "mode": "burst",
+     "shot_in_string": {
+      "gte": 2
+     }
+    }
+   }
+  ],
+  "tags": [],
+  "fits": {
+   "type": "stock",
+   "standard": "stk_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.9,
+  "rarity": 1,
+  "price": 188,
+  "complexity": 1,
+  "requires": [
+   "buf_tube"
+  ],
+  "offers": [
+   {
+    "id": "butt_pad",
+    "type": "butt_pad",
+    "standard": "btp_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_butt_pad",
+    "role": "butt_pad"
+   }
+  ],
+  "special": "Swing Mass: first shot of each burst Ctl+8, later shots Ctl-4",
+  "category": "stock",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1588,
+  "since": 1,
+  "part_family": "stk_stocks_stk"
+ },
+ {
+  "id": "stk_adaptive_bladder",
+  "name": "Adaptive Bladder",
+  "desc": "Fluid bladder tunes to the loaded round",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -9,
+    "label": "Adaptive Bladder"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -9,
+    "label": "Adaptive Bladder"
+   }
+  ],
+  "tags": [
+   "cheek_slot",
+   "multi_cal"
+  ],
+  "deferred": [
+   "the same Ctl bonus on every caliber family",
+   "no heavy-load penalty (the stock never adds `mag` family recoil)",
+   "tuned families `[\"full\",\"inter\",\"mag\"]`"
+  ],
+  "fits": {
+   "type": "stock",
+   "standard": "stk_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.8,
+  "rarity": 1,
+  "price": 188,
+  "complexity": 1,
+  "offers": [
+   {
+    "id": "cheek",
+    "type": "cheek_rest",
+    "standard": "chk_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_cheek",
+    "role": "cheek"
+   },
+   {
+    "id": "butt_pad",
+    "type": "butt_pad",
+    "standard": "btp_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_butt_pad",
+    "role": "butt_pad"
+   }
+  ],
+  "special": "Load-Agnostic: same Ctl bonus on every caliber family, no heavy-load penalty",
+  "category": "stock",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "span": 1,
+  "uid": 1589,
+  "since": 1,
+  "part_family": "stk_stocks_stk"
+ }
+]
