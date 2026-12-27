@@ -56,10 +56,15 @@ func _run() -> void:
 		if opt.has("guns"):
 			var build := Build.for_receiver(pid)
 			var add := id.split(":")
+			var late := []
 			if add.size() > 1:
 				for w in add[1].split("+"):
-					_force(build, w)
+					if not _force(build, w):
+						late.append(w)
 			Autofill.fill(build)
+			for w in late:                     # its slot belongs to a part that quick-fill chose
+				if not _try(build, build.root, w, true):
+					print("could not fit ", w)
 			_place(build, build.root, holder, Transform3D.IDENTITY)
 		else:
 			holder.add_child(PartDB.make_node(pid, opt["finish"]))
@@ -88,22 +93,21 @@ func _run() -> void:
 	print("wrote ", opt["out"], " ", sheet.get_size())
 	quit()
 
-func _force(build: Build, pid: String) -> void:
+func _force(build: Build, pid: String) -> bool:
 	# first slot anywhere in the tree that takes the part; missing fire units are filled first so barrels and feeds find theirs
 	for slot in build.slots_of_node(build.root):
 		if slot["offer"]["type"] == "fire_unit" and not build.root["children"].has(slot["key"]):
 			var u := Autofill.pick(build, build.root, slot)
 			if u != "":
 				build.install(build.root, slot["key"], u)
-	if not _try(build, build.root, pid):
-		print("could not fit ", pid)
+	return _try(build, build.root, pid)
 
-func _try(build: Build, node: Dictionary, pid: String) -> bool:
+func _try(build: Build, node: Dictionary, pid: String, swap := false) -> bool:
 	for slot in build.slots_of_node(node):
-		if node["children"].has(slot["key"]):
-			if _try(build, node["children"][slot["key"]], pid):
-				return true
-		elif pid in PartDB.candidates(slot["offer"]["type"], slot["offer"]["standard"], slot["offer"].get("also_accepts", [])):
+		var taken: bool = node["children"].has(slot["key"])
+		if taken and _try(build, node["children"][slot["key"]], pid, swap):
+			return true
+		if (swap or not taken) and pid in PartDB.candidates(slot["offer"]["type"], slot["offer"]["standard"], slot["offer"].get("also_accepts", [])):
 			build.install(node, slot["key"], pid)
 			return true
 	return false
