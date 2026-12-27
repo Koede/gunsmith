@@ -19,11 +19,18 @@ static func _misfit(build: Build, offer: Dictionary, rec: Dictionary) -> int:
 			return plain + int(absf(float(rec.get("ammo", {}).get("length_mm", 0)) - float(BARREL_MM.get(host.get("class", ""), 400))) / 80.0)
 		"feed", "magazine_well":
 			var want: Array = host.get("tags", []).filter(func(t): return t.begins_with("feed:"))
-			var hits := 0
+			var has: Array = rec.get("tags", []) + rec.get("requires", []).map(func(e): return e if e is String else e["tag"])
+			var miss := 0
 			for t in want:
-				if t in rec.get("tags", []):
-					hits += 1
-			return want.size() - hits + (2 if "magazine_well" in gives else 0)   # adapters only when chosen by hand
+				if not t in has:
+					miss += 2
+			for t in has:
+				if String(t).begins_with("cycle:"):
+					miss -= 1                      # made for this very action (it could not be installed otherwise)
+			for o in host.get("offers", []):       # a sidearm's magazine for a sidearm's grip
+				if o["type"] == "magazine_well" and o["standard"] != rec.get("fits", {}).get("standard", ""):
+					miss += 1
+			return miss + (4 if "magazine_well" in gives else 0)   # adapters only when chosen by hand
 	return 0
 
 static func pick(build: Build, parent: Dictionary, slot: Dictionary) -> String:

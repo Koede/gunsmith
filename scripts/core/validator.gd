@@ -54,6 +54,10 @@ static func _scope_tags(build: Build, pm: Dictionary, parent: Dictionary, scope:
 				h = pm[h["uid"]]
 			for x in PartDB.tags_of(h["id"]):
 				t[x] = true
+			# a fire-unit bundle is only the frame for one barrel's parts: what hangs on it is hosted by the receiver too
+			if PartDB.get_part(h["id"]).get("fits", {}).get("type", "") == "fire_unit" and pm.has(h["uid"]):
+				for x in PartDB.tags_of(pm[h["uid"]]["id"]):
+					t[x] = true
 		"ancestors":
 			var cur := parent
 			while true:
