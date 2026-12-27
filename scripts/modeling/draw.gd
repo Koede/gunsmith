@@ -122,6 +122,17 @@ static func gon(cx: float, cy: float, r: float, n: int, rot := 0.0, round := 0.0
 		out.append_array([cx + cos(a) * r, cy + sin(a) * r, round])
 	return out
 
+## Part of a ring from angle a0 to a1 (0 = first axis, 90 = second), wall from ri to ro.
+static func arc(cx: float, cy: float, ro: float, ri: float, a0: float, a1: float, n := 20) -> Array:
+	var o := []
+	for i in n + 1:
+		var a := deg_to_rad(lerpf(a0, a1, float(i) / n))
+		o.append_array([cx + cos(a) * ro, cy + sin(a) * ro, 0])
+	for i in n + 1:
+		var a := deg_to_rad(lerpf(a1, a0, float(i) / n))
+		o.append_array([cx + cos(a) * ri, cy + sin(a) * ri, 0])
+	return o
+
 func circ(cx: float, cy: float, r: float, n := 16) -> Array:
 	return gon(cx, cy, r, maxi(6, int(n * lerpf(0.5, 1.0, q))))
 
@@ -552,6 +563,10 @@ static func _on(poly: PackedVector2Array, inn: PackedVector2Array, s: PackedFloa
 ## Soft shape through stations [x, y, dir_deg, half_height, half_width, squareness]. The section stands across the direction
 ## of travel; squareness 2 is an ellipse, 4 and up is boxy. `ends` rounds off the first and last station by that many mm.
 func loft(st: Array, ends := 2.0, sub := 4, segs := 28) -> Draw:
+	var a0 := deg_to_rad(st[0][2])
+	if st.size() > 1 and (st[1][0] - st[0][0]) * cos(a0) + (st[1][1] - st[0][1]) * sin(a0) < 0.0:
+		st = st.duplicate()                # listed back to front: walk it forwards so the ends close the right way
+		st.reverse()
 	var nseg := maxi(8, int(segs * lerpf(0.45, 1.0, q)))
 	var ns := maxi(1, int(round(sub * lerpf(0.35, 1.0, q))))
 	var rows := []

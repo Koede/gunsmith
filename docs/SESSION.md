@@ -36,6 +36,7 @@ parts, then adapters, mounts and small parts. `godot --headless --path . -s tool
 | 5 | 136 magazines and feeds: boxes, drums, spirals, belts, tubes, cylinders, clips, loaders, floor plates, followers, springs, catches and well adapters. All magazines are modeled | done |
 | 6 | 170 optics: iron sights, red dots, holographic, prism, scopes, magnifiers, night vision, thermal, smart and offset sights. All optics are modeled. Feeds that need a tag on the receiver (tubes, belts, cylinders) can now be fitted, and quick-fill picks them | done |
 | 7 | 88 muzzle devices (compensators, flash hiders, brakes, hybrids, suppressors, bayonets, chokes), 14 optic mounts and 17 reticles. All of those are modeled | done |
+| 8 | 18 stocks, 9 butt pads, 10 cheek rests, 14 grips, 21 front grips, 16 handguards and 10 rail covers. 17 of these used to borrow another part's model and now have their own | done |
 
 ## Running on the owner's Windows PC
 
