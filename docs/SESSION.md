@@ -25,6 +25,7 @@ parts, then adapters, mounts and small parts. `godot --headless --path . -s tool
 | Batch | Parts | State |
 | --- | --- | --- |
 | 1 | 11 receivers, one per gun class; the drawing kit; quick-fill now prefers a feed and barrel length that suit the class | done |
+| 2 | 32 receivers: the other pistols, revolvers, shotguns and lever guns; `tools/register_models.py` and `tools/list_parts.py` | done |
 
 ## Running on the owner's Windows PC
 

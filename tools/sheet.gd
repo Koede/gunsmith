@@ -185,6 +185,7 @@ func _stage(vp: SubViewport) -> void:
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.tonemap_exposure = 0.72
 	var we := WorldEnvironment.new()
 	we.environment = env
 	vp.add_child(we)

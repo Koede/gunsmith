@@ -564,6 +564,7 @@ func loft(st: Array, ends := 2.0, sub := 4, segs := 28) -> Draw:
 			var sa := sin(a)
 			ring.append(Vector3(r[0], r[1], 0) + up * (signf(sa) * pow(absf(sa), ex) * float(r[3])) + Vector3(0, 0, signf(ca) * pow(absf(ca), ex) * float(r[4])))
 		grid.append(ring)
+	_skin = [grid, rows]
 	var nr := grid.size()
 	var base := m.verts.size()
 	for i in nr:
@@ -594,6 +595,55 @@ func loft(st: Array, ends := 2.0, sub := 4, segs := 28) -> Draw:
 		for k in nseg:
 			_t(c, ids[k], ids[(k + 1) % nseg])
 	return self
+
+var _skin: Array = []
+
+## Checkering that hugs the last `loft`: from fraction u0 to u1 along it, `spread` degrees up and down from each flank.
+func skin_checker(u0: float, u1: float, spread := 45.0, pitch := 2.6, tall := 0.6) -> Draw:
+	if q < 0.9 or _skin.is_empty():
+		return self
+	var grid: Array = _skin[0]
+	var rows: Array = _skin[1]
+	var nr := grid.size()
+	var ln := 0.0
+	for i in nr - 1:
+		ln += Vector2(rows[i][0], rows[i][1]).distance_to(Vector2(rows[i + 1][0], rows[i + 1][1]))
+	var nu := maxi(1, int(ln * (u1 - u0) / pitch))
+	var hgt: float = rows[nr / 2][3]
+	var na := maxi(1, int(hgt * deg_to_rad(spread) * 2.0 / pitch))
+	for side in [0.0, PI]:
+		for i in nu:
+			for j in na:
+				var u := lerpf(u0, u1, (i + 0.5) / nu)
+				var a: float = side + deg_to_rad(lerpf(-spread, spread, (j + (0.25 if i % 2 else 0.75)) / na))
+				var h := 0.48 / nu * (u1 - u0)
+				var w := deg_to_rad(spread) / na * 0.96
+				var c := _skin_at(u, a)
+				var cr := [_skin_at(u - h, a), _skin_at(u, a + w), _skin_at(u + h, a), _skin_at(u, a - w)]
+				var up: Vector3 = ((cr[1] as Vector3) - (cr[3] as Vector3)).cross((cr[2] as Vector3) - (cr[0] as Vector3)).normalized()
+				if up.z * (1.0 if side == 0.0 else -1.0) < 0.0:
+					up = -up
+				var tip: Vector3 = c + up * tall
+				for k in 4:
+					var pa: Vector3 = cr[k]
+					var pb: Vector3 = cr[(k + 1) % 4]
+					var nn := (pb - pa).cross(tip - pa).normalized()
+					if nn.dot(up) < 0.0:
+						nn = -nn
+					_t(_v(pa, nn), _v(pb, nn), _v(tip, nn))
+	return self
+
+func _skin_at(u: float, a: float) -> Vector3:
+	var grid: Array = _skin[0]
+	var f := clampf(u, 0.0, 1.0) * (grid.size() - 1)
+	var i := mini(int(f), grid.size() - 2)
+	var n: int = (grid[0] as PackedVector3Array).size()
+	var g := fposmod(a / TAU, 1.0) * n
+	var k := int(g) % n
+	var fa := g - floorf(g)
+	var p0: Vector3 = (grid[i][k] as Vector3).lerp(grid[i][(k + 1) % n], fa)
+	var p1: Vector3 = (grid[i + 1][k] as Vector3).lerp(grid[i + 1][(k + 1) % n], fa)
+	return p0.lerp(p1, f - i)
 
 static func _cat(a: Array, c: Array, d: Array, e: Array, t: float) -> Array:
 	var out := []
