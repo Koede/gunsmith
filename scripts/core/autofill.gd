@@ -17,7 +17,7 @@ static func _misfit(build: Build, offer: Dictionary, rec: Dictionary) -> int:
 		"barrel":
 			# a barrel with a threaded nose leaves more to build on
 			var plain := 0 if "muzzle" in gives or "choke" in gives else 1
-			return plain + int(absf(float(rec.get("ammo", {}).get("length_mm", 0)) - float(BARREL_MM.get(host.get("class", ""), 400))) / 80.0)
+			return plain + int(absf(float(rec.get("ammo", {}).get("length_mm", 0)) - float(BARREL_MM.get(host.get("class", ""), 400))) / 120.0)
 		"feed", "magazine_well":
 			var want: Array = host.get("tags", []).filter(func(t): return t.begins_with("feed:"))
 			var has: Array = rec.get("tags", []) + rec.get("requires", []).map(func(e): return e if e is String else e["tag"])
@@ -36,10 +36,13 @@ static func _misfit(build: Build, offer: Dictionary, rec: Dictionary) -> int:
 
 static var _likes := {}
 
-## Place of a part in the list for this receiver's look; parts not listed come after every listed one.
-static func _taste(build: Build, slot: Dictionary, pid: String) -> int:
+static func _load_likes() -> void:
 	if _likes.is_empty():
 		_likes = JSON.parse_string(FileAccess.get_file_as_string(PartDB.CONTENT + "/data/quick_fill.json"))
+
+## Place of a part in the list for this receiver's look; parts not listed come after every listed one.
+static func _taste(build: Build, slot: Dictionary, pid: String) -> int:
+	_load_likes()
 	var rid: String = build.root["id"]
 	var look: Dictionary = _likes["picks"][_likes["styles"].get(rid, "modern")]
 	var offer: Dictionary = slot["offer"]
@@ -73,6 +76,7 @@ static func _less(a: Array, b: Array) -> bool:
 static func fill(build: Build, optional_ids: Array = COMMON, depth := 0) -> void:
 	if depth > 6:
 		return
+	_load_likes()
 	_fill_node(build, build.root, optional_ids, 0)
 
 static func _fill_node(build: Build, node: Dictionary, optional_ids: Array, depth: int) -> void:
@@ -84,6 +88,10 @@ static func _fill_node(build: Build, node: Dictionary, optional_ids: Array, dept
 		var want: bool = slot["offer"].get("rule", "optional") == "required" or (slot["id"] in optional_ids)
 		if slot["id"] == "sight_front" and _has_front_sight(build.root):
 			want = false                           # the guard and the barrel both have a place for one
+		if slot["id"] == "rail_top" and node != build.root:
+			want = false                           # the sight goes on the receiver, not far out on the guard
+		if slot["id"] in _likes["skip"].get(build.root["id"], []) and node == build.root:
+			want = false
 		if want and not node["children"].has(slot["key"]):
 			var pid := pick(build, node, slot)
 			if pid != "":
