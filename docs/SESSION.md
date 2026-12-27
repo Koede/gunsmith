@@ -10,9 +10,24 @@
 - **Done:** part picker with a picture of every part, on the lower half of a phone (`scripts/ui/`, `scripts/workbench.gd`).
   After adding or changing a model, run `tools/bake_previews.gd` (needs a renderer) to refresh its picture.
 - **In review:** Hilt Forge, the energy blade workbench (pull request #6, `lightsaber/`).
+- **Under way:** real models for all 964 placeholders, batch by batch (list below). Each batch leaves main working.
 - **Next:** firing range scene, then recoil, hold, reload and jam animations. The first milestone in the handoff is "One gun,
   end to end".
-- **Open:** whether look-alike detailed and catalog parts should be folded into one; which placeholders get real models first.
+- **Open:** whether look-alike detailed and catalog parts should be folded into one.
+
+## Model batches
+
+How to carry on: read "Drawn parts" in `docs/parts-format.md`, pick the next family, write its functions in `scripts/models/`, add
+them to `content/base/data/models.json`, look at every part on a sheet from both sides plus a whole gun, run the three checks, save
+the sheet in `docs/screenshots/models/`, then pull request and merge into `main`.
+
+Order (decision D-005): receivers, barrels, optics, magazines, muzzle devices, handguards, stocks and grips, bolts and fire-control
+parts, then adapters, mounts and small parts. `godot --headless --path . -s tools/check.gd -- --models --left` prints what is left.
+
+| Batch | Parts | State |
+| --- | --- | --- |
+| 1 | 11 receivers, one per gun class; the drawing kit; quick-fill now prefers a feed and barrel length that suit the class | done |
+| 2 | 32 receivers: the other pistols, revolvers, shotguns and lever guns; `tools/register_models.py` and `tools/list_parts.py` | done |
 
 ## Running on the owner's Windows PC
 

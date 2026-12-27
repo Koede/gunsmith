@@ -46,6 +46,8 @@ Swapping a part keeps the children that still fit the new part and moves the res
 
 A part is drawn with the first of these that exists:
 
+0. its own drawing function: `content/base/data/models.json` maps a catalog id to a script in `scripts/models/`, which has one
+   static function named after the part (see "Drawn parts");
 1. its own `asset`;
 2. the `asset` of the part it is paired with in `content/base/data/shared_models.json` (`"catalog id": "detailed id"`). Use
    this when a catalog part describes the same shape as a detailed one. Name, stats and slots stay its own;
@@ -64,6 +66,24 @@ A part is drawn with the first of these that exists:
   x, y, z in metres, then optional rotation in degrees. Every slot of a detailed part needs one of the two (`check.gd` fails otherwise).
 - `unit_anchors` (receivers) says where the slots of a unit bundle sit, for example the magazine at the mouth of the magwell.
 - An offer may carry `explode: [x, y, z]`, the direction it moves in the explode view.
+
+### Drawn parts
+
+Every catalog part gets its own hand-made function, `static func <part id>(d: Draw) -> void`, in `scripts/models/<family>.gd`, and a
+line in `models.json`. `Draw` (`scripts/modeling/draw.gd`) is a small drawing kit in millimetres: side profiles with pockets and
+holes (`body`, `solid`, `side2`), cross-sections (`sec`), plan outlines (`plan`), hollow skins with windows (`shell`), soft shapes
+(`loft`), turned shapes (`turn`, `cx`, `cz`, `cy`, `knurl`), straps, wires and springs, rails, screws, checkering and lettering.
+`d.slot("grip", x, y, z)` places a slot; every slot of the record needs one. `d.move(...)` starts a moving group, `d.still()` ends it.
+The meshes are made when a part is first used, so drawn parts add almost nothing to the download.
+
+- Shared socket positions per class are in the `rcv_*.gd` helpers. Shapes are never shared: no two parts may differ only in size or colour.
+- Pistols and revolvers scale their sight, bolt and trigger sockets down. Feed parts sit where `d.unit("feed", ...)` puts them:
+  a box magazine at the mouth of the well (in the grip on pistols), a tube at its rear end under the barrel, a cylinder at its
+  centre in the frame window, a belt at the left mouth of the feed tray.
+- Look at every part: `xvfb-run -a godot --path . --rendering-driver opengl3 -s tools/sheet.gd -- --out /abs/x.png --ids a,b,c`
+  (`--guns` seats a full gun on each receiver id, `--view yaw,pitch` turns it, `--xray`, `--anim 0.4`). Finished sheets are in
+  `docs/screenshots/models/`.
+- `check.gd -- --models --left` counts what is still a placeholder.
 
 Builder conventions:
 
