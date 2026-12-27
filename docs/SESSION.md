@@ -18,8 +18,11 @@
 ## Model batches
 
 How to carry on: read "Drawn parts" in `docs/parts-format.md`, pick the next family, write its functions in `scripts/models/`, add
-them to `content/base/data/models.json`, look at every part on a sheet from both sides plus a whole gun, run the three checks, save
+them to `content/base/data/models.json`, look at every part on a sheet from both sides plus a whole gun, bake the picker pictures, run the three checks, save
 the sheet in `docs/screenshots/models/`, then pull request and merge into `main`.
+
+After the last family comes an improvement pass over every part (asked for by the owner on 27 Dec): look at each picture alone and on a
+gun, and rework thin, ill-fitting or off-style ones, including the older CAD parts. Ids, mounts, stats and saves stay as they are.
 
 Order (decision D-005): receivers, barrels, optics, magazines, muzzle devices, handguards, stocks and grips, bolts and fire-control
 parts, then adapters, mounts and small parts. `godot --headless --path . -s tools/check.gd -- --models --left` prints what is left.
@@ -28,6 +31,7 @@ parts, then adapters, mounts and small parts. `godot --headless --path . -s tool
 | --- | --- | --- |
 | 1 | 11 receivers, one per gun class; the drawing kit; quick-fill now prefers a feed and barrel length that suit the class | done |
 | 2 | 32 receivers: the other pistols, revolvers, shotguns and lever guns; `tools/register_models.py` and `tools/list_parts.py` | done |
+| 3 | 58 receivers: SMGs, carbines, rifles, marksman, bolt, support and exotic guns. All 103 receivers are now modeled. Picker pictures are cached and can be baked in parallel (`tools/bake_previews.gd` header) | done |
 
 ## Running on the owner's Windows PC
 
