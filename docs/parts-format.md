@@ -23,20 +23,49 @@ The authority is `docs/design/HANDOFF.md` (Part 2 glossary, Part 4 feature 01 an
   chain. A narrowed or empty chain is flagged, not blocked.
 - `modifiers` apply in the order set, add, mul_pct (summed, floor 0.10), clamp. Modifiers with `state` only count.
 - Ids are `[a-z0-9_]` with a category prefix. Never reuse or renumber an id: `ids.lock.json` is append-only.
-- Models: every part gets a generated placeholder (`scripts/modeling/placeholder.gd`) from its `fits.type` and slots.
-  Real art replaces it later without touching the data.
+- Models: see "Models" below. A part without one gets a generated placeholder.
 
 Run `godot --headless --path . -s tools/check.gd -- --models` after any data change.
 
+## Two kinds of files
+
+- **Catalog** (`<prefix>_*.json`): generated from HANDOFF Part 5 by `tools/import_catalog.py`. Do not edit; extend the importer.
+- **Detailed parts** (`detailed_<category>.json`): written by hand, with a model. The importer never touches files that start
+  with `detailed_`. Take the next `uid` from `content/base/data/ids.lock.json` and add the id there.
+
+Both follow the same record format and the same rules, so any part can be swapped for any other that fits the slot.
+
 ## Builds and presets
 
-A build is a tree `{ id, finish, children: { anchor_id: node } }`, see `data/presets.json` and `scripts/core/build.gd`.
-Swapping a part keeps the children whose anchors still exist on the new part (nothing is silently deleted); the validator
-audit lists any that no longer fit.
+A build is a tree `{ id, finish, children: { slot_key: node } }`, see `content/base/data/presets.json` and
+`scripts/core/build.gd`. The barrel and magazine sit inside the fire unit: `fu_1` (a unit bundle), then `barrel` and `feed`.
+Swapping a part keeps the children that still fit the new part and moves the rest to the stash. Ids retired by a
+`rename_id` entry in `content/base/data/migrations.json` load under their new name.
 
 ## Models
 
-`asset.builder` + `asset.variant` select a GDScript builder in `scripts/parts/`. A builder draws into a `ModelBuilder`:
+A part is drawn with the first of these that exists:
+
+1. its own `asset`;
+2. the `asset` of the part it is paired with in `content/base/data/shared_models.json` (`"catalog id": "detailed id"`). Use
+   this when a catalog part describes the same shape as a detailed one. Name, stats and slots stay its own;
+3. a generated placeholder (`scripts/modeling/placeholder.gd`).
+
+```json
+"asset": { "builder": "handguard", "variant": "hg_long",
+  "anchors": { "slot_sight_front": "slot:front_sight" },
+  "points": { "slot_rail_under": [0.3122, -0.0292, 0, 180, 0, 0] },
+  "unit_anchors": { "feed": "slot:magazine" } }
+```
+
+- `builder` + `variant` select a GDScript builder in `scripts/parts/`, which draws into a `ModelBuilder` (CAD meshes come from
+  `assets/cad/` through `add_cad`).
+- `anchors` maps a slot's anchor to the socket name the builder uses. `points` places a slot the model has no socket for:
+  x, y, z in metres, then optional rotation in degrees. Every slot of a detailed part needs one of the two (`check.gd` fails otherwise).
+- `unit_anchors` (receivers) says where the slots of a unit bundle sit, for example the magazine at the mouth of the magwell.
+- An offer may carry `explode: [x, y, z]`, the direction it moves in the explode view.
+
+Builder conventions:
 
 - **Axes and units:** +X is the muzzle direction, +Y up, Z lateral. Metres. Receiver origin is the barrel axis at the front face of the upper.
 - **Material zones:** `metal`, `alu`, `polymer`, `wood` take the finish colours. Fixed zones: `steel_dark`, `steel_bright`, `brass`,
@@ -48,15 +77,26 @@ audit lists any that no longer fit.
 - **Moving parts:** `b.begin_group(name, pivot, anim)` ... `b.end_group()`. `anim` is `{type: rotate|slide, axis, amount, keys: [[t, 0..1], ...]}`
   over a 0..1 firing cycle (trigger, hammer, bolt carrier, bolt head, dust cover, follower, flip sight, stock slide, selector).
 - **LOD:** the builder runs three times at quality 1.0, 0.45 and 0.2 (`PartDB.LODS`); segment counts scale with `q`. Meshes fade by distance.
-- **Replacing a procedural model:** a part with a real glTF later keeps the same record, anchors and zone names.
+- **Rail parts** (`accessory`, `foregrip`) stand on their mount along +Y; slots on the side or underside turn +Y away from the host.
 
-## The 50 parts
+## Detailed parts
 
-2 receivers, 5 barrels, 5 handguards, 5 stocks, 5 grips, 5 magazines, 4 optics, 2 iron sights, 6 muzzle devices, 3 accessories
-(light, laser, foregrip), 2 bolt carriers, 2 triggers, hammer, selector, 2 charging handles. All fictional (Ridge, Kestrel, Ember, ...).
+112 parts: 2 receivers, 15 barrels, 15 muzzle devices, 15 handguards, 5 stocks, 15 grips, 15 magazines, 15 triggers, 2 bolt
+carriers, hammer, selector, 2 charging handles, 4 optics, 2 iron sights, light, laser, foregrip. All fictional.
 
+They came from the older `data/parts` format, mapped like this:
+
+| Old | Now |
+| --- | --- |
+| `ridge_thread`, `ridge_nut`, `ridge_tube`, `ridge_grip`, `ridge_well`, `ridge_muzzle` | `shank_m` (to 330 mm) or `shank_l`, `hg_a`, `stk_a`, `grip_a`, `well_r`, `thr_m` |
+| `ridge_fcg` trigger / hammer, `ridge_sel`, `ridge_charge`, `ridge_bolt` | `trg_a` / `pin_a`, `saf_a`, `chg_a`, `bolt_a` |
+| `rail_t` optic / accessory / foregrip, sight bases | `rail_a` optic mount / `rail_m` / `rail_a`, `iron_f` and `iron_r` |
+| `kestrel_55`, `strake_60`, `plover_50s` | `cal_ridge`, `cal_strake`, `cal_plover` (HANDOFF glossary, retired ids) |
+| `recoil`, `accuracy` +1, `heat`, `rate`, `reload`, `flash` | `recoil_v` and `recoil_h`, `spread` -2%, `heat_gain`, `fire_rate`, `reload_time`, `physics.flash_scale` |
 
 Signature parts (`scripts/parts/signature.gd`) are the distinct-looking alternatives: Helix spiral-fluted and Vent jacketed
 barrels, Kraken compensator, Lantern cage hider, Hexcell suppressor, Old Grove walnut stock/grip/guard, Spine precision
 stock, Lattice skeleton grip, Hive honeycomb rail, Coffin 50 quad-stack and Clear 30 magazines. Category builders hand
 these variants to it. Presets `grove` and `hive` show them off.
+
+Run `godot --headless --path . -s tools/check.gd -- --models` after any data change.

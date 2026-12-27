@@ -31,7 +31,8 @@ number of parts, inspects them, and takes them to a firing range.
 - Each part type has many distinct, hand-picked alternatives. Do not generate "variants" that only differ in size.
 - Parts are data. They live in `content/base/parts/<category>/*.json`; see `docs/parts-format.md`. The catalog is
   generated from HANDOFF Part 5 by `tools/import_catalog.py` (ids are kept stable in `content/base/data/ids.lock.json`).
-  Hand edits go in the JSON; rerunning the importer overwrites generated files, so extend the importer instead.
+  Rerunning the importer overwrites the generated files, so extend the importer instead of editing them. Hand-made parts
+  with a model go in `detailed_<category>.json` next to them; the importer leaves those alone.
 
 ## How to work here
 

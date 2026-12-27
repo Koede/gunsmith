@@ -532,7 +532,7 @@ func _place(node: Dictionary, parent: Node3D, path: Array, local_xf: Transform3D
 		var axf := PartDB.slot_transform(tpl, s, parent_tpl, inst.transform)
 		var child_path := path + [s["key"]]
 		var ex := Vector3.ZERO
-		if explode > 0.0:
+		if explode > 0.0 and s["offer"]["type"] != "fire_unit":      # a unit bundle has no body: its parts spread, it stays
 			var d := axf.origin.normalized() if axf.origin.length() > 0.01 else Vector3.UP
 			var hint: Array = s["offer"].get("explode", [])
 			if hint.size() == 3:

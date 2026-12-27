@@ -56,7 +56,7 @@ const SLOT_FRAC := {
 	"stock": [-1.0, 0.1, 0.0], "grip": [-0.55, -1.0, 0.0], "handguard": [0.9, 0.2, 0.0], "rail_top": [0.0, 1.0, 0.0],
 	"rail_under": [0.6, -1.0, 0.0], "rail_under2": [0.2, -1.0, 0.0], "foregrip": [0.85, -1.0, 0.0],
 	"rail_side_l": [0.3, 0.0, 1.0], "rail_side_r": [0.3, 0.0, -1.0], "rail_lattice": [0.0, 0.0, 1.0],
-	"trigger_group": [-0.2, -1.0, 0.0], "selector": [-0.35, 0.1, 1.0], "charging_handle": [-0.5, 0.7, -1.0],
+	"trigger_group": [-0.2, -1.0, 0.0], "selector": [-0.35, 0.1, 1.0], "charging_handle": [-1.0, 0.75, 0.0],
 	"bolt_release": [0.0, 0.3, 1.0], "bolt": [0.0, 0.1, 0.0], "spring": [-0.7, 0.1, 0.0], "buffer": [-1.0, 0.1, 0.0],
 	"ejection_port": [0.1, 0.6, 1.0], "sight_rear": [-0.7, 1.0, 0.0], "sight_front": [0.8, 1.0, 0.0], "aux_1": [0.5, -1.0, 0.8],
 	"aux_2": [0.1, -1.0, -0.8], "module": [0.0, 0.0, -1.0], "cheek": [-0.8, 1.0, 0.0], "bayonet": [1.0, -0.6, 0.0],

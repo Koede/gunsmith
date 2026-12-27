@@ -3,7 +3,7 @@
 A 3D gun builder (Godot 4, GDScript). Build guns from data-driven parts, swap anything per slot, inspect the
 internals, and (later) take the build to a firing range. All names are fictional.
 
-This first milestone is the **parts workbench**: 37 hand-modeled, procedurally generated AR-style parts with named slot
+This first milestone is the **parts workbench**: 1,121 parts (112 with detailed CAD or procedural models, the rest catalog parts with placeholder shapes) with named slot
 anchors and moving pieces, a data format for them, a compatibility validator, and a viewer to swap and inspect parts.
 
 ## Picking this up with Claude
@@ -47,17 +47,17 @@ double-tap frames the build. On phones the panels become drawers (**Parts**, **O
 | Explode view | **Explode** slider |
 | LODs | **LOD** dropdown forces a level (three levels, auto by distance otherwise) |
 
-The dropdown lists all 101 receivers (grouped by class). Picking one seats its default fire-unit bundle and auto-fills the required slots and the common optional ones. Swapping the receiver keeps every part that still fits and shelves the rest.
+The dropdown starts with seven finished example builds (★), then lists all 103 receivers (grouped by class). Picking a receiver seats its default fire-unit bundle and auto-fills the required slots and the common optional ones. Swapping the receiver keeps every part that still fits and shelves the rest.
 
 ## Layout
 
 ```
-content/base/parts/   part records (about 1,000, one folder per category, at most 40 records per file)
+content/base/parts/   part records, one folder per category: generated catalog files plus hand-made detailed_*.json
 content/base/data/   calibers, loads, effects, patterns, stats, reasons, ids.lock.json; data/finishes.json
 scripts/core/         PartDB (loader and indexes), Build (part tree), Validator (rules, reasons, caliber chain), Stats (calculator), Autofill
 scripts/modeling/     MeshBuilder (high-poly geometry), ModelBuilder (zones, anchors, groups, LOD), Mats (PBR), Kit
 scripts/parts/        legacy hand-built part models, kept as art stand-ins for later
-scripts/modeling/placeholder.gd  generic box and cylinder model for every part
+scripts/modeling/placeholder.gd  generated stand-in for parts without a model of their own
 scripts/workbench.gd  the workbench scene (UI, camera, assembly, x-ray, explode, animation)
 tools/                import_catalog.py (HANDOFF Part 5 -> content/base), check.gd, test_build.gd, test_ui.gd, shot.sh, build_web.sh
 docs/                 format, art pipeline, design docs
