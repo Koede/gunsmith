@@ -2,15 +2,15 @@
 
 ## Where things stand
 
-- **Done:** one workbench with 1,121 parts: 112 detailed ones (CAD and procedural models, moving pieces) and 1,009 from the
-  handoff catalog, on the handoff data model (build tree with fire units, validator with reasons and caliber chain, stats,
-  autofill, 92 calibers, 68 loads). 45 catalog parts borrow a detailed model, the other 964 are generated placeholders.
+- **Done:** one workbench with 1,121 parts (112 hand-made ones and 1,009 from the handoff catalog), each with its own model, on the handoff data model (build tree with fire units, validator with reasons and caliber chain, stats,
+  autofill, 92 calibers, 68 loads). 1,061 parts
+  are drawn by code in `scripts/models/`, 60 come from CAD.
   Seven example builds and 103 receivers to start from. See `docs/parts-format.md` and `docs/BUILD_NOTES.md`.
 - **Done:** web build and phone touch controls (`tools/build_web.sh`).
 - **Done:** part picker with a picture of every part, on the lower half of a phone (`scripts/ui/`, `scripts/workbench.gd`).
   After adding or changing a model, run `tools/bake_previews.gd` (needs a renderer) to refresh its picture.
 - **In review:** Hilt Forge, the energy blade workbench (pull request #6, `lightsaber/`).
-- **Under way:** real models for all 964 placeholders, batch by batch (list below). Each batch leaves main working.
+- **Done:** real models for all parts and an improvement pass over them, in 13 merged batches (list below).
 - **Next:** firing range scene, then recoil, hold, reload and jam animations. The first milestone in the handoff is "One gun,
   end to end".
 - **Open:** whether look-alike detailed and catalog parts should be folded into one.
