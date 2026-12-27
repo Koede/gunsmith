@@ -38,6 +38,7 @@ parts, then adapters, mounts and small parts. `godot --headless --path . -s tool
 | 7 | 88 muzzle devices (compensators, flash hiders, brakes, hybrids, suppressors, bayonets, chokes), 14 optic mounts and 17 reticles. All of those are modeled | done |
 | 8 | 18 stocks, 9 butt pads, 10 cheek rests, 14 grips, 21 front grips, 16 handguards and 10 rail covers. 17 of these used to borrow another part's model and now have their own | done |
 | 9 | 46 triggers, 12 bolts, 14 charging handles, 8 hammers, 12 bolt releases, 15 safeties and 9 ejection ports. Ten of these used to borrow a model. Safeties, reticles and butt pads are now pictured from the side that shows them | done |
+| 10 | 11 lights, 11 lasers, 8 bipods, 8 slings, 40 accessories, 12 buffers, 20 springs, 11 gas parts and 8 chamber pieces. Only the 69 extenders are left | done |
 
 ## Running on the owner's Windows PC
 
