@@ -950,6 +950,7 @@
  "saf_ridge_selector": "ridge_parts",
  "stk_ridge_fixed": "ridge_parts",
  "stk_ridge_slide": "ridge_parts",
+ "stk_ridge_skel": "ridge_parts",
  "grp_ridge_classic": "ridge_parts",
  "grp_ridge_slim": "ridge_parts",
  "grp_ridge_palm": "ridge_parts",

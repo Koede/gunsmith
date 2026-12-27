@@ -100,6 +100,24 @@ static func stk_ridge_slide(d: Draw) -> void:
 		d.z("rubber").box(-280, -276, -82 + i * 14, -76 + i * 14, -13, 13, 1)
 	d.still()
 
+# Light wire frame: two bent rods each side, clamped in a short tube at the front and a ribbed butt plate at the back.
+static func stk_ridge_skel(d: Draw) -> void:
+	K._collar(d, "metal", 20, -14)
+	d.z("metal").cx(-96, -12, 15.6, -2, 0, 1.4)
+	d.z("steel_dark").cx(-104, -84, 17.4, -2, 0, 1.6).box(-100, -88, -36, -8, -13, 13, 2)
+	for s in [1.0, -1.0]:
+		d.z("steel_bright").wire([Vector3(-92, 6, 11.4 * s), Vector3(-150, 4, 12 * s), Vector3(-230, 2, 13 * s), Vector3(-270, 2, 13 * s), Vector3(-281, 2, 13 * s)], 3.2, 5, 10)
+		d.wire([Vector3(-92, -28, 11.4 * s), Vector3(-140, -34, 12 * s), Vector3(-220, -66, 13 * s), Vector3(-262, -80, 13 * s), Vector3(-281, -82, 13 * s)], 3.2, 6, 10)
+		for x in [-156.0, -212.0]:
+			var k: float = (-x - 156.0) / 56.0
+			d.z("steel_dark").cy(x, 12.4 * s, -40 - k * 24, 5, 2.4, 0.4)
+	for v in [Vector2(-156, 4), Vector2(-156, -39), Vector2(-212, 3), Vector2(-212, -62)]:
+		d.z("nickel").cz(v.x, v.y, -13, 13, 2.6, 0.4)
+	d.z("fabric").box(-228, -150, 0, 8, -16, 16, 3)
+	d.z("polymer").sec(Draw.oblong(0, -38, 112, 34, 90), -286, -276, 1.6)
+	for i in 7:
+		d.z("rubber").box(-291, -285, -84 + i * 14, -76 + i * 14, -14, 14, 1.4)
+
 # ---------------------------------------------------------------- grips
 
 static func grp_ridge_classic(d: Draw) -> void:

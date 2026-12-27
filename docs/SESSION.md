@@ -17,12 +17,12 @@
 
 ## Model batches
 
-How to carry on: read "Drawn parts" in `docs/parts-format.md`, pick the next family, write its functions in `scripts/models/`, add
+To add or redraw a part: read "Drawn parts" in `docs/parts-format.md`, pick the next family, write its functions in `scripts/models/`, add
 them to `content/base/data/models.json`, look at every part on a sheet from both sides plus a whole gun, bake the picker pictures, run the three checks, save
 the sheet in `docs/screenshots/models/`, then pull request and merge into `main`.
 
-After the last family comes an improvement pass over every part (asked for by the owner on 27 Dec): look at each picture alone and on a
-gun, and rework thin, ill-fitting or off-style ones, including the older CAD parts. Ids, mounts, stats and saves stay as they are.
+The modeling job is finished: every part has its own model, and the improvement pass over all of them (asked for by the owner on 27 Dec)
+is done. The table is the record.
 
 Order (decision D-005): receivers, barrels, optics, magazines, muzzle devices, handguards, stocks and grips, bolts and fire-control
 parts, then adapters, mounts and small parts. `godot --headless --path . -s tools/check.gd -- --models --left` prints what is left.
@@ -41,6 +41,7 @@ parts, then adapters, mounts and small parts. `godot --headless --path . -s tool
 | 10 | 11 lights, 11 lasers, 8 bipods, 8 slings, 40 accessories, 12 buffers, 20 springs, 11 gas parts and 8 chamber pieces. Only the 69 extenders are left | done |
 | 11 | 69 extenders: clip-on extenders, optic and rail adapters, muzzle adapters, fire-unit frames and multi-barrel units, magazine couplers, drop-in cassettes. **No placeholder shapes are left** | done |
 | 12 | Improvement pass, part 1: 67 parts redrawn (the 15 first magazines and the 5 that borrowed them, the 15 first triggers, which faced backwards, 10 grips, 2 stocks, bolts, handles, hammer, selector, basic sights, basic muzzle devices), 13 touched up. Dark and bright steel and rubber no longer read as pure black. `shared_models.json` is empty: every part has its own model. Quick-fill picks parts to match the receiver's look (`content/base/data/quick_fill.json`) | done |
+| 13 | Improvement pass, part 2: all 103 receivers filled and looked over (`docs/screenshots/models/all-guns-*.jpg`). Ridge wire stock redrawn. Quick-fill leaves the guard's top rail empty, skips stocks on pistol-style guns and matches barrel lengths less strictly | done |
 
 ## Running on the owner's Windows PC
 

@@ -129,10 +129,6 @@
   "category": "stock",
   "kind": "part",
   "part_family": "ridge_stock",
-  "asset": {
-   "builder": "stock",
-   "variant": "st_skel"
-  },
   "uid": 2254,
   "since": 2
  },

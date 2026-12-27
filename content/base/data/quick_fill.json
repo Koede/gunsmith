@@ -1,5 +1,5 @@
 {
- "about": "What quick-fill reaches for first. styles: receiver -> look (default modern). picks: look -> slot id or slot type -> parts; each gun starts at a different place in the list, so guns differ. Parts that do not fit the slot are skipped.",
+ "about": "What quick-fill reaches for first. styles: receiver -> look (default modern). picks: look -> slot id or slot type -> parts; each gun starts at a different place in the list, so guns differ. Parts that do not fit the slot are skipped. skip: receiver -> slots quick-fill leaves empty.",
  "styles": {
   "rcv_riverbend_trapper": "wood",
   "rcv_cedar_hunter": "wood",
@@ -162,13 +162,14 @@
    ],
    "barrel": [
     "brl_sporter_20",
-    "brl_octa_14",
     "brl_longwalk_service",
+    "brl_octa_14",
     "brl_field_barrel",
     "brl_vent_rib_revolver",
     "brl_hunter_revolver_long",
     "brl_ridge_16",
-    "brl_trap_long"
+    "brl_trap_long",
+    "brl_overwatch_tube"
    ],
    "rail_top": [
     "opt_pinewood_light_scope",
@@ -227,30 +228,33 @@
     "mag_hopper_60",
     "mag_kestrel_coffin50",
     "mag_belt_box",
+    "mag_twin_tier_overstack",
     "mag_heavy_shell_stack",
+    "mag_straight_rifle_stick",
     "mag_disintegrating_link_belt",
     "mag_cloth_belt",
-    "mag_long_throat_heavy_box",
-    "mag_siege_drum"
+    "mag_long_throat_heavy_box"
    ],
    "feed": [
     "mag_hopper_60",
     "mag_kestrel_coffin50",
     "mag_belt_box",
+    "mag_twin_tier_overstack",
     "mag_heavy_shell_stack",
+    "mag_straight_rifle_stick",
     "mag_disintegrating_link_belt",
     "mag_cloth_belt",
-    "mag_long_throat_heavy_box",
-    "mag_siege_drum"
+    "mag_long_throat_heavy_box"
    ],
    "barrel": [
-    "brl_bracket_18",
     "brl_shrouded_heat_sink",
     "brl_anvil_18",
+    "brl_bracket_18",
     "brl_vent_12",
     "brl_underlug_heavy",
     "brl_cannonade_long",
-    "brl_riot_cylinder"
+    "brl_riot_cylinder",
+    "brl_overwatch_tube"
    ],
    "rail_top": [
     "opt_brickhouse_tube",
@@ -566,5 +570,13 @@
     "opt_handy_short_variable"
    ]
   }
+ },
+ "skip": {
+  "rcv_dustdevil_pistol_lever": [
+   "stock"
+  ],
+  "rcv_seeker_pistol": [
+   "stock"
+  ]
  }
 }
