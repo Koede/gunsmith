@@ -358,7 +358,7 @@ func _build_ui() -> void:
 	note.scroll_active = false
 	note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	note.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	note.add_theme_font_size_override("normal_font_size", 13)
+	note.add_theme_font_size_override("normal_font_size", 12)
 	note.add_theme_font_size_override("bold_font_size", 14)
 	ih.add_child(note)
 	_undo_btn = _button("Undo", undo)
@@ -537,10 +537,13 @@ func _layout() -> void:
 		return
 	var vs := _logical_size()
 	var was := compact
+	var was_sideways := _sideways
 	compact = vs.x < 900.0
 	_sideways = compact and vs.x > vs.y
 	if was != compact or _pages["Parts"].get_parent() == null:
 		_place_pages()
+	if was != compact or was_sideways != _sideways:
+		_frame_build.call_deferred()         # the gun's part of the screen has a new shape
 	_left_panel.visible = not compact
 	_right_panel.visible = not compact
 	for c in [_sheet, _infobar, _frame_btn]:
@@ -558,7 +561,7 @@ func _layout() -> void:
 		status.size = Vector2(maxf(100.0, vs.x - 720.0), 44.0)
 		_free = Rect2(Vector2.ZERO, vs)
 		return
-	var bar_h := 60.0
+	var bar_h := 72.0
 	_grabber.visible = not _sideways
 	_sheet_body.visible = _sideways or _drag_height >= 0.0 or _sheet_size > 0      # before the size: hidden pages take no room
 	if _sideways:
@@ -1091,13 +1094,16 @@ func _on_card(i: int) -> void:
 		_say("[b]%s[/b]  [color=#f58]won't fit[/color]\n%s" % [r["name"], r["why"].replace("\n", " ")])
 		return
 	var change := _change_text(pid)
+	var whole := dist > _fit_dist(_build_box()) * 0.95      # the whole gun is in view: keep it so if it grows
 	_remember()
 	if not install_part(pid):
 		_undo_stack.pop_back()
 		return
+	if whole and _fit_dist(_build_box()) > dist:
+		_frame_build()
 	var text := "[b]%s[/b]" % r["name"]
 	if change != "":
-		text += "  " + change
+		text += "\n" + change
 	if r["why"] != "":
 		text += "\n[color=#fc3]%s[/color]" % r["why"].replace("\n", " ")
 	elif change == "":
@@ -1114,9 +1120,11 @@ func _change_text(pid: String) -> String:
 	var d := Stats.delta(build, selected_path.slice(0, selected_path.size() - 1), selected_path[selected_path.size() - 1], pid)
 	var out := []
 	for st in d:
+		if st in ["price", "weight"]:         # both are on every part; the Details tab has them
+			continue
 		var good: bool = (d[st] > 0) == (PartDB.stats_def[st]["good"] == "up")
 		out.append("[color=%s]%s %s[/color]" % ["#7d7" if good else "#f77", PartDB.stats_def[st]["abbr"], _signed(snappedf(d[st], 0.1))])
-	return "  ".join(out.slice(0, 5))
+	return "  ".join(out.slice(0, 6))
 
 func install_part(pid: String) -> bool:
 	var sel := _slot_of_selection()
@@ -1236,7 +1244,7 @@ func _update_status() -> void:
 
 # --- camera / input -----------------------------------------------------------------------------
 
-func _frame_build() -> void:
+func _build_box() -> AABB:
 	var aabb := AABB()
 	var first := true
 	for key in _part_nodes:
@@ -1246,18 +1254,26 @@ func _frame_build() -> void:
 			var wb: AABB = mi.global_transform * mi.mesh.get_aabb()
 			aabb = wb if first else aabb.merge(wb)
 			first = false
-	if not first:
+	return aabb
+
+## Camera distance that shows all of the gun.
+func _fit_dist(aabb: AABB) -> float:
+	if not compact:
+		return clampf(aabb.size.length() * 1.15, 0.3, 4.0)
+	# fit the gun's length and height to the free part of the screen
+	var t := tan(deg_to_rad(cam.fov * 0.5)) * 2.0 / maxf(_logical_size().y, 1.0)      # metres per px at 1 m
+	var wide := absf(aabb.size.x * cos(deg_to_rad(yaw))) + absf(aabb.size.z * sin(deg_to_rad(yaw)))
+	return clampf(maxf(wide * 1.14 / (t * _free.size.x), aabb.size.y * 1.25 / (t * maxf(_free.size.y - 50.0, 60.0))), 0.3, 6.0)
+
+func _frame_build() -> void:
+	var aabb := _build_box()
+	if aabb.size != Vector3.ZERO and _shot_path == "":           # a scripted shot sets its own camera
 		cam_target = aabb.get_center()
 		if catalog_mode:
 			dist = clampf(maxf(aabb.size.x * 1.15, maxf(aabb.size.y * 2.0, aabb.size.z * 1.5 + 0.2)), 0.3, 6.0)
 			cam_target.y -= 0.1
 		else:
-			dist = clampf(aabb.size.length() * 1.15, 0.3, 4.0)
-			if compact:     # fit the gun's length and height to the free part of the screen
-				var t := tan(deg_to_rad(cam.fov * 0.5)) * 2.0 / maxf(_logical_size().y, 1.0)      # metres per px at 1 m
-				var wide := aabb.size.x * cos(deg_to_rad(yaw)) + aabb.size.z * absf(sin(deg_to_rad(yaw)))
-				var need := maxf(absf(wide) * 1.14 / (t * _free.size.x), aabb.size.y * 1.25 / (t * maxf(_free.size.y - 50.0, 60.0)))
-				dist = clampf(need, 0.3, 6.0)
+			dist = _fit_dist(aabb)
 
 const ORBIT_DEG_PER_PX := 0.16         # per physical pixel, so a swipe feels the same on every screen
 const TAP_SLOP := 12.0                 # logical px a finger may wander and still count as a tap

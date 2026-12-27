@@ -7,6 +7,8 @@
   autofill, 92 calibers, 68 loads). 45 catalog parts borrow a detailed model, the other 964 are generated placeholders.
   Seven example builds and 103 receivers to start from. See `docs/parts-format.md` and `docs/BUILD_NOTES.md`.
 - **Done:** web build and phone touch controls (`tools/build_web.sh`).
+- **Done:** part picker with a picture of every part, on the lower half of a phone (`scripts/ui/`, `scripts/workbench.gd`).
+  After adding or changing a model, run `tools/bake_previews.gd` (needs a renderer) to refresh its picture.
 - **In review:** Hilt Forge, the energy blade workbench (pull request #6, `lightsaber/`).
 - **Next:** firing range scene, then recoil, hold, reload and jam animations. The first milestone in the handoff is "One gun,
   end to end".
