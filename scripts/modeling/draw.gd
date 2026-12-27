@@ -223,8 +223,24 @@ static func _tess(poly: PackedVector2Array, holes: Array) -> Array:
 		if tri.is_empty():
 			tri = Geometry2D.triangulate_polygon(MeshBuilder._dedupe(c))
 			if tri.is_empty() and c.size() >= 3:
-				tri = Geometry2D.triangulate_delaunay(c)
+				tri = _tri_stubborn(c)
 		out.append([c, tri])
+	return out
+
+## Outlines with several points on one line can defeat the triangulator: nudge them a hair, then keep only inside triangles.
+static func _tri_stubborn(c: PackedVector2Array) -> PackedInt32Array:
+	for k in 6:
+		var p := PackedVector2Array()
+		for i in c.size():
+			p.append(c[i] + Vector2(sin(i * 12.9 + k * 3.1), cos(i * 7.7 + k * 5.3)) * 0.002 * (k + 1))
+		var tri := Geometry2D.triangulate_polygon(p)
+		if not tri.is_empty():
+			return tri
+	var all := Geometry2D.triangulate_delaunay(c)
+	var out := PackedInt32Array()
+	for i in range(0, all.size(), 3):
+		if Geometry2D.is_point_in_polygon((c[all[i]] + c[all[i + 1]] + c[all[i + 2]]) / 3.0, c):
+			out.append_array([all[i], all[i + 1], all[i + 2]])
 	return out
 
 static func _bounds(poly: PackedVector2Array) -> Rect2:
