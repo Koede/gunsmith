@@ -43,23 +43,48 @@ var ui_scale := 1.0
 var compact := false
 var _left_panel: PanelContainer
 var _right_panel: PanelContainer
-var _topbar: HBoxContainer
-var _left_open := false
-var _pair: BoxContainer
-var _l2: Label
-var _title: Label
-var _right_open := false
+var _left_box: VBoxContainer
+var _right_box: VBoxContainer
+var _actions: HBoxContainer
+
+# phone sheet
+var _pages := {}                       # tab name -> page
+var _tab := "Parts"
+var _sheet: PanelContainer
+var _sheet_body: VBoxContainer
+var _tab_row: HBoxContainer
+var _grabber: Control
+var _sheet_size := 1                   # 0 put away, 1 half, 2 tall
+var _drag_height := -1.0
+var _drag_from := 0.0
+var _drag_y := 0.0
+var _sideways := false
+var _infobar: PanelContainer
+var _undo_btn: Button
+var _remove_btn: Button
+var _frame_btn: Button
+var _free := Rect2(0, 0, 1600, 900)    # the part of the screen the gun has to itself
 
 # UI
 var tree: Tree
-var cand_list: ItemList
+var slot_strip: TouchList
+var chip_row: TouchList
+var part_grid: TouchList
+var build_grid: TouchList
 var info: RichTextLabel
+var note: RichTextLabel
 var status: Label
 var finish_opt: OptionButton
 var preset_opt: OptionButton
+var _slots: Array = []                 # {path, id, label, required}, the strip's tiles
+var _rows: Array = []                  # every part for the selected slot
+var _shown: Array = []                 # the rows the filter lets through
+var _chips: Array = []
+var _filter := "all"
+var _listed_path: Array = ["__none__"]
 var _cand_ids: Array = []
-var _cand_offer := {}
-var _cand_parent := {}
+var _preset_index := 0
+var _undo_stack: Array = []
 
 func _ready() -> void:
 	PartDB.ensure_loaded()
@@ -132,12 +157,12 @@ func _load_presets() -> void:
 	# bundle and fills the gun.
 	presets = []
 	for p in JSON.parse_string(FileAccess.get_file_as_string(PartDB.CONTENT + "/data/presets.json")):
-		presets.append({"id": p["id"], "name": "★ " + String(p["name"]), "tree": p["tree"]})
+		presets.append({"id": p["id"], "name": String(p["name"]), "tree": p["tree"]})
 	var rows := []
 	for rid in PartDB.by_category.get("receiver", []):
 		var rec := PartDB.get_part(rid)
-		rows.append({"id": rid, "name": "%s · %s" % [String(rec.get("class", "")).capitalize(), rec["name"]], "class": rec.get("class", "")})
-	rows.sort_custom(func(a, b): return a["name"] < b["name"])
+		rows.append({"id": rid, "name": rec["name"], "class": rec.get("class", "")})
+	rows.sort_custom(func(a, b): return [a["class"], a["name"]] < [b["class"], b["name"]])
 	presets.append_array(rows)
 
 # --- environment -------------------------------------------------------------------
@@ -208,6 +233,10 @@ func _make_environment() -> void:
 	cam.current = true
 
 # --- UI ----------------------------------------------------------------------------------
+# The same pages are used everywhere: on a wide screen they sit in a left and a right panel; on a phone they become the
+# tabs of a sheet on the lower half of the screen (right half when it is held sideways), so the gun stays in view.
+
+const TABS := ["Parts", "Slots", "Builds", "Options", "Details"]
 
 func _build_ui() -> void:
 	var layer := CanvasLayer.new()
@@ -217,85 +246,207 @@ func _build_ui() -> void:
 	var theme := Theme.new()
 	theme.default_font_size = 16
 	theme.set_constant("v_separation", "Tree", 14)
-	theme.set_constant("v_separation", "ItemList", 14)
 	theme.set_constant("h_separation", "CheckBox", 10)
 	theme.set_constant("separation", "VBoxContainer", 6)
-	var left := PanelContainer.new()
-	left.theme = theme
-	_left_panel = left
-	layer.add_child(left)
-	var lv := VBoxContainer.new()
-	left.add_child(lv)
+	for st in [["normal", Color(0.19, 0.21, 0.24)], ["hover", Color(0.23, 0.25, 0.29)], ["pressed", Color(0.16, 0.44, 0.55)],
+			["hover_pressed", Color(0.18, 0.48, 0.60)], ["disabled", Color(0.14, 0.15, 0.17)]]:
+		var bs := StyleBoxFlat.new()
+		bs.bg_color = st[1]
+		bs.set_corner_radius_all(8)
+		bs.content_margin_left = 10
+		bs.content_margin_right = 10
+		for cls in ["Button", "OptionButton"]:
+			theme.set_stylebox(st[0], cls, bs)
+		var cs: StyleBoxFlat = bs.duplicate()        # a ticked box shows its tick, so it keeps the plain colour
+		cs.bg_color = Color(0.23, 0.25, 0.29) if st[0].begins_with("hover") else Color(0.19, 0.21, 0.24)
+		theme.set_stylebox(st[0], "CheckBox", cs)
+	_make_parts_page()
+	_make_slots_page()
+	_make_builds_page()
+	_make_options_page()
+	info = RichTextLabel.new()
+	info.bbcode_enabled = true
+	info.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	info.custom_minimum_size = Vector2(0, 120)
+	_pages["Details"] = info
+	for t in TABS:
+		_pages[t].size_flags_vertical = Control.SIZE_EXPAND_FILL
+
+	# wide screens
+	_left_panel = PanelContainer.new()
+	_left_panel.theme = theme
+	layer.add_child(_left_panel)
+	_left_box = VBoxContainer.new()
+	_left_panel.add_child(_left_box)
 	var title := Label.new()
 	title.text = "GUNSMITH  /  Workbench"
 	title.add_theme_font_size_override("font_size", 18)
-	lv.add_child(title)
+	_left_box.add_child(title)
 	preset_opt = OptionButton.new()
 	preset_opt.custom_minimum_size.y = 44
+	preset_opt.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE     # long lists open under the pointer: do not pick on release
+	preset_opt.fit_to_longest_item = false
+	preset_opt.clip_text = true
 	for p in presets:
 		preset_opt.add_item(p["name"])
-	preset_opt.item_selected.connect(func(i): _apply_preset(presets[i]["id"]); _rebuild())
-	lv.add_child(preset_opt)
-	var l1 := Label.new()
-	l1.text = "Build (tap a slot or a part)"
-	lv.add_child(l1)
-	_pair = BoxContainer.new()
-	_pair.vertical = true
-	_pair.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	lv.add_child(_pair)
+	preset_opt.item_selected.connect(open_preset)
+	_left_box.add_child(preset_opt)
+	_right_panel = PanelContainer.new()
+	_right_panel.theme = theme
+	layer.add_child(_right_panel)
+	_right_box = VBoxContainer.new()
+	_right_panel.add_child(_right_box)
+	_actions = HBoxContainer.new()
+	for a in [["Undo", undo], ["Remove part", _on_remove]]:
+		_actions.add_child(_button(a[0], a[1]))
+		_actions.get_child(-1).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_left_box.add_child(_actions)
+
+	# phones
+	_sheet = PanelContainer.new()
+	_sheet.theme = theme
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.105, 0.115, 0.135)
+	sb.corner_radius_top_left = 16
+	sb.corner_radius_top_right = 16
+	sb.content_margin_left = 8
+	sb.content_margin_right = 8
+	sb.content_margin_bottom = 6
+	_sheet.add_theme_stylebox_override("panel", sb)
+	layer.add_child(_sheet)
+	var sv := VBoxContainer.new()
+	sv.add_theme_constant_override("separation", 6)
+	_sheet.add_child(sv)
+	_grabber = Control.new()
+	_grabber.custom_minimum_size.y = 16
+	_grabber.draw.connect(func(): _grabber.draw_line(Vector2(_grabber.size.x * 0.5 - 22, 8), Vector2(_grabber.size.x * 0.5 + 22, 8), Color(1, 1, 1, 0.45), 4.0, true))
+	_grabber.gui_input.connect(_on_grabber)
+	sv.add_child(_grabber)
+	_tab_row = HBoxContainer.new()
+	_tab_row.add_theme_constant_override("separation", 4)
+	sv.add_child(_tab_row)
+	for t in TABS:
+		var b := _button(t, show_tab.bind(t))
+		b.toggle_mode = true
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.clip_text = true
+		for st in ["normal", "hover", "pressed", "hover_pressed"]:
+			var ts: StyleBoxFlat = theme.get_stylebox(st, "Button").duplicate()
+			ts.content_margin_left = 2           # five tabs have to fit a narrow phone
+			ts.content_margin_right = 2
+			b.add_theme_stylebox_override(st, ts)
+		b.custom_minimum_size.y = 38
+		b.add_theme_font_size_override("font_size", 14)
+		_tab_row.add_child(b)
+	_sheet_body = VBoxContainer.new()
+	_sheet_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sv.add_child(_sheet_body)
+	# what the last tap did, with its undo, just above the sheet
+	_infobar = PanelContainer.new()
+	_infobar.theme = theme
+	var ib := StyleBoxFlat.new()
+	ib.bg_color = Color(0.06, 0.07, 0.09, 0.86)
+	ib.set_corner_radius_all(10)
+	ib.set_content_margin_all(6)
+	ib.content_margin_left = 10
+	_infobar.add_theme_stylebox_override("panel", ib)
+	layer.add_child(_infobar)
+	var ih := HBoxContainer.new()
+	_infobar.add_child(ih)
+	note = RichTextLabel.new()
+	note.bbcode_enabled = true
+	note.scroll_active = false
+	note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	note.add_theme_font_size_override("normal_font_size", 13)
+	note.add_theme_font_size_override("bold_font_size", 14)
+	ih.add_child(note)
+	_undo_btn = _button("Undo", undo)
+	_remove_btn = _button("Remove", _on_remove)
+	for b in [_undo_btn, _remove_btn]:
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		b.add_theme_font_size_override("font_size", 14)
+		ih.add_child(b)
+	_frame_btn = _button("Frame", _frame_build)
+	_frame_btn.theme = theme
+	layer.add_child(_frame_btn)
+
+	status = Label.new()
+	status.theme = theme
+	status.add_theme_font_size_override("font_size", 14)
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status.custom_minimum_size.x = 200
+	status.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(status)
+	get_viewport().size_changed.connect(_layout)
+	_say("Tap a slot below, or a part of the gun.")
+
+func _button(text: String, cb: Callable) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.custom_minimum_size = Vector2(0, 44)
+	b.focus_mode = Control.FOCUS_NONE
+	b.pressed.connect(cb)
+	return b
+
+func _make_parts_page() -> void:
+	var v := VBoxContainer.new()
+	_pages["Parts"] = v
+	slot_strip = TouchList.new()
+	slot_strip.sideways = true
+	slot_strip.custom_minimum_size.y = 64
+	slot_strip.painter = func(c, i):
+		var s: Dictionary = _slots[i]
+		PartCards.slot(c, s["id"], s["label"], s["required"], s["path"] == selected_path)
+	slot_strip.tapped.connect(func(i): select_slot(_slots[i]["path"]))
+	v.add_child(slot_strip)
+	chip_row = TouchList.new()
+	chip_row.sideways = true
+	chip_row.custom_minimum_size.y = 36
+	chip_row.painter = func(c, i): PartCards.chip(c, _chips[i]["text"], _chips[i]["key"] == _filter)
+	chip_row.tapped.connect(func(i): set_filter(_chips[i]["key"]))
+	v.add_child(chip_row)
+	part_grid = TouchList.new()
+	part_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	part_grid.painter = func(c, i):
+		var r: Dictionary = _shown[i]
+		PartCards.part(c, r["id"], r["name"], r["number"], r["state"], r["current"])
+	part_grid.tapped.connect(_on_card)
+	v.add_child(part_grid)
+
+func _make_slots_page() -> void:
 	tree = Tree.new()
 	tree.custom_minimum_size = Vector2(0, 90)
-	tree.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	tree.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tree.hide_root = true
 	tree.item_selected.connect(_on_tree_selected)
-	_pair.add_child(tree)
-	var cv := VBoxContainer.new()
-	cv.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	cv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_pair.add_child(cv)
-	var l2 := Label.new()
-	l2.text = "Parts that fit this slot (tap to preview, double-tap to install)"
-	l2.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l2.custom_minimum_size.x = 200   # an autowrap label with no width asks for a huge height
-	_l2 = l2
-	cv.add_child(l2)
-	cand_list = ItemList.new()
-	cand_list.custom_minimum_size = Vector2(0, 90)
-	cand_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	cand_list.item_selected.connect(_on_cand_clicked)
-	cand_list.item_activated.connect(_on_cand_install)
-	cv.add_child(cand_list)
-	var row := HBoxContainer.new()
-	lv.add_child(row)
-	var rem := Button.new()
-	rem.text = "Remove part"
-	rem.custom_minimum_size.y = 44
-	rem.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	rem.pressed.connect(_on_remove)
-	row.add_child(rem)
-	var inst_btn := Button.new()
-	inst_btn.text = "Install selected"
-	inst_btn.custom_minimum_size.y = 44
-	inst_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	inst_btn.pressed.connect(func():
-		var sel_i := cand_list.get_selected_items()
-		if sel_i.size() > 0:
-			_on_cand_install(sel_i[0]))
-	row.add_child(inst_btn)
-	_title = title
+	_pages["Slots"] = tree
 
-	var right := PanelContainer.new()
-	right.theme = theme
-	_right_panel = right
-	layer.add_child(right)
+func _make_builds_page() -> void:
+	build_grid = TouchList.new()
+	build_grid.painter = func(c, i):
+		var p: Dictionary = presets[i]
+		var rid: String = p["tree"]["id"] if p.has("tree") else p["id"]
+		if PartPicture.render_id("preset:" + p["id"]) != "":
+			rid = "preset:" + p["id"]
+		PartCards.part(c, rid, p["name"], "Example" if p.has("tree") else PartCards.family_label(PartDB.get_part(p["id"])), PartCards.OK, i == _preset_index)
+	build_grid.tapped.connect(open_preset)
+	build_grid.set_items(presets.size())
+	_pages["Builds"] = build_grid
+
+func _make_options_page() -> void:
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_pages["Options"] = sc
 	var rv := VBoxContainer.new()
-	right.add_child(rv)
+	rv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(rv)
 	var fl := Label.new()
 	fl.text = "Finish (applies to whole gun)"
 	rv.add_child(fl)
 	finish_opt = OptionButton.new()
 	finish_opt.custom_minimum_size.y = 44
+	finish_opt.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
 	var fids := Mats.finishes.keys()
 	for fid in fids:
 		finish_opt.add_item(Mats.finishes[fid]["name"])
@@ -305,7 +456,7 @@ func _build_ui() -> void:
 	_add_check(rv, "Animate firing cycle", false, func(v): animate = v)
 	_add_check(rv, "X-ray shell (see internals)", false, func(v): xray = v; _apply_xray())
 	_add_check(rv, "Turntable", false, func(v): turntable = v)
-	_add_check(rv, "Show slot markers", true, func(v): show_anchors = v; _anchor_gizmos.visible = v)
+	_add_check(rv, "Show slot markers", true, func(v): show_anchors = v; _apply_xray())
 	_add_check(rv, "Wireframe", false, func(v): get_viewport().debug_draw = Viewport.DEBUG_DRAW_WIREFRAME if v else Viewport.DEBUG_DRAW_DISABLED)
 	var el := Label.new()
 	el.text = "Explode"
@@ -322,49 +473,14 @@ func _build_ui() -> void:
 	rv.add_child(ll)
 	var lo := OptionButton.new()
 	lo.custom_minimum_size.y = 44
+	lo.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
 	for t in ["Auto (by distance)", "Force LOD 0 (full)", "Force LOD 1", "Force LOD 2"]:
 		lo.add_item(t)
 	lo.item_selected.connect(func(i): force_lod = i - 1)
 	rv.add_child(lo)
-	var fr := Button.new()
-	fr.text = "Frame build (F)"
-	fr.custom_minimum_size.y = 44
-	fr.pressed.connect(_frame_build)
-	rv.add_child(fr)
-	info = RichTextLabel.new()
-	info.bbcode_enabled = true
-	info.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	info.custom_minimum_size = Vector2(0, 120)
-	rv.add_child(info)
-
-	_topbar = HBoxContainer.new()
-	_topbar.theme = theme
-	_topbar.add_theme_constant_override("separation", 8)
-	layer.add_child(_topbar)
-	var bb := Button.new()
-	bb.text = "Parts"
-	bb.custom_minimum_size = Vector2(96, 48)
-	bb.pressed.connect(func(): _toggle_drawer(true))
-	_topbar.add_child(bb)
-	var ob := Button.new()
-	ob.text = "Options"
-	ob.custom_minimum_size = Vector2(96, 48)
-	ob.pressed.connect(func(): _toggle_drawer(false))
-	_topbar.add_child(ob)
-	var fb := Button.new()
-	fb.text = "Frame"
-	fb.custom_minimum_size = Vector2(80, 48)
-	fb.pressed.connect(_frame_build)
-	_topbar.add_child(fb)
-
-	status = Label.new()
-	status.theme = theme
-	status.add_theme_font_size_override("font_size", 14)
-	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	status.custom_minimum_size.x = 200
-	layer.add_child(status)
-	get_viewport().size_changed.connect(_layout)
-	_layout()
+	rv.add_child(_button("Frame build (F)", _frame_build))
+	for c in rv.get_children():
+		c.mouse_filter = Control.MOUSE_FILTER_PASS      # so a drag that starts on a control still scrolls the page
 
 func _setup_scale() -> void:
 	# On a phone the canvas is in device pixels; scale the UI so text and buttons are CSS-pixel sized.
@@ -374,17 +490,6 @@ func _setup_scale() -> void:
 	ui_scale = sc
 	get_window().content_scale_factor = sc
 
-func _toggle_drawer(left: bool) -> void:
-	if left:
-		_left_open = not _left_open
-		if _left_open and compact:
-			_right_open = false
-	else:
-		_right_open = not _right_open
-		if _right_open and compact:
-			_left_open = false
-	_layout()
-
 var force_size := Vector2.ZERO          # tests set this: a headless window reports 64x64
 
 func _logical_size() -> Vector2:
@@ -393,37 +498,122 @@ func _logical_size() -> Vector2:
 	# Window size in UI units; reading the window directly avoids a stale value right after the scale changes.
 	return Vector2(get_window().size) / maxf(ui_scale, 0.01)
 
+## Put the pages where this screen shape wants them.
+func _place_pages() -> void:
+	for t in TABS:
+		var p: Control = _pages[t]
+		if p.get_parent() != null:
+			p.get_parent().remove_child(p)
+	if compact:
+		for t in TABS:
+			_sheet_body.add_child(_pages[t])
+	else:
+		_left_box.add_child(_pages["Slots"])
+		_left_box.add_child(_pages["Parts"])
+		_left_box.move_child(_actions, -1)
+		_right_box.add_child(_pages["Options"])
+		_right_box.add_child(_pages["Details"])
+	tree.size_flags_stretch_ratio = 1.0 if compact else 0.55
+	slot_strip.visible = compact          # the wide screen has room for the whole slot tree
+	_show_pages()
+
+func _show_pages() -> void:
+	for t in TABS:
+		_pages[t].visible = not compact or t == _tab
+	for b in _tab_row.get_children():
+		b.set_pressed_no_signal(b.text == _tab)
+
+func show_tab(t: String) -> void:
+	_tab = t
+	if _sheet_size == 0:
+		_sheet_size = 1
+	_show_pages()
+	_layout()
+	if t == "Builds":
+		build_grid.reveal.call_deferred(_preset_index)
+
 func _layout() -> void:
 	if _left_panel == null:
 		return
 	var vs := _logical_size()
+	var was := compact
 	compact = vs.x < 900.0
-	var pw := 340.0
-	if compact:
-		pw = minf(360.0, vs.x - 64.0)
-	_topbar.visible = compact
-	_topbar.position = Vector2(8, 8)
-	_left_panel.visible = (not compact) or _left_open
-	_right_panel.visible = (not compact) or _right_open
-	var short := vs.y < 520.0           # landscape phone: put the slot tree and the part list side by side
-	if compact and short:
-		pw = minf(vs.x - 80.0, 620.0)
-	_pair.vertical = not (compact and short)
-	_title.visible = not (compact and short)
-	_l2.visible = not (compact and short)
-	var top := 8.0 if not compact else 64.0
-	_left_panel.position = Vector2(8, top)
-	_left_panel.size = Vector2(pw, vs.y - top - 8.0)
-	_right_panel.size = Vector2(pw, vs.y - top - 8.0)
-	_right_panel.position = Vector2(vs.x - pw - 8.0, top)
-	if compact:
-		status.position = Vector2(8, vs.y - 44.0)
-		status.size = Vector2(vs.x - 16.0, 40.0)
-		status.visible = not (_left_open or _right_open)
-	else:
-		status.position = Vector2(360, vs.y - 52.0)
+	_sideways = compact and vs.x > vs.y
+	if was != compact or _pages["Parts"].get_parent() == null:
+		_place_pages()
+	_left_panel.visible = not compact
+	_right_panel.visible = not compact
+	for c in [_sheet, _infobar, _frame_btn]:
+		c.visible = compact
+	_undo_btn.disabled = _undo_stack.is_empty()
+	_actions.get_child(0).disabled = _undo_stack.is_empty()
+	status.add_theme_font_size_override("font_size", 11 if compact else 14)
+	if not compact:
+		var pw := 340.0
+		_left_panel.position = Vector2(8, 8)
+		_left_panel.size = Vector2(pw, vs.y - 16.0)
+		_right_panel.size = Vector2(pw, vs.y - 16.0)
+		_right_panel.position = Vector2(vs.x - pw - 8.0, 8)
+		status.position = Vector2(360, vs.y - 60.0)
 		status.size = Vector2(maxf(100.0, vs.x - 720.0), 44.0)
-		status.visible = true
+		_free = Rect2(Vector2.ZERO, vs)
+		return
+	var bar_h := 60.0
+	_grabber.visible = not _sideways
+	_sheet_body.visible = _sideways or _drag_height >= 0.0 or _sheet_size > 0      # before the size: hidden pages take no room
+	if _sideways:
+		var x := roundf(vs.x * 0.5)
+		_sheet.position = Vector2(x, 0)
+		_sheet.size = Vector2(vs.x - x, vs.y)
+		_free = Rect2(0, 0, x, vs.y - bar_h)
+	else:
+		var top := vs.y - _sheet_height(vs.y)
+		_sheet.position = Vector2(0, top)
+		_sheet.size = Vector2(vs.x, vs.y - top)
+		_free = Rect2(0, 0, vs.x, top - bar_h)
+	_infobar.position = Vector2(8, _free.end.y + 2)
+	_infobar.size = Vector2(_free.size.x - 16.0, bar_h - 8.0)
+	_frame_btn.size = Vector2(72, 44)
+	_frame_btn.position = Vector2(_free.size.x - 80.0, 8)
+	status.position = Vector2(10, 8)
+	status.size = Vector2(_free.size.x - 100.0, 50.0)
+
+const SHEET_BAR := 70.0                 # grabber and tabs, all that is left when the sheet is put away
+
+func _sheet_height(h: float) -> float:
+	if _drag_height >= 0.0:
+		return clampf(_drag_height, SHEET_BAR, h * 0.86)
+	return [SHEET_BAR, maxf(h * 0.52, minf(340.0, h * 0.7)), h * 0.8][_sheet_size]
+
+## Drag the handle to make the sheet taller, half or put away; a tap switches between half and put away.
+func _on_grabber(ev: InputEvent) -> void:
+	var h := _logical_size().y
+	if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT:
+		if ev.pressed:
+			_drag_from = _sheet_height(h)
+			_drag_height = _drag_from
+			_drag_y = ev.global_position.y
+		elif _drag_height >= 0.0:
+			var moved := absf(_drag_height - _drag_from) > 8.0
+			var end := _drag_height
+			_drag_height = -1.0
+			if not moved:
+				_sheet_size = 0 if _sheet_size > 0 else 1
+			else:
+				var best := INF
+				var pick := 1
+				for i in 3:
+					_sheet_size = i
+					var d := absf(_sheet_height(h) - end)
+					if d < best:
+						best = d
+						pick = i
+				_sheet_size = pick
+			_layout()
+			_frame_build()
+	elif ev is InputEventMouseMotion and _drag_height >= 0.0:
+		_drag_height = _drag_from + (_drag_y - ev.global_position.y)
+		_layout()
 
 func _add_check(parent: Control, text: String, val: bool, cb: Callable) -> void:
 	var c := CheckBox.new()
@@ -432,6 +622,39 @@ func _add_check(parent: Control, text: String, val: bool, cb: Callable) -> void:
 	c.button_pressed = val
 	c.toggled.connect(cb)
 	parent.add_child(c)
+
+# --- undo ---------------------------------------------------------------------------------
+
+func _remember() -> void:
+	_undo_stack.append({"tree": build.to_dict(), "finish": build.default_finish, "path": selected_path, "preset": _preset_index})
+	if _undo_stack.size() > 40:
+		_undo_stack.pop_front()
+
+func undo() -> void:
+	if _undo_stack.is_empty():
+		return
+	var u: Dictionary = _undo_stack.pop_back()
+	build = Build.new()
+	build.root = build.from_dict(u["tree"])
+	build.default_finish = u["finish"]
+	selected_path = u["path"]
+	_preset_index = u["preset"]
+	preset_opt.select(_preset_index)
+	build_grid.redraw_all()
+	_rebuild()
+	_say("[b]Undone[/b]")
+
+func open_preset(i: int) -> void:
+	_remember()
+	_apply_preset(presets[i]["id"])
+	_rebuild()
+	_frame_build()
+	build_grid.redraw_all()
+	_say("[b]%s[/b]\nTap a slot, or a part of the gun." % presets[i]["name"])
+
+func _say(text: String) -> void:
+	note.text = text
+	_layout()
 
 # --- presets / data ---------------------------------------------------------------------
 
@@ -447,6 +670,7 @@ func _apply_preset(preset_id: String) -> void:
 				Autofill.fill(build)
 			build.default_finish = fin
 			selected_path = []
+			_preset_index = i
 			if preset_opt:
 				preset_opt.select(i)
 			return
@@ -701,7 +925,7 @@ func _fill_tree(item: TreeItem, node: Dictionary, path: Array, slot_label: Strin
 	for s in build.slots_of_node(node):
 		var child_path := path + [s["key"]]
 		var child := tree.create_item(item)
-		var label := String(s["key"]).replace("_", " ").replace("#", " ")
+		var label := PartCards.slot_label(s["key"])
 		if node["children"].has(s["key"]):
 			_fill_tree(child, node["children"][s["key"]], child_path, label)
 		else:
@@ -718,6 +942,9 @@ func _on_tree_selected() -> void:
 	if it == null:
 		return
 	selected_path = it.get_metadata(0)
+	if compact:
+		_tab = "Parts"
+		_show_pages.call_deferred()
 	# Tree refuses clear() while it is still handling the click, so rebuild afterwards.
 	_rebuild_selection_only.call_deferred()
 
@@ -735,60 +962,161 @@ func _slot_of_selection() -> Dictionary:
 	var key: String = selected_path[selected_path.size() - 1]
 	return {"parent": parent, "offer": _slot_for(parent, key), "node": parent["children"].get(key, {})}
 
+# --- picker -------------------------------------------------------------------------------
+
+## Select a slot and show what goes in it.
+func select_slot(path: Array) -> void:
+	selected_path = path
+	_rebuild.call_deferred()
+	if compact:
+		_tab = "Parts"
+		_sheet_size = maxi(_sheet_size, 1)
+		_show_pages()
+	var node := _node_at(path)
+	if node.is_empty():
+		_say("[b]%s[/b]\nEmpty. Pick a part below." % PartCards.slot_label(path[-1]))
+	else:
+		_say(_describe(node["id"], ""))
+
+func _refresh_slots() -> void:
+	_slots.clear()
+	_walk_slots(build.root, [], "Receiver", false)
+	var w := []
+	var sel := 0
+	for i in _slots.size():
+		w.append(78.0 if _slots[i]["id"] != "" else 66.0)
+		if _slots[i]["path"] == selected_path:
+			sel = i
+	slot_strip.widths = w
+	slot_strip.set_items(_slots.size())
+	slot_strip.reveal(sel)
+
+func _walk_slots(node: Dictionary, path: Array, label: String, required: bool) -> void:
+	_slots.append({"path": path, "id": node.get("id", ""), "label": label, "required": required})
+	if node.is_empty():
+		return
+	for s in build.slots_of_node(node):
+		_walk_slots(node["children"].get(s["key"], {}), path + [s["key"]], PartCards.slot_label(s["key"]), s["offer"].get("rule", "optional") == "required")
+
+## Every part of the slot's type, sorted: fits, fits with a warning, does not fit.
 func _refresh_candidates() -> void:
-	cand_list.clear()
+	_refresh_slots()
+	_rows.clear()
 	_cand_ids.clear()
 	var sel := _slot_of_selection()
-	if sel.is_empty():
+	if not sel.is_empty():
+		var pool: Array
+		if sel["offer"].is_empty():
+			pool = PartDB.by_category.get("receiver", [])
+		else:
+			var off: Dictionary = sel["offer"]["offer"]
+			pool = PartDB.candidates(off["type"], off["standard"], off.get("also_accepts", []))
+		for pid in pool:
+			var rec := PartDB.get_part(pid)
+			var state := PartCards.OK
+			var why := ""
+			if not sel["offer"].is_empty():
+				var r := Validator.can_install(build, sel["parent"], sel["offer"], pid)
+				if not r["ok"]:
+					state = PartCards.BLOCKED
+					why = "\n".join(r["reasons"].map(PartCards.plain_reason))
+				elif not r["warnings"].is_empty():
+					state = PartCards.WARN
+					why = "\n".join(r["warnings"])
+			_rows.append({"id": pid, "name": rec["name"], "state": state, "why": why, "number": PartCards.key_number(rec),
+				"family": PartCards.family_label(rec), "model": PartDB.has_model(pid),
+				"current": not sel["node"].is_empty() and sel["node"]["id"] == pid})
+		_rows.sort_custom(func(a, b): return a["state"] < b["state"] or (a["state"] == b["state"] and a["name"] < b["name"]))
+		for r in _rows:
+			_cand_ids.append(r["id"])
+	var moved: bool = _listed_path != selected_path
+	_listed_path = selected_path
+	if moved:
+		_filter = "all"
+	_refresh_chips()
+	_show_rows(moved)
+
+func _refresh_chips() -> void:
+	var fam := {}
+	var fits := 0
+	var models := 0
+	for r in _rows:
+		fits += int(r["state"] != PartCards.BLOCKED)
+		models += int(r["model"])
+		if r["family"] != "":
+			fam[r["family"]] = fam.get(r["family"], 0) + 1
+	_chips = [{"key": "all", "text": "All %d" % _rows.size()}]
+	if fits < _rows.size():
+		_chips.append({"key": "fits", "text": "Fits %d" % fits})
+	if models > 0 and models < _rows.size():
+		_chips.append({"key": "model", "text": "3D models %d" % models})
+	if fam.size() > 1:
+		var names := fam.keys()
+		names.sort()
+		for f in names:
+			_chips.append({"key": "f:" + f, "text": "%s %d" % [f, fam[f]]})
+	if not _chips.any(func(c): return c["key"] == _filter):
+		_filter = "all"
+	chip_row.widths = _chips.map(func(c): return PartCards.chip_width(c["text"]))
+	chip_row.set_items(_chips.size())
+
+func set_filter(key: String) -> void:
+	_filter = key
+	chip_row.redraw_all()
+	_show_rows(true)
+
+func _show_rows(jump: bool) -> void:
+	_shown = _rows.filter(func(r):
+		match _filter:
+			"all": return true
+			"fits": return r["state"] != PartCards.BLOCKED
+			"model": return r["model"]
+		return "f:" + r["family"] == _filter)
+	part_grid.set_items(_shown.size(), jump)
+	if jump:
+		for i in _shown.size():
+			if _shown[i]["current"]:
+				part_grid.reveal(i)
+
+## Tapping a card puts the part on the gun, or says why it cannot go there.
+func _on_card(i: int) -> void:
+	var r: Dictionary = _shown[i]
+	var pid: String = r["id"]
+	if r["current"]:
+		_refresh_info(pid)
+		_say(_describe(pid, ""))
 		return
-	_cand_offer = sel["offer"]
-	_cand_parent = sel["parent"]
-	var pool: Array
-	if sel["offer"].is_empty():
-		pool = PartDB.by_category.get("receiver", [])
-	else:
-		var off: Dictionary = sel["offer"]["offer"]
-		pool = PartDB.candidates(off["type"], off["standard"], off.get("also_accepts", []))
-	var rows := []   # [group, name, id, ok, tip, warn]
-	for pid in pool:
-		var rec := PartDB.get_part(pid)
-		var ok := true
-		var tip := ""
-		var warn := ""
-		if not sel["offer"].is_empty():
-			var r := Validator.can_install(build, sel["parent"], sel["offer"], pid)
-			ok = r["ok"]
-			tip = "\n".join(r["reasons"])
-			warn = "\n".join(r["warnings"])
-		rows.append([0 if (ok and warn == "") else (1 if ok else 2), rec["name"], pid, ok, tip, warn])
-	rows.sort_custom(func(a, b): return a[0] < b[0] or (a[0] == b[0] and a[1] < b[1]))
-	var shown_blocked := 0
-	for row in rows:
-		var pid: String = row[2]
-		var cur: bool = (not sel["node"].is_empty() and sel["node"]["id"] == pid)
-		if row[0] == 2:
-			shown_blocked += 1
-			if shown_blocked > 60 and not cur:
-				continue   # long blocked tails are collapsed; the reason for each is in its tooltip
-		var label: String = ("● " if cur else "") + String(row[1])
-		if row[5] != "":
-			label += "  (!)"
-		var i := cand_list.add_item(label)
-		_cand_ids.append(pid)
-		cand_list.set_item_tooltip(i, row[4] if row[4] != "" else row[5])
-		if not row[3]:
-			cand_list.set_item_custom_fg_color(i, Color(0.9, 0.35, 0.35))
-			cand_list.set_item_tooltip(i, "Cannot install: " + String(row[4]))
-		elif row[5] != "":
-			cand_list.set_item_custom_fg_color(i, Color(1.0, 0.8, 0.3))
-		if cur:
-			cand_list.select(i)
+	if r["state"] == PartCards.BLOCKED:
+		_refresh_info(pid)
+		_say("[b]%s[/b]  [color=#f58]won't fit[/color]\n%s" % [r["name"], r["why"].replace("\n", " ")])
+		return
+	var change := _change_text(pid)
+	_remember()
+	if not install_part(pid):
+		_undo_stack.pop_back()
+		return
+	var text := "[b]%s[/b]" % r["name"]
+	if change != "":
+		text += "  " + change
+	if r["why"] != "":
+		text += "\n[color=#fc3]%s[/color]" % r["why"].replace("\n", " ")
+	elif change == "":
+		text += "\n" + String(PartDB.get_part(pid).get("desc", ""))
+	_say(text)
 
-func _on_cand_clicked(i: int) -> void:
-	_refresh_info(_cand_ids[i])
+func _describe(pid: String, lead: String) -> String:
+	return "[b]%s%s[/b]\n%s" % [lead, PartDB.get_part(pid)["name"], PartDB.get_part(pid).get("desc", "")]
 
-func _on_cand_install(i: int) -> void:
-	install_part(_cand_ids[i])
+## Stat changes of putting `pid` in the selected slot, better in green and worse in red.
+func _change_text(pid: String) -> String:
+	if selected_path.is_empty():
+		return ""
+	var d := Stats.delta(build, selected_path.slice(0, selected_path.size() - 1), selected_path[selected_path.size() - 1], pid)
+	var out := []
+	for st in d:
+		var good: bool = (d[st] > 0) == (PartDB.stats_def[st]["good"] == "up")
+		out.append("[color=%s]%s %s[/color]" % ["#7d7" if good else "#f77", PartDB.stats_def[st]["abbr"], _signed(snappedf(d[st], 0.1))])
+	return "  ".join(out.slice(0, 5))
 
 func install_part(pid: String) -> bool:
 	var sel := _slot_of_selection()
@@ -813,8 +1141,12 @@ func _on_remove() -> void:
 	var sel := _slot_of_selection()
 	if sel.is_empty() or sel["offer"].is_empty():
 		return
+	if sel["node"].is_empty():
+		return
+	_remember()
 	build.remove(sel["parent"], selected_path[selected_path.size() - 1])
 	_rebuild()
+	_say(_describe(sel["node"]["id"], "Removed: ").get_slice("\n", 0))
 
 const RARITY := ["common", "uncommon", "rare", "exotic"]      # handoff glossary, C/U/R/E tier
 
@@ -866,7 +1198,7 @@ func _refresh_info(preview_id: String = "") -> void:
 	if not sel.is_empty() and not sel["offer"].is_empty() and preview_id != "":
 		var r := Validator.can_install(build, sel["parent"], sel["offer"], pid)
 		if not r["ok"]:
-			t += "\n[color=#e55]Cannot install:\n - %s[/color]\n" % "\n - ".join(r["reasons"])
+			t += "\n[color=#e55]Cannot install:\n - %s[/color]\n" % "\n - ".join(r["reasons"].map(PartCards.plain_reason))
 		else:
 			var d := Stats.delta(build, selected_path.slice(0, selected_path.size() - 1), selected_path[selected_path.size() - 1], pid)
 			if not d.is_empty():
@@ -899,7 +1231,7 @@ func _update_status() -> void:
 		txt += "\nDMG %d  ROF %d  SPR %.1f  RCV %.0f  RNG %d  REL %d  CAP %d  HND %.0f" % [st["damage"], st["fire_rate"], st["spread"], st["recoil_v"], st["range"], st["reliability"], st["magazine_size"], st["handling"]]
 	var shown := issues.filter(func(i): return i["severity"] != "info")
 	if shown.size() > 0:
-		txt += "\n⚠ " + "  ·  ".join(shown.slice(0, 3).map(func(i): return i["text"]))
+		txt += "\nCheck: " + "  ·  ".join(shown.slice(0, 3).map(func(i): return i["text"]))
 	status.text = txt
 
 # --- camera / input -----------------------------------------------------------------------------
@@ -921,17 +1253,18 @@ func _frame_build() -> void:
 			cam_target.y -= 0.1
 		else:
 			dist = clampf(aabb.size.length() * 1.15, 0.3, 4.0)
-			var vs := _logical_size()
-			var aspect := vs.x / maxf(vs.y, 1.0)
-			if aspect < 1.4:     # portrait phone: the gun is wide, fit its length to the narrow side
-				dist = clampf(maxf(dist, aabb.size.x * 0.58 / (tan(deg_to_rad(cam.fov * 0.5)) * aspect) + 0.05), 0.3, 4.0)
+			if compact:     # fit the gun's length and height to the free part of the screen
+				var t := tan(deg_to_rad(cam.fov * 0.5)) * 2.0 / maxf(_logical_size().y, 1.0)      # metres per px at 1 m
+				var wide := aabb.size.x * cos(deg_to_rad(yaw)) + aabb.size.z * absf(sin(deg_to_rad(yaw)))
+				var need := maxf(absf(wide) * 1.14 / (t * _free.size.x), aabb.size.y * 1.25 / (t * maxf(_free.size.y - 50.0, 60.0)))
+				dist = clampf(need, 0.3, 6.0)
 
 const ORBIT_DEG_PER_PX := 0.16         # per physical pixel, so a swipe feels the same on every screen
 const TAP_SLOP := 12.0                 # logical px a finger may wander and still count as a tap
 const TAP_MS := 700
 
 func _over_ui(pos: Vector2) -> bool:
-	for c in [_left_panel, _right_panel, _topbar]:
+	for c in [_left_panel, _right_panel, _sheet, _infobar, _frame_btn]:
 		if c != null and c.visible and c.get_global_rect().has_point(pos):
 			return true
 	return false
@@ -1047,12 +1380,7 @@ func _on_tap(pos: Vector2) -> void:
 	var path = _pick(pos)
 	if path == null:
 		return
-	selected_path = path
-	_rebuild.call_deferred()
-	if compact:
-		_left_open = true
-		_right_open = false
-		_layout()
+	select_slot(path)
 
 func _pick(pos: Vector2):
 	# Empty slot markers first: they are tiny, so accept a generous finger radius around each one.
@@ -1154,6 +1482,12 @@ func _process(delta: float) -> void:
 	var pr := deg_to_rad(pitch)
 	cam.position = cam_target + Vector3(sin(yr) * cos(pr), sin(pr), cos(yr) * cos(pr)) * dist
 	cam.look_at(cam_target, Vector3.UP)
+	# keep the point the camera turns around in the middle of the free part of the screen
+	var vs := _logical_size()
+	var per_px := 2.0 * dist * tan(deg_to_rad(cam.fov * 0.5)) / maxf(vs.y, 1.0)
+	var off := (_free.get_center() + (Vector2(0, 18) if compact else Vector2.ZERO) - vs * 0.5) * per_px
+	cam.h_offset = -off.x
+	cam.v_offset = off.y
 	if animate:
 		anim_t = fmod(anim_t + delta * 0.6, 1.0)
 	_apply_animation()

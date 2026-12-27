@@ -23,6 +23,13 @@ func _bake() -> void:
 		if not PartDB.get_part(id).get("asset", {}).is_empty():
 			ids.append(id)
 	ids.sort()
+	# the finished example builds get a picture too, for the Builds tab
+	var bench: Node3D = load("res://scenes/workbench.tscn").instantiate()
+	root.add_child(bench)
+	var parts := ids.size()
+	for p in bench.presets:
+		if p.has("tree"):
+			ids.append("preset:" + p["id"])
 	var vp := SubViewport.new()
 	vp.size = CELL * SCALE
 	vp.own_world_3d = true
@@ -63,11 +70,25 @@ func _bake() -> void:
 	var rows := int(ceil(ids.size() / float(COLS)))
 	var atlas := Image.create(CELL.x * COLS, CELL.y * rows, false, Image.FORMAT_RGBA8)
 	for i in ids.size():
-		var rec := PartDB.get_part(ids[i])
-		var b := PartDB.build_model(ids[i], 1.0)
-		var node := b.build_node("p", FINISH, 0.0, 0.0, "lod0")
+		var node: Node3D
+		if i < parts:
+			node = PartDB.build_model(ids[i], 1.0).build_node("p", FINISH, 0.0, 0.0, "lod0")
+		else:
+			bench.show_anchors = false
+			bench.build = Build.new()
+			bench._apply_preset(String(ids[i]).trim_prefix("preset:"))
+			bench.selected_path = ["__none__"]
+			bench._set_all_finish(FINISH)
+			bench._rebuild()
+			node = Node3D.new()
+			for c in bench.model_root.get_children():
+				if not c.is_queued_for_deletion():
+					node.add_child(bench._clone(c))
+			for mi in node.find_children("*", "MeshInstance3D", true, false):
+				if mi.has_meta("gizmo") or mi.visibility_range_begin > 0.0:
+					mi.free()
 		vp.add_child(node)
-		_frame(cam, node, rec)
+		_frame(cam, node, PartDB.get_part(ids[i]))
 		for k in 3:
 			await process_frame
 		await RenderingServer.frame_post_draw
@@ -85,13 +106,14 @@ func _bake() -> void:
 	f.close()
 	if OS.get_cmdline_user_args().size() > 0:
 		atlas.save_png(OS.get_cmdline_user_args()[0])
+	bench.queue_free()
 	print("baked %d pictures, %d x %d" % [ids.size(), atlas.get_width(), atlas.get_height()])
 	quit()
 
 ## Three-quarter view from the shooter's right, fitted to the cell. Long parts keep some of their real length difference.
 func _frame(cam: Camera3D, node: Node3D, rec: Dictionary) -> void:
-	var cat: String = rec["category"]
-	var yaw := deg_to_rad(-24.0)
+	var cat: String = rec.get("category", "")
+	var yaw := deg_to_rad(-24.0) if cat != "" else deg_to_rad(-14.0)
 	var pitch := deg_to_rad(14.0)
 	if cat in ["muzzle_device", "optic", "light", "laser"]:
 		yaw = deg_to_rad(36.0)          # these read best by their front end
