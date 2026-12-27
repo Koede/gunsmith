@@ -1,11 +1,24 @@
 extends SceneTree
 # Clicks slots in the Build tree with real mouse events and checks the tree survives.
 # Run: godot --headless --path . -s tools/test_ui.gd
+# The clicks run in a child process, so that errors the engine only prints (a bad format string, a script error) fail the test.
 
 var failures := 0
 
 func _initialize() -> void:
-	_run()
+	if "--inner" in OS.get_cmdline_user_args():
+		_run()
+		return
+	var out: Array = []
+	var code := OS.execute(OS.get_executable_path(), ["--headless", "--path", ProjectSettings.globalize_path("res://"), "-s", "tools/test_ui.gd", "--", "--inner"], out, true)
+	var text := "".join(out)
+	print(text)
+	var bad := 0
+	for line in text.split("\n"):
+		if line.begins_with("SCRIPT ERROR") or line.contains("formatting error") or line.contains("Parse Error"):
+			bad += 1
+	print(("PASS  " if bad == 0 else "FAIL  ") + "no script or format errors while running (%d)" % bad)
+	quit(1 if code != 0 or bad > 0 else 0)
 
 func _check(ok: bool, what: String) -> void:
 	print(("PASS  " if ok else "FAIL  ") + what)
@@ -54,6 +67,15 @@ func _run() -> void:
 		bench._rebuild()
 		await _frames(2)
 		_check(bench._part_nodes.size() == bench.build.all_nodes().size(), "'%s' opens with all %d parts drawn" % [id, bench.build.all_nodes().size()])
+	# the details panel describes every part, with its stat changes written out
+	for pid in PartDB.parts:
+		bench._refresh_info(pid)
+	bench._refresh_info("mag_kestrel_30")
+	_check(bench.info.text.contains("magazine_size = 30\n"), "a set value reads '= 30'")
+	bench._refresh_info("mz_port_brake")
+	_check(bench.info.text.contains("recoil_v -20%\n") and bench.info.text.contains("noise +3\n"), "changes read '-20%' and '+3'")
+	bench._refresh_info("brl_longslide")
+	_check(bench.info.text.contains("velocity +25\n") and bench.info.text.contains("handling -3\n"), "a catalog part's changes read the same way")
 	# catalog and detailed parts share one list
 	bench._apply_preset("carbine")
 	bench.selected_path = ["stock"]

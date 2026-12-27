@@ -816,6 +816,13 @@ func _on_remove() -> void:
 	build.remove(sel["parent"], selected_path[selected_path.size() - 1])
 	_rebuild()
 
+## A change with its sign and no trailing zeros: +3, -7.5 (GDScript has no %g).
+func _signed(v: float) -> String:
+	return ("+" if v >= 0.0 else "") + _plain(v)
+
+func _plain(v: float) -> String:
+	return String.num(v, 2).trim_suffix(".0")
+
 func _refresh_info(preview_id: String = "") -> void:
 	var sel := _slot_of_selection()
 	var pid := preview_id
@@ -844,9 +851,9 @@ func _refresh_info(preview_id: String = "") -> void:
 		var v: float = mod["value"]
 		var sym := ""
 		match mod["op"]:
-			"add": sym = "%+g" % v
-			"mul_pct": sym = "%+g%%" % v
-			"set": sym = "= %g" % v
+			"add": sym = _signed(v)
+			"mul_pct": sym = _signed(v) + "%"
+			"set": sym = "= " + _plain(v)
 			_: sym = str(v)
 		var cond := "  (when %s)" % JSON.stringify(mod["state"]) if mod.has("state") else ""
 		t += "  %s %s%s\n" % [mod["stat"], sym, cond]
