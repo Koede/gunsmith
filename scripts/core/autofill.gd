@@ -1,9 +1,27 @@
 class_name Autofill
 extends RefCounted
 ## Fills a build with the first parts that validate: every required slot plus a few common optional ones.
-## Candidate order: no caliber warning, lowest rarity, parts with a detailed model, lowest price, then name. Used by presets and the "Quick build" button.
+## Candidate order: no caliber warning, a feed of the kind the receiver takes and a barrel of a length usual for its class, lowest rarity, parts with a detailed model, lowest price, then name. Used by presets and the "Quick build" button.
 
 const COMMON := ["handguard", "stock", "grip", "rail_top", "sight_front", "sight_rear", "muzzle", "selector", "charging_handle", "bolt_release"]
+
+const BARREL_MM := {"pistol": 110, "revolver": 130, "smg": 260, "carbine": 330, "rifle": 400, "dmr": 500, "bolt": 600,
+	"lever": 500, "shotgun": 480, "support": 500, "exotic": 300}
+
+## 0 for a natural match; higher the further the part is from what the receiver was made for.
+static func _misfit(build: Build, offer: Dictionary, rec: Dictionary) -> int:
+	var host := PartDB.get_part(build.root["id"])
+	match offer["type"]:
+		"barrel":
+			return int(absf(float(rec.get("ammo", {}).get("length_mm", 0)) - float(BARREL_MM.get(host.get("class", ""), 400))) / 80.0)
+		"feed", "magazine_well":
+			var want: Array = host.get("tags", []).filter(func(t): return t.begins_with("feed:"))
+			var hits := 0
+			for t in want:
+				if t in rec.get("tags", []):
+					hits += 1
+			return want.size() - hits
+	return 0
 
 static func pick(build: Build, parent: Dictionary, slot: Dictionary) -> String:
 	var offer: Dictionary = slot["offer"]
@@ -16,7 +34,7 @@ static func pick(build: Build, parent: Dictionary, slot: Dictionary) -> String:
 		var rec := PartDB.get_part(pid)
 		if rec.get("kind", "") == "extender" and offer["type"] != "fire_unit":
 			continue
-		var key := [r["warnings"].size(), int(rec.get("rarity", 0)), 0 if PartDB.has_model(pid) else 1, float(rec.get("price", 0)), rec["name"]]
+		var key := [r["warnings"].size(), _misfit(build, offer, rec), int(rec.get("rarity", 0)), 0 if PartDB.has_model(pid) else 1, float(rec.get("price", 0)), rec["name"]]
 		if best == "" or _less(key, best_key):
 			best = pid
 			best_key = key

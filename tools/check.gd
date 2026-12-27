@@ -64,6 +64,14 @@ func _init() -> void:
 		elif PartDB.parts[id]["fits"]["type"] != PartDB.parts[src]["fits"]["type"]:
 			print("ERROR shared model ", id, " -> ", src, ": different slot type")
 			errors += 1
+	for id in PartDB.models:
+		var path := "res://scripts/models/%s.gd" % PartDB.models[id]
+		if not PartDB.parts.has(id) or PartDB.parts[id].has("asset") or PartDB.shared_models.has(id):
+			print("ERROR models.json: ", id, " is not a catalog part, or already has a model")
+			errors += 1
+		elif not ResourceLoader.exists(path) or not (load(path) as GDScript).get_script_method_list().any(func(m): return m["name"] == id):
+			print("ERROR models.json: no function ", id, " in ", path)
+			errors += 1
 	for old in PartDB.renames:
 		if PartDB.parts.has(old) or not PartDB.parts.has(PartDB.renames[old]):
 			print("ERROR bad rename ", old, " -> ", PartDB.renames[old])
@@ -76,6 +84,7 @@ func _init() -> void:
 		seen_uid[PartDB.uids[id]] = true
 	var tris := 0
 	var cad_tris := 0
+	var drawn_tris := 0
 	if "--models" in OS.get_cmdline_user_args():
 		for id in PartDB.parts:
 			var node := PartDB.make_node(id, "black_oxide")
@@ -87,7 +96,27 @@ func _init() -> void:
 			if node.get_node_or_null("mount") == null:
 				print("ERROR no mount on ", id)
 				errors += 1
-			if rec.has("asset"):
+			if PartDB.models.has(id):
+				drawn_tris += int(node.get_meta("tris"))
+				var g2: Array = node.get_meta("model_meta").get("guessed_anchors", [])
+				if not g2.is_empty():
+					print("ERROR ", id, " has slots its model does not place: ", g2)
+					errors += 1
+				var n_tris := int(node.get_meta("tris"))
+				if n_tris < 60 or n_tris > 16000:
+					print("ERROR ", id, " has ", n_tris, " triangles (60 to 16000 allowed)")
+					errors += 1
+				var bb := AABB()
+				for c in node.get_children():
+					if c is MeshInstance3D and String(c.name).ends_with("lod0"):
+						bb = bb.merge(c.mesh.get_aabb())
+				if bb.get_longest_axis_size() > 1.1 or not bb.is_finite():
+					print("ERROR ", id, " is ", bb.size, " metres big")
+					errors += 1
+				if rec["category"] in MOVING and rec.get("fits", {}).get("type", "") in ["", "bolt", "trigger_group", "firing_pin", "selector", "magazine_well", "feed"] and not "mag:clear" in rec["tags"] and rec.get("kind", "") != "extender" and not node.get_children().any(func(c): return c.has_meta("anim") and not (c.get_meta("anim") as Dictionary).is_empty()):
+					print("ERROR ", id, " has no moving piece")
+					errors += 1
+			elif rec.has("asset"):
 				cad_tris += int(node.get_meta("tris"))
 				var guessed: Array = node.get_meta("model_meta").get("guessed_anchors", [])
 				if not guessed.is_empty():
@@ -104,6 +133,12 @@ func _init() -> void:
 				tris += int(node.get_meta("tris"))
 			node.free()
 	print("detailed parts %s" % str(detailed))
-	print("parts %d (detailed %d, borrowing a detailed model %d)  calibers %d  loads %d  errors %d  warnings %d" % [PartDB.parts.size(), detailed.values().reduce(func(a, b): return a + b, 0), PartDB.shared_models.size(), PartDB.calibers.size(), PartDB.loads.size(), errors, warns])
-	print("triangles: detailed %d, placeholders and borrowed %d" % [cad_tris, tris])
+	var left := PartDB.parts.keys().filter(func(id): return not PartDB.has_model(id))
+	print("parts %d (detailed %d, drawn %d, borrowing a detailed model %d, still placeholders %d)  calibers %d  loads %d  errors %d  warnings %d" % [PartDB.parts.size(), detailed.values().reduce(func(a, b): return a + b, 0), PartDB.models.size(), PartDB.shared_models.size(), left.size(), PartDB.calibers.size(), PartDB.loads.size(), errors, warns])
+	print("triangles: detailed %d, drawn %d, placeholders and borrowed %d" % [cad_tris, drawn_tris, tris])
+	if "--left" in OS.get_cmdline_user_args():
+		var by := {}
+		for id in left:
+			by[PartDB.parts[id]["category"]] = by.get(PartDB.parts[id]["category"], 0) + 1
+		print("placeholders left: ", by)
 	quit(1 if errors else 0)
