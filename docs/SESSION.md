@@ -33,6 +33,7 @@ parts, then adapters, mounts and small parts. `godot --headless --path . -s tool
 | 2 | 32 receivers: the other pistols, revolvers, shotguns and lever guns; `tools/register_models.py` and `tools/list_parts.py` | done |
 | 3 | 58 receivers: SMGs, carbines, rifles, marksman, bolt, support and exotic guns. All 103 receivers are now modeled. Picker pictures are cached and can be baked in parallel (`tools/bake_previews.gd` header) | done |
 | 4 | 55 barrels: pistol, revolver, rifle, special and shotgun. All 70 barrels are modeled | done |
+| 5 | 136 magazines and feeds: boxes, drums, spirals, belts, tubes, cylinders, clips, loaders, floor plates, followers, springs, catches and well adapters. All magazines are modeled | done |
 
 ## Running on the owner's Windows PC
 
