@@ -1,0 +1,35 @@
+[
+ {
+  "id": "pin_ridge_hammer",
+  "name": "Ridge Hammer",
+  "desc": "Falls when the trigger breaks, re-cocked by the carrier.",
+  "modifiers": [],
+  "fits": {
+   "type": "firing_pin",
+   "standard": "pin_a",
+   "also_fits": []
+  },
+  "tags": [
+   "hammer:standard"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.04,
+  "price": 20,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "firing_pin",
+  "kind": "part",
+  "part_family": "ridge_fcg",
+  "asset": {
+   "builder": "internals",
+   "variant": "hm_std"
+  },
+  "uid": 2304,
+  "since": 2
+ }
+]

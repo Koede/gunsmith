@@ -72,7 +72,7 @@ func _ready() -> void:
 	add_child(_anchor_gizmos)
 	_build_ui()
 	var args := _parse_args()
-	var preset_id: String = args.get("preset", "rcv_harrow_standard")
+	var preset_id: String = args.get("preset", "carbine")
 	_apply_preset(preset_id)
 	if args.has("finish"):
 		_set_all_finish(args["finish"])
@@ -128,13 +128,17 @@ func _parse_args() -> Dictionary:
 	return out
 
 func _load_presets() -> void:
-	# One entry per receiver in the catalog, grouped by class. Picking one seats the unit bundle and fills the gun.
+	# Finished example builds first, then one entry per receiver, grouped by class. Picking a receiver seats its unit
+	# bundle and fills the gun.
+	presets = []
+	for p in JSON.parse_string(FileAccess.get_file_as_string(PartDB.CONTENT + "/data/presets.json")):
+		presets.append({"id": p["id"], "name": "★ " + String(p["name"]), "tree": p["tree"]})
 	var rows := []
 	for rid in PartDB.by_category.get("receiver", []):
 		var rec := PartDB.get_part(rid)
 		rows.append({"id": rid, "name": "%s · %s" % [String(rec.get("class", "")).capitalize(), rec["name"]], "class": rec.get("class", "")})
 	rows.sort_custom(func(a, b): return a["name"] < b["name"])
-	presets = rows
+	presets.append_array(rows)
 
 # --- environment -------------------------------------------------------------------
 
@@ -435,9 +439,13 @@ func _apply_preset(preset_id: String) -> void:
 	for i in presets.size():
 		if presets[i]["id"] == preset_id:
 			var fin := build.default_finish
-			build = Build.for_receiver(preset_id)
+			if presets[i].has("tree"):
+				build = Build.new()
+				build.root = build.from_dict(presets[i]["tree"])
+			else:
+				build = Build.for_receiver(preset_id)
+				Autofill.fill(build)
 			build.default_finish = fin
-			Autofill.fill(build)
 			selected_path = []
 			if preset_opt:
 				preset_opt.select(i)
@@ -455,7 +463,7 @@ func _slot_for(parent: Dictionary, key: String) -> Dictionary:
 	return build.slot_for(parent, key)
 
 func _is_shell(rec: Dictionary) -> bool:
-	return rec.get("category", "") in ["receiver", "handguard"]
+	return rec.get("shell", false) or rec.get("category", "") in ["receiver", "handguard"]
 
 # --- assembly ---------------------------------------------------------------------------
 
@@ -506,7 +514,7 @@ func _rebuild(full: bool = true) -> void:
 	_refresh_info()
 	_update_status()
 
-func _place(node: Dictionary, parent: Node3D, path: Array, local_xf: Transform3D) -> void:
+func _place(node: Dictionary, parent: Node3D, path: Array, local_xf: Transform3D, parent_tpl: Node3D = null) -> void:
 	var rec := PartDB.get_part(node["id"])
 	var fin: String = node["finish"] if node["finish"] != "" else build.default_finish
 	var tpl := _template(node["id"], fin)
@@ -521,15 +529,18 @@ func _place(node: Dictionary, parent: Node3D, path: Array, local_xf: Transform3D
 		if c.has_meta("anim") and not (c.get_meta("anim") as Dictionary).is_empty():
 			_animated.append(c)
 	for s in build.slots_of_node(node):
-		var axf := PartDB.anchor_transform(tpl, s["anchor"])
+		var axf := PartDB.slot_transform(tpl, s, parent_tpl, inst.transform)
 		var child_path := path + [s["key"]]
 		var ex := Vector3.ZERO
 		if explode > 0.0:
 			var d := axf.origin.normalized() if axf.origin.length() > 0.01 else Vector3.UP
+			var hint: Array = s["offer"].get("explode", [])
+			if hint.size() == 3:
+				d = Vector3(hint[0], hint[1], hint[2])
 			ex = d.normalized() * explode * 0.075
 		var slot_xf := Transform3D(axf.basis, axf.origin + ex)
 		if node["children"].has(s["key"]):
-			_place(node["children"][s["key"]], inst, child_path, slot_xf)
+			_place(node["children"][s["key"]], inst, child_path, slot_xf, tpl)
 		else:
 			_add_gizmo(inst, slot_xf, child_path, s["offer"])
 	_apply_selection_highlight(inst, path)
@@ -607,7 +618,7 @@ func _xray_of(base: Material) -> Material:
 	_xray_mats[base] = m
 	return m
 
-const CATALOG_ORDER := ["receiver", "barrel", "muzzle_device", "handguard", "stock", "grip", "foregrip", "magazine", "optic", "optic_mount", "laser", "light", "bipod", "sling", "accessory", "extender", "chamber", "bolt", "trigger_group", "selector"]
+const CATALOG_ORDER := ["receiver", "barrel", "muzzle_device", "handguard", "stock", "grip", "foregrip", "magazine", "optic", "optic_mount", "laser", "light", "bipod", "sling", "accessory", "extender", "chamber", "firing_pin", "bolt", "trigger_group", "selector", "charging_handle"]
 
 func _build_catalog() -> void:
 	var z := 0.0

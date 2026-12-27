@@ -1,0 +1,1233 @@
+[
+ {
+  "id": "hg_ridge_short",
+  "name": "Ridge Carbine Guard",
+  "desc": "Round vented guard. One short rail on the underside.",
+  "modifiers": [],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "handguard:short",
+   "handguard:round",
+   "rail_under"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "foregrip",
+    "type": "foregrip",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_foregrip",
+    "role": "foregrip",
+    "explode": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "id": "rail_under",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_under",
+    "role": "rail_under",
+    "explode": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front",
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.28,
+  "price": 45,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "handguard",
+  "kind": "part",
+  "part_family": "ridge_guard",
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_short",
+   "anchors": {
+    "slot_sight_front": "slot:front_sight"
+   },
+   "points": {
+    "slot_foregrip": [
+     0.0516,
+     -0.0284,
+     0,
+     180,
+     0,
+     0
+    ],
+    "slot_rail_under": [
+     0.1324,
+     -0.0284,
+     0,
+     180,
+     0,
+     0
+    ]
+   }
+  },
+  "uid": 2237,
+  "since": 2
+ },
+ {
+  "id": "hg_ridge_float9",
+  "name": "Ridge Float 9 Rail",
+  "desc": "Free-floated octagonal rail guard that continues the receiver rail.",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Ridge Float 9 Rail"
+   }
+  ],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "handguard:freefloat",
+   "handguard:rail",
+   "free_float",
+   "rail_under"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "foregrip",
+    "type": "foregrip",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_foregrip",
+    "role": "foregrip",
+    "explode": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "id": "rail_under",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_under",
+    "role": "rail_under",
+    "explode": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front",
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.42,
+  "price": 140,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "handguard",
+  "kind": "part",
+  "part_family": "ridge_guard",
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_mid",
+   "anchors": {
+    "slot_sight_front": "slot:front_sight"
+   },
+   "points": {
+    "slot_foregrip": [
+     0.0759,
+     -0.0293,
+     0,
+     180,
+     0,
+     0
+    ],
+    "slot_rail_under": [
+     0.1948,
+     -0.0293,
+     0,
+     180,
+     0,
+     0
+    ]
+   }
+  },
+  "uid": 2238,
+  "since": 2
+ },
+ {
+  "id": "hg_ridge_quad14",
+  "name": "Ridge Quad 13.5 Rail",
+  "desc": "Four-rail long tube. Too long for a 10 inch barrel.",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Ridge Quad 13.5 Rail"
+   }
+  ],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "handguard:freefloat",
+   "handguard:rail",
+   "handguard:long",
+   "free_float",
+   "rail_under",
+   "rail_side"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [
+   "barrel:short",
+   "short_barrel"
+  ],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "foregrip",
+    "type": "foregrip",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_foregrip",
+    "role": "foregrip",
+    "explode": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "id": "rail_under",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_under",
+    "role": "rail_under",
+    "explode": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front",
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.66,
+  "price": 210,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "handguard",
+  "kind": "part",
+  "part_family": "ridge_guard",
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_long",
+   "anchors": {
+    "slot_foregrip": "slot:underbarrel",
+    "slot_rail_side_l": "slot:side_left",
+    "slot_rail_side_r": "slot:side_right",
+    "slot_sight_front": "slot:front_sight"
+   },
+   "points": {
+    "slot_rail_under": [
+     0.3122,
+     -0.0292,
+     0,
+     180,
+     0,
+     0
+    ]
+   }
+  },
+  "uid": 2239,
+  "since": 2
+ },
+ {
+  "id": "hg_walnut_classic",
+  "name": "Old Grove Walnut Guard",
+  "desc": "Walnut half-shells with steel bands and vent holes. No rails.",
+  "modifiers": [],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "handguard:short",
+   "handguard:round",
+   "handguard:wood"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front",
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.32,
+  "price": 120,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "handguard",
+  "kind": "part",
+  "part_family": "grove_guard",
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_walnut",
+   "anchors": {
+    "slot_sight_front": "slot:front_sight"
+   }
+  },
+  "uid": 2240,
+  "since": 2
+ },
+ {
+  "id": "hg_hive_10",
+  "name": "Hive Honeycomb Rail",
+  "desc": "Free-float guard with a honeycomb cut pattern.",
+  "modifiers": [],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "handguard:freefloat",
+   "handguard:rail",
+   "free_float",
+   "rail_under"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "foregrip",
+    "type": "foregrip",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_foregrip",
+    "role": "foregrip",
+    "explode": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "id": "rail_under",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_under",
+    "role": "rail_under",
+    "explode": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front",
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.26,
+  "price": 190,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "handguard",
+  "kind": "part",
+  "part_family": "hive_guard",
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_hive",
+   "anchors": {
+    "slot_sight_front": "slot:front_sight"
+   },
+   "points": {
+    "slot_foregrip": [
+     0.0801,
+     -0.0292,
+     0,
+     180,
+     0,
+     0
+    ],
+    "slot_rail_under": [
+     0.2056,
+     -0.0292,
+     0,
+     180,
+     0,
+     0
+    ]
+   }
+  },
+  "uid": 2241,
+  "since": 2
+ },
+ {
+  "id": "hg_slick_12",
+  "name": "Slickside 12",
+  "desc": "Smooth round tube, slots only up front, chamfered nose and a built-in hand stop.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Slickside 12"
+   }
+  ],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "handguard:freefloat",
+   "handguard:round",
+   "handguard:rail",
+   "free_float"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front",
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.24,
+  "price": 165,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "handguard",
+  "kind": "part",
+  "part_family": "ridge_guard",
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_slick",
+   "anchors": {
+    "slot_sight_front": "slot:front_sight"
+   }
+  },
+  "uid": 2242,
+  "since": 2
+ },
+ {
+  "id": "hg_delta_truss",
+  "name": "Delta Truss Rail",
+  "desc": "Triangular guard, apex down, cut into a bridge-truss pattern.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2,
+    "label": "Delta Truss Rail"
+   }
+  ],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "handguard:freefloat",
+   "handguard:rail",
+   "free_float"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front",
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.23,
+  "price": 210,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "handguard",
+  "kind": "part",
+  "part_family": "ridge_guard",
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_delta",
+   "anchors": {
+    "slot_sight_front": "slot:front_sight"
+   }
+  },
+  "uid": 2243,
+  "since": 2
+ },
+ {
+  "id": "hg_weave_11",
+  "name": "Weave Carbon 11",
+  "desc": "Carbon-fibre tube between machined collars, with a bonded top rail and a rail band underneath.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 4,
+    "label": "Weave Carbon 11"
+   }
+  ],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "handguard:freefloat",
+   "handguard:round",
+   "handguard:carbon",
+   "free_float",
+   "rail_under"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "foregrip",
+    "type": "foregrip",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_foregrip",
+    "role": "foregrip",
+    "explode": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "id": "rail_under",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_under",
+    "role": "rail_under",
+    "explode": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front",
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.17,
+  "price": 260,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "handguard",
+  "kind": "part",
+  "part_family": "ridge_guard",
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_weave",
+   "anchors": {
+    "slot_sight_front": "slot:front_sight"
+   },
+   "points": {
+    "slot_foregrip": [
+     0.0855,
+     -0.0291,
+     0,
+     180,
+     0,
+     0
+    ],
+    "slot_rail_under": [
+     0.2194,
+     -0.0291,
+     0,
+     180,
+     0,
+     0
+    ]
+   }
+  },
+  "uid": 2244,
+  "since": 2
+ },
+ {
+  "id": "hg_ribcage",
+  "name": "Ribcage Frame",
+  "desc": "Open frame of rings on three spars. Sheds heat fast but leaves the barrel exposed.",
+  "modifiers": [
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Ribcage Frame"
+   }
+  ],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "handguard:freefloat",
+   "handguard:skeleton",
+   "free_float"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front",
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.19,
+  "price": 180,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "handguard",
+  "kind": "part",
+  "part_family": "ridge_guard",
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_ribcage",
+   "anchors": {
+    "slot_sight_front": "slot:front_sight"
+   }
+  },
+  "uid": 2245,
+  "since": 2
+ },
+ {
+  "id": "hg_dragoon_shroud",
+  "name": "Dragoon Shroud",
+  "desc": "Perforated steel cooling jacket with a tapered nose.",
+  "modifiers": [
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Dragoon Shroud"
+   }
+  ],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "handguard:short",
+   "handguard:round",
+   "handguard:shroud"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front",
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.31,
+  "price": 95,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "handguard",
+  "kind": "part",
+  "part_family": "ridge_guard",
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_shroud",
+   "anchors": {
+    "slot_sight_front": "slot:front_sight"
+   }
+  },
+  "uid": 2246,
+  "since": 2
+ },
+ {
+  "id": "hg_keel_wedge",
+  "name": "Keel Wedge Rail",
+  "desc": "Tall teardrop section with raked slots. Points naturally and indexes the support hand.",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Keel Wedge Rail"
+   }
+  ],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "handguard:freefloat",
+   "handguard:rail",
+   "free_float"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front",
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.27,
+  "price": 200,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "handguard",
+  "kind": "part",
+  "part_family": "ridge_guard",
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_keel",
+   "anchors": {
+    "slot_sight_front": "slot:front_sight"
+   }
+  },
+  "uid": 2247,
+  "since": 2
+ },
+ {
+  "id": "hg_cooler_fin",
+  "name": "Cooler Fin Jacket",
+  "desc": "Slim tube carrying a stack of turned cooling fins.",
+  "modifiers": [
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Cooler Fin Jacket"
+   }
+  ],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "handguard:short",
+   "handguard:round",
+   "handguard:finned"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front",
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.34,
+  "price": 120,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "handguard",
+  "kind": "part",
+  "part_family": "ridge_guard",
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_cooler",
+   "anchors": {
+    "slot_sight_front": "slot:front_sight"
+   }
+  },
+  "uid": 2248,
+  "since": 2
+ },
+ {
+  "id": "hg_ribbed_sled",
+  "name": "Ribbed Sled Forend",
+  "desc": "Chunky moulded forend with wrap-around finger ribs and a flared hand stop.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Ribbed Sled Forend"
+   }
+  ],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "handguard:short",
+   "handguard:polymer"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front",
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.21,
+  "price": 60,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "handguard",
+  "kind": "part",
+  "part_family": "ridge_guard",
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_sled",
+   "anchors": {
+    "slot_sight_front": "slot:front_sight"
+   }
+  },
+  "uid": 2249,
+  "since": 2
+ },
+ {
+  "id": "hg_diamond_spar",
+  "name": "Diamond Spar Rail",
+  "desc": "Flat side plates cut into a diamond-and-triangle lattice, rails top and bottom.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Diamond Spar Rail"
+   }
+  ],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "handguard:freefloat",
+   "handguard:rail",
+   "handguard:skeleton",
+   "free_float",
+   "rail_under"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "foregrip",
+    "type": "foregrip",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_foregrip",
+    "role": "foregrip",
+    "explode": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "id": "rail_under",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_under",
+    "role": "rail_under",
+    "explode": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front",
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.25,
+  "price": 230,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "handguard",
+  "kind": "part",
+  "part_family": "ridge_guard",
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_lattice",
+   "anchors": {
+    "slot_sight_front": "slot:front_sight"
+   },
+   "points": {
+    "slot_foregrip": [
+     0.0894,
+     -0.0291,
+     0,
+     180,
+     0,
+     0
+    ],
+    "slot_rail_under": [
+     0.2295,
+     -0.0291,
+     0,
+     180,
+     0,
+     0
+    ]
+   }
+  },
+  "uid": 2250,
+  "since": 2
+ },
+ {
+  "id": "hg_monolith_slab",
+  "name": "Monolith Slab Rail",
+  "desc": "Squared, deep-chamfered box section with long side windows. Heavy and very stiff.",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Monolith Slab Rail"
+   }
+  ],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "handguard:freefloat",
+   "handguard:rail",
+   "handguard:long",
+   "free_float",
+   "rail_under"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "foregrip",
+    "type": "foregrip",
+    "standard": "rail_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_foregrip",
+    "role": "foregrip",
+    "explode": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "id": "rail_under",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_under",
+    "role": "rail_under",
+    "explode": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front",
+    "explode": [
+     0.3,
+     1,
+     0
+    ]
+   }
+  ],
+  "mass_kg": 0.52,
+  "price": 240,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "handguard",
+  "kind": "part",
+  "part_family": "ridge_guard",
+  "asset": {
+   "builder": "handguard",
+   "variant": "hg_slab",
+   "anchors": {
+    "slot_foregrip": "slot:underbarrel",
+    "slot_sight_front": "slot:front_sight"
+   },
+   "points": {
+    "slot_rail_under": [
+     0.2872,
+     -0.0327,
+     0,
+     180,
+     0,
+     0
+    ]
+   }
+  },
+  "uid": 2251,
+  "since": 2
+ }
+]

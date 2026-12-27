@@ -1,0 +1,40 @@
+[
+ {
+  "id": "lgt_beacon_lamp",
+  "name": "Beacon Weapon Light",
+  "desc": "Rail light with a pressure switch.",
+  "modifiers": [],
+  "light": {
+   "range_m": 30,
+   "cone_deg": 14
+  },
+  "fits": {
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": []
+  },
+  "tags": [
+   "acc:light",
+   "light"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.16,
+  "price": 70,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "light",
+  "kind": "part",
+  "part_family": "beacon_acc",
+  "asset": {
+   "builder": "accessory",
+   "variant": "light"
+  },
+  "uid": 2314,
+  "since": 2
+ }
+]

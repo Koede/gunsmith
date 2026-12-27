@@ -1,0 +1,50 @@
+[
+ {
+  "id": "fgp_ridge_vertical",
+  "name": "Ridge Vertical Foregrip",
+  "desc": "Waisted polymer grip with finger ridges.",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Ridge Vertical Foregrip"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Ridge Vertical Foregrip"
+   }
+  ],
+  "fits": {
+   "type": "foregrip",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "tags": [
+   "acc:foregrip",
+   "vertical_grip",
+   "support_vertical"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.14,
+  "price": 30,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "foregrip",
+  "kind": "part",
+  "part_family": "ridge_acc",
+  "asset": {
+   "builder": "accessory",
+   "variant": "vgrip"
+  },
+  "uid": 2316,
+  "since": 2
+ }
+]

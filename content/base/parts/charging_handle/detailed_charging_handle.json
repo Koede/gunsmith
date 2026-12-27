@@ -1,0 +1,68 @@
+[
+ {
+  "id": "chg_ridge_std",
+  "name": "Ridge Latch Handle",
+  "desc": "Standard latch charging handle.",
+  "modifiers": [],
+  "fits": {
+   "type": "charging_handle",
+   "standard": "chg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "charge:standard"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.1,
+  "price": 25,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "charging_handle",
+  "kind": "part",
+  "part_family": "ridge_charge",
+  "asset": {
+   "builder": "internals",
+   "variant": "ch_std"
+  },
+  "uid": 2306,
+  "since": 2
+ },
+ {
+  "id": "chg_ridge_tac",
+  "name": "Ridge Wing Handle",
+  "desc": "Oversized winged latch, easy to run with gloves.",
+  "modifiers": [],
+  "fits": {
+   "type": "charging_handle",
+   "standard": "chg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "charge:ambi"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.14,
+  "price": 55,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "charging_handle",
+  "kind": "part",
+  "part_family": "ridge_charge",
+  "asset": {
+   "builder": "internals",
+   "variant": "ch_tac"
+  },
+  "uid": 2307,
+  "since": 2
+ }
+]

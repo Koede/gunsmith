@@ -48,5 +48,20 @@ func _run() -> void:
 		_check(rebuilt != null and rebuilt.get_child_count() > 1, "tree still filled after clicking '%s'" % label)
 		var sel := tree.get_selected()
 		_check(sel != null and sel.get_metadata(0) == path, "'%s' stays highlighted" % label)
+	# every example build and a catalog receiver open from the list and draw
+	for id in ["marksman", "compact", "heavy", "bare", "grove", "hive", "rcv_harrow_standard"]:
+		bench._apply_preset(id)
+		bench._rebuild()
+		await _frames(2)
+		_check(bench._part_nodes.size() == bench.build.all_nodes().size(), "'%s' opens with all %d parts drawn" % [id, bench.build.all_nodes().size()])
+	# catalog and detailed parts share one list
+	bench._apply_preset("carbine")
+	bench.selected_path = ["stock"]
+	bench._rebuild()
+	await _frames(2)
+	_check("stk_ridge_fixed" in bench._cand_ids and "stk_rampart_plate" in bench._cand_ids, "the stock list offers detailed and catalog parts")
+	_check(bench.install_part("stk_rampart_plate"), "a catalog stock installs on the detailed receiver")
+	await _frames(2)
+	_check(bench.build.root["children"]["stock"]["id"] == "stk_rampart_plate", "and is on the gun")
 	print("failures: %d" % failures)
 	quit(1 if failures > 0 else 0)

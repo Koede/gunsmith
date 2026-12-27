@@ -1,6 +1,8 @@
 extends SceneTree
 ## Content checker (handoff feature 13 rule 24): ids, fits, standards, slots, placeholders. Errors fail the run.
 ## Run: godot --headless --path . -s tools/check.gd   (add `-- --models` to also build every placeholder model)
+const MOVING := ["receiver", "bolt", "trigger_group", "firing_pin", "selector", "magazine"]
+
 func _init() -> void:
 	PartDB.ensure_loaded()
 	Mats.load_finishes()
@@ -42,7 +44,35 @@ func _init() -> void:
 		if not slot_keys.has(k):
 			print("WARN no slot offers ", k, " (e.g. ", fit_keys[k], ")")
 			warns += 1
+	# detailed parts: hand-written records with a model, plus catalog parts that borrow one
+	var detailed := {}
+	for id in PartDB.parts:
+		var rec: Dictionary = PartDB.parts[id]
+		if rec.has("asset"):
+			detailed[rec["category"]] = detailed.get(rec["category"], 0) + 1
+			if not PartDB.BUILDERS.has(rec["asset"].get("builder", "")):
+				print("ERROR unknown model builder on ", id)
+				errors += 1
+	for id in PartDB.shared_models:
+		var src: String = PartDB.shared_models[id]
+		if not PartDB.parts.has(id) or not PartDB.parts.has(src) or not PartDB.parts[src].has("asset"):
+			print("ERROR shared model ", id, " -> ", src, ": part missing or it has no model")
+			errors += 1
+		elif PartDB.parts[id]["fits"]["type"] != PartDB.parts[src]["fits"]["type"]:
+			print("ERROR shared model ", id, " -> ", src, ": different slot type")
+			errors += 1
+	for old in PartDB.renames:
+		if PartDB.parts.has(old) or not PartDB.parts.has(PartDB.renames[old]):
+			print("ERROR bad rename ", old, " -> ", PartDB.renames[old])
+			errors += 1
+	var seen_uid := {}
+	for id in PartDB.uids:
+		if PartDB.uids[id] <= 0 or seen_uid.has(PartDB.uids[id]):
+			print("ERROR missing or repeated uid on ", id)
+			errors += 1
+		seen_uid[PartDB.uids[id]] = true
 	var tris := 0
+	var cad_tris := 0
 	if "--models" in OS.get_cmdline_user_args():
 		for id in PartDB.parts:
 			var node := PartDB.make_node(id, "black_oxide")
@@ -54,7 +84,23 @@ func _init() -> void:
 			if node.get_node_or_null("mount") == null:
 				print("ERROR no mount on ", id)
 				errors += 1
-			tris += int(node.get_meta("tris"))
+			if rec.has("asset"):
+				cad_tris += int(node.get_meta("tris"))
+				var guessed: Array = node.get_meta("model_meta").get("guessed_anchors", [])
+				if not guessed.is_empty():
+					print("ERROR ", id, " has slots its model does not place: ", guessed)
+					errors += 1
+				if int(node.get_meta("tris")) < 300:
+					print("ERROR ", id, " is nearly empty (", node.get_meta("tris"), " triangles): are its CAD files missing?")
+					errors += 1
+				# the pieces that move in the firing cycle
+				if rec["category"] in MOVING and not "mag:clear" in rec["tags"] and not node.get_children().any(func(c): return c.has_meta("anim") and not (c.get_meta("anim") as Dictionary).is_empty()):
+					print("ERROR ", id, " has no moving piece")
+					errors += 1
+			else:
+				tris += int(node.get_meta("tris"))
 			node.free()
-	print("parts %d  calibers %d  loads %d  errors %d  warnings %d  placeholder tris %d" % [PartDB.parts.size(), PartDB.calibers.size(), PartDB.loads.size(), errors, warns, tris])
+	print("detailed parts %s" % str(detailed))
+	print("parts %d (detailed %d, borrowing a detailed model %d)  calibers %d  loads %d  errors %d  warnings %d" % [PartDB.parts.size(), detailed.values().reduce(func(a, b): return a + b, 0), PartDB.shared_models.size(), PartDB.calibers.size(), PartDB.loads.size(), errors, warns])
+	print("triangles: detailed %d, placeholders and borrowed %d" % [cad_tris, tris])
 	quit(1 if errors else 0)

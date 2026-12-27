@@ -16,7 +16,7 @@ const DIMS := {
 	"cheek_rest": [0.1, 0.03, 0.04, "bottom", "box", "polymer", Color(0.3, 0.3, 0.3)],
 	"butt_pad": [0.02, 0.1, 0.045, "front", "box", "rubber", Color(0.15, 0.15, 0.15)],
 	"grip": [0.045, 0.1, 0.036, "top", "box", "polymer", Color(0.3, 0.27, 0.24)],
-	"foregrip": [0.03, 0.09, 0.03, "top", "box", "polymer", Color(0.3, 0.27, 0.24)],
+	"foregrip": [0.03, 0.09, 0.03, "bottom", "box", "polymer", Color(0.3, 0.27, 0.24)],
 	"magazine_well": [0.032, 0.14, 0.03, "top", "box", "metal", Color(0.5, 0.45, 0.3)],
 	"feed": [0.05, 0.06, 0.05, "top", "box", "metal", Color(0.5, 0.45, 0.3)],
 	"magazine_base": [0.036, 0.012, 0.034, "top", "box", "polymer", Color(0.25, 0.25, 0.27)],
@@ -26,7 +26,7 @@ const DIMS := {
 	"loader": [0.05, 0.03, 0.03, "bottom", "box", "metal", Color(0.45, 0.45, 0.5)],
 	"optic_mount": [0.07, 0.02, 0.04, "bottom", "box", "alu", Color(0.45, 0.5, 0.55)],
 	"optic": [0.1, 0.055, 0.04, "bottom", "box", "alu", Color(0.3, 0.45, 0.6)],
-	"accessory": [0.06, 0.03, 0.03, "top", "box", "alu", Color(0.5, 0.4, 0.55)],
+	"accessory": [0.06, 0.03, 0.03, "bottom", "box", "alu", Color(0.5, 0.4, 0.55)],
 	"rail_cover": [0.07, 0.012, 0.025, "bottom", "box", "polymer", Color(0.3, 0.3, 0.3)],
 	"aux": [0.05, 0.03, 0.03, "top", "box", "polymer", Color(0.45, 0.45, 0.3)],
 	"novelty": [0.05, 0.05, 0.04, "top", "box", "polymer", Color(0.8, 0.4, 0.7)],
@@ -136,7 +136,17 @@ static func build(rec: Dictionary, q: float) -> ModelBuilder:
 		# a slim tinted stripe so categories read at a glance (the finish colours the main body)
 	b.meta["tint"] = d["tint"]
 	b.meta["size"] = size
-	# slot anchors
+	var sa := slot_anchors(rec)
+	for a in sa:
+		b.anchors[a] = sa[a]
+	return b
+
+## Estimated slot positions on the category's box: anchor name -> Transform3D.
+static func slot_anchors(rec: Dictionary) -> Dictionary:
+	var out := {}
+	var ce := _center_extents(dims_of(rec))
+	var center: Vector3 = ce[0]
+	var size: Vector3 = ce[1]
 	var cat: String = rec["category"]
 	for s in PartDB.slots_of(rec["id"]):
 		var frac: Array = SLOT_FRAC.get(s["id"], [0.0, 1.0, 0.0])
@@ -149,8 +159,17 @@ static func build(rec: Dictionary, q: float) -> ModelBuilder:
 		var pos := center + Vector3(u * size.x * 0.5, frac[1] * size.y * 0.5, frac[2] * size.z * 0.5)
 		if cat == "extender" and rec["id"].begins_with("ext_bundle"):
 			pos = _bundle_pos(s["id"])
-		b.anchor_at(s["anchor"], pos)
-	return b
+		out[s["anchor"]] = Transform3D(_face_basis(s["offer"]["type"], frac), pos)
+	return out
+
+## Rail parts (accessory, foregrip) are modelled standing on their mount, so the slot turns local +Y away from the host.
+static func _face_basis(slot_type: String, frac: Array) -> Basis:
+	if slot_type in ["accessory", "foregrip"]:
+		if absf(frac[2]) >= 1.0:
+			return Basis(Vector3.RIGHT, PI * 0.5 * signf(frac[2]))
+		if frac[1] <= -1.0:
+			return Basis(Vector3.RIGHT, PI)
+	return Basis.IDENTITY
 
 static func _bundle_frac(_id: String) -> Array:
 	return [0.0, 0.0, 0.0]

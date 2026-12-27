@@ -78,11 +78,10 @@ static func _scope_tags(build: Build, pm: Dictionary, parent: Dictionary, scope:
 static func _find(build: Build, uid: int) -> Dictionary:
 	if uid < 0:
 		return {}
-	var found := {}
-	build.walk(func(n, _p):
+	for n in build.all_nodes():      # not a lambda: those capture locals by value
 		if n["uid"] == uid:
-			found = n)
-	return found
+			return n
+	return {}
 
 static func _norm(entry, default_scope: String) -> Dictionary:
 	if entry is Dictionary:
@@ -194,6 +193,12 @@ static func _chain_warning(build: Build, parent: Dictionary, slot: Dictionary, p
 	var pm := _parent_map(build)
 	var unit := _unit_root(build, pm, parent) if parent["uid"] != build.root["uid"] else {}
 	if unit.is_empty():
+		# a bolt on the receiver feeds every unit
+		if PartDB.get_part(part_id)["category"] == "bolt":
+			for u in build.fire_units():
+				var ch := unit_chain(build, u["node"], old, part_id)
+				if ch["state"] == "empty" and not ch["barrel"].is_empty():
+					return reason("caliber_empty")
 		return ""
 	var accepted := unit_chain(build, unit, old, part_id)
 	if accepted["state"] == "empty" and not accepted["barrel"].is_empty():
@@ -236,6 +241,9 @@ static func unit_chain(build: Build, unit: Dictionary, replacing = null, extra_i
 	var rroot := PartDB.get_part(build.root["id"])
 	if PartDB.has_ammo_gate(rroot):
 		parts.append({"id": build.root["id"], "accepts": PartDB.accepted_calibers(rroot)})
+	for c in build.root["children"].values():
+		if not skip.has(c["uid"]) and PartDB.get_part(c["id"])["category"] == "bolt" and PartDB.has_ammo_gate(PartDB.get_part(c["id"])):
+			parts.append({"id": c["id"], "accepts": PartDB.accepted_calibers(PartDB.get_part(c["id"]))})
 	var usable: Array = barrel.duplicate()
 	var narrowed_by := ""
 	for p in parts:

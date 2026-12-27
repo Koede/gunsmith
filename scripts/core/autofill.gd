@@ -1,7 +1,7 @@
 class_name Autofill
 extends RefCounted
 ## Fills a build with the first parts that validate: every required slot plus a few common optional ones.
-## Candidate order: no caliber warning, lowest rarity, lowest price, then name. Used by presets and the "Quick build" button.
+## Candidate order: no caliber warning, lowest rarity, parts with a detailed model, lowest price, then name. Used by presets and the "Quick build" button.
 
 const COMMON := ["handguard", "stock", "grip", "rail_top", "sight_front", "sight_rear", "muzzle", "selector", "charging_handle", "bolt_release"]
 
@@ -16,7 +16,7 @@ static func pick(build: Build, parent: Dictionary, slot: Dictionary) -> String:
 		var rec := PartDB.get_part(pid)
 		if rec.get("kind", "") == "extender" and offer["type"] != "fire_unit":
 			continue
-		var key := [r["warnings"].size(), int(rec.get("rarity", 0)), float(rec.get("price", 0)), rec["name"]]
+		var key := [r["warnings"].size(), int(rec.get("rarity", 0)), 0 if PartDB.has_model(pid) else 1, float(rec.get("price", 0)), rec["name"]]
 		if best == "" or _less(key, best_key):
 			best = pid
 			best_key = key

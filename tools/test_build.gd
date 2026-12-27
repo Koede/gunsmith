@@ -97,9 +97,77 @@ func _init() -> void:
 	check(st["build"]["magazine_size"] > 0 and st["build"]["damage"] > 0, "unit stats present (CAP %d, DMG %d)" % [st["build"]["magazine_size"], st["build"]["damage"]])
 	var d := Stats.delta(rb, ["fu_1"], "barrel", "brl_longwalk_service")
 	check(d.has("velocity") and d["velocity"] > 0, "long barrel raises velocity in the preview delta: %s" % str(d.get("velocity")))
+	_test_detailed()
 	# --- round trip
 	var rt := Build.new()
 	rt.root = rt.from_dict(rb.to_dict())
 	check(rt.to_dict() == rb.to_dict(), "build round-trips through its dictionary form")
 	print("failures: %d" % fails)
 	quit(1 if fails > 0 else 0)
+
+func _preset(id: String) -> Build:
+	for p in JSON.parse_string(FileAccess.get_file_as_string(PartDB.CONTENT + "/data/presets.json")):
+		if p["id"] == id:
+			var b := Build.new()
+			b.root = b.from_dict(p["tree"])
+			return b
+	return null
+
+func _flags(b: Build) -> Array:
+	return Validator.audit(b).filter(func(i): return i["severity"] != "info").map(func(i): return i["text"])
+
+## The detailed parts (content/base/parts/*/detailed_*.json) inside the catalog's rules.
+func _test_detailed() -> void:
+	var own := PartDB.parts.values().filter(func(r): return r.has("asset"))
+	check(own.size() >= 112, "detailed parts loaded: %d" % own.size())
+	# --- presets
+	for id in ["carbine", "marksman", "compact", "heavy", "grove", "hive"]:
+		var pb := _preset(id)
+		var st: Dictionary = Stats.compute(pb)["build"]
+		check(_flags(pb).is_empty(), "preset %s has no problems: %s" % [id, str(_flags(pb))])
+		check(Validator.usable_calibers(pb, null).size() > 0 and st["magazine_size"] > 0, "preset %s has ammo and capacity (%s, CAP %d)" % [id, str(Validator.usable_calibers(pb, null)), st["magazine_size"]])
+	check(_preset("bare").all_nodes().size() == 2, "bare preset is a receiver with an empty unit")
+	# --- old ids still load
+	var old := Build.new()
+	old.root = old.from_dict({"id": "rx_ridge_r1", "children": {"grip": {"id": "gr_ridge_classic"}}})
+	check(old.root["id"] == "rcv_ridge_r1" and old.root["children"]["grip"]["id"] == "grp_ridge_classic", "retired part ids load under their new names")
+	# --- rules that came with the parts
+	var c := _preset("compact")
+	var fu: Dictionary = c.root["children"]["fu_1"]
+	var hg := c.slot_for(c.root, "handguard")
+	var feed := c.slot_for(fu, "feed")
+	check(not Validator.can_install(c, c.root, hg, "hg_ridge_quad14")["ok"], "long quad rail refused on a detailed short barrel")
+	c.install(fu, "barrel", "brl_alleycat_short")
+	check(not Validator.can_install(c, c.root, hg, "hg_ridge_quad14")["ok"], "long quad rail refused on a catalog short barrel too")
+	check(not Validator.can_install(c, fu, feed, "mag_hopper_60")["ok"], "drum refused on the light-frame receiver")
+	c.swap_receiver("rcv_ridge_r1")
+	check(Validator.can_install(c, c.root["children"]["fu_1"], feed, "mag_hopper_60")["ok"], "drum accepted on the standard receiver")
+	# --- the bolt is part of the ammo chain
+	var m := _preset("carbine")
+	m.install(m.root["children"]["fu_1"], "barrel", "brl_ridge_10")
+	m.swap_receiver("rcv_ridge_r1s")
+	m.install(m.root["children"]["fu_1"], "feed", "mag_kestrel_20")
+	check(Validator.usable_calibers(m, null) == ["cal_ridge", "cal_plover"], "short barrel, slim receiver, straight magazine and standard carrier take two calibers")
+	m.install(m.root, "bolt", "bolt_ridge_skel")
+	check(Validator.usable_calibers(m, null) == ["cal_ridge"], "the skeleton carrier narrows that to one")
+	# --- swaps go both ways between detailed and catalog parts
+	var mix := _preset("carbine")
+	var mfu: Dictionary = mix.root["children"]["fu_1"]
+	for sw in [[mfu, "barrel", "brl_longwalk_service"], [mix.root, "stock", "stk_rampart_plate"], [mix.root, "handguard", "hg_rail_cam_transformer"], [mix.root, "trigger_group", "trg_roller_match"], [mfu, "feed", "mag_squad_mid_stack"]]:
+		var rr := Validator.can_install(mix, sw[0], mix.slot_for(sw[0], sw[1]), sw[2])
+		check(rr["ok"], "catalog part %s fits the detailed receiver %s" % [sw[2], str(rr["reasons"])])
+	var seated := mix.all_nodes().size()
+	mix.stash.clear()
+	mix.swap_receiver("rcv_harrow_standard")
+	check(mix.all_nodes().size() + _count_stash(mix) == seated, "detailed build on a catalog receiver loses nothing (%d stashed)" % _count_stash(mix))
+	check(_flags(mix).is_empty(), "and has no problems: %s" % str(_flags(mix)))
+	# --- the receiver says where the magazine goes, whatever bundle carries it
+	var rn := PartDB.make_node("rcv_ridge_r1", "black_oxide")
+	var bn := PartDB.make_node("ext_bundle_std", "black_oxide")
+	var at := PartDB.anchor_transform(rn, "slot_fu_1")
+	for s in PartDB.slots_of("ext_bundle_std"):
+		if s["id"] == "feed":
+			var y := (at * PartDB.slot_transform(bn, s, rn, at)).origin.y
+			check(absf(y + 0.1087) < 0.0001, "magazine seats at the mouth of the magwell (y %.4f)" % y)
+	rn.free()
+	bn.free()

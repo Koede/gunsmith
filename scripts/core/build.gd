@@ -164,7 +164,8 @@ func to_dict(node: Dictionary = {}) -> Dictionary:
 	return {"id": n["id"], "finish": n["finish"], "children": kids}
 
 func from_dict(d: Dictionary) -> Dictionary:
-	var n := make_node(d["id"], d.get("finish", ""))
+	PartDB.ensure_loaded()
+	var n := make_node(PartDB.renames.get(d["id"], d["id"]), d.get("finish", ""))
 	for k in d.get("children", {}):
 		n["children"][k] = from_dict(d["children"][k])
 	return n

@@ -7,7 +7,8 @@ Writes content/base/data/{calibers,loads,effects,patterns}.json, content/base/pa
 and content/base/data/ids.lock.json (append-only uid table; existing uids are never changed).
 Every row of a catalog table becomes one record, following the "Fit and tags (data)" grammar of the catalogs.
 Rows or fragments the grammar cannot place are kept as `deferred` text so nothing is silently lost, and the
-import report lists them. Hand-authored shared tables (stats, slots, standards, ...) are not touched.
+import report lists them. Hand-authored shared tables (stats, slots, standards, shared_models, presets, migrations, ...)
+and hand-written part files (content/base/parts/<category>/detailed_*.json) are not touched.
 """
 import json, os, re, sys, collections
 
@@ -17,6 +18,7 @@ OUT = os.path.join(ROOT, "content/base")
 STATS = {"damage", "fire_rate", "velocity", "spread", "recoil_v", "recoil_h", "range", "penetration", "noise",
          "heat_gain", "durability", "reliability", "magazine_size", "reload_time", "weight", "handling",
          "steadiness", "complexity", "price"}
+AUTHORED = "detailed_"      # part files with this prefix are hand-written; the importer never touches them
 PREFIX_CAT = {
     "rcv": "receiver", "brl": "barrel", "chb": "chamber", "pin": "firing_pin", "feed": "feed", "mag": "magazine",
     "mz": "muzzle_device", "hg": "handguard", "stk": "stock", "chk": "cheek_rest", "btp": "butt_pad", "grp": "grip",
@@ -766,6 +768,8 @@ def write_all(parts, overlays, calibers, loads, effects, extenders, patterns):
     lock = json.load(open(lock_path)) if os.path.exists(lock_path) else {"next_uid": 1000, "ids": []}
     known = {e["id"]: e for e in lock["ids"]}
     nxt = lock["next_uid"]
+    authored = {r["id"] for d, _dirs, fns in os.walk(os.path.join(OUT, "parts")) for fn in fns
+                if fn.startswith(AUTHORED) and fn.endswith(".json") for r in json.load(open(os.path.join(d, fn)))}
 
     def uid(id_, kind):
         nonlocal nxt
@@ -781,6 +785,9 @@ def write_all(parts, overlays, calibers, loads, effects, extenders, patterns):
         rid = rec["id"]
         if rid in seen:
             warn(rid, "duplicate id in catalog, later row ignored")
+            continue
+        if rid in authored:
+            warn(rid, "id already used by a hand-written detailed part, catalog row ignored")
             continue
         seen.add(rid)
         rec = finish_record(rec, rec.get("section", ""), {}, None)
@@ -802,9 +809,11 @@ def write_all(parts, overlays, calibers, loads, effects, extenders, patterns):
         cat_counts["extender"] += 1
     # write part files (<= 40 records per file)
     parts_dir = os.path.join(OUT, "parts")
-    if os.path.isdir(parts_dir):
-        import shutil
-        shutil.rmtree(parts_dir)
+    # Drop only what an earlier run generated. detailed_*.json is written by hand (see docs/parts-format.md) and stays.
+    for d, _dirs, fns in os.walk(parts_dir):
+        for fn in fns:
+            if fn.endswith(".json") and not fn.startswith(AUTHORED):
+                os.remove(os.path.join(d, fn))
     nfiles = 0
     for (cat, fam), recs in sorted(by_file.items()):
         for ci in range(0, len(recs), 40):

@@ -1,0 +1,586 @@
+[
+ {
+  "id": "trg_ridge_curve",
+  "name": "Ridge Curved Trigger",
+  "desc": "Curved steel shoe.",
+  "modifiers": [],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "trigger:curved"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.04,
+  "price": 25,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "trigger_group",
+  "kind": "part",
+  "part_family": "ridge_fcg",
+  "asset": {
+   "builder": "internals",
+   "variant": "trg_std"
+  },
+  "uid": 2289,
+  "since": 2
+ },
+ {
+  "id": "trg_ridge_flat",
+  "name": "Ridge Flat Shoe Trigger",
+  "desc": "Flat shoe for a clean break.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Ridge Flat Shoe Trigger"
+   }
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "trigger:flat"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.05,
+  "price": 60,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "trigger_group",
+  "kind": "part",
+  "part_family": "ridge_fcg",
+  "asset": {
+   "builder": "internals",
+   "variant": "trg_flat"
+  },
+  "uid": 2290,
+  "since": 2
+ },
+ {
+  "id": "trg_talon_hook",
+  "name": "Talon Hook Trigger",
+  "desc": "Curved blade that curls into a forward finger hook.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Talon Hook Trigger"
+   }
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "trigger:curved"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.04,
+  "price": 45,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "trigger_group",
+  "kind": "part",
+  "part_family": "ridge_fcg",
+  "asset": {
+   "builder": "internals",
+   "variant": "trg_hook"
+  },
+  "uid": 2291,
+  "since": 2
+ },
+ {
+  "id": "trg_saddle_wide",
+  "name": "Saddle Wide-Shoe Trigger",
+  "desc": "Broad cupped shoe, wider than the blade.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Saddle Wide-Shoe Trigger"
+   }
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "trigger:curved"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.05,
+  "price": 55,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "trigger_group",
+  "kind": "part",
+  "part_family": "ridge_fcg",
+  "asset": {
+   "builder": "internals",
+   "variant": "trg_wide"
+  },
+  "uid": 2292,
+  "since": 2
+ },
+ {
+  "id": "trg_lattice_skel",
+  "name": "Lattice Skeleton Trigger",
+  "desc": "Flat blade with two lightening windows.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Lattice Skeleton Trigger"
+   }
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "trigger:flat"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.03,
+  "price": 70,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "trigger_group",
+  "kind": "part",
+  "part_family": "ridge_fcg",
+  "asset": {
+   "builder": "internals",
+   "variant": "trg_skel"
+  },
+  "uid": 2293,
+  "since": 2
+ },
+ {
+  "id": "trg_grater_serr",
+  "name": "Grater Serrated Trigger",
+  "desc": "Curved blade with grooves across the face.",
+  "modifiers": [],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "trigger:curved"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.04,
+  "price": 30,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "trigger_group",
+  "kind": "part",
+  "part_family": "ridge_fcg",
+  "asset": {
+   "builder": "internals",
+   "variant": "trg_serr"
+  },
+  "uid": 2294,
+  "since": 2
+ },
+ {
+  "id": "trg_latchface",
+  "name": "Latchface Bladed Trigger",
+  "desc": "Flat shoe with a hinged tab in the middle of the face.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Latchface Bladed Trigger"
+   }
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "trigger:flat"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.05,
+  "price": 50,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "trigger_group",
+  "kind": "part",
+  "part_family": "ridge_fcg",
+  "asset": {
+   "builder": "internals",
+   "variant": "trg_tab"
+  },
+  "uid": 2295,
+  "since": 2
+ },
+ {
+  "id": "trg_longbow",
+  "name": "Longbow Trigger",
+  "desc": "Long, deeply swept blade that sits low in the guard.",
+  "modifiers": [],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "trigger:curved"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.04,
+  "price": 35,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "trigger_group",
+  "kind": "part",
+  "part_family": "ridge_fcg",
+  "asset": {
+   "builder": "internals",
+   "variant": "trg_bow"
+  },
+  "uid": 2296,
+  "since": 2
+ },
+ {
+  "id": "trg_drop_toe",
+  "name": "Drop Toe Trigger",
+  "desc": "Straight blade that flares into a wide toe.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Drop Toe Trigger"
+   }
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "trigger:flat"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.05,
+  "price": 40,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "trigger_group",
+  "kind": "part",
+  "part_family": "ridge_fcg",
+  "asset": {
+   "builder": "internals",
+   "variant": "trg_toe"
+  },
+  "uid": 2297,
+  "since": 2
+ },
+ {
+  "id": "trg_tuner_adj",
+  "name": "Tuner Adjustable Trigger",
+  "desc": "Flat shoe on a slotted carrier with two set screws.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2,
+    "label": "Tuner Adjustable Trigger"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -2,
+    "label": "Tuner Adjustable Trigger"
+   }
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "trigger:flat"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.06,
+  "price": 110,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "trigger_group",
+  "kind": "part",
+  "part_family": "ridge_fcg",
+  "asset": {
+   "builder": "internals",
+   "variant": "trg_adj"
+  },
+  "uid": 2298,
+  "since": 2
+ },
+ {
+  "id": "trg_wedge_comp",
+  "name": "Wedge Comp Trigger",
+  "desc": "Face widens from a thin top to a broad wedge.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Wedge Comp Trigger"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -2,
+    "label": "Wedge Comp Trigger"
+   }
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "trigger:flat"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.05,
+  "price": 90,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "trigger_group",
+  "kind": "part",
+  "part_family": "ridge_fcg",
+  "asset": {
+   "builder": "internals",
+   "variant": "trg_wedge"
+  },
+  "uid": 2299,
+  "since": 2
+ },
+ {
+  "id": "trg_channel_flute",
+  "name": "Channel Fluted Trigger",
+  "desc": "Curved blade with a channel milled down the face.",
+  "modifiers": [],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "trigger:curved"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.04,
+  "price": 40,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "trigger_group",
+  "kind": "part",
+  "part_family": "ridge_fcg",
+  "asset": {
+   "builder": "internals",
+   "variant": "trg_flute"
+  },
+  "uid": 2300,
+  "since": 2
+ },
+ {
+  "id": "trg_grippad",
+  "name": "Grippad Overmold Trigger",
+  "desc": "Rubber pad moulded over a curved steel blade.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Grippad Overmold Trigger"
+   }
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "trigger:curved"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.05,
+  "price": 35,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "trigger_group",
+  "kind": "part",
+  "part_family": "ridge_fcg",
+  "asset": {
+   "builder": "internals",
+   "variant": "trg_pad"
+  },
+  "uid": 2301,
+  "since": 2
+ },
+ {
+  "id": "trg_gilt_match",
+  "name": "Gilt Match Trigger",
+  "desc": "Slim blade with a polished gold-tone shoe.",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -2,
+    "label": "Gilt Match Trigger"
+   }
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "trigger:curved"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.03,
+  "price": 120,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "category": "trigger_group",
+  "kind": "part",
+  "part_family": "ridge_fcg",
+  "asset": {
+   "builder": "internals",
+   "variant": "trg_gilt"
+  },
+  "uid": 2302,
+  "since": 2
+ },
+ {
+  "id": "trg_twostep",
+  "name": "Twostep Trigger",
+  "desc": "Flat face with a ledge halfway down.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Twostep Trigger"
+   }
+  ],
+  "fits": {
+   "type": "trigger_group",
+   "standard": "trg_a",
+   "also_fits": []
+  },
+  "tags": [
+   "trigger:flat"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.05,
+  "price": 45,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "trigger_group",
+  "kind": "part",
+  "part_family": "ridge_fcg",
+  "asset": {
+   "builder": "internals",
+   "variant": "trg_step"
+  },
+  "uid": 2303,
+  "since": 2
+ }
+]

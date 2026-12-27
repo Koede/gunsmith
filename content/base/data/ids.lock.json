@@ -1,5 +1,5 @@
 {
- "next_uid": 2205,
+ "next_uid": 2317,
  "ids": [
   {
    "id": "chb_series_p_carbine_fit",
@@ -7230,6 +7230,678 @@
    "kind": "ammo",
    "uid": 2204,
    "added_in": 1
+  },
+  {
+   "id": "rcv_ridge_r1",
+   "kind": "part",
+   "uid": 2205,
+   "added_in": 2
+  },
+  {
+   "id": "rcv_ridge_r1s",
+   "kind": "part",
+   "uid": 2206,
+   "added_in": 2
+  },
+  {
+   "id": "brl_ridge_10",
+   "kind": "part",
+   "uid": 2207,
+   "added_in": 2
+  },
+  {
+   "id": "brl_ridge_16",
+   "kind": "part",
+   "uid": 2208,
+   "added_in": 2
+  },
+  {
+   "id": "brl_strake_20",
+   "kind": "part",
+   "uid": 2209,
+   "added_in": 2
+  },
+  {
+   "id": "brl_helix_14",
+   "kind": "part",
+   "uid": 2210,
+   "added_in": 2
+  },
+  {
+   "id": "brl_vent_12",
+   "kind": "part",
+   "uid": 2211,
+   "added_in": 2
+  },
+  {
+   "id": "brl_anvil_18",
+   "kind": "part",
+   "uid": 2212,
+   "added_in": 2
+  },
+  {
+   "id": "brl_gill_11",
+   "kind": "part",
+   "uid": 2213,
+   "added_in": 2
+  },
+  {
+   "id": "brl_dimple_15",
+   "kind": "part",
+   "uid": 2214,
+   "added_in": 2
+  },
+  {
+   "id": "brl_weave_16",
+   "kind": "part",
+   "uid": 2215,
+   "added_in": 2
+  },
+  {
+   "id": "brl_sporter_20",
+   "kind": "part",
+   "uid": 2216,
+   "added_in": 2
+  },
+  {
+   "id": "brl_stub_8",
+   "kind": "part",
+   "uid": 2217,
+   "added_in": 2
+  },
+  {
+   "id": "brl_octa_14",
+   "kind": "part",
+   "uid": 2218,
+   "added_in": 2
+  },
+  {
+   "id": "brl_pencil_16",
+   "kind": "part",
+   "uid": 2219,
+   "added_in": 2
+  },
+  {
+   "id": "brl_bracket_18",
+   "kind": "part",
+   "uid": 2220,
+   "added_in": 2
+  },
+  {
+   "id": "brl_tiger_13",
+   "kind": "part",
+   "uid": 2221,
+   "added_in": 2
+  },
+  {
+   "id": "mz_prong_flash",
+   "kind": "part",
+   "uid": 2222,
+   "added_in": 2
+  },
+  {
+   "id": "mz_port_brake",
+   "kind": "part",
+   "uid": 2223,
+   "added_in": 2
+  },
+  {
+   "id": "mz_hush_can",
+   "kind": "part",
+   "uid": 2224,
+   "added_in": 2
+  },
+  {
+   "id": "mz_kraken_comp",
+   "kind": "part",
+   "uid": 2225,
+   "added_in": 2
+  },
+  {
+   "id": "mz_lantern_cage",
+   "kind": "part",
+   "uid": 2226,
+   "added_in": 2
+  },
+  {
+   "id": "mz_hex_can",
+   "kind": "part",
+   "uid": 2227,
+   "added_in": 2
+  },
+  {
+   "id": "mz_wren_birdcage",
+   "kind": "part",
+   "uid": 2228,
+   "added_in": 2
+  },
+  {
+   "id": "mz_tanker_brake",
+   "kind": "part",
+   "uid": 2229,
+   "added_in": 2
+  },
+  {
+   "id": "mz_bellmouth",
+   "kind": "part",
+   "uid": 2230,
+   "added_in": 2
+  },
+  {
+   "id": "mz_vortex",
+   "kind": "part",
+   "uid": 2231,
+   "added_in": 2
+  },
+  {
+   "id": "mz_sharktooth",
+   "kind": "part",
+   "uid": 2232,
+   "added_in": 2
+  },
+  {
+   "id": "mz_lineal",
+   "kind": "part",
+   "uid": 2233,
+   "added_in": 2
+  },
+  {
+   "id": "mz_flatline_brake",
+   "kind": "part",
+   "uid": 2234,
+   "added_in": 2
+  },
+  {
+   "id": "mz_radiator_can",
+   "kind": "part",
+   "uid": 2235,
+   "added_in": 2
+  },
+  {
+   "id": "mz_wasp_can",
+   "kind": "part",
+   "uid": 2236,
+   "added_in": 2
+  },
+  {
+   "id": "hg_ridge_short",
+   "kind": "part",
+   "uid": 2237,
+   "added_in": 2
+  },
+  {
+   "id": "hg_ridge_float9",
+   "kind": "part",
+   "uid": 2238,
+   "added_in": 2
+  },
+  {
+   "id": "hg_ridge_quad14",
+   "kind": "part",
+   "uid": 2239,
+   "added_in": 2
+  },
+  {
+   "id": "hg_walnut_classic",
+   "kind": "part",
+   "uid": 2240,
+   "added_in": 2
+  },
+  {
+   "id": "hg_hive_10",
+   "kind": "part",
+   "uid": 2241,
+   "added_in": 2
+  },
+  {
+   "id": "hg_slick_12",
+   "kind": "part",
+   "uid": 2242,
+   "added_in": 2
+  },
+  {
+   "id": "hg_delta_truss",
+   "kind": "part",
+   "uid": 2243,
+   "added_in": 2
+  },
+  {
+   "id": "hg_weave_11",
+   "kind": "part",
+   "uid": 2244,
+   "added_in": 2
+  },
+  {
+   "id": "hg_ribcage",
+   "kind": "part",
+   "uid": 2245,
+   "added_in": 2
+  },
+  {
+   "id": "hg_dragoon_shroud",
+   "kind": "part",
+   "uid": 2246,
+   "added_in": 2
+  },
+  {
+   "id": "hg_keel_wedge",
+   "kind": "part",
+   "uid": 2247,
+   "added_in": 2
+  },
+  {
+   "id": "hg_cooler_fin",
+   "kind": "part",
+   "uid": 2248,
+   "added_in": 2
+  },
+  {
+   "id": "hg_ribbed_sled",
+   "kind": "part",
+   "uid": 2249,
+   "added_in": 2
+  },
+  {
+   "id": "hg_diamond_spar",
+   "kind": "part",
+   "uid": 2250,
+   "added_in": 2
+  },
+  {
+   "id": "hg_monolith_slab",
+   "kind": "part",
+   "uid": 2251,
+   "added_in": 2
+  },
+  {
+   "id": "stk_ridge_fixed",
+   "kind": "part",
+   "uid": 2252,
+   "added_in": 2
+  },
+  {
+   "id": "stk_ridge_slide",
+   "kind": "part",
+   "uid": 2253,
+   "added_in": 2
+  },
+  {
+   "id": "stk_ridge_skel",
+   "kind": "part",
+   "uid": 2254,
+   "added_in": 2
+  },
+  {
+   "id": "stk_walnut_thumb",
+   "kind": "part",
+   "uid": 2255,
+   "added_in": 2
+  },
+  {
+   "id": "stk_spine_prec",
+   "kind": "part",
+   "uid": 2256,
+   "added_in": 2
+  },
+  {
+   "id": "grp_ridge_classic",
+   "kind": "part",
+   "uid": 2257,
+   "added_in": 2
+  },
+  {
+   "id": "grp_ridge_slim",
+   "kind": "part",
+   "uid": 2258,
+   "added_in": 2
+  },
+  {
+   "id": "grp_ridge_palm",
+   "kind": "part",
+   "uid": 2259,
+   "added_in": 2
+  },
+  {
+   "id": "grp_walnut_target",
+   "kind": "part",
+   "uid": 2260,
+   "added_in": 2
+  },
+  {
+   "id": "grp_lattice_skel",
+   "kind": "part",
+   "uid": 2261,
+   "added_in": 2
+  },
+  {
+   "id": "grp_upright_90",
+   "kind": "part",
+   "uid": 2262,
+   "added_in": 2
+  },
+  {
+   "id": "grp_beavertail_pro",
+   "kind": "part",
+   "uid": 2263,
+   "added_in": 2
+  },
+  {
+   "id": "grp_hook_shelf",
+   "kind": "part",
+   "uid": 2264,
+   "added_in": 2
+  },
+  {
+   "id": "grp_cord_wrap",
+   "kind": "part",
+   "uid": 2265,
+   "added_in": 2
+  },
+  {
+   "id": "grp_monolith_block",
+   "kind": "part",
+   "uid": 2266,
+   "added_in": 2
+  },
+  {
+   "id": "grp_billet_frame",
+   "kind": "part",
+   "uid": 2267,
+   "added_in": 2
+  },
+  {
+   "id": "grp_shark_fin",
+   "kind": "part",
+   "uid": 2268,
+   "added_in": 2
+  },
+  {
+   "id": "grp_soft_shell",
+   "kind": "part",
+   "uid": 2269,
+   "added_in": 2
+  },
+  {
+   "id": "grp_birdshead",
+   "kind": "part",
+   "uid": 2270,
+   "added_in": 2
+  },
+  {
+   "id": "grp_flute_line",
+   "kind": "part",
+   "uid": 2271,
+   "added_in": 2
+  },
+  {
+   "id": "mag_kestrel_20",
+   "kind": "part",
+   "uid": 2272,
+   "added_in": 2
+  },
+  {
+   "id": "mag_kestrel_30",
+   "kind": "part",
+   "uid": 2273,
+   "added_in": 2
+  },
+  {
+   "id": "mag_hopper_60",
+   "kind": "part",
+   "uid": 2274,
+   "added_in": 2
+  },
+  {
+   "id": "mag_kestrel_coffin50",
+   "kind": "part",
+   "uid": 2275,
+   "added_in": 2
+  },
+  {
+   "id": "mag_kestrel_clear30",
+   "kind": "part",
+   "uid": 2276,
+   "added_in": 2
+  },
+  {
+   "id": "mag_ironside_30",
+   "kind": "part",
+   "uid": 2277,
+   "added_in": 2
+  },
+  {
+   "id": "mag_grid_30",
+   "kind": "part",
+   "uid": 2278,
+   "added_in": 2
+  },
+  {
+   "id": "mag_slimline_10",
+   "kind": "part",
+   "uid": 2279,
+   "added_in": 2
+  },
+  {
+   "id": "mag_jungle_pair60",
+   "kind": "part",
+   "uid": 2280,
+   "added_in": 2
+  },
+  {
+   "id": "mag_snail_32",
+   "kind": "part",
+   "uid": 2281,
+   "added_in": 2
+  },
+  {
+   "id": "mag_gripsleeve_40",
+   "kind": "part",
+   "uid": 2282,
+   "added_in": 2
+  },
+  {
+   "id": "mag_saddlebag_100",
+   "kind": "part",
+   "uid": 2283,
+   "added_in": 2
+  },
+  {
+   "id": "mag_ladder_25",
+   "kind": "part",
+   "uid": 2284,
+   "added_in": 2
+  },
+  {
+   "id": "mag_crescent_45",
+   "kind": "part",
+   "uid": 2285,
+   "added_in": 2
+  },
+  {
+   "id": "mag_bulkhead_30",
+   "kind": "part",
+   "uid": 2286,
+   "added_in": 2
+  },
+  {
+   "id": "bolt_ridge_std",
+   "kind": "part",
+   "uid": 2287,
+   "added_in": 2
+  },
+  {
+   "id": "bolt_ridge_skel",
+   "kind": "part",
+   "uid": 2288,
+   "added_in": 2
+  },
+  {
+   "id": "trg_ridge_curve",
+   "kind": "part",
+   "uid": 2289,
+   "added_in": 2
+  },
+  {
+   "id": "trg_ridge_flat",
+   "kind": "part",
+   "uid": 2290,
+   "added_in": 2
+  },
+  {
+   "id": "trg_talon_hook",
+   "kind": "part",
+   "uid": 2291,
+   "added_in": 2
+  },
+  {
+   "id": "trg_saddle_wide",
+   "kind": "part",
+   "uid": 2292,
+   "added_in": 2
+  },
+  {
+   "id": "trg_lattice_skel",
+   "kind": "part",
+   "uid": 2293,
+   "added_in": 2
+  },
+  {
+   "id": "trg_grater_serr",
+   "kind": "part",
+   "uid": 2294,
+   "added_in": 2
+  },
+  {
+   "id": "trg_latchface",
+   "kind": "part",
+   "uid": 2295,
+   "added_in": 2
+  },
+  {
+   "id": "trg_longbow",
+   "kind": "part",
+   "uid": 2296,
+   "added_in": 2
+  },
+  {
+   "id": "trg_drop_toe",
+   "kind": "part",
+   "uid": 2297,
+   "added_in": 2
+  },
+  {
+   "id": "trg_tuner_adj",
+   "kind": "part",
+   "uid": 2298,
+   "added_in": 2
+  },
+  {
+   "id": "trg_wedge_comp",
+   "kind": "part",
+   "uid": 2299,
+   "added_in": 2
+  },
+  {
+   "id": "trg_channel_flute",
+   "kind": "part",
+   "uid": 2300,
+   "added_in": 2
+  },
+  {
+   "id": "trg_grippad",
+   "kind": "part",
+   "uid": 2301,
+   "added_in": 2
+  },
+  {
+   "id": "trg_gilt_match",
+   "kind": "part",
+   "uid": 2302,
+   "added_in": 2
+  },
+  {
+   "id": "trg_twostep",
+   "kind": "part",
+   "uid": 2303,
+   "added_in": 2
+  },
+  {
+   "id": "pin_ridge_hammer",
+   "kind": "part",
+   "uid": 2304,
+   "added_in": 2
+  },
+  {
+   "id": "saf_ridge_selector",
+   "kind": "part",
+   "uid": 2305,
+   "added_in": 2
+  },
+  {
+   "id": "chg_ridge_std",
+   "kind": "part",
+   "uid": 2306,
+   "added_in": 2
+  },
+  {
+   "id": "chg_ridge_tac",
+   "kind": "part",
+   "uid": 2307,
+   "added_in": 2
+  },
+  {
+   "id": "opt_ember_dot",
+   "kind": "part",
+   "uid": 2308,
+   "added_in": 2
+  },
+  {
+   "id": "opt_lumen_prism",
+   "kind": "part",
+   "uid": 2309,
+   "added_in": 2
+  },
+  {
+   "id": "opt_halcyon_4x",
+   "kind": "part",
+   "uid": 2310,
+   "added_in": 2
+  },
+  {
+   "id": "opt_oriel_lpvo",
+   "kind": "part",
+   "uid": 2311,
+   "added_in": 2
+  },
+  {
+   "id": "opt_flip_rear",
+   "kind": "part",
+   "uid": 2312,
+   "added_in": 2
+  },
+  {
+   "id": "opt_post_front",
+   "kind": "part",
+   "uid": 2313,
+   "added_in": 2
+  },
+  {
+   "id": "lgt_beacon_lamp",
+   "kind": "part",
+   "uid": 2314,
+   "added_in": 2
+  },
+  {
+   "id": "lsr_pinpoint_module",
+   "kind": "part",
+   "uid": 2315,
+   "added_in": 2
+  },
+  {
+   "id": "fgp_ridge_vertical",
+   "kind": "part",
+   "uid": 2316,
+   "added_in": 2
   }
  ]
 }

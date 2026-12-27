@@ -1,0 +1,276 @@
+[
+ {
+  "id": "opt_ember_dot",
+  "name": "Ember Dot Sight",
+  "desc": "Tube-style red dot, 1x.",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Ember Dot Sight"
+   }
+  ],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 0.96,
+   "eye_relief_tol_m": 0.03
+  },
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "tags": [
+   "optic:reddot",
+   "rk_dot",
+   "optic_unity"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.18,
+  "price": 130,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "optic",
+  "kind": "part",
+  "part_family": "ember_optic",
+  "asset": {
+   "builder": "optic",
+   "variant": "reddot"
+  },
+  "uid": 2308,
+  "since": 2
+ },
+ {
+  "id": "opt_lumen_prism",
+  "name": "Lumen 3x Prism",
+  "desc": "Compact fixed 3x prism with a chevron reticle.",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "mul_pct",
+    "value": 20,
+    "label": "Lumen 3x Prism"
+   }
+  ],
+  "optic": {
+   "zoom": 3,
+   "ads_mult": 1.1,
+   "eye_relief_tol_m": 0.03
+  },
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "tags": [
+   "optic:prism",
+   "prism"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.38,
+  "price": 260,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "optic",
+  "kind": "part",
+  "part_family": "lumen_optic",
+  "asset": {
+   "builder": "optic",
+   "variant": "prism"
+  },
+  "uid": 2309,
+  "since": 2
+ },
+ {
+  "id": "opt_halcyon_4x",
+  "name": "Halcyon 4x32 Scope",
+  "desc": "Classic fixed four-power scope in two rings.",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "mul_pct",
+    "value": 35,
+    "label": "Halcyon 4x32 Scope"
+   }
+  ],
+  "optic": {
+   "zoom": 4,
+   "ads_mult": 1.15,
+   "eye_relief_tol_m": 0.03
+  },
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "tags": [
+   "optic:scope",
+   "optic:magnified",
+   "rk_scope",
+   "scope_tube"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.52,
+  "price": 290,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "category": "optic",
+  "kind": "part",
+  "part_family": "halcyon_optic",
+  "asset": {
+   "builder": "optic",
+   "variant": "scope4"
+  },
+  "uid": 2310,
+  "since": 2
+ },
+ {
+  "id": "opt_oriel_lpvo",
+  "name": "Oriel 1-6x24 LPVO",
+  "desc": "Variable-power scope with a power ring, illumination dial and cantilever mount.",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "mul_pct",
+    "value": 50,
+    "label": "Oriel 1-6x24 LPVO"
+   }
+  ],
+  "optic": {
+   "zoom_min": 1,
+   "zoom_max": 6,
+   "ads_mult": 1.2,
+   "eye_relief_tol_m": 0.03
+  },
+  "fits": {
+   "type": "optic_mount",
+   "standard": "rail_a",
+   "also_fits": []
+  },
+  "tags": [
+   "optic:scope",
+   "optic:magnified",
+   "optic:variable",
+   "rk_closevar",
+   "close_variable",
+   "variable_zoom",
+   "scope_tube"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.74,
+  "price": 640,
+  "rarity": 3,
+  "complexity": 1,
+  "span": 1,
+  "category": "optic",
+  "kind": "part",
+  "part_family": "oriel_optic",
+  "asset": {
+   "builder": "optic",
+   "variant": "lpvo"
+  },
+  "uid": 2311,
+  "since": 2
+ },
+ {
+  "id": "opt_flip_rear",
+  "name": "Notch Flip Rear Sight",
+  "desc": "Flip-up backup sight. Folds during the firing animation.",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "fits": {
+   "type": "optic",
+   "standard": "iron_r",
+   "also_fits": []
+  },
+  "tags": [
+   "sight:rear_flip",
+   "iron_sight",
+   "iron_rear",
+   "notch_rear"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.05,
+  "price": 35,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "optic",
+  "kind": "part",
+  "part_family": "notch_sight",
+  "asset": {
+   "builder": "optic",
+   "variant": "rear_flip"
+  },
+  "uid": 2312,
+  "since": 2
+ },
+ {
+  "id": "opt_post_front",
+  "name": "Post Front Sight",
+  "desc": "Winged post tower.",
+  "modifiers": [],
+  "optic": {
+   "zoom": 1,
+   "ads_mult": 1.0,
+   "eye_relief_tol_m": 0.03
+  },
+  "fits": {
+   "type": "optic",
+   "standard": "iron_f",
+   "also_fits": []
+  },
+  "tags": [
+   "sight:front_post",
+   "iron_sight",
+   "iron_front"
+  ],
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "offers": [],
+  "mass_kg": 0.06,
+  "price": 30,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "category": "optic",
+  "kind": "part",
+  "part_family": "post_sight",
+  "asset": {
+   "builder": "optic",
+   "variant": "front_post"
+  },
+  "uid": 2313,
+  "since": 2
+ }
+]

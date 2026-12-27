@@ -2,9 +2,24 @@ class_name PartDB
 extends RefCounted
 ## Content loader and indexes (handoff feature 13). Reads every part record under res://content/base/parts and the shared
 ## tables under res://content/base/data. The game never names a part, caliber, slot or standard in code.
-## Models are generated placeholders (scripts/modeling/placeholder.gd) until a real scene is authored for a part.
+## Models: a record with an `asset` is drawn by its builder (scripts/parts, CAD meshes in assets/cad); a catalog part listed
+## in data/shared_models.json borrows the model of the detailed part it describes; everything else gets a generated
+## placeholder (scripts/modeling/placeholder.gd).
 
 const CONTENT := "res://content/base"
+
+const BUILDERS := {
+	"receiver": preload("res://scripts/parts/receiver.gd"),
+	"barrel": preload("res://scripts/parts/barrel.gd"),
+	"handguard": preload("res://scripts/parts/handguard.gd"),
+	"stock": preload("res://scripts/parts/stock.gd"),
+	"grip": preload("res://scripts/parts/grip.gd"),
+	"magazine": preload("res://scripts/parts/magazine.gd"),
+	"optic": preload("res://scripts/parts/optic.gd"),
+	"muzzle": preload("res://scripts/parts/muzzle.gd"),
+	"accessory": preload("res://scripts/parts/accessory.gd"),
+	"internals": preload("res://scripts/parts/internals.gd"),
+}
 
 ## LOD table: quality factor and the camera distance at which the level starts (metres).
 const LODS := [
@@ -25,6 +40,8 @@ static var stats_def := {}          # stat id -> definition (data/stats.json)
 static var reasons := {}            # reason key -> text
 static var class_rules := {}
 static var uids := {}               # id -> uid
+static var shared_models := {}      # catalog part id -> detailed part id whose model it borrows
+static var renames := {}            # retired part id -> current id (data/migrations.json)
 static var _tags := {}              # id -> Dictionary of derived tags
 static var _loaded := false
 static var _model_cache := {}
@@ -98,6 +115,10 @@ static func _load_tables() -> void:
 	stats_def["_family_base"] = sd.get("family_base", {})
 	reasons = _read_json(CONTENT + "/data/reasons.json")
 	class_rules = _read_json(CONTENT + "/data/class_rules.json")
+	shared_models = _read_json(CONTENT + "/data/shared_models.json")
+	for m in _read_json(CONTENT + "/data/migrations.json"):
+		if m["kind"] == "rename_id":
+			renames[m["old"]] = m["new"]
 
 static func get_part(id: String) -> Dictionary:
 	ensure_loaded()
@@ -182,9 +203,58 @@ static func slots_of(id: String) -> Array:
 				out.append({"key": "%s#%d" % [o["id"], p], "id": o["id"], "pos": p, "offer": o, "anchor": "%s_%d" % [o["anchor"], p]})
 	return out
 
-static func make_node(id: String, finish_id: String) -> Node3D:
+## The model description a part is drawn with: its own `asset`, a borrowed one, or {} for a generated placeholder.
+static func asset_of(id: String) -> Dictionary:
+	ensure_loaded()
+	var a: Dictionary = parts.get(id, {}).get("asset", {})
+	if a.is_empty() and shared_models.has(id):
+		a = parts.get(shared_models[id], {}).get("asset", {})
+	return a
+
+static func has_model(id: String) -> bool:
+	return not asset_of(id).is_empty()
+
+## Draw one part at quality q. Every slot of the record gets its anchor, looked up in this order: `asset.anchors` (slot
+## anchor -> anchor the model provides), `asset.points` (slot anchor -> [x, y, z, rx, ry, rz], metres and degrees), then
+## the placeholder position. Slots that needed the last step are listed in meta "guessed_anchors".
+static func build_model(id: String, q: float) -> ModelBuilder:
 	ensure_loaded()
 	var rec: Dictionary = parts[id]
+	var asset := asset_of(id)
+	if asset.is_empty():
+		return Placeholder.build(rec, q)
+	var b := ModelBuilder.new(q)
+	var script = BUILDERS.get(asset["builder"])
+	if script == null:
+		push_error("PartDB: no builder %s for %s" % [asset["builder"], id])
+		return Placeholder.build(rec, q)
+	script.build(asset.get("variant", ""), b, asset.get("params", {}))
+	var native: Dictionary = b.anchors
+	b.anchors = {"mount": native.get("mount", Transform3D.IDENTITY)}
+	var names: Dictionary = asset.get("anchors", {})
+	var points: Dictionary = asset.get("points", {})
+	var guessed: Array = []
+	var fallback: Dictionary = {}
+	for s in slots_of(id):
+		var a: String = s["anchor"]
+		if native.has(names.get(a, "")):
+			b.anchors[a] = native[names[a]]
+		elif points.has(a):
+			var p: Array = points[a]
+			b.anchor_at(a, Vector3(p[0], p[1], p[2]), Vector3(p[3], p[4], p[5]) if p.size() > 3 else Vector3.ZERO)
+		else:
+			if fallback.is_empty():
+				fallback = Placeholder.slot_anchors(rec)
+			b.anchors[a] = fallback[a]
+			guessed.append(a)
+	# where parts two levels down sit (barrel and magazine live in the unit bundle, but the receiver knows where they go)
+	for slot_id in asset.get("unit_anchors", {}):
+		b.anchors["unit_" + slot_id] = native[asset["unit_anchors"][slot_id]]
+	b.meta["guessed_anchors"] = guessed
+	return b
+
+static func make_node(id: String, finish_id: String) -> Node3D:
+	ensure_loaded()
 	var root := Node3D.new()
 	root.name = id
 	root.set_meta("part_id", id)
@@ -192,16 +262,12 @@ static func make_node(id: String, finish_id: String) -> Node3D:
 	var anchors := {}
 	for i in LODS.size():
 		var lod: Dictionary = LODS[i]
-		var b := Placeholder.build(rec, lod["q"])
+		var b := build_model(id, lod["q"])
 		if i == 0:
 			anchors = b.anchors
 			tris = b.triangle_count()
 			root.set_meta("model_meta", b.meta)
-		var node := b.build_node("lod%d" % i, finish_id, lod["begin"], lod["end"], "lod%d" % i)
-		for c in node.get_children():
-			node.remove_child(c)
-			root.add_child(c)
-		node.free()
+		_merge_lod(root, b.build_node("lod%d" % i, finish_id, lod["begin"], lod["end"], "lod%d" % i))
 	root.set_meta("tris", tris)
 	for aname in anchors:
 		var a := Node3D.new()
@@ -210,6 +276,29 @@ static func make_node(id: String, finish_id: String) -> Node3D:
 		a.set_meta("anchor_id", aname)
 		root.add_child(a)
 	return root
+
+## Moving groups share one node across LODs, so the animation drives every level at once.
+static func _merge_lod(root: Node3D, lod_node: Node3D) -> void:
+	for c in lod_node.get_children():
+		lod_node.remove_child(c)
+		var existing := root.get_node_or_null(NodePath(c.name))
+		if c is MeshInstance3D or existing == null:
+			root.add_child(c)
+		else:
+			for m in c.get_children():
+				c.remove_child(m)
+				existing.add_child(m)
+			c.free()
+	lod_node.free()
+
+## Where slot `s` of a seated part sits, in that part's space. A slot of a unit bundle uses the position its receiver
+## gives (`unit_anchors`) when there is one. `unit_xf` is the bundle's transform inside the receiver.
+static func slot_transform(part_node: Node3D, s: Dictionary, parent_node: Node3D = null, unit_xf := Transform3D.IDENTITY) -> Transform3D:
+	if parent_node != null and get_part(part_node.get_meta("part_id")).get("fits", {}).get("type", "") == "fire_unit":
+		var u := parent_node.get_node_or_null(NodePath("unit_" + String(s["id"])))
+		if u != null:
+			return unit_xf.affine_inverse() * u.transform
+	return anchor_transform(part_node, s["anchor"])
 
 static func anchor_transform(part_node: Node3D, anchor_id: String) -> Transform3D:
 	var n := part_node.get_node_or_null(NodePath(anchor_id))
