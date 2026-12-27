@@ -14,7 +14,5 @@
  "opt_true_one_variable": "opt_oriel_lpvo",
  "opt_steady_tube": "opt_halcyon_4x",
  "opt_notch_rear": "opt_flip_rear",
- "opt_blade_post": "opt_post_front",
- "lgt_pressure_switch_light": "lgt_beacon_lamp",
- "lsr_dual_spectrum_laser": "lsr_pinpoint_module"
+ "opt_blade_post": "opt_post_front"
 }

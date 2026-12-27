@@ -168,10 +168,14 @@ func _paste(pages: Array[Image], img: Image, i: int, total: int) -> void:
 ## Three-quarter view from the shooter's right, fitted to the cell. Long parts keep some of their real length difference.
 func _frame(cam: Camera3D, node: Node3D, rec: Dictionary) -> void:
 	var cat: String = rec.get("category", "")
+	if cat in ["bipod", "foregrip"] and rec.get("fits", {}).get("standard", "") != "aux_s":
+		node.rotate_x(PI)               # these stand on an under rail, so show them hanging as they do on a gun
 	var yaw := deg_to_rad(-24.0) if cat != "" else deg_to_rad(-14.0)
 	var pitch := deg_to_rad(14.0)
 	if cat in ["muzzle_device", "optic", "light", "laser"]:
 		yaw = deg_to_rad(36.0)          # these read best by their front end
+	elif rec.get("fits", {}).get("standard", "") == "opt_acc":
+		yaw = deg_to_rad(36.0)
 	elif cat == "barrel":
 		yaw = deg_to_rad(-57.0)         # a long thin tube fills the cell better when it recedes
 	elif cat == "selector":
