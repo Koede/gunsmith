@@ -25,10 +25,6 @@
   "category": "charging_handle",
   "kind": "part",
   "part_family": "ridge_charge",
-  "asset": {
-   "builder": "internals",
-   "variant": "ch_std"
-  },
   "uid": 2306,
   "since": 2
  },
@@ -58,10 +54,6 @@
   "category": "charging_handle",
   "kind": "part",
   "part_family": "ridge_charge",
-  "asset": {
-   "builder": "internals",
-   "variant": "ch_tac"
-  },
   "uid": 2307,
   "since": 2
  }

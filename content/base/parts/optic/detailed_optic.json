@@ -226,10 +226,6 @@
   "category": "optic",
   "kind": "part",
   "part_family": "notch_sight",
-  "asset": {
-   "builder": "optic",
-   "variant": "rear_flip"
-  },
   "uid": 2312,
   "since": 2
  },
@@ -266,10 +262,6 @@
   "category": "optic",
   "kind": "part",
   "part_family": "post_sight",
-  "asset": {
-   "builder": "optic",
-   "variant": "front_post"
-  },
   "uid": 2313,
   "since": 2
  }

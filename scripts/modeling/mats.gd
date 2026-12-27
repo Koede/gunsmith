@@ -171,15 +171,15 @@ static func get_material(zone: String, finish_id: String = "") -> Material:
 			m.clearcoat = 1.0
 			m.clearcoat_roughness = 0.12
 		"steel_dark":   # springs, pins, internals
-			m = _base(Color("#15171a"), 1.0, 0.38)
+			m = _base(Color("#3a3f46"), 0.6, 0.42)
 			_grain(m, "fine", 0.8, 70.0)
 		"steel_bright": # bolt, polished wear surfaces
-			m = _base(Color("#a9adb2"), 1.0, 0.22)
+			m = _base(Color("#aaaeb4"), 0.85, 0.26)
 			_grain(m, "brushed", 1.0, 30.0)
 		"brass":
 			m = _base(Color("#b88a3a"), 1.0, 0.28)
 		"rubber":
-			m = _base(Color("#0e0e0f"), 0.0, 0.88)
+			m = _base(Color("#1b1b1d"), 0.0, 0.86)
 			_grain(m, "stipple", 4.0, 60.0)
 			m.roughness_texture = null
 		"glass":

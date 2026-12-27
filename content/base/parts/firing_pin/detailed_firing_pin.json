@@ -25,10 +25,6 @@
   "category": "firing_pin",
   "kind": "part",
   "part_family": "ridge_fcg",
-  "asset": {
-   "builder": "internals",
-   "variant": "hm_std"
-  },
   "uid": 2304,
   "since": 2
  }

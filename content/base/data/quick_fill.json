@@ -1,0 +1,570 @@
+{
+ "about": "What quick-fill reaches for first. styles: receiver -> look (default modern). picks: look -> slot id or slot type -> parts; each gun starts at a different place in the list, so guns differ. Parts that do not fit the slot are skipped.",
+ "styles": {
+  "rcv_riverbend_trapper": "wood",
+  "rcv_cedar_hunter": "wood",
+  "rcv_whisperwood_carbine": "wood",
+  "rcv_dry_creek_lever": "wood",
+  "rcv_copperhead_short": "wood",
+  "rcv_highland_long_lever": "wood",
+  "rcv_brimstone_magnum_lever": "wood",
+  "rcv_gunslinger_twin_action": "wood",
+  "rcv_dustdevil_pistol_lever": "wood",
+  "rcv_saltlick_ladder_sight": "wood",
+  "rcv_twin_tube_lever": "wood",
+  "rcv_willow_hunter": "wood",
+  "rcv_frontier_short_bolt": "wood",
+  "rcv_heirloom_bolt": "wood",
+  "rcv_barrow_pump": "wood",
+  "rcv_twin_gorge": "wood",
+  "rcv_basalt_slug": "wood",
+  "rcv_gambler_lever_scatter": "wood",
+  "rcv_mule_battle_rifle": "wood",
+  "rcv_choir_cylinder": "wood",
+  "rcv_marshal_wheelgun": "wood",
+  "rcv_long_wheel": "wood",
+  "rcv_top_break_quickload": "wood",
+  "rcv_carousel_revolver": "wood",
+  "rcv_gale_dual_barrel": "wood",
+  "rcv_pocket_twin": "wood",
+  "rcv_fan_hammer_duelist": "wood",
+  "rcv_siege_belt_rifle": "heavy",
+  "rcv_boxhold_light_support": "heavy",
+  "rcv_whirlwind_rotary": "heavy",
+  "rcv_tripod_heavy": "heavy",
+  "rcv_linked_pair": "heavy",
+  "rcv_water_jacket_gun": "heavy",
+  "rcv_bastion_gun": "heavy",
+  "rcv_pack_fed_gun": "heavy",
+  "rcv_stalwart_plate": "heavy",
+  "rcv_citadel_heavy": "heavy",
+  "rcv_titan_anvil": "heavy",
+  "rcv_obelisk_heavy_rifle": "heavy",
+  "rcv_rook_brawler": "heavy",
+  "rcv_hammerfall_auto": "heavy",
+  "rcv_scatterbox_drum": "heavy",
+  "rcv_thunder_wheel": "heavy",
+  "rcv_smokestack_auto_carbine": "heavy",
+  "rcv_dune_rattler": "heavy",
+  "rcv_longwatch_sniper": "precision",
+  "rcv_ledger_target": "precision",
+  "rcv_split_frame_packer": "precision",
+  "rcv_twin_barrel_bolt": "precision",
+  "rcv_hush_bolt": "precision",
+  "rcv_arbiter_marksman": "precision",
+  "rcv_fenrow_lite_dmr": "precision",
+  "rcv_lancet_match": "precision",
+  "rcv_toggle_marksman": "precision",
+  "rcv_phalanx_competition": "light",
+  "rcv_nettle_rush": "light",
+  "rcv_silken_pdw": "light",
+  "rcv_stacker_frame": "light",
+  "rcv_whisk_skirmisher": "light",
+  "rcv_hush_low_sig": "light",
+  "rcv_quill_compact": "light",
+  "rcv_voss_finch": "light",
+  "rcv_sprint_carbine": "light",
+  "rcv_bolt_hawk_pistol_carbine": "light",
+  "rcv_close_quarters_blaster": "light",
+  "rcv_tumbler_drum_smg": "light",
+  "rcv_solstice_arc": "odd",
+  "rcv_coilrail_prototype": "odd",
+  "rcv_ricochet_gun": "odd",
+  "rcv_seeker_pistol": "odd",
+  "rcv_morph_chassis": "odd",
+  "rcv_split_fire_rig": "odd",
+  "rcv_scrap_rig": "odd",
+  "rcv_tag_dart_gun": "odd",
+  "rcv_gravity_lobber": "odd",
+  "rcv_nimbus_sport": "odd",
+  "rcv_swing_receiver": "odd"
+ },
+ "common": {
+  "selector": [
+   "saf_ridge_selector",
+   "saf_standard_selector",
+   "saf_paddle_selector"
+  ],
+  "bolt_release": [
+   "rel_standard_release",
+   "rel_extended_paddle"
+  ],
+  "bolt": [
+   "bolt_ridge_std",
+   "bolt_standard_carrier",
+   "bolt_skeleton_carrier"
+  ]
+ },
+ "picks": {
+  "wood": {
+   "stock": [
+    "stk_ironwood_settle",
+    "stk_walnut_thumb",
+    "stk_thumbhole_sporter",
+    "stk_clubfoot_butt"
+   ],
+   "handguard": [
+    "hg_walnut_classic",
+    "hg_wood_slab_forend"
+   ],
+   "grip": [
+    "grp_walnut_target",
+    "grp_birdshead",
+    "grp_palm_swell_match",
+    "grp_beavertail_backstrap"
+   ],
+   "trigger_group": [
+    "trg_ridge_curve",
+    "trg_longbow",
+    "trg_gilt_match",
+    "trg_hunter_soft_wall"
+   ],
+   "charging_handle": [
+    "chg_weighted_knob",
+    "chg_mirror_lever",
+    "chg_standard_t_latch"
+   ],
+   "sight_front": [
+    "opt_fat_hunter_bead",
+    "opt_blade_post",
+    "opt_band_ramp"
+   ],
+   "sight_rear": [
+    "opt_buckhorn_classic",
+    "opt_notch_rear",
+    "opt_express_leaf"
+   ],
+   "muzzle": [
+    "mz_wren_birdcage",
+    "mz_lineal",
+    "mz_heavy_weighted_comp",
+    "mz_pistol_mini_tines"
+   ],
+   "magazine_well": [
+    "mag_ironside_30",
+    "mag_slimline_10",
+    "mag_hunter_quiet_box",
+    "mag_bolt_single_stack",
+    "mag_revolving_cylinder",
+    "mag_harrowgate_slimline",
+    "mag_lever_loop_tube",
+    "mag_hunter_limit_tube"
+   ],
+   "feed": [
+    "mag_ironside_30",
+    "mag_slimline_10",
+    "mag_hunter_quiet_box",
+    "mag_bolt_single_stack",
+    "mag_revolving_cylinder",
+    "mag_harrowgate_slimline",
+    "mag_lever_loop_tube",
+    "mag_hunter_limit_tube"
+   ],
+   "barrel": [
+    "brl_sporter_20",
+    "brl_octa_14",
+    "brl_longwalk_service",
+    "brl_field_barrel",
+    "brl_vent_rib_revolver",
+    "brl_hunter_revolver_long",
+    "brl_ridge_16",
+    "brl_trap_long"
+   ],
+   "rail_top": [
+    "opt_pinewood_light_scope",
+    "opt_brass_antique_tube",
+    "opt_quick_ring_hunter"
+   ]
+  },
+  "heavy": {
+   "stock": [
+    "stk_slabback_block",
+    "stk_rampart_plate",
+    "stk_cache_stock",
+    "stk_ridge_fixed"
+   ],
+   "handguard": [
+    "hg_vented_heat_shield",
+    "hg_quad_rail_block",
+    "hg_dragoon_shroud",
+    "hg_cooler_fin"
+   ],
+   "grip": [
+    "grp_monolith_block",
+    "grp_soft_shell",
+    "grp_steepback",
+    "grp_upright_90",
+    "grp_pocket_compact"
+   ],
+   "trigger_group": [
+    "trg_heavy_duty",
+    "trg_wedge_comp",
+    "trg_ridge_flat"
+   ],
+   "charging_handle": [
+    "chg_ridge_tac",
+    "chg_oversized_gripper",
+    "chg_side_charge"
+   ],
+   "sight_front": [
+    "opt_winged_guard_post",
+    "opt_post_front",
+    "opt_square_tower"
+   ],
+   "sight_rear": [
+    "opt_armor_peep_hood",
+    "opt_tangent_ladder",
+    "opt_ghost_ring_wide"
+   ],
+   "muzzle": [
+    "mz_tanker_brake",
+    "mz_heavy_cage_magnum",
+    "mz_flatline_brake",
+    "mz_magnum_rated_brake",
+    "mz_pocket_thimble"
+   ],
+   "magazine_well": [
+    "mag_hopper_60",
+    "mag_kestrel_coffin50",
+    "mag_belt_box",
+    "mag_heavy_shell_stack",
+    "mag_disintegrating_link_belt",
+    "mag_cloth_belt",
+    "mag_long_throat_heavy_box",
+    "mag_siege_drum"
+   ],
+   "feed": [
+    "mag_hopper_60",
+    "mag_kestrel_coffin50",
+    "mag_belt_box",
+    "mag_heavy_shell_stack",
+    "mag_disintegrating_link_belt",
+    "mag_cloth_belt",
+    "mag_long_throat_heavy_box",
+    "mag_siege_drum"
+   ],
+   "barrel": [
+    "brl_bracket_18",
+    "brl_shrouded_heat_sink",
+    "brl_anvil_18",
+    "brl_vent_12",
+    "brl_underlug_heavy",
+    "brl_cannonade_long",
+    "brl_riot_cylinder"
+   ],
+   "rail_top": [
+    "opt_brickhouse_tube",
+    "opt_tank_prism_high",
+    "opt_bulkhead_sealed_holo"
+   ]
+  },
+  "precision": {
+   "stock": [
+    "stk_spine_prec",
+    "stk_combmaster",
+    "stk_piston_sleeve"
+   ],
+   "handguard": [
+    "hg_slick_12",
+    "hg_diamond_spar",
+    "hg_long_rifle_guard",
+    "hg_keel_wedge"
+   ],
+   "grip": [
+    "grp_ridge_palm",
+    "grp_dial_backstrap",
+    "grp_palm_swell_match",
+    "grp_beavertail_backstrap"
+   ],
+   "trigger_group": [
+    "trg_ridge_flat",
+    "trg_crisp_cut",
+    "trg_tuner_adj",
+    "trg_drop_toe"
+   ],
+   "charging_handle": [
+    "chg_ridge_std",
+    "chg_bolt_knob_match",
+    "chg_ridge_tac"
+   ],
+   "sight_front": [
+    "opt_insert_globe",
+    "opt_knife_edge_match",
+    "opt_post_front"
+   ],
+   "sight_rear": [
+    "opt_peep_aperture",
+    "opt_windage_micro_dial",
+    "opt_flip_rear"
+   ],
+   "muzzle": [
+    "mz_port_brake",
+    "mz_flatline_brake",
+    "mz_hex_can",
+    "mz_heavy_weighted_comp",
+    "mz_pistol_mini_tines"
+   ],
+   "magazine_well": [
+    "mag_ladder_25",
+    "mag_straight_rifle_stick",
+    "mag_slimline_10",
+    "mag_match_lip_single",
+    "mag_heavy_shell_stack"
+   ],
+   "feed": [
+    "mag_ladder_25",
+    "mag_straight_rifle_stick",
+    "mag_slimline_10",
+    "mag_match_lip_single",
+    "mag_heavy_shell_stack"
+   ],
+   "barrel": [
+    "brl_strake_20",
+    "brl_marksman_match_tube",
+    "brl_overwatch_tube",
+    "brl_match_bull",
+    "brl_anvil_18",
+    "brl_lancer_tube"
+   ],
+   "rail_top": [
+    "opt_longarm_precision",
+    "opt_steady_tube",
+    "opt_oriel_lpvo",
+    "opt_side_focus_scope"
+   ]
+  },
+  "light": {
+   "stock": [
+    "stk_sixfold_tube",
+    "stk_rodline_collapse",
+    "stk_ridge_skel",
+    "stk_wirebone_skeleton",
+    "stk_sidehinge_fold"
+   ],
+   "handguard": [
+    "hg_ridge_short",
+    "hg_hive_10",
+    "hg_skeletal_cutaway",
+    "hg_ribcage"
+   ],
+   "grip": [
+    "grp_ridge_slim",
+    "grp_lattice_skel",
+    "grp_light_skeleton",
+    "grp_shark_fin",
+    "grp_pocket_compact"
+   ],
+   "trigger_group": [
+    "trg_ridge_curve",
+    "trg_lattice_skel",
+    "trg_channel_flute"
+   ],
+   "charging_handle": [
+    "chg_compact_nub",
+    "chg_ridge_std",
+    "chg_standard_t_latch"
+   ],
+   "sight_front": [
+    "opt_ring_ghost_front",
+    "opt_post_front",
+    "opt_fiber_chaser"
+   ],
+   "sight_rear": [
+    "opt_ghost_ring_wide",
+    "opt_flip_rear",
+    "opt_skeleton_notch"
+   ],
+   "muzzle": [
+    "mz_prong_flash",
+    "mz_aviary_birdcage",
+    "mz_lantern_cage",
+    "mz_pistol_mini_tines"
+   ],
+   "magazine_well": [
+    "mag_kestrel_20",
+    "mag_burst_stick",
+    "mag_smg_curve_stack",
+    "mag_harrowgate_stagger",
+    "mag_kestrel_clear30",
+    "mag_carbine_short_stack"
+   ],
+   "feed": [
+    "mag_kestrel_20",
+    "mag_burst_stick",
+    "mag_smg_curve_stack",
+    "mag_harrowgate_stagger",
+    "mag_kestrel_clear30",
+    "mag_carbine_short_stack"
+   ],
+   "barrel": [
+    "brl_ridge_10",
+    "brl_vent_12",
+    "brl_stub_8",
+    "brl_alleycat_short",
+    "brl_pencil_16",
+    "brl_pistol_caliber_carbine_tube",
+    "brl_duty_standard"
+   ],
+   "rail_top": [
+    "opt_halo_slim",
+    "opt_wide_eye_holo",
+    "opt_slim_near_one",
+    "opt_carbine_mini_holo"
+   ]
+  },
+  "odd": {
+   "stock": [
+    "stk_gel_core_stock",
+    "stk_pendulum_stock",
+    "stk_adaptive_bladder"
+   ],
+   "handguard": [
+    "hg_rail_cam_transformer",
+    "hg_delta_truss",
+    "hg_tool_less_swap_guard"
+   ],
+   "grip": [
+    "grp_flute_line",
+    "grp_ambi_switch_grip",
+    "grp_shark_fin"
+   ],
+   "trigger_group": [
+    "trg_twostep",
+    "trg_latchface",
+    "trg_wedge_comp"
+   ],
+   "charging_handle": [
+    "chg_ambi_dual_latch",
+    "chg_seat_press_handle",
+    "chg_ratchet_handle"
+   ],
+   "sight_front": [
+    "opt_fiber_chaser",
+    "opt_glowvial_dot_post"
+   ],
+   "sight_rear": [
+    "opt_glowvial_night_notch",
+    "opt_skeleton_notch"
+   ],
+   "muzzle": [
+    "mz_spiral_vortex",
+    "mz_jetport_dual_axis",
+    "mz_kraken_comp"
+   ],
+   "magazine_well": [
+    "mag_kestrel_clear30",
+    "mag_banana_curve",
+    "mag_coilspire_tube",
+    "mag_lightdrum",
+    "mag_twin_pod_drum"
+   ],
+   "feed": [
+    "mag_kestrel_clear30",
+    "mag_banana_curve",
+    "mag_coilspire_tube",
+    "mag_lightdrum",
+    "mag_twin_pod_drum"
+   ],
+   "barrel": [
+    "brl_scorcher_overbore",
+    "brl_cinder_thermal_bore",
+    "brl_weave_16",
+    "brl_helix_14",
+    "brl_tunable_gas_tube"
+   ],
+   "rail_top": [
+    "opt_sport_pro_dot",
+    "opt_overdrive_holo",
+    "opt_two_tone_dot",
+    "opt_dusk_fade_holo"
+   ]
+  },
+  "modern": {
+   "stock": [
+    "stk_ridge_slide",
+    "stk_ridge_fixed",
+    "stk_hushpad_cheek",
+    "stk_cache_stock",
+    "stk_sidehinge_fold"
+   ],
+   "handguard": [
+    "hg_ridge_float9",
+    "hg_weave_11",
+    "hg_keel_wedge",
+    "hg_free_float_tube",
+    "hg_lattice_slot_l_mod"
+   ],
+   "grip": [
+    "grp_ridge_classic",
+    "grp_standard_a_grip",
+    "grp_beavertail_pro",
+    "grp_finger_channel",
+    "grp_pocket_compact"
+   ],
+   "trigger_group": [
+    "trg_ridge_curve",
+    "trg_ridge_flat",
+    "trg_stock_single",
+    "trg_grippad"
+   ],
+   "charging_handle": [
+    "chg_ridge_std",
+    "chg_standard_t_latch",
+    "chg_ridge_tac"
+   ],
+   "sight_front": [
+    "opt_post_front",
+    "opt_blade_post"
+   ],
+   "sight_rear": [
+    "opt_flip_rear",
+    "opt_notch_rear"
+   ],
+   "muzzle": [
+    "mz_wren_birdcage",
+    "mz_port_brake",
+    "mz_prong_flash",
+    "mz_pistol_mini_tines",
+    "mz_heavy_weighted_comp"
+   ],
+   "magazine_well": [
+    "mag_kestrel_30",
+    "mag_kestrel_20",
+    "mag_grid_30",
+    "mag_ironside_30",
+    "mag_steelhand_service",
+    "mag_harrowgate_stagger",
+    "mag_burst_stick",
+    "mag_squad_mid_stack"
+   ],
+   "feed": [
+    "mag_kestrel_30",
+    "mag_kestrel_20",
+    "mag_grid_30",
+    "mag_ironside_30",
+    "mag_steelhand_service",
+    "mag_harrowgate_stagger",
+    "mag_burst_stick",
+    "mag_squad_mid_stack"
+   ],
+   "barrel": [
+    "brl_ridge_16",
+    "brl_dimple_15",
+    "brl_helix_14",
+    "brl_tiger_13",
+    "brl_ridge_10",
+    "brl_gill_11",
+    "brl_duty_standard",
+    "brl_rover_carbine",
+    "brl_alley_sweeper"
+   ],
+   "rail_top": [
+    "opt_ember_dot",
+    "opt_lumen_prism",
+    "opt_halo_standard",
+    "opt_brightview_tube_dot",
+    "opt_handy_short_variable"
+   ]
+  }
+ }
+}

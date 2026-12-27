@@ -48,7 +48,7 @@ A part is drawn with the first of these that exists:
 
 0. its own drawing function: `content/base/data/models.json` maps a catalog id to a script in `scripts/models/`, which has one
    static function named after the part (see "Drawn parts");
-1. its own `asset`;
+1. its own `asset` (a part has a drawing function or an `asset`, never both: drop the `asset` when you redraw one);
 2. the `asset` of the part it is paired with in `content/base/data/shared_models.json` (`"catalog id": "detailed id"`). Use
    this when a catalog part describes the same shape as a detailed one. Name, stats and slots stay its own;
 3. a generated placeholder (`scripts/modeling/placeholder.gd`).

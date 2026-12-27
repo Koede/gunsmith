@@ -118,8 +118,12 @@ func _flags(b: Build) -> Array:
 
 ## The detailed parts (content/base/parts/*/detailed_*.json) inside the catalog's rules.
 func _test_detailed() -> void:
-	var own := PartDB.parts.values().filter(func(r): return r.has("asset"))
-	check(own.size() >= 112, "detailed parts loaded: %d" % own.size())
+	var own := []
+	for cat in DirAccess.get_directories_at(PartDB.CONTENT + "/parts"):
+		var path := "%s/parts/%s/detailed_%s.json" % [PartDB.CONTENT, cat, cat]
+		if FileAccess.file_exists(path):
+			own.append_array(JSON.parse_string(FileAccess.get_file_as_string(path)).map(func(r): return r["id"]))
+	check(own.size() >= 112 and own.all(func(id): return PartDB.parts.has(id) and PartDB.has_model(id)), "detailed parts loaded, each with a model: %d" % own.size())
 	# --- presets
 	for id in ["carbine", "marksman", "compact", "heavy", "grove", "hive"]:
 		var pb := _preset(id)
