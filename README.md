@@ -30,7 +30,13 @@ Publish every file in `build/artifact/` with `index.html` as the entry.
 ### Touch controls
 
 One finger orbits (with a short fling), two fingers pinch to zoom and pan, tap a part or slot marker to select it,
-double-tap frames the build. On phones the panels become drawers (**Parts**, **Options**) and the UI scales to the screen.
+double-tap frames the build. On a phone the picker is a sheet on the lower
+half of the screen (the right half when held sideways) with the gun above it; the UI scales to the screen.
+
+Tap a slot tile or a part of the gun, then a card: the part goes on at once, the bar above the sheet says what changed, and
+**Undo** takes it back. A red sign means the part can't fit there and a yellow one that it comes with a warning; tap to read why.
+The chips filter the list. Drag the handle to make the sheet taller or put it away. Parts with a 3D model show a render of it
+on grey; the rest show a line drawing on blue.
 
 ### Workbench controls
 
@@ -38,8 +44,8 @@ double-tap frames the build. On phones the panels become drawers (**Parts**, **O
 | --- | --- |
 | Orbit / pan / zoom | left drag / right or middle drag / wheel |
 | Frame the build | `F` or the button |
-| Pick a slot | click it in the **Build** tree (left) |
-| Install or swap a part | double-click it in the list below. Red entries cannot fit, hover for the reason. Yellow entries fit but raise a warning (caliber chain) |
+| Pick a slot | click it in the tree on the left, or click the part on the gun |
+| Install or swap a part | click its card. **Undo** takes it back. A red sign cannot fit, a yellow one fits with a warning; click it and read the reason under Details |
 | Remove a part | **Remove part**, or pick another preset |
 | Whole-gun finish | **Finish** dropdown (6 PBR finishes) |
 | Firing-cycle animation | **Animate firing cycle**: trigger, hammer, bolt carrier, dust cover, magazine follower, flip sight, stock slide, selector |
