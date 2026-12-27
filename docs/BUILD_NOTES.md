@@ -23,8 +23,8 @@ Where the code differs from, or fills a gap in, `docs/design/HANDOFF.md`.
   receivers autofill without usable ammo; a few slots have nothing that fits them (`rail_a` from the can handguard,
   `gas_l`, `stk_brace`, `stk_s`, `trg_p`, `pin_fixed`).
 - **Receiver swap.** `Build.swap_receiver` re-seats children by slot id or role and shelves the rest in `build.stash`.
-- **Part pictures.** Modelled parts and the example builds have baked renders in `content/base/previews/` (one WebP atlas under
-  0.6 MB, stored as `.bin` so Godot packs it as is). Parts without a model get a drawing made from their record by
+- **Part pictures.** Modelled parts and the example builds have baked renders in `content/base/previews/` (WebP atlas pages,
+  stored as `.bin` so Godot packs it as is). Parts without a model get a drawing made from their record by
   `scripts/ui/part_sketch.gd`: length, capacity, zoom, tags and name set the shape, so the drawings are illustrations, not the
   placeholder on the gun. `test_ui.gd` fails when two parts for the same slot would get the same drawing.
 - **Long menus on a phone.** An `OptionButton` list taller than the screen opens under the finger, and by default lifting the

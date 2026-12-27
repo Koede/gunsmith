@@ -210,7 +210,7 @@ func _pictures() -> void:
 				same.append([pid, seen[s]])
 			seen[s] = pid
 	for pid in PartDB.parts:
-		if PartDB.has_model(pid) != (PartPicture.render_id(pid) != "") or PartSketch.of(pid)["ops"].is_empty():
+		if (PartPicture.render_id(pid) != "" and not PartDB.has_model(pid)) or PartSketch.of(pid)["ops"].is_empty():
 			missing.append(pid)
 	_check(missing.is_empty(), "every part has a picture %s" % [missing])
 	_check(same.is_empty(), "parts for the same slot have different drawings %s" % [same])

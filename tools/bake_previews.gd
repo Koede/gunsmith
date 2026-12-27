@@ -1,13 +1,15 @@
 extends SceneTree
-## Renders one small picture of every part that has a 3D model, for the part picker, into one atlas:
-##   content/base/previews/models.bin (a WebP image) and models.json ({cols, cell, ids}).
-## Run it again after adding or changing a model; tools/check.gd fails when a modelled part has no picture.
+## Renders one small picture of every part that has a 3D model, for the part picker, into atlas pages:
+##   content/base/previews/models_<n>.bin (WebP images) and models.json ({cols, per_page, cell, ids}).
+## Run it again after adding or changing a model. Until then the picker shows the part's line drawing, and tools/check.gd
+## warns. If two branches both baked, take either version and bake again.
 ## Needs a renderer, so not --headless:
-##   godot --path . --rendering-method gl_compatibility -s tools/bake_previews.gd [-- <copy.png>]
+##   godot --path . --rendering-method gl_compatibility -s tools/bake_previews.gd [-- /abs/copy_%d.png]
 ## Parts without a model are drawn by scripts/ui/part_sketch.gd and need no baking.
 
 const CELL := Vector2i(264, 160)
 const COLS := 8
+const PER_PAGE := 96            # keeps a page small enough for any phone's texture limit
 const SCALE := 2                # rendered larger, then shrunk
 const DIR := "res://content/base/previews/"
 const FINISH := "storm_grey"
@@ -20,7 +22,7 @@ func _bake() -> void:
 	Mats.load_finishes()
 	var ids := []
 	for id in PartDB.parts:
-		if not PartDB.get_part(id).get("asset", {}).is_empty():
+		if PartDB.has_model(id) and not PartDB.shared_models.has(id):
 			ids.append(id)
 	ids.sort()
 	# the finished example builds get a picture too, for the Builds tab
@@ -67,8 +69,7 @@ func _bake() -> void:
 	cam.far = 20.0
 	vp.add_child(cam)
 	cam.current = true
-	var rows := int(ceil(ids.size() / float(COLS)))
-	var atlas := Image.create(CELL.x * COLS, CELL.y * rows, false, Image.FORMAT_RGBA8)
+	var pages: Array[Image] = []
 	for i in ids.size():
 		var node: Node3D
 		if i < parts:
@@ -89,25 +90,34 @@ func _bake() -> void:
 					mi.free()
 		vp.add_child(node)
 		_frame(cam, node, PartDB.get_part(ids[i]))
-		for k in 3:
+		for n in 3:
 			await process_frame
 		await RenderingServer.frame_post_draw
 		var img := vp.get_texture().get_image()
 		img.convert(Image.FORMAT_RGBA8)
 		img.resize(CELL.x, CELL.y, Image.INTERPOLATE_LANCZOS)
-		atlas.blit_rect(img, Rect2i(Vector2i.ZERO, CELL), Vector2i(i % COLS, i / COLS) * CELL)
+		var k := i % PER_PAGE
+		if k == 0:
+			var rows := int(ceil(mini(PER_PAGE, ids.size() - i) / float(COLS)))
+			pages.append(Image.create(CELL.x * COLS, CELL.y * rows, false, Image.FORMAT_RGBA8))
+		pages[-1].blit_rect(img, Rect2i(Vector2i.ZERO, CELL), Vector2i(k % COLS, k / COLS) * CELL)
 		node.queue_free()
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(DIR))
-	var f := FileAccess.open(DIR + "models.bin", FileAccess.WRITE)
-	f.store_buffer(atlas.save_webp_to_buffer(true, 0.88))
-	f.close()
-	f = FileAccess.open(DIR + "models.json", FileAccess.WRITE)
-	f.store_string(JSON.stringify({"cols": COLS, "cell": [CELL.x, CELL.y], "ids": ids}))
+	for old in DirAccess.get_files_at(DIR):
+		if old.ends_with(".bin"):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(DIR + old))
+	for n in pages.size():
+		var pf := FileAccess.open(DIR + "models_%d.bin" % n, FileAccess.WRITE)
+		pf.store_buffer(pages[n].save_webp_to_buffer(true, 0.88))
+		pf.close()
+	var f := FileAccess.open(DIR + "models.json", FileAccess.WRITE)
+	f.store_string(JSON.stringify({"cols": COLS, "per_page": PER_PAGE, "cell": [CELL.x, CELL.y], "ids": ids}))
 	f.close()
 	if OS.get_cmdline_user_args().size() > 0:
-		atlas.save_png(OS.get_cmdline_user_args()[0])
+		for n in pages.size():
+			pages[n].save_png(OS.get_cmdline_user_args()[0] % n)
 	bench.queue_free()
-	print("baked %d pictures, %d x %d" % [ids.size(), atlas.get_width(), atlas.get_height()])
+	print("baked %d pictures on %d pages" % [ids.size(), pages.size()])
 	quit()
 
 ## Three-quarter view from the shooter's right, fitted to the cell. Long parts keep some of their real length difference.

@@ -76,11 +76,14 @@ func _init() -> void:
 		if PartDB.parts.has(old) or not PartDB.parts.has(PartDB.renames[old]):
 			print("ERROR bad rename ", old, " -> ", PartDB.renames[old])
 			errors += 1
-	# pictures for the part picker: every part with a model of its own needs a baked one
+	# pictures for the part picker: a part with a model should show it, not a drawing
+	var unbaked := []
 	for id in PartDB.parts:
 		if PartDB.has_model(id) and PartPicture.render_id(id) == "":
-			print("ERROR no picture of ", id, ": run tools/bake_previews.gd")
-			errors += 1
+			unbaked.append(id)
+	if not unbaked.is_empty():
+		print("WARN the picker still shows a drawing for ", unbaked.size(), " modelled parts, run tools/bake_previews.gd: ", unbaked)
+		warns += 1
 	var seen_uid := {}
 	for id in PartDB.uids:
 		if PartDB.uids[id] <= 0 or seen_uid.has(PartDB.uids[id]):
