@@ -44,10 +44,6 @@
   "category": "stock",
   "kind": "part",
   "part_family": "ridge_stock",
-  "asset": {
-   "builder": "stock",
-   "variant": "st_fixed"
-  },
   "uid": 2252,
   "since": 2
  },
@@ -84,10 +80,6 @@
   "category": "stock",
   "kind": "part",
   "part_family": "ridge_stock",
-  "asset": {
-   "builder": "stock",
-   "variant": "st_collapse"
-  },
   "uid": 2253,
   "since": 2
  },

@@ -1,7 +1,8 @@
 class_name Autofill
 extends RefCounted
 ## Fills a build with the first parts that validate: every required slot plus a few common optional ones.
-## Candidate order: no caliber warning, a feed of the kind the receiver takes and a barrel of a length usual for its class, lowest rarity, parts with a detailed model, lowest price, then name. Used by presets and the "Quick build" button.
+## Candidate order: no caliber warning, a feed of the kind the receiver takes and a barrel of a length usual for its class, the parts
+## data/quick_fill.json lists for the receiver's look, lowest rarity, parts with a detailed model, lowest price, then name. Used by presets and the "Quick build" button.
 
 const COMMON := ["handguard", "stock", "grip", "rail_top", "sight_front", "sight_rear", "muzzle", "selector", "charging_handle", "bolt_release"]
 
@@ -33,6 +34,19 @@ static func _misfit(build: Build, offer: Dictionary, rec: Dictionary) -> int:
 			return miss + (4 if "magazine_well" in gives else 0)   # adapters only when chosen by hand
 	return 0
 
+static var _likes := {}
+
+## Place of a part in the list for this receiver's look; parts not listed come after every listed one.
+static func _taste(build: Build, slot: Dictionary, pid: String) -> int:
+	if _likes.is_empty():
+		_likes = JSON.parse_string(FileAccess.get_file_as_string(PartDB.CONTENT + "/data/quick_fill.json"))
+	var rid: String = build.root["id"]
+	var look: Dictionary = _likes["picks"][_likes["styles"].get(rid, "modern")]
+	var offer: Dictionary = slot["offer"]
+	var list: Array = look.get(slot["id"], look.get(offer["type"], _likes["common"].get(offer["type"], [])))
+	var at := list.find(pid)
+	return 99 if at < 0 else posmod(at - absi(rid.hash()) % list.size(), list.size())
+
 static func pick(build: Build, parent: Dictionary, slot: Dictionary) -> String:
 	var offer: Dictionary = slot["offer"]
 	var best := ""
@@ -44,7 +58,7 @@ static func pick(build: Build, parent: Dictionary, slot: Dictionary) -> String:
 		var rec := PartDB.get_part(pid)
 		if rec.get("kind", "") == "extender" and offer["type"] != "fire_unit":
 			continue
-		var key := [r["warnings"].size(), _misfit(build, offer, rec), int(rec.get("rarity", 0)), 0 if PartDB.has_model(pid) else 1, float(rec.get("price", 0)), rec["name"]]
+		var key := [r["warnings"].size(), _misfit(build, offer, rec), _taste(build, slot, pid), int(rec.get("rarity", 0)), 0 if PartDB.has_model(pid) else 1, float(rec.get("price", 0)), rec["name"]]
 		if best == "" or _less(key, best_key):
 			best = pid
 			best_key = key
@@ -68,9 +82,17 @@ static func _fill_node(build: Build, node: Dictionary, optional_ids: Array, dept
 		if slot["pos"] != 1:
 			continue
 		var want: bool = slot["offer"].get("rule", "optional") == "required" or (slot["id"] in optional_ids)
+		if slot["id"] == "sight_front" and _has_front_sight(build.root):
+			want = false                           # the guard and the barrel both have a place for one
 		if want and not node["children"].has(slot["key"]):
 			var pid := pick(build, node, slot)
 			if pid != "":
 				build.install(node, slot["key"], pid)
 		if node["children"].has(slot["key"]):
 			_fill_node(build, node["children"][slot["key"]], optional_ids, depth + 1)
+
+static func _has_front_sight(node: Dictionary) -> bool:
+	for key in node["children"]:
+		if String(key).begins_with("sight_front") or _has_front_sight(node["children"][key]):
+			return true
+	return false

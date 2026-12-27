@@ -40,10 +40,6 @@
   "category": "foregrip",
   "kind": "part",
   "part_family": "ridge_acc",
-  "asset": {
-   "builder": "accessory",
-   "variant": "vgrip"
-  },
   "uid": 2316,
   "since": 2
  }

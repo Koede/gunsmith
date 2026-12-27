@@ -40,6 +40,7 @@ parts, then adapters, mounts and small parts. `godot --headless --path . -s tool
 | 9 | 46 triggers, 12 bolts, 14 charging handles, 8 hammers, 12 bolt releases, 15 safeties and 9 ejection ports. Ten of these used to borrow a model. Safeties, reticles and butt pads are now pictured from the side that shows them | done |
 | 10 | 11 lights, 11 lasers, 8 bipods, 8 slings, 40 accessories, 12 buffers, 20 springs, 11 gas parts and 8 chamber pieces. Only the 69 extenders are left | done |
 | 11 | 69 extenders: clip-on extenders, optic and rail adapters, muzzle adapters, fire-unit frames and multi-barrel units, magazine couplers, drop-in cassettes. **No placeholder shapes are left** | done |
+| 12 | Improvement pass, part 1: 67 parts redrawn (the 15 first magazines and the 5 that borrowed them, the 15 first triggers, which faced backwards, 10 grips, 2 stocks, bolts, handles, hammer, selector, basic sights, basic muzzle devices), 13 touched up. Dark and bright steel and rubber no longer read as pure black. `shared_models.json` is empty: every part has its own model. Quick-fill picks parts to match the receiver's look (`content/base/data/quick_fill.json`) | done |
 
 ## Running on the owner's Windows PC
 

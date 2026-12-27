@@ -123,6 +123,7 @@ static func opt_rimfire_tiny_scope(d: Draw) -> void:
 		d.screw2(x, 1, 11, 3, "slot", 1.2, "steel_bright")
 	O.dial(d, 0, h, 9, "up", 4, 3, "low", "metal"); O.dial(d, 0, h, 9, "right", 4, 3, "low", "metal")
 	_s(d, h, [-86, 11], [92, 10], [48, h + 9], -44, 6)
+	d.z("paint_red").tube(80, 84, 9.8, 8, h).tube(-68, -65, 10.4, 8, h)
 
 # Dovetail hunter: scope and mount forged as one swan-neck piece.
 static func opt_dovetail_fixed_hunter(d: Draw) -> void:
@@ -133,6 +134,8 @@ static func opt_dovetail_fixed_hunter(d: Draw) -> void:
 	d.z("copper").box2(-30, 30, 3.4, 5, 7, 8, 0.2)
 	O.dial(d, 0, h, 13.4, "up", 7, 6, "cap", "metal"); O.dial(d, 0, h, 13.4, "left", 7, 6, "cap", "metal")
 	_s(d, h, [-114, 18], [112, 20], [36, h + 13.4])
+	d.z("copper").tube(-92, -89, 18.4, 16, h).tube(96, 99, 20.4, 18, h)
+	d.z("steel_dark").side2(Draw.oblong(0, 14.6, 26, 5), 7.4, 8.4, 0.2)
 
 # Cam marked: a big three-colour cam drum on top with a pointer arm.
 static func opt_cam_marked_scope(d: Draw) -> void:
@@ -172,6 +175,8 @@ static func opt_quick_ring_hunter(d: Draw) -> void:
 		d.at(0, h, 0, s + 40).z("rubber").solid([-86, 20, 0, -60, 20, 0, -62, 33, 5, -73, 27, 6, -84, 33, 5], -5, 5, 1.6).home()
 	O.dial(d, 6, h, 14, "up", 7.4, 7, "cap"); O.dial(d, 6, h, 14, "right", 7.4, 7, "cap")
 	_s(d, h, [-118, 19], [116, 22], [24, h + 14])
+	d.z("wood").turn([-22, 14, -20, 15.6, 34, 15.6, 36, 14], h, 0, 30)
+	d.z("brass").tube(108, 112, 22.5, 20, h).tube(-114, -110, 19.5, 18, h)
 
 # High glass: glossy black, gold trim ring and an engraved shield plate.
 static func opt_high_glass_marshal(d: Draw) -> void:
@@ -200,6 +205,9 @@ static func opt_side_focus_scope(d: Draw) -> void:
 		d.solid(Draw.oblong(cos(i * TAU / 5) * 14, h + sin(i * TAU / 5) * 14, 22, 4, i * 72.0), -26, -22, 0.6)
 	d.z("paint_yellow").cz(0, h + 25.6, -28, -20.4, 1.6, 0.2).still()
 	_s(d, h, [-120, 20], [122, 23], [-62, h + 15])
+	d.z("mark_white")
+	for i in 12:
+		d.at(0, h, 0).solid(Draw.oblong(cos(i * TAU / 12) * 25.6, sin(i * TAU / 12) * 25.6, 3, 1, i * 30.0), -27.6, -27, 0).home()
 
 # Rimfire variable: thin satin silver tube, stamped steel rings, stubby plastic zoom ring.
 static func opt_rimfire_variable(d: Draw) -> void:
@@ -247,6 +255,7 @@ static func opt_turret_variable(d: Draw) -> void:
 		d.wire([Vector3(9, 20, 0), Vector3(15, 18, 2), Vector3(17, 25, 3), Vector3(12, 32, 1), Vector3(8, 34, 0)], 0.6, 4, 6).home()
 	O.zoom(d, -86, 10, h, 19.8, 0)
 	_s(d, h, [-118, 19], [114, 22], [-62, h + 15])
+	d.z("copper").tube(-12, -9, 18.4, 15, h).tube(13, 16, 18.4, 15, h).tube(102, 105, 22.5, 20, h)
 
 # Carbine variable: stout, one-piece cantilever, orange pistol stripe.
 static func opt_carbine_variable(d: Draw) -> void:
@@ -309,6 +318,10 @@ static func opt_longarm_precision(d: Draw) -> void:
 	O.zoom(d, -106, 14, h, 22.6, 7, 80)
 	d.z("steel_dark").coil(146, 159, 28.6, 0.7, 6, h)
 	_s(d, h, [-146, 22], [160, 29], [-74, h + 17])
+	for i in 6:
+		d.z("alu").tube(-94 + i * 6, -91 + i * 6, 18.6, 16, h, 0, 0.5)
+	d.z("paint_blue").tube(140, 144, 29.6, 27, h)
+	d.z("alu").solid([-60, 8, 1, -30, 8, 1, -30, h - 16, 3, -60, h - 16, 3], -9, 9, 1.4)
 
 # Grand stack: three nested barrels stepping up like a spyglass, each with its own collar.
 static func opt_grand_stack(d: Draw) -> void:
@@ -320,6 +333,8 @@ static func opt_grand_stack(d: Draw) -> void:
 	O.ring(d, -44, h, 17, 14, "metal"); O.ring(d, 28, h, 17, 14, "metal")
 	O.dial(d, -8, h, 17, "up", 11, 14, "knurl"); O.dial(d, -8, h, 17, "right", 11, 14, "knurl")
 	_s(d, h, [-160, 17], [172, 31], [-66, h + 17])
+	d.z("paint_yellow").tube(-116, -112, 20.4, 18, h).tube(98, 102, 27.4, 25, h).tube(150, 154, 31.4, 29, h)
+	d.text("GRAND", 64, h - 3, 22, 1, 6).text("GRAND", 64, h - 3, 22, -1, 6)
 
 # Colossus: observatory-sized; ribbed main barrel, carry handle and twin support struts.
 static func opt_colossus_glass(d: Draw) -> void:
@@ -480,6 +495,7 @@ static func opt_throw_lever_variable(d: Draw) -> void:
 	d.wire([Vector3(-64, h + 16, 0), Vector3(-63, h + 30, 0), Vector3(-66, h + 42, 2), Vector3(-74, h + 52, 5)], 2.6, 5).ball(-74, h + 52, 5, 4.4).still()
 	O.dial(d, 6, h, 14, "up", 7, 6, "cap"); O.dial(d, 6, h, 14, "right", 7, 6, "cap")
 	_s(d, h, [-108, 20], [100, 15], [56, h + 14])
+	d.z("paint_red").ball(-74, h + 52, 5, 4.9).tube(-58, -55, 16.4, 14, h)
 
 # Wide-range heavy: oversized eyepiece, thick 34 mm tube, twin zoom fins and tank tread mount.
 static func opt_wide_range_heavy(d: Draw) -> void:
@@ -545,6 +561,9 @@ static func opt_handy_short_variable(d: Draw) -> void:
 	O.dial(d, 4, h, 17.6, "up", 6, 4, "low"); O.dial(d, 4, h, 17.6, "right", 6, 4, "low")
 	d.z("steel_bright").wire([Vector3(30, h - 18, 0), Vector3(32, h - 26, 0), Vector3(40, h - 27, 0), Vector3(43, h - 20, 0), Vector3(40, h - 18, 0)], 1.4, 4)
 	_s(d, h, [-62, 20], [50, 19], [20, h + 17.6], -30)
+	d.z("paint_green").tube(40, 44, 19.4, 17, h)
+	for i in 4:
+		d.z("rubber").tube(-20 + i * 5, -17 + i * 5, 18.6, 16, h, 0, 0.6)
 
 # Wide eyebox: deep soft bellows eyecup and an oval housing.
 static func opt_wide_eyebox_variable(d: Draw) -> void:

@@ -31,10 +31,6 @@
   "category": "bolt",
   "kind": "part",
   "part_family": "ridge_bcg",
-  "asset": {
-   "builder": "internals",
-   "variant": "bcg_std"
-  },
   "uid": 2287,
   "since": 2
  },
@@ -77,10 +73,6 @@
   "category": "bolt",
   "kind": "part",
   "part_family": "ridge_bcg",
-  "asset": {
-   "builder": "internals",
-   "variant": "bcg_skel"
-  },
   "uid": 2288,
   "since": 2
  }

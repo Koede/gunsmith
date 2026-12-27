@@ -25,10 +25,6 @@
   "category": "grip",
   "kind": "part",
   "part_family": "ridge_grip",
-  "asset": {
-   "builder": "grip",
-   "variant": "g_classic"
-  },
   "uid": 2257,
   "since": 2
  },
@@ -65,10 +61,6 @@
   "category": "grip",
   "kind": "part",
   "part_family": "ridge_grip",
-  "asset": {
-   "builder": "grip",
-   "variant": "g_slim"
-  },
   "uid": 2258,
   "since": 2
  },
@@ -111,10 +103,6 @@
   "category": "grip",
   "kind": "part",
   "part_family": "ridge_grip",
-  "asset": {
-   "builder": "grip",
-   "variant": "g_palm"
-  },
   "uid": 2259,
   "since": 2
  },
@@ -179,10 +167,6 @@
   "category": "grip",
   "kind": "part",
   "part_family": "lattice_grip",
-  "asset": {
-   "builder": "grip",
-   "variant": "g_lattice"
-  },
   "uid": 2261,
   "since": 2
  },
@@ -219,10 +203,6 @@
   "category": "grip",
   "kind": "part",
   "part_family": "ridge_grip",
-  "asset": {
-   "builder": "grip",
-   "variant": "g_vertical"
-  },
   "uid": 2262,
   "since": 2
  },
@@ -265,10 +245,6 @@
   "category": "grip",
   "kind": "part",
   "part_family": "ridge_grip",
-  "asset": {
-   "builder": "grip",
-   "variant": "g_beaver"
-  },
   "uid": 2263,
   "since": 2
  },
@@ -306,10 +282,6 @@
   "category": "grip",
   "kind": "part",
   "part_family": "ridge_grip",
-  "asset": {
-   "builder": "grip",
-   "variant": "g_hook"
-  },
   "uid": 2264,
   "since": 2
  },
@@ -380,10 +352,6 @@
   "category": "grip",
   "kind": "part",
   "part_family": "ridge_grip",
-  "asset": {
-   "builder": "grip",
-   "variant": "g_block"
-  },
   "uid": 2266,
   "since": 2
  },
@@ -467,10 +435,6 @@
   "category": "grip",
   "kind": "part",
   "part_family": "ridge_grip",
-  "asset": {
-   "builder": "grip",
-   "variant": "g_fin"
-  },
   "uid": 2268,
   "since": 2
  },
@@ -587,10 +551,6 @@
   "category": "grip",
   "kind": "part",
   "part_family": "ridge_grip",
-  "asset": {
-   "builder": "grip",
-   "variant": "g_flute"
-  },
   "uid": 2271,
   "since": 2
  }

@@ -149,6 +149,8 @@ static func opt_swing_arm_magnifier(d: Draw) -> void:
 	O.zoom(d, -44, 12, h, 18.6)
 	d.still()
 	_m(d, h, [-48, 18], [48, 17.4])
+	d.z("paint_orange").tube(38, 42, 18, 16, h)
+	d.text("3X", 6, h - 4, 16, 1, 8).text("3X", 6, h - 4, 16, -1, 8)
 
 # Locked behind: one welded chunk, no levers, warning stripe and tamper seal.
 static func opt_locked_behind_magnifier(d: Draw) -> void:
@@ -243,6 +245,8 @@ static func opt_auto_flip_magnifier(d: Draw) -> void:
 	d.still()
 	d.z("paint_red").solid([-30, 5, 1, -22, 5, 1, -22, 16, 2, -27, 19, 2, -26, 12, 1], -5, 5, 0.8)
 	_m(d, h, [-46, 17], [46, 18])
+	for i in 5:
+		d.z("rubber").tube(-20 + i * 8, -16 + i * 8, 16.8, 14, h, 0, 1)
 
 # Dial magnifier: a big photographic zoom ring with numbers and a focus scale window.
 static func opt_dial_magnifier(d: Draw) -> void:

@@ -25,10 +25,6 @@
   "category": "selector",
   "kind": "part",
   "part_family": "ridge_fcg",
-  "asset": {
-   "builder": "internals",
-   "variant": "sel_std"
-  },
   "uid": 2305,
   "since": 2
  }

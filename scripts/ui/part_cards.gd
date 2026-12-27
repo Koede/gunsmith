@@ -136,7 +136,7 @@ static func family_label(rec: Dictionary) -> String:
 	var f: String = rec.get("part_family", "")
 	if _FAMILY_NAMES.has(f):
 		return _FAMILY_NAMES[f]
-	if not rec.get("asset", {}).is_empty() or f == "":
+	if f == "" or not String(rec["id"]).begins_with(f.get_slice("_", 0) + "_") and not f.begins_with("ext_"):   # hand-made families are named after the maker
 		return ""
 	var words := f.split("_", false)
 	words.remove_at(0)

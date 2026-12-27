@@ -39,10 +39,6 @@
   "category": "magazine",
   "kind": "part",
   "part_family": "kestrel_mag",
-  "asset": {
-   "builder": "magazine",
-   "variant": "m_20"
-  },
   "uid": 2272,
   "since": 2
  },
@@ -86,10 +82,6 @@
   "category": "magazine",
   "kind": "part",
   "part_family": "kestrel_mag",
-  "asset": {
-   "builder": "magazine",
-   "variant": "m_30"
-  },
   "uid": 2273,
   "since": 2
  },
@@ -140,10 +132,6 @@
   "category": "magazine",
   "kind": "part",
   "part_family": "hopper_mag",
-  "asset": {
-   "builder": "magazine",
-   "variant": "m_drum"
-  },
   "uid": 2274,
   "since": 2
  },
@@ -192,10 +180,6 @@
   "category": "magazine",
   "kind": "part",
   "part_family": "kestrel_mag",
-  "asset": {
-   "builder": "magazine",
-   "variant": "m_coffin"
-  },
   "uid": 2275,
   "since": 2
  },
@@ -240,10 +224,6 @@
   "category": "magazine",
   "kind": "part",
   "part_family": "kestrel_mag",
-  "asset": {
-   "builder": "magazine",
-   "variant": "m_clear"
-  },
   "uid": 2276,
   "since": 2
  },
@@ -288,10 +268,6 @@
   "category": "magazine",
   "kind": "part",
   "part_family": "kestrel_mag",
-  "asset": {
-   "builder": "magazine",
-   "variant": "m_steel30"
-  },
   "uid": 2277,
   "since": 2
  },
@@ -341,10 +317,6 @@
   "category": "magazine",
   "kind": "part",
   "part_family": "kestrel_mag",
-  "asset": {
-   "builder": "magazine",
-   "variant": "m_waffle"
-  },
   "uid": 2278,
   "since": 2
  },
@@ -395,10 +367,6 @@
   "category": "magazine",
   "kind": "part",
   "part_family": "kestrel_mag",
-  "asset": {
-   "builder": "magazine",
-   "variant": "m_stub10"
-  },
   "uid": 2279,
   "since": 2
  },
@@ -455,10 +423,6 @@
   "category": "magazine",
   "kind": "part",
   "part_family": "kestrel_mag",
-  "asset": {
-   "builder": "magazine",
-   "variant": "m_twin"
-  },
   "uid": 2280,
   "since": 2
  },
@@ -507,10 +471,6 @@
   "category": "magazine",
   "kind": "part",
   "part_family": "kestrel_mag",
-  "asset": {
-   "builder": "magazine",
-   "variant": "m_snail"
-  },
   "uid": 2281,
   "since": 2
  },
@@ -567,10 +527,6 @@
   "category": "magazine",
   "kind": "part",
   "part_family": "kestrel_mag",
-  "asset": {
-   "builder": "magazine",
-   "variant": "m_sleeve40"
-  },
   "uid": 2282,
   "since": 2
  },
@@ -626,10 +582,6 @@
   "category": "magazine",
   "kind": "part",
   "part_family": "kestrel_mag",
-  "asset": {
-   "builder": "magazine",
-   "variant": "m_saddle"
-  },
   "uid": 2283,
   "since": 2
  },
@@ -674,10 +626,6 @@
   "category": "magazine",
   "kind": "part",
   "part_family": "kestrel_mag",
-  "asset": {
-   "builder": "magazine",
-   "variant": "m_ladder"
-  },
   "uid": 2284,
   "since": 2
  },
@@ -728,10 +676,6 @@
   "category": "magazine",
   "kind": "part",
   "part_family": "kestrel_mag",
-  "asset": {
-   "builder": "magazine",
-   "variant": "m_crescent"
-  },
   "uid": 2285,
   "since": 2
  },
@@ -775,10 +719,6 @@
   "category": "magazine",
   "kind": "part",
   "part_family": "kestrel_mag",
-  "asset": {
-   "builder": "magazine",
-   "variant": "m_facet"
-  },
   "uid": 2286,
   "since": 2
  }

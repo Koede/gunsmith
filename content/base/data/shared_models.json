@@ -1,18 +1,1 @@
-{
- "mz_aviary_birdcage": "mz_wren_birdcage",
- "mz_trident_prong": "mz_prong_flash",
- "mz_spiral_vortex": "mz_vortex",
- "mz_smoke_dispersal_cone": "mz_bellmouth",
- "mz_standard_rifle_can": "mz_hush_can",
- "mz_carbine_compact_can": "mz_wasp_can",
- "mag_banana_curve": "mag_kestrel_30",
- "mag_straight_rifle_stick": "mag_bulkhead_30",
- "mag_carbine_short_stack": "mag_slimline_10",
- "mag_barrel_drum": "mag_hopper_60",
- "mag_twin_pod_drum": "mag_saddlebag_100",
- "opt_brightview_tube_dot": "opt_ember_dot",
- "opt_true_one_variable": "opt_oriel_lpvo",
- "opt_steady_tube": "opt_halcyon_4x",
- "opt_notch_rear": "opt_flip_rear",
- "opt_blade_post": "opt_post_front"
-}
+{}
