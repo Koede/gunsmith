@@ -174,6 +174,13 @@ func _frame(cam: Camera3D, node: Node3D, rec: Dictionary) -> void:
 		yaw = deg_to_rad(36.0)          # these read best by their front end
 	elif cat == "barrel":
 		yaw = deg_to_rad(-57.0)         # a long thin tube fills the cell better when it recedes
+	elif cat == "selector":
+		yaw = deg_to_rad(212.0)         # the lever is on the gun's left side
+	elif cat == "reticle":
+		yaw = deg_to_rad(-74.0)         # seen the way the shooter sees it
+		pitch = deg_to_rad(5.0)
+	elif cat == "butt_pad":
+		yaw = deg_to_rad(-48.0)
 	var dir := Vector3(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch))
 	cam.basis = Basis.looking_at(-dir, Vector3.UP)
 	var inv := cam.basis.inverse()
