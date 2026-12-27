@@ -11,16 +11,19 @@ const BARREL_MM := {"pistol": 110, "revolver": 130, "smg": 260, "carbine": 330, 
 ## 0 for a natural match; higher the further the part is from what the receiver was made for.
 static func _misfit(build: Build, offer: Dictionary, rec: Dictionary) -> int:
 	var host := PartDB.get_part(build.root["id"])
+	var gives: Array = rec.get("offers", []).map(func(o): return o["id"])
 	match offer["type"]:
 		"barrel":
-			return int(absf(float(rec.get("ammo", {}).get("length_mm", 0)) - float(BARREL_MM.get(host.get("class", ""), 400))) / 80.0)
+			# a barrel with a threaded nose leaves more to build on
+			var plain := 0 if "muzzle" in gives or "choke" in gives else 1
+			return plain + int(absf(float(rec.get("ammo", {}).get("length_mm", 0)) - float(BARREL_MM.get(host.get("class", ""), 400))) / 80.0)
 		"feed", "magazine_well":
 			var want: Array = host.get("tags", []).filter(func(t): return t.begins_with("feed:"))
 			var hits := 0
 			for t in want:
 				if t in rec.get("tags", []):
 					hits += 1
-			return want.size() - hits
+			return want.size() - hits + (2 if "magazine_well" in gives else 0)   # adapters only when chosen by hand
 	return 0
 
 static func pick(build: Build, parent: Dictionary, slot: Dictionary) -> String:
