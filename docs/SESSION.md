@@ -32,6 +32,7 @@ parts, then adapters, mounts and small parts. `godot --headless --path . -s tool
 | 1 | 11 receivers, one per gun class; the drawing kit; quick-fill now prefers a feed and barrel length that suit the class | done |
 | 2 | 32 receivers: the other pistols, revolvers, shotguns and lever guns; `tools/register_models.py` and `tools/list_parts.py` | done |
 | 3 | 58 receivers: SMGs, carbines, rifles, marksman, bolt, support and exotic guns. All 103 receivers are now modeled. Picker pictures are cached and can be baked in parallel (`tools/bake_previews.gd` header) | done |
+| 4 | 55 barrels: pistol, revolver, rifle, special and shotgun. All 70 barrels are modeled | done |
 
 ## Running on the owner's Windows PC
 
