@@ -39,6 +39,7 @@ parts, then adapters, mounts and small parts. `godot --headless --path . -s tool
 | 8 | 18 stocks, 9 butt pads, 10 cheek rests, 14 grips, 21 front grips, 16 handguards and 10 rail covers. 17 of these used to borrow another part's model and now have their own | done |
 | 9 | 46 triggers, 12 bolts, 14 charging handles, 8 hammers, 12 bolt releases, 15 safeties and 9 ejection ports. Ten of these used to borrow a model. Safeties, reticles and butt pads are now pictured from the side that shows them | done |
 | 10 | 11 lights, 11 lasers, 8 bipods, 8 slings, 40 accessories, 12 buffers, 20 springs, 11 gas parts and 8 chamber pieces. Only the 69 extenders are left | done |
+| 11 | 69 extenders: clip-on extenders, optic and rail adapters, muzzle adapters, fire-unit frames and multi-barrel units, magazine couplers, drop-in cassettes. **No placeholder shapes are left** | done |
 
 ## Running on the owner's Windows PC
 
