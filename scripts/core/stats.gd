@@ -58,8 +58,10 @@ static func fold(base: float, mods: Array, stat: String) -> float:
 	var good_up: bool = PartDB.stats_def.get(stat, {}).get("good", "up") == "up"
 	var v := base
 	var set_v = null
-	var adds := 0.0
+	var adds := 0.0                                    # the bad changes; the good ones fade as they pile up
 	var pct := 0.0
+	var good_adds := 0.0
+	var good_pct := 0.0
 	var clamp_lo = null
 	var clamp_hi = null
 	var groups := {}                                   # group -> [{gain, add, pct}], best first below
@@ -85,6 +87,11 @@ static func fold(base: float, mods: Array, stat: String) -> float:
 			if not groups.has(group):
 				groups[group] = []
 			groups[group].append({"gain": absf(x) if not is_add else absf(x) * 100.0 / maxf(absf(base), 1.0), "x": x, "add": is_add})
+		elif (x > 0.0) == good_up:
+			if is_add:
+				good_adds += x
+			else:
+				good_pct += x
 		elif is_add:
 			adds += x
 		else:
@@ -96,9 +103,12 @@ static func fold(base: float, mods: Array, stat: String) -> float:
 		for k in list.size():
 			var part: float = list[k]["x"] * maxf(pow(f, k), 0.2)
 			if list[k]["add"]:
-				adds += part
+				good_adds += part
 			else:
-				pct += part
+				good_pct += part
+	var soft: Dictionary = PartDB.stats_def.get("_soft_steps", {})
+	adds += _fade(good_adds, soft.get("add", {}).get(stat, []))
+	pct += _fade(good_pct, soft.get("pct", []) if stat in soft.get("pct_stats", []) else [])
 	if set_v != null:
 		v = set_v
 	v += adds
@@ -108,6 +118,15 @@ static func fold(base: float, mods: Array, stat: String) -> float:
 	if clamp_hi != null:
 		v = minf(v, clamp_hi)
 	return v
+
+## Good changes of one stat fade as they pile up: in full up to the first step, half up to the second, a quarter and less beyond
+## (docs/BUILD_NOTES.md "Balance"). Without it five parts take the recoil or the spread off any gun.
+static func _fade(x: float, steps: Array) -> float:
+	if steps.size() < 2:
+		return x
+	var a := absf(x)
+	var rest := maxf(a - steps[1], 0.0)
+	return signf(x) * (minf(a, steps[0]) + 0.5 * clampf(a - steps[0], 0.0, steps[1] - steps[0]) + steps[0] * (1.0 - exp(-0.25 * rest / steps[0])))
 
 static func _limit(stat: String, v: float) -> float:
 	var def: Dictionary = PartDB.stats_def.get(stat, {})

@@ -69,6 +69,8 @@ const _TAGS := {
 static func tag(t: String) -> String:
 	if _TAGS.has(t):
 		return _TAGS[t]
+	if t.begins_with("chain:"):
+		return "another %s" % PartDB.get_part(t.get_slice(":", 1)).get("name", "one like it")
 	var v := plain(t.get_slice(":", 1) if t.contains(":") else t.trim_suffix("_class"))
 	if t.begins_with("class:") or t.ends_with("_class"):
 		return "%s %s receiver" % ["an" if v in ["smg", "exotic"] else "a", {"smg": "SMG", "dmr": "DMR", "pdw": "PDW", "bolt": "bolt-action"}.get(v, v)]

@@ -8,7 +8,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": -8,
+    "value": -16,
     "label": "Pocket Thimble"
    },
    {
@@ -43,10 +43,11 @@
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 80,
   "uid": 1100,
   "since": 1,
   "part_family": "mz_suppressors"
@@ -60,7 +61,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": -12,
+    "value": -24,
     "label": "Piston-Assist Pistol Can"
    },
    {
@@ -95,10 +96,11 @@
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
-  "rarity": 0,
+  "rarity": 1,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 90,
   "uid": 1101,
   "since": 1,
   "part_family": "mz_suppressors"
@@ -112,7 +114,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": -12,
+    "value": -24,
     "label": "Needle Titanium"
    }
   ],
@@ -141,10 +143,11 @@
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
-  "rarity": 0,
+  "rarity": 1,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 95,
   "uid": 1102,
   "since": 1,
   "part_family": "mz_suppressors"
@@ -158,7 +161,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": -8,
+    "value": -16,
     "label": "Carbine Compact Can"
    },
    {
@@ -193,10 +196,11 @@
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 80,
   "uid": 1103,
   "since": 1,
   "part_family": "mz_suppressors"
@@ -210,7 +214,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": -12,
+    "value": -24,
     "label": "Standard Rifle Can"
    },
    {
@@ -249,10 +253,11 @@
   "forbids": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
-  "rarity": 0,
+  "rarity": 1,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 95,
   "uid": 1104,
   "since": 1,
   "part_family": "mz_suppressors"
@@ -266,7 +271,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": -16,
+    "value": -32,
     "label": "Cathedral High-Cap"
    },
    {
@@ -309,10 +314,11 @@
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
-  "rarity": 0,
+  "rarity": 1,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 100,
   "uid": 1105,
   "since": 1,
   "part_family": "mz_suppressors"
@@ -332,7 +338,7 @@
      {
       "stat": "noise",
       "op": "add",
-      "value": -8,
+      "value": -16,
       "label": "Chameleon Modular"
      }
     ]
@@ -346,7 +352,7 @@
      {
       "stat": "noise",
       "op": "add",
-      "value": -12,
+      "value": -24,
       "label": "Chameleon Modular"
      }
     ]
@@ -359,7 +365,7 @@
      {
       "stat": "noise",
       "op": "add",
-      "value": -16,
+      "value": -32,
       "label": "Chameleon Modular"
      }
     ]
@@ -385,10 +391,11 @@
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
-  "rarity": 0,
+  "rarity": 1,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 110,
   "uid": 1106,
   "since": 1,
   "part_family": "mz_suppressors"
@@ -403,21 +410,16 @@
     "stat": "noise",
     "op": "add",
     "value": -16,
-    "label": "Dew Wet-Can",
-    "state": {
-     "part_shots": {
-      "lte": 3
-     }
-    }
+    "label": "Dew Wet-Can"
    },
    {
     "stat": "noise",
     "op": "add",
-    "value": -8,
+    "value": -16,
     "label": "Dew Wet-Can",
     "state": {
      "part_shots": {
-      "gte": 4
+      "lte": 3
      }
     }
    }
@@ -442,10 +444,11 @@
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
-  "rarity": 0,
+  "rarity": 1,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 95,
   "uid": 1107,
   "since": 1,
   "part_family": "mz_suppressors"
@@ -459,7 +462,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": -12,
+    "value": -24,
     "label": "Spine Monocore"
    },
    {
@@ -489,10 +492,11 @@
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
-  "rarity": 0,
+  "rarity": 1,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 105,
   "uid": 1108,
   "since": 1,
   "part_family": "mz_suppressors"
@@ -506,7 +510,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": -12,
+    "value": -24,
     "label": "Chimney Stack"
    },
    {
@@ -536,10 +540,11 @@
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
-  "rarity": 0,
+  "rarity": 1,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 105,
   "uid": 1109,
   "since": 1,
   "part_family": "mz_suppressors"
@@ -553,7 +558,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": -12,
+    "value": -24,
     "label": "Shell Can"
    },
    {
@@ -583,10 +588,11 @@
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
-  "rarity": 0,
+  "rarity": 1,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 95,
   "uid": 1110,
   "since": 1,
   "part_family": "mz_suppressors"
@@ -600,7 +606,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": -12,
+    "value": -24,
     "label": "Drumroll Support"
    },
    {
@@ -641,10 +647,11 @@
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
-  "rarity": 0,
+  "rarity": 1,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 110,
   "uid": 1111,
   "since": 1,
   "part_family": "mz_suppressors"
@@ -658,7 +665,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": -16,
+    "value": -32,
     "label": "Colossus Thunder Can"
    },
    {
@@ -697,10 +704,11 @@
   ],
   "scope": "build",
   "offers": [],
-  "price": 100,
-  "rarity": 0,
+  "rarity": 1,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 105,
   "uid": 1112,
   "since": 1,
   "part_family": "mz_suppressors"
@@ -714,7 +722,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": -12,
+    "value": -24,
     "label": "Shroud-Can Handguard"
    },
    {
@@ -754,10 +762,11 @@
   "forbids": [],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
-  "rarity": 0,
+  "rarity": 1,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 90,
   "uid": 1113,
   "since": 1,
   "part_family": "mz_suppressors"
@@ -771,7 +780,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": -8,
+    "value": -16,
     "label": "Field Wrap-Can"
    },
    {
@@ -801,10 +810,11 @@
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 75,
   "uid": 1114,
   "since": 1,
   "part_family": "mz_suppressors"
@@ -818,7 +828,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": -16,
+    "value": -32,
     "label": "Overwatch Long Silencer"
    },
    {
@@ -836,7 +846,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": -4,
+    "value": -8,
     "label": "Overwatch Long Silencer",
     "state": {
      "first_after": "pause"
@@ -861,17 +871,18 @@
     "scope": "fire_unit"
    }
   ],
-  "special": "First shot after a 3s pause is a further 4 points quieter",
+  "special": "The first shot after a pause of 3 seconds is quieter still.",
   "category": "muzzle_device",
   "kind": "part",
   "forbids": [],
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
-  "rarity": 0,
+  "rarity": 1,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 100,
   "uid": 1115,
   "since": 1,
   "part_family": "mz_suppressors"
@@ -885,7 +896,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": -12,
+    "value": -24,
     "label": "Lantern Glow"
    },
    {
@@ -915,10 +926,11 @@
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
-  "rarity": 0,
+  "rarity": 1,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 90,
   "uid": 1116,
   "since": 1,
   "part_family": "mz_suppressors"

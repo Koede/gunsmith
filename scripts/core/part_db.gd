@@ -116,6 +116,7 @@ static func _load_tables() -> void:
 	for s in sd["stats"]:
 		stats_def[s["id"]] = s
 	stats_def["_family_base"] = sd.get("family_base", {})
+	stats_def["_soft_steps"] = sd.get("soft_steps", {})
 	reasons = _read_json(CONTENT + "/data/reasons.json")
 	class_rules = _read_json(CONTENT + "/data/class_rules.json")
 	shared_models = _read_json(CONTENT + "/data/shared_models.json")

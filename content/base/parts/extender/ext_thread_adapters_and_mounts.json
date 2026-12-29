@@ -39,9 +39,10 @@
   "forbids": [],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "span": 1,
+  "price_guessed": true,
+  "price": 80,
   "uid": 1117,
   "since": 1,
   "part_family": "ext_thread_adapters_and_mounts"
@@ -90,9 +91,10 @@
   "forbids": [],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "span": 1,
+  "price_guessed": true,
+  "price": 75,
   "uid": 1118,
   "since": 1,
   "part_family": "ext_thread_adapters_and_mounts"
@@ -146,9 +148,10 @@
   "forbids": [],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "span": 1,
+  "price_guessed": true,
+  "price": 75,
   "uid": 1119,
   "since": 1,
   "part_family": "ext_thread_adapters_and_mounts"
@@ -211,9 +214,10 @@
   "forbids": [],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "span": 1,
+  "price_guessed": true,
+  "price": 85,
   "uid": 1120,
   "since": 1,
   "part_family": "ext_thread_adapters_and_mounts"
@@ -235,7 +239,8 @@
    "swap_time_s": 2
   },
   "tags": [
-   "qd"
+   "qd",
+   "chain:ext_ratchet_dial_mount"
   ],
   "kind": "extender",
   "subtype": "connector_adapter",
@@ -260,12 +265,18 @@
   "special": "Draw 2s; fine tuning of fit",
   "category": "extender",
   "requires": [],
-  "forbids": [],
+  "forbids": [
+   {
+    "tag": "chain:ext_ratchet_dial_mount",
+    "scope": "subtree"
+   }
+  ],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "span": 1,
+  "price_guessed": true,
+  "price": 90,
   "uid": 1121,
   "since": 1,
   "part_family": "ext_thread_adapters_and_mounts"
@@ -340,9 +351,10 @@
   ],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "span": 1,
+  "price_guessed": true,
+  "price": 80,
   "uid": 1122,
   "since": 1,
   "part_family": "ext_thread_adapters_and_mounts"
@@ -390,9 +402,10 @@
   "forbids": [],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "span": 1,
+  "price_guessed": true,
+  "price": 90,
   "uid": 1123,
   "since": 1,
   "part_family": "ext_thread_adapters_and_mounts"
@@ -434,9 +447,10 @@
   "forbids": [],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "span": 1,
+  "price_guessed": true,
+  "price": 80,
   "uid": 1124,
   "since": 1,
   "part_family": "ext_thread_adapters_and_mounts"
@@ -484,9 +498,10 @@
   "forbids": [],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "span": 1,
+  "price_guessed": true,
+  "price": 75,
   "uid": 1125,
   "since": 1,
   "part_family": "ext_thread_adapters_and_mounts"
@@ -537,9 +552,10 @@
   "forbids": [],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "span": 1,
+  "price_guessed": true,
+  "price": 110,
   "uid": 1127,
   "since": 1,
   "part_family": "ext_thread_adapters_and_mounts"
@@ -592,9 +608,10 @@
   "forbids": [],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "span": 1,
+  "price_guessed": true,
+  "price": 90,
   "uid": 1128,
   "since": 1,
   "part_family": "ext_thread_adapters_and_mounts"

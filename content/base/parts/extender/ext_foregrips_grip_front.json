@@ -24,7 +24,9 @@
     "label": "Reach Extender"
    }
   ],
-  "tags": [],
+  "tags": [
+   "chain:ext_reach_extender"
+  ],
   "deferred": [
    "adds one forward mount step to the host foregrip (the host's slot moves 3 cm forward), and the modifiers share `stack_group` `reach_ext",
    "modifiers carry `stack_group` `reach_ext`"
@@ -54,7 +56,12 @@
   "requires": [],
   "special": "Reach Forward: adds one forward mount step to the host foregrip",
   "category": "extender",
-  "forbids": [],
+  "forbids": [
+   {
+    "tag": "chain:ext_reach_extender",
+    "scope": "subtree"
+   }
+  ],
   "requires_any": [],
   "scope": "build",
   "span": 1,

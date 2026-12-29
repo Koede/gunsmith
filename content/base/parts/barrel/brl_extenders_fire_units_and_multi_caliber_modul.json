@@ -55,10 +55,11 @@
     "role": "sight_front"
    }
   ],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 100,
   "uid": 1173,
   "since": 1,
   "part_family": "brl_extenders_fire_units_and_multi_caliber_modul"
@@ -127,10 +128,11 @@
     "role": "sight_front"
    }
   ],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 90,
   "uid": 1174,
   "since": 1,
   "part_family": "brl_extenders_fire_units_and_multi_caliber_modul"

@@ -95,7 +95,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": -12,
+    "value": -26,
     "label": "Hush 7 Sound Can"
    },
    {
@@ -120,7 +120,7 @@
   "scope": "build",
   "offers": [],
   "mass_kg": 0.46,
-  "price": 310,
+  "price": 130,
   "rarity": 2,
   "complexity": 1,
   "span": 1,
@@ -230,8 +230,8 @@
   "modifiers": [
    {
     "stat": "noise",
-    "op": "mul_pct",
-    "value": -55,
+    "op": "add",
+    "value": -32,
     "label": "Hexcell Suppressor"
    }
   ],
@@ -253,7 +253,7 @@
   "scope": "build",
   "offers": [],
   "mass_kg": 0.48,
-  "price": 420,
+  "price": 165,
   "rarity": 2,
   "complexity": 1,
   "span": 1,
@@ -579,8 +579,8 @@
   "modifiers": [
    {
     "stat": "noise",
-    "op": "mul_pct",
-    "value": -50,
+    "op": "add",
+    "value": -28,
     "label": "Radiator Finned Can"
    },
    {
@@ -608,7 +608,7 @@
   "scope": "build",
   "offers": [],
   "mass_kg": 0.42,
-  "price": 220,
+  "price": 145,
   "rarity": 2,
   "complexity": 1,
   "span": 1,
@@ -629,8 +629,8 @@
   "modifiers": [
    {
     "stat": "noise",
-    "op": "mul_pct",
-    "value": -40,
+    "op": "add",
+    "value": -22,
     "label": "Wasp Compact Can"
    },
    {
@@ -658,7 +658,7 @@
   "scope": "build",
   "offers": [],
   "mass_kg": 0.34,
-  "price": 180,
+  "price": 110,
   "rarity": 2,
   "complexity": 1,
   "span": 1,

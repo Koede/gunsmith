@@ -641,7 +641,6 @@ def finish_record(rec, section, heads, state):
     if "mass_kg" not in rec:
         rec["mass_kg"] = 0.1
         report["no_mass"] += 1
-    rec.setdefault("price", 100)
     rec.setdefault("rarity", 0)
     rec.setdefault("complexity", 1)
     rec.setdefault("span", 1)
@@ -650,7 +649,46 @@ def finish_record(rec, section, heads, state):
             rec[k] = plain(rec[k])
     if cat != "receiver":
         apply_fix(rec)
+    if "suppressor" in rec["tags"]:                        # the table counts noise in small steps; a can has to be worth its weight
+        for m in rec.get("modifiers", []) + [m for x in rec.get("settings", []) for m in x.get("modifiers", [])]:
+            if m["stat"] == "noise" and m["op"] == "add" and m["value"] < 0:
+                m["value"] *= 2
+    if "price" not in rec:
+        price_by_worth(rec)
     return rec
+
+
+# ---------------------------------------------------------------- price of the parts whose table has no Cost column
+PRICE_BASE = {"barrel": 110, "muzzle_device": 60, "magazine": 20, "extender": 80, "accessory": 35}
+WORTH = {"handling": 6, "range": 15, "noise": 14, "reliability": 8, "steadiness": 8, "velocity": 50, "durability": 10, "heat_gain": 4}
+DOWN = {"spread", "recoil_v", "recoil_h", "noise", "heat_gain", "reload_time"}
+
+
+def price_by_worth(rec):
+    """A part costs more the more it does: its good changes count in full, its bad ones take a third off."""
+    worth, rounds = 0.0, 0
+    mods = rec.get("modifiers", [])
+    if rec.get("settings"):                                # the position that does the most
+        mods = mods + max((x.get("modifiers", []) for x in rec["settings"]), key=lambda l: sum(abs(m["value"]) for m in l), default=[])
+    vertical = any(m["stat"] == "recoil_v" for m in mods)
+    for m in mods:
+        if m["op"] == "set":
+            if m["stat"] == "magazine_size":
+                rounds = m["value"]
+            continue
+        v = m["value"] / (WORTH.get(m["stat"], 8) if m["op"] == "add" else 20.0)
+        if m["stat"] in DOWN:
+            v = -v
+        if m["stat"] == "recoil_h" and vertical:           # the pair counts once
+            continue
+        worth += (v if v > 0 else v / 3) * (0.4 if "state" in m or "when" in m else 1)
+    worth = max(-1.5, min(worth, 8))
+    base = PRICE_BASE.get(rec["category"], 60) + min(rounds, 60) * 0.9 + max(0, min(rounds, 500) - 60) * 0.4
+    base += 90 * max(0, sum(1 for o in rec.get("offers", []) if o["type"] == "fire_unit") - 1)
+    rec["price_guessed"] = True
+    rec["price"] = max(5, int(round(base * (1 + 0.35 * worth) / 5.0)) * 5)
+    if rec["rarity"] == 0:
+        rec["rarity"] = 3 if worth >= 4.5 else 2 if worth >= 3 else 1 if worth >= 1.5 else 0
 
 
 # ---------------------------------------------------------------- receivers

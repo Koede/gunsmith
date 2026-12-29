@@ -45,10 +45,11 @@
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 65,
   "uid": 1156,
   "since": 1,
   "part_family": "mz_hybrids_and_utility_muzzle_devices"
@@ -73,7 +74,8 @@
    }
   ],
   "tags": [
-   "over_mount"
+   "over_mount",
+   "chain:mz_comp_can_mount"
   ],
   "fits": {
    "type": "muzzle",
@@ -96,13 +98,19 @@
   "category": "muzzle_device",
   "kind": "part",
   "requires": [],
-  "forbids": [],
+  "forbids": [
+   {
+    "tag": "chain:mz_comp_can_mount",
+    "scope": "subtree"
+   }
+  ],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 65,
   "uid": 1157,
   "since": 1,
   "part_family": "mz_hybrids_and_utility_muzzle_devices"
@@ -131,10 +139,11 @@
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 60,
   "uid": 1158,
   "since": 1,
   "part_family": "mz_hybrids_and_utility_muzzle_devices"
@@ -170,10 +179,11 @@
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 70,
   "uid": 1159,
   "since": 1,
   "part_family": "mz_hybrids_and_utility_muzzle_devices"
@@ -224,10 +234,11 @@
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 75,
   "uid": 1160,
   "since": 1,
   "part_family": "mz_hybrids_and_utility_muzzle_devices"
@@ -263,10 +274,11 @@
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 75,
   "uid": 1161,
   "since": 1,
   "part_family": "mz_hybrids_and_utility_muzzle_devices"
@@ -308,10 +320,11 @@
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 70,
   "uid": 1162,
   "since": 1,
   "part_family": "mz_hybrids_and_utility_muzzle_devices"
@@ -359,10 +372,11 @@
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 65,
   "uid": 1163,
   "since": 1,
   "part_family": "mz_hybrids_and_utility_muzzle_devices"
@@ -425,10 +439,11 @@
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 70,
   "uid": 1164,
   "since": 1,
   "part_family": "mz_hybrids_and_utility_muzzle_devices"
@@ -482,10 +497,11 @@
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 75,
   "uid": 1165,
   "since": 1,
   "part_family": "mz_hybrids_and_utility_muzzle_devices"

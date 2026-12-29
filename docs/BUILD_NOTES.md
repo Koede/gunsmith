@@ -46,3 +46,18 @@ Where the code differs from, or fills a gap in, `docs/design/HANDOFF.md`.
   placeholder on the gun. `test_ui.gd` fails when two parts for the same slot would get the same drawing.
 - **Long menus on a phone.** An `OptionButton` list taller than the screen opens under the finger, and by default lifting the
   finger picks a row and closes it. The menus open on release, and the phone uses the Builds cards instead of the 110-row menu.
+
+## Balance
+
+- **Good changes fade.** The good percent changes of one stat count in full up to 30 points together, half up to 60, and
+  less and less beyond, never more than 75. Flat changes do the same with steps per stat (`soft_steps` in
+  `content/base/data/stats.json`). Bad changes always count in full. Before this, five parts took the spread from 5.6 to
+  0.6 mrad and the recoil from 40 to 4; the best that can be built on the same receiver is now roughly 1.5 and 13.
+  Capacity, fire rate, damage and velocity do not fade: a drum that says double means double.
+  Handoff D-050 (percents are summed) still holds; the fade comes after the sum.
+- **Suppressors** count double what their table says, and the four hand-made ones use the same scale, so a can takes 16 to
+  32 off the noise instead of 8 to 40. No gun gets below 8.
+- **Prices** of the 336 parts whose table has no cost column follow what the part does (`price_by_worth` in
+  `tools/import_catalog.py`), and so does their rarity. They all cost 100 before. Quick fill does not
+  look at these worked-out prices.
+- Three adapters that could be chained into themselves for a bonus each time now go on once per chain.

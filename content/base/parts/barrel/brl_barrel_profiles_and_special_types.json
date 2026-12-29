@@ -59,10 +59,11 @@
     "role": "sight_front"
    }
   ],
-  "price": 100,
-  "rarity": 0,
+  "rarity": 1,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 185,
   "uid": 1023,
   "since": 1,
   "part_family": "brl_barrel_profiles_and_special_types"
@@ -131,10 +132,11 @@
   "forbids": [],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 135,
   "uid": 1024,
   "since": 1,
   "part_family": "brl_barrel_profiles_and_special_types"
@@ -154,7 +156,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": -12,
+    "value": -24,
     "label": "Ported Integral Can"
    },
    {
@@ -212,10 +214,11 @@
     "role": "sight_front"
    }
   ],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 160,
   "uid": 1025,
   "since": 1,
   "part_family": "brl_barrel_profiles_and_special_types"
@@ -235,7 +238,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": -16,
+    "value": -32,
     "label": "Wrap-Around Integral Can"
    },
    {
@@ -245,7 +248,9 @@
     "label": "Wrap-Around Integral Can"
    }
   ],
-  "tags": [],
+  "tags": [
+   "suppressor"
+  ],
   "deferred": [
    "permanent",
    "no `muzzle` slot",
@@ -286,10 +291,11 @@
     "role": "sight_front"
    }
   ],
-  "price": 100,
-  "rarity": 0,
+  "rarity": 1,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 190,
   "uid": 1026,
   "since": 1,
   "part_family": "brl_barrel_profiles_and_special_types"
@@ -368,10 +374,11 @@
     "role": "sight_front"
    }
   ],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price_guessed": true,
+  "price": 130,
   "uid": 1027,
   "since": 1,
   "part_family": "brl_barrel_profiles_and_special_types"

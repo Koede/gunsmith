@@ -80,7 +80,8 @@ static func pick(build: Build, parent: Dictionary, slot: Dictionary) -> String:
 		var rec := PartDB.get_part(pid)
 		if rec.get("kind", "") == "extender" and offer["type"] != "fire_unit":
 			continue
-		var key := [r["warnings"].size(), _misfit(build, offer, rec), _taste(build, slot, pid), int(rec.get("rarity", 0)), 0 if PartDB.has_model(pid) else 1, float(rec.get("price", 0)), rec["name"]]
+		var guessed: bool = rec.get("price_guessed", false)      # worked out from what the part does: no sign of a plain part
+		var key := [r["warnings"].size(), _misfit(build, offer, rec), _taste(build, slot, pid), 0 if guessed else int(rec.get("rarity", 0)), 0 if PartDB.has_model(pid) else 1, 100.0 if guessed else float(rec.get("price", 0)), rec["name"]]
 		if best == "" or _less(key, best_key):
 			best = pid
 			best_key = key
