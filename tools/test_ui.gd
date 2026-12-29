@@ -283,6 +283,7 @@ func _phone(bench: Node) -> void:
 func _saves(bench: Node) -> void:
 	Saves.dir = "user://test_builds/"
 	Saves.bench_file = "user://test_bench.json"
+	RangeDrill.file = "user://test_drills.json"
 	for b in Saves.list():
 		Saves.erase(b["id"])
 	bench._apply_preset("marksman")
@@ -504,6 +505,53 @@ func _range(bench: Node) -> void:
 		var broken: int = row.filter(func(p): return p["done"]).size()
 		_check(broken == 1 if pen == 0.0 else broken >= 2, "a bullet with %d to spend breaks %d in a row" % [pen, broken])
 	r.set_target("Paper")
+	# drills
+	for d in RangeDrill.all():
+		var m: Array = d["medals"]
+		_check((m[0] > m[1] and m[1] > m[2]) if d["scoring"] == "time_s" else (m[0] < m[1] and m[1] < m[2]), "%s: gold is harder than silver than bronze" % d["name"])
+		_check(d["target"] in FiringRange.TARGETS and int(d["distance"]) in FiringRange.DISTANCES and d["scoring"] in ["time_s", "score", "hits"], "%s: the range has what it needs" % d["name"])
+	_check(RangeDrill.medal_for(RangeDrill.all()[0], 75.0) == 2 and RangeDrill.medal_for(RangeDrill.all()[1], 14.1) == 0, "a limit counts as reached")
+	u.state["mag"] = 7
+	u.state["foul"] = 33.0
+	r.set_distance(50)
+	r._press("drills")
+	_check(r.picking, "the list of drills opens")
+	r._press("drill:4")                     # the runner: hits
+	_check(r.drill != null and not r.picking and r.target_kind == "Runner" and r.distance == 25 and u.rounds() == u.capacity + 1, "a drill sets up its target and fills the gun")
+	r.press_fire()
+	r._process(0.05)
+	_check(u.rounds() == u.capacity + 1, "nobody fires before the start")
+	r.release_fire()
+	for k in 70:
+		r._process(0.05)
+	_check(r.drill.phase == "run", "three, two, one")
+	r.resting = false
+	r.ads_on = true
+	for i in 10:
+		var on: float = r._targets[0]["x"]
+		r.look = Vector2(rad_to_deg(atan2(on, 25.0)), rad_to_deg(atan2(FiringRange.TARGET_Y - r.eye().y, 25.0)))
+		if u.jammed():
+			u.clear()
+		r.press_fire()
+		r._process(0.02)
+		r.release_fire()
+		for k in 10:
+			r._process(0.05)
+	for k in 10:
+		r._process(0.05)
+	_check(r.drill.phase == "done" and r.drill.finished and r.drill.value >= 1.0, "ten shots end it: %s, medal %d" % [r.drill.value, r.drill.medal])
+	_check(RangeDrill.best("drill_catch_it").get("value", 0.0) >= r.drill.value, "and the best is kept")
+	r._press("again")
+	_check(r.drill.phase == "ready", "Again starts it over")
+	r._press("stop")
+	_check(r.drill == null and r.distance == 50 and r.target_kind == "Paper" and int(u.state["mag"]) == 7 and u.state["foul"] == 33.0, "afterwards the range and the gun are as they were")
+	r._press("drill:6")                     # starts empty
+	_check(u.rounds() == 0, "Empty start means empty")
+	for k in 1200:
+		r._process(0.05)
+	_check(r.drill.phase == "done" and not r.drill.finished and r.drill.medal == 0, "time runs out")
+	r._press("stop")
+	r.set_distance(25)
 	# two thumbs
 	await _frames(2)
 	r.hud.queue_redraw()

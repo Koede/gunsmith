@@ -1,10 +1,12 @@
 # Gunsmith
 
-A 3D gun builder (Godot 4, GDScript). Build guns from data-driven parts, swap anything per slot, inspect the
-internals, and (later) take the build to a firing range. All names are fictional.
+A 3D gun builder (Godot 4, GDScript). Build guns from data-driven parts, swap anything per slot, look at the
+internals, then take the build to the firing range. All names are fictional.
 
-This first milestone is the **parts workbench**: 1,121 parts (112 with detailed CAD or procedural models, the rest catalog parts with placeholder shapes) with named slot
-anchors and moving pieces, a data format for them, a compatibility validator, and a viewer to swap and inspect parts.
+- **The bench:** 1,154 parts, all modeled, on 103 receivers. Saved builds, build codes to share, a round picker, parts with settings, five makers
+  whose parts help each other, and a shelf that keeps what came off.
+- **The range:** paper, plates, a runner and a table of things to break, from 10 to 100 m. Recoil, reloads, jams with a cause, heat and dirt, day to
+  night, resting on the counter, and ten drills with medals.
 
 ## Picking this up with Claude
 
@@ -36,8 +38,7 @@ half of the screen (the right half when held sideways) with the gun above it; th
 
 Tap a slot tile or a part of the gun, then a card: the part goes on at once, the bar above the sheet says what changed, and
 **Undo** takes it back. A red sign means the part can't fit there and a yellow one that it comes with a warning; tap to read why.
-The chips filter the list. Drag the handle to make the sheet taller or put it away. Parts with a 3D model show a render of it
-on grey; the rest show a line drawing on blue.
+The chips filter the list. Drag the handle to make the sheet taller or put it away. Every part shows a render of its model.
 
 ### Workbench controls
 
@@ -52,7 +53,19 @@ on grey; the rest show a line drawing on blue.
 | Firing-cycle animation | **Animate firing cycle**: trigger, hammer, bolt carrier, dust cover, magazine follower, flip sight, stock slide, selector |
 | See internals | **X-ray shell** makes receivers, guards and lenses transparent |
 | Explode view | **Explode** slider |
-| LODs | **LOD** dropdown forces a level (three levels, auto by distance otherwise) |
+| Model detail | dropdown under Options: by distance, full or low |
+
+### Range controls
+
+| Action | Mouse and keyboard | Phone |
+| --- | --- | --- |
+| Aim, fire | mouse, left button or Space | drag, **FIRE** |
+| Sights | right button or F | **Aim** |
+| Reload or clear a jam, clean | R, C | **Reload** / **Clear**, **Clean** |
+| Mode, which barrels fire | V, X | the round button, the pill at the bottom |
+| Target, distance, light, rest | T, D, L, Z | the pills at the top, **Rest** |
+| Drills | G | **Drills** |
+| Back to the bench | B or Esc | **Bench** |
 
 The dropdown starts with seven finished example builds (★), then lists all 103 receivers (grouped by class). Picking a receiver seats its default fire-unit bundle and auto-fills the required slots and the common optional ones. Swapping the receiver keeps every part that still fits and shelves the rest.
 
@@ -65,6 +78,7 @@ scripts/core/         PartDB (loader and indexes), Build (part tree), Validator 
 scripts/modeling/     MeshBuilder (high-poly geometry), ModelBuilder (zones, anchors, groups, LOD), Mats (PBR), Kit
 scripts/parts/        legacy hand-built part models, kept as art stand-ins for later
 scripts/modeling/placeholder.gd  generated stand-in for parts without a model of their own
+scripts/range/        the firing range: lane and aiming, what is drawn over it, hands, things to break, drills, sounds
 scripts/workbench.gd  the workbench scene (UI, camera, assembly, x-ray, explode, animation)
 tools/                import_catalog.py (HANDOFF Part 5 -> content/base), check.gd, test_build.gd, test_ui.gd, shot.sh, build_web.sh
 docs/                 format, art pipeline, design docs
