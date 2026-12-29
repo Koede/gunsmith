@@ -3,7 +3,14 @@
   "id": "hg_ridge_short",
   "name": "Ridge Carbine Guard",
   "desc": "Round vented guard. One short rail on the underside.",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Ridge Carbine Guard"
+   }
+  ],
   "fits": {
    "type": "handguard",
    "standard": "hg_a",
@@ -401,7 +408,20 @@
   "id": "hg_hive_10",
   "name": "Hive Honeycomb Rail",
   "desc": "Free-float guard with a honeycomb cut pattern.",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2,
+    "label": "Hive Honeycomb Rail"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Hive Honeycomb Rail"
+   }
+  ],
   "fits": {
    "type": "handguard",
    "standard": "hg_a",
@@ -507,6 +527,12 @@
     "stat": "handling",
     "op": "add",
     "value": 3,
+    "label": "Slickside 12"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -3,
     "label": "Slickside 12"
    }
   ],
@@ -982,7 +1008,13 @@
    {
     "stat": "handling",
     "op": "add",
-    "value": 3,
+    "value": 2,
+    "label": "Ribbed Sled Forend"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 2,
     "label": "Ribbed Sled Forend"
    }
   ],

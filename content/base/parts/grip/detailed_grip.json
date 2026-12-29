@@ -3,7 +3,14 @@
   "id": "grp_ridge_classic",
   "name": "Ridge Classic Grip",
   "desc": "Finger-grooved polymer grip.",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 1,
+    "label": "Ridge Classic Grip"
+   }
+  ],
   "fits": {
    "type": "grip",
    "standard": "grip_a",
@@ -110,7 +117,20 @@
   "id": "grp_walnut_target",
   "name": "Old Grove Target Grip",
   "desc": "Checkered walnut with a palm shelf and brass medallions.",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 4,
+    "label": "Old Grove Target Grip"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1.5,
+    "label": "Old Grove Target Grip"
+   }
+  ],
   "fits": {
    "type": "grip",
    "standard": "grip_a",
@@ -144,7 +164,20 @@
   "id": "grp_lattice_skel",
   "name": "Lattice Skeleton Grip",
   "desc": "Open frame with a rubber backstrap insert.",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Lattice Skeleton Grip"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": -1.5,
+    "label": "Lattice Skeleton Grip"
+   }
+  ],
   "fits": {
    "type": "grip",
    "standard": "grip_a",
@@ -177,6 +210,12 @@
   "modifiers": [
    {
     "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Upright 90 Vertical Grip"
+   },
+   {
+    "stat": "steadiness",
     "op": "add",
     "value": 2,
     "label": "Upright 90 Vertical Grip"
@@ -258,6 +297,12 @@
     "op": "add",
     "value": 1,
     "label": "Hook Shelf Grip"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 1.5,
+    "label": "Hook Shelf Grip"
    }
   ],
   "fits": {
@@ -293,7 +338,13 @@
    {
     "stat": "handling",
     "op": "add",
-    "value": 2,
+    "value": 1.5,
+    "label": "Cord Wrap Grip"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -2,
     "label": "Cord Wrap Grip"
    }
   ],
@@ -330,7 +381,14 @@
   "id": "grp_monolith_block",
   "name": "Monolith Block Grip",
   "desc": "Squared-off section, straight sides, deep grooves across the front strap.",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Monolith Block Grip"
+   }
+  ],
   "fits": {
    "type": "grip",
    "standard": "grip_a",
@@ -493,7 +551,13 @@
    {
     "stat": "handling",
     "op": "add",
-    "value": 1,
+    "value": 3.5,
+    "label": "Birdshead Walnut Grip"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": -1.5,
     "label": "Birdshead Walnut Grip"
    }
   ],
@@ -529,7 +593,20 @@
   "id": "grp_flute_line",
   "name": "Flute Line Grip",
   "desc": "Straight raked grip with long flutes down both sides.",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Flute Line Grip"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -3,
+    "label": "Flute Line Grip"
+   }
+  ],
   "fits": {
    "type": "grip",
    "standard": "grip_a",

@@ -4,7 +4,14 @@
   "name": "Glow Follower",
   "desc": "Glowing last-round warning",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -3,
+    "label": "Glow Follower"
+   }
+  ],
   "economy": {
    "cost_step": 1
   },

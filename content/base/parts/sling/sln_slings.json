@@ -4,7 +4,14 @@
   "name": "Single-Point Sling",
   "desc": "Fast swap",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2,
+    "label": "Single-Point Sling"
+   }
+  ],
   "handling": {
    "draw_time_pct": -100
   },
@@ -333,7 +340,14 @@
   "name": "Pack-Link Sling",
   "desc": "Stows on the back",
   "impl": "D",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 2,
+    "label": "Pack-Link Sling"
+   }
+  ],
   "extra": {
    "carry": 2
   },

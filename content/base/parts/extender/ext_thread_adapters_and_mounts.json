@@ -231,7 +231,13 @@
    {
     "stat": "spread",
     "op": "mul_pct",
-    "value": -8,
+    "value": -10,
+    "label": "Ratchet Dial Mount"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1.5,
     "label": "Ratchet Dial Mount"
    }
   ],
@@ -569,7 +575,13 @@
    {
     "stat": "spread",
     "op": "mul_pct",
-    "value": -8,
+    "value": -6,
+    "label": "Torque-Lock Ring"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 3,
     "label": "Torque-Lock Ring"
    }
   ],
@@ -611,7 +623,7 @@
   "rarity": 0,
   "span": 1,
   "price_guessed": true,
-  "price": 90,
+  "price": 100,
   "uid": 1128,
   "since": 1,
   "part_family": "ext_thread_adapters_and_mounts"

@@ -64,7 +64,14 @@
   "name": "Spring Legs",
   "desc": "Quick deploy",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2,
+    "label": "Spring Legs"
+   }
+  ],
   "handling": {
    "deploy_time_pct": -20,
    "auto_deploy_on_prone": true
@@ -170,7 +177,20 @@
   "name": "Stub Stand",
   "desc": "Compact",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3.5,
+    "label": "Stub Stand"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": -1.5,
+    "label": "Stub Stand"
+   }
+  ],
   "handling": {
    "deploy_surface": "cover"
   },
@@ -276,7 +296,14 @@
   "name": "Swivel Bipod",
   "desc": "Pan angle",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 3,
+    "label": "Swivel Bipod"
+   }
+  ],
   "handling": {
    "traverse_deg": 30
   },

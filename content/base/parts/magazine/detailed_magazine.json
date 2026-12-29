@@ -193,6 +193,12 @@
     "op": "set",
     "value": 30,
     "label": "Kestrel Clear 30"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Kestrel Clear 30"
    }
   ],
   "ammo": {
@@ -236,6 +242,18 @@
     "stat": "magazine_size",
     "op": "set",
     "value": 30,
+    "label": "Ironside 30 Steel Magazine"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 3,
+    "label": "Ironside 30 Steel Magazine"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1.5,
     "label": "Ironside 30 Steel Magazine"
    }
   ],
@@ -688,6 +706,12 @@
     "stat": "magazine_size",
     "op": "set",
     "value": 30,
+    "label": "Bulkhead 30 Faceted Magazine"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
     "label": "Bulkhead 30 Faceted Magazine"
    }
   ],

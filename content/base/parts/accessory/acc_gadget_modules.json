@@ -4,7 +4,14 @@
   "name": "Ammo Counter",
   "desc": "Shows rounds",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -5,
+    "label": "Ammo Counter"
+   }
+  ],
   "extra": {
    "util": 1
   },
@@ -49,7 +56,14 @@
   "name": "Cleaning Pod",
   "desc": "Auto-cleans",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Cleaning Pod"
+   }
+  ],
   "physics": {
    "foul_decay_per_s": 0.5
   },
