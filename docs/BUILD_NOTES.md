@@ -90,6 +90,14 @@ bench; the model is lent, not copied.
   linking modules (feature 05) are not asked for.
 - **Table** (`junk.gd`): cans, bottles, melons, a crate and a keg as rigid bodies, frozen until the first hit. Broken pieces are
   only drawn, not simulated, to keep phones fast.
+- **Situations** (`scripts/core/moment.gd`): about 290 modifiers carry a `state` such as `{"braced": true}`. `now()` in range.gd says how things stand
+  for a barrel's next shot, `Stats.compute(build, now)` counts the ones that hold, and the screen names them in green. Each mix of conditions is worked out
+  once and kept. Conditions the range has no notion of (weather, moving, armor) are in `Moment.NOT_YET`; the part's card says so. How the gun is held,
+  folded and hung with add-ons counts on the bench too. A string of fire ends after 2 s (D-231); a pause is 1 s.
+- **Rest** (elbows on the counter) stands for braced, rested on cover, prone and crouched, and for deployed when there is a bipod. It takes 60% off the sway, 78%
+  with a bipod, and a fifth off the kick. **Lights** go from day to dusk to night; lamps on the gun burn when it is not day, an infrared one only through a night sight.
+- **Range, penetration, durability**: beyond its range a gun spreads up to 75% wider and hits up to half as hard; penetration carries a bullet through what it breaks on the
+  table; a durable gun gets dirty more slowly. All ours: the handoff's falloff, armor and wear need targets and a shop we do not have.
 - Not there yet: wear, wind and drop, moving about, drills.
 
 ## Makers

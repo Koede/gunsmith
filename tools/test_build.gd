@@ -2,6 +2,37 @@ extends SceneTree
 ## Headless rules test: godot --headless --path . -s tools/test_build.gd
 var fails := 0
 
+## Numbers that count only in some situations: never on the bench, and at the range exactly while the situation holds.
+func _moments() -> void:
+	check(Moment.holds({"shot_in_string": {"gte": 4}}, {"shot_in_string": 4}) and not Moment.holds({"shot_in_string": {"gte": 4}}, {"shot_in_string": 3}), "a count is compared")
+	check(Moment.holds({"light_level": "dim"}, {"light_level": ["night", "dim"]}) and not Moment.holds({"braced": true}, {}), "one of several, and nothing on the bench")
+	check(not Moment.holds({"range_band": {"ne": "long"}}, {"range_band": "long"}) and not Moment.holds({"weather": "wet"}, {"braced": true}), "not equal, and an unknown word")
+	check(not Moment.holds({"braced": true}, {"braced": "yes"}), "words and truths are not mixed up")
+	var g := Build.for_receiver("rcv_ridge_r1")
+	Autofill.fill(g)
+	for s in g.slots_of_node(g.root):
+		if s["offer"]["type"] == "trigger_group":
+			g.install(g.root, s["key"], "trg_rolling_pull")
+	var cold: float = Stats.compute(g)["build"]["fire_rate"]
+	var warm := Stats.compute(g, {"shot_in_string": 6})
+	check(warm["build"]["fire_rate"] > cold * 1.05 and warm["active"].size() == 6, "the Rolling Pull warms up: %d to %d" % [cold, warm["build"]["fire_rate"]])
+	var odd := []
+	for id in PartDB.parts:
+		var all: Array = PartDB.parts[id].get("modifiers", []).duplicate()
+		for s in PartDB.parts[id].get("settings", []):
+			all.append_array(s.get("modifiers", []))
+		for m in all:
+			if m.has("state") and m["state"] is Dictionary:
+				for k in m["state"]:
+					if not k in Moment.NOT_YET and not k in KNOWN:
+						odd.append("%s: %s" % [id, k])
+	check(odd.is_empty(), "every condition is one the range knows or says it does not (%s)" % [odd])
+
+const KNOWN := ["shot_in_string", "shot_even", "string_s", "since_shot_s", "first_after", "burst_chain", "mode", "hip", "ads_s", "target_held_s", "sight", "zoom",
+	"warm_s", "range_band", "range_m", "braced", "cover_rest", "deployed", "stance", "still_s", "indoors", "heat", "mag_fill", "foul_band", "part_shots",
+	"part_reloads", "hit_streak", "hit_class", "target_moving", "target_switch", "hands", "light_level", "nv", "load_power", "cal_family", "link", "linked_fire",
+	"fold", "rail_attachments", "attach_mass_kg"]
+
 func check(cond: bool, msg: String) -> void:
 	print(("PASS  " if cond else "FAIL  ") + msg)
 	if not cond:
@@ -76,6 +107,7 @@ func _init() -> void:
 	# --- the receiver sets the class: rifle -> pistol keeps what fits, stashes the rest
 	var total_before := b.all_nodes().size()
 	b.stash.clear()
+	_moments()
 	b.swap_receiver("rcv_fleet_sidearm")
 	var total_after := b.all_nodes().size() + _count_stash(b)
 	check(total_after == total_before, "receiver swap loses nothing: %d before, %d seated + stashed" % [total_before, total_after])

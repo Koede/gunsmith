@@ -160,7 +160,8 @@ func _prop(kind: String, at: Vector3, c: Color) -> void:
 	props.append({"body": b, "kind": kind, "hp": KINDS[kind]["hp"], "home": at, "done": false, "r": r, "tint": c})
 
 ## A round comes in along a line through the table's plane. Returns whether it struck something.
-func hit(from: Vector3, to: Vector3, damage: float) -> bool:
+## `pen` is what the bullet has left to go through things: something that breaks lets a strong one on to what is behind it.
+func hit(from: Vector3, to: Vector3, damage: float, pen := 0.0) -> bool:
 	var q := PhysicsRayQueryParameters3D.create(from, to)
 	var got := get_world_3d().direct_space_state.intersect_ray(q)
 	if got.is_empty():
@@ -183,6 +184,9 @@ func hit(from: Vector3, to: Vector3, damage: float) -> bool:
 			_scatter(got["position"], p["tint"], 3, 0.025, 1.2)
 	if p["hp"] <= 0.0:
 		_break(p, dir)
+		var left := pen - (26.0 if p["kind"] in ["crate", "keg"] else 14.0)
+		if left > 0.0:
+			hit(got["position"] + dir * 0.01, to, damage * 0.7, left)
 	return true
 
 func _of(body: Object) -> Dictionary:

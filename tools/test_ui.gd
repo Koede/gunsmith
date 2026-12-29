@@ -442,6 +442,68 @@ func _range(bench: Node) -> void:
 	for k in 40:
 		r._process(0.1)
 	_check(not u.jammed(), "the same button clears it")
+	# how things stand
+	_check(r.now(0)["light_level"] == ["day"] and not r.now(0)["braced"], "you start by day, standing")
+	var before := r._sway().length()
+	r._press("rest")
+	for k in 20:
+		r._process(0.05)
+	_check(r.rest == 1.0 and r.now(0)["braced"] and r.eye().y < 1.4, "Rest puts the elbows on the counter")
+	var aimed := r.eye().y + tan(deg_to_rad(r.look.y)) * r.distance
+	r._press("rest")
+	for k in 20:
+		r._process(0.05)
+	_check(absf(r.eye().y + tan(deg_to_rad(r.look.y)) * r.distance - aimed) < 0.05, "getting up keeps the aim on the same spot")
+	_check(is_finite(before), "and the hands sway")
+	r._press("lights")
+	r._press("lights")
+	_check(r.now(0)["light_level"] == ["night", "dim"], "the lights go out")
+	r._press("lights")
+	# and that parts feel it
+	r.leave()
+	await _frames(2)
+	var lamp: Light3D = bench.find_children("*", "DirectionalLight3D", true, false)[0]
+	var lit := lamp.light_energy
+	for s in bench.build.slots_of_node(bench.build.root):
+		if s["offer"]["type"] == "trigger_group":
+			bench.build.install(bench.build.root, s["key"], "trg_rolling_pull")
+	bench._rebuild()
+	bench.open_range()
+	await _frames(2)
+	r = bench.range_scene
+	u = r.units[0]
+	var slow: float = u.stats["fire_rate"]
+	r.mode = "auto"
+	r.press_fire()
+	for k in 40:
+		r._process(0.02)
+	r.release_fire()
+	_check(u.stats["fire_rate"] > slow * 1.03 and not r.active.is_empty(), "a part that warms up does so in the hands (%d to %d)" % [slow, u.stats["fire_rate"]])
+	for k in 60:
+		r._process(0.05)
+	_check(is_equal_approx(u.stats["fire_rate"], slow), "and cools down after a rest")
+	r.set_lights("Night")
+	_check(lamp.light_energy < lit * 0.2, "night is dark")
+	r.leave()
+	await _frames(2)
+	_check(is_equal_approx(lamp.light_energy, lit), "the bench has its light back")
+	bench.open_range()
+	await _frames(2)
+	r = bench.range_scene
+	u = r.units[0]
+	_check(r.lights == "Night", "the range remembers the light")
+	r.set_lights("Day")
+	for pen in [0.0, 60.0]:
+		r.set_target("Table")
+		await _frames(3)
+		var row: Array = r.junk.props.filter(func(p): return p["kind"] == "bottle")
+		var at: Vector3 = row[0]["body"].global_position
+		await physics_frame
+		await physics_frame
+		r.junk.hit(at + Vector3(-0.1, 0, 0), at + Vector3(1.0, 0, 0), 90.0, pen)
+		var broken: int = row.filter(func(p): return p["done"]).size()
+		_check(broken == 1 if pen == 0.0 else broken >= 2, "a bullet with %d to spend breaks %d in a row" % [pen, broken])
+	r.set_target("Paper")
 	# two thumbs
 	await _frames(2)
 	r.hud.queue_redraw()
