@@ -252,6 +252,20 @@ func _phone(bench: Node) -> void:
 	var other: String = bench.build.default_finish
 	bench.undo()
 	_check(other != fin and bench.build.default_finish == fin and bench.finish_opt.get_item_metadata(bench.finish_opt.selected) == fin, "Undo brings the old finish back")
+	# one part in another colour
+	bench.selected_path = ["grip"]
+	bench._paint_what(true)
+	var gold := range(bench.finish_opt.item_count).filter(func(k): return bench.finish_opt.get_item_metadata(k) == "royal_gold")
+	bench._on_finish(gold[0])
+	_check(bench.build.root["children"]["grip"]["finish"] == "royal_gold" and bench.build.root["finish"] != "royal_gold" and bench.build.default_finish == fin, "one part is painted alone")
+	_check(Saves.from_code(Saves.to_code(bench.build)).root["children"]["grip"]["finish"] == "royal_gold", "and its colour travels in a code")
+	bench.undo()
+	_check(bench.build.root["children"]["grip"]["finish"] != "royal_gold", "Undo takes the paint off")
+	bench.selected_path = ["nowhere"]
+	bench._on_finish(gold[0])
+	_check(bench.build.default_finish == fin, "with no part selected nothing is painted")
+	bench.selected_path = []
+	bench._paint_what(false)
 	# held sideways, no gun runs off its half of the screen
 	root.size = Vector2i(820, 380)
 	bench.force_size = Vector2(820, 380)

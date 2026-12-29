@@ -700,14 +700,19 @@ func _make_options_page() -> void:
 	rv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.add_child(rv)
 	var fl := Label.new()
-	fl.text = "Finish (applies to whole gun)"
+	fl.text = "Paint"
 	rv.add_child(fl)
+	_paint_row = _row([_button("The whole gun", _paint_what.bind(false)), _button("This part only", _paint_what.bind(true))])
+	for b in _paint_row.get_children():
+		b.toggle_mode = true
+		b.clip_text = true
+	rv.add_child(_paint_row)
 	finish_opt = OptionButton.new()
 	finish_opt.custom_minimum_size.y = 44
 	finish_opt.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
 	var fids := Mats.finishes.keys()
 	for fid in fids:
-		finish_opt.add_item(Mats.finishes[fid]["name"])
+		finish_opt.add_icon_item(_swatch(Mats.finishes[fid]["zones"]), Mats.finishes[fid]["name"])
 		finish_opt.set_item_metadata(finish_opt.item_count - 1, fid)
 	finish_opt.item_selected.connect(_on_finish)
 	rv.add_child(finish_opt)
@@ -1022,15 +1027,46 @@ func _apply_preset(preset_id: String) -> bool:
 			return true
 	return false
 
+var _paint_row: HBoxContainer
+var _paint_one := false                # the finish menu paints only the part that is selected
+
+static func _swatch(zones: Dictionary) -> ImageTexture:
+	var img := Image.create(30, 20, false, Image.FORMAT_RGBA8)
+	for k in 3:
+		img.fill_rect(Rect2i(k * 10, 0, 10, 20), Color(zones[["metal", "alu", "polymer"][k]]["albedo"]))
+	return ImageTexture.create_from_image(img)
+
+func _paint_what(one: bool) -> void:
+	_paint_one = one
+	_sync_finish()
+	if one:
+		var n := _node_at(selected_path)
+		_say("[b]%s[/b]\n%s" % ["Paint one part" if n.is_empty() else PartDB.get_part(n["id"])["name"], "Tap a part of the gun first, then pick a finish." if n.is_empty() else "Pick a finish for this part. Tap another part to paint that one."])
+
 func _on_finish(i: int) -> void:
+	if _paint_one:
+		var n := _node_at(selected_path)
+		if n.is_empty():
+			_say("[b]No part selected[/b]\nTap a part of the gun, then pick its finish.")
+			return
+		_remember()
+		n = _node_at(selected_path)
+		n["finish"] = finish_opt.get_item_metadata(i)
+		_rebuild()
+		_say("[b]%s[/b]\nThe finish of the %s." % [finish_opt.get_item_text(i), PartDB.get_part(n["id"])["name"]])
+		return
 	_remember()
 	_set_all_finish(finish_opt.get_item_metadata(i))
 	_rebuild()
 	_say("[b]%s[/b]\nThe finish of the whole gun." % finish_opt.get_item_text(i))
 
 func _sync_finish() -> void:
+	for k in 2:
+		_paint_row.get_child(k).set_pressed_no_signal(_paint_one == (k == 1))
+	var n := _node_at(selected_path) if _paint_one else {}
+	var fin: String = n["finish"] if n.get("finish", "") != "" else build.default_finish
 	for i in finish_opt.item_count:
-		if finish_opt.get_item_metadata(i) == build.default_finish:
+		if finish_opt.get_item_metadata(i) == fin:
 			finish_opt.select(i)
 
 func _set_all_finish(fid: String) -> void:
