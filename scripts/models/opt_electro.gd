@@ -372,7 +372,7 @@ static func opt_range_readout_dot(d: Draw) -> void:
 	O.frame(d, "metal", 0, 12, [-16, 22, 2, 16, 22, 2, 16, 56, 6, -16, 56, 6], [-13, 28, 2, 13, 28, 2, 13, 53, 4, -13, 53, 4])
 	O.dot(d, 6.8, h, 1)
 	d.z("screen").at(-20, 24, 0, 0, 0, 30).box(-9, 9, -1, 1, -15, 15, 0.4).home()
-	d.text("350", -4, 11, 20, 1, 8, "glow_red").text("350", -4, 11, 20, -1, 8, "glow_red")
+	d.live("350", -4, 11, 20, 1, 8, "glow_red").live("350", -4, 11, 20, -1, 8, "glow_red")
 	_s(d, h, [0, 15], [12, 15])
 
 # Wind meter: spinning anemometer cups on a mast over a neat scope.
@@ -412,7 +412,8 @@ static func opt_fire_unit_readout_dot(d: Draw) -> void:
 	d.z("metal").solid([-34, 6, 2, 32, 6, 2, 32, 20, 2, -18, 20, 2, -34, 10, 2], -24, 24, 2)
 	d.at(-26, 15.4, 0, 0, 0, 32)
 	for i in 4:
-		d.z("steel_dark").cy(0, -16.5 + i * 11, -0.6, 1.6, 4.6, 0.5).z(["glow_green", "glow_green", "glow_amber", "glow_red"][i]).cy(0, -16.5 + i * 11, 1.2, 2.4, 3.2, 0.6)
+		d.z("steel_dark").cy(0, -16.5 + i * 11, -0.6, 1.6, 4.6, 0.5)
+		d.own_group("unit_led_%d" % i).z(["glow_green", "glow_green", "glow_amber", "glow_red"][i]).cy(0, -16.5 + i * 11, 1.2, 2.4, 3.2, 0.6).still()
 	d.home()
 	O.frame(d, "metal", 4, 16, Draw.gon(0, h, 21, 8, 22.5, 2), Draw.gon(0, h, 17.6, 8, 22.5, 1.4))
 	d.box(4, 16, 19, 24, -10, 10, 1)

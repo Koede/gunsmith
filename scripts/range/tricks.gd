@@ -7,14 +7,14 @@ extends Node3D
 ## Parts whose special effect the catalog puts off, but that work here all the same (see `Words.later`).
 const WORKS := ["lsr_ir_pointer", "lsr_red_dot_beam", "lsr_green_beam", "lsr_grip_laser", "acc_combo_tracker", "trg_charge_release", "trg_charge_burst",
 	"trg_heat_gate_burst", "opt_grand_stack", "opt_needle_scope", "pin_cock_and_fire_hammer", "opt_rusted_barn_dot", "opt_match_stretch_variable",
-	"lsr_clip_guard_laser", "lsr_rainbow_laser", "lgt_strobe_light", "lgt_red_filter_light", "lgt_beacon_light", "lgt_solar_lamp", "opt_ir_lamp_nv", "opt_dot_assist_nv",
+	"lsr_clip_guard_laser", "lsr_rainbow_laser", "lgt_strobe_light", "lgt_red_filter_light", "lgt_beacon_light", "lgt_solar_lamp", "opt_ir_lamp_nv", "opt_dot_assist_nv", "opt_heat_gauge_optic", "trg_rangefinder_wall",
 	"spr_silent_return_spring", "buf_silent_buffer", "mz_team_pennant", "mz_ceremonial_sabre_lug"]
 ## Half of what the card says works.
 const PARTLY := ["opt_glowvial_flip_pair", "opt_glowvial_dot_post", "opt_glowvial_night_notch", "fgp_pivot_ball", "rel_auto_drop_release", "rcv_pocket_twin"]
 ## The catalog does not put these off, but nothing here does what they say.
 const IDLE := ["rcv_ricochet_gun", "rcv_twin_tube_lever", "mag_split_dual_feed", "mag_dual_belt_switcher", "mag_over_under_duo", "rcv_choir_cylinder",
-	"acc_smoke_puff_mortar", "acc_bubble_cannon", "acc_paint_splat_gun", "acc_sound_whistle_pod", "mag_fol_glow",
-	"gas_burst_timer_gas", "grp_steepback", "saf_dead_man_safety", "opt_range_readout_dot"]
+	"acc_smoke_puff_mortar", "acc_bubble_cannon", "acc_paint_splat_gun", "acc_sound_whistle_pod",
+	"gas_burst_timer_gas", "grp_steepback", "saf_dead_man_safety"]
 
 var range_node: FiringRange
 var tracers := 0                       # 1: every third round, 2: the last three
@@ -30,6 +30,9 @@ var _thrift := 0
 var _wander := 0.0
 var breath := 0.0                      # share of the sway that a held breath takes away
 var blocked := ""                      # why this gun must not fire at all as it is built
+var pinged := -1.0                     # until when the target counts as pinged
+var _ping_from := -1.0
+var _warned := false
 var _streaks: Array = []
 var _paper: CPUParticles3D
 
@@ -110,6 +113,18 @@ func every_frame(delta: float) -> void:
 	if g.units.is_empty():
 		return
 	var u: GunCycle = g.units[0]
+	if has.has("lsr_range_ping_laser") and g._ads_since >= 0.0 and g.glow.mode != "Off" and g._clock - maxf(g._ads_since, pinged) >= 1.0:       # hold the aim for a second
+		pinged = g._clock + 5.0
+		g.sfx.play("ring", -20.0, 2.6)
+		if _ping_from != g._ads_since:             # said once for each time it is raised
+			_ping_from = g._ads_since
+			g.say("Pinged: %d m" % g.distance)
+	if has.has("opt_heat_gauge_optic"):
+		var hot: bool = g.units.any(func(x): return float(x.state["heat"]) >= 60.0)
+		if hot and not _warned:
+			g.sfx.play("ring", -16.0, 1.9)
+			g.say("Getting hot.")
+		_warned = hot
 	if has.has("rcv_solstice_arc") and g.modes.size() > 1:
 		if g.mode == "semi" and float(u.state["heat"]) >= 60.0:
 			g.mode = "auto"

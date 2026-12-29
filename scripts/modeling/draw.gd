@@ -49,7 +49,11 @@ func move(group: String, kind: String, axis: Vector3, amount: float, pivot := Ve
 ## Start a piece that a fitted part replaces: `own("grip")` holds the grip panels drawn on the receiver, which go out of
 ## sight when a part sits in its grip slot. Ends with still().
 func own(slot_id: String) -> Draw:
-	b.begin_group("own_" + slot_id)
+	return own_group("own_" + slot_id)
+
+## Start a piece that can be moved or hidden by its name. Ends with still().
+func own_group(group: String) -> Draw:
+	b.begin_group(group)
 	m = b.mb(_zone)
 	return self
 
@@ -67,6 +71,19 @@ func slot(slot_id: String, x: float, y: float, zz := 0.0, rx := 0.0, ry := 0.0, 
 ## Where the feed (magazine) of the fire unit sits on this receiver.
 func unit(slot_id: String, x: float, y: float, zz := 0.0, rz := 0.0, scale := Vector3.ONE) -> Draw:
 	b.anchors["unit_" + slot_id] = Transform3D(Basis(Vector3(0, 0, 1), deg_to_rad(rz)) * Basis.from_scale(scale), Vector3(x, y, zz) * MM)
+	return self
+
+## Digits that the game keeps up to date (GunReadouts); `s` is the example a part card shows. Placed like `text`.
+func live(s: String, x: float, y: float, zf: float, side := 1.0, h := 3.0, zone := "mark_white") -> Draw:
+	var i := 0
+	while b.anchors.has("at_live_%d" % i):
+		i += 1
+	var turned := Basis(Vector3.UP, 0.0 if side > 0.0 else PI)
+	b.anchors["at_live_%d" % i] = Transform3D(xf.basis.orthonormalized() * turned * Basis.from_scale(Vector3.ONE * h * MM), xf * (Vector3(x, y, (zf + 0.14) * side) * MM))
+	b.begin_group("live_%d" % i)
+	text(s, x, y, zf, side, h, zone)
+	b.end_group()
+	m = b.mb(_zone)
 	return self
 
 ## A named point of the part that faces +X here, as large as `r` (mm): a lens that light comes out of. See GunLights.
