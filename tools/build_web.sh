@@ -40,7 +40,7 @@ return f(u,o);};})();
 </script>
 		<script src="index.js"></script>""".replace("PARTS", str(parts)) % size
 s = s.replace('<script src="index.js"></script>', patch, 1)
-meta = '<title>Gunsmith</title>\n\t\t<meta name="claude:search" content="Playable Godot 4 web build of Gunsmith, a 3D gun builder workbench. Pick receivers, barrels, stocks, optics and other fictional parts, swap them, view x-ray internals, explode view and an animated firing cycle. Resembles a weapon customization or gun builder sandbox.">'
+meta = '<title>Gunsmith</title>\n\t\t<meta name="claude:search" content="Playable Godot 4 web build of Gunsmith, a 3D gun builder workbench. Pick receivers, barrels, stocks, optics and other fictional parts, swap them, view x-ray internals, explode view, save builds, then fire the gun on an indoor range with paper, plates and a moving target, recoil, reloads and jams. Resembles a weapon customization or gun builder sandbox.">'
 s = s.replace('<title>Gunsmith</title>', meta, 1)
 open('build/artifact/index.html', 'w').write(s)
 PY
