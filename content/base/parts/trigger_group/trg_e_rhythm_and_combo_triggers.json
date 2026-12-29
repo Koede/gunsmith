@@ -80,7 +80,10 @@
   "cycle": {
    "charge_shot": {
     "hold_s": 1.0
-   }
+   },
+   "modes_add": [
+    "semi"
+   ]
   },
   "tags": [],
   "fits": {

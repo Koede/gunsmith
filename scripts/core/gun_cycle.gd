@@ -44,6 +44,7 @@ var next_round := false                 # a dud is simply left behind: a revolve
 var kicks_clear := false                # a standing case is thrown out by itself
 var free_clears := 0                    # stoppages cleared at once for each magazine
 var free_left := 0
+var pace := 1.0                         # time of one cycle against the usual
 var clear_s := 0.0                      # a fixed time to clear, when a part gives one
 var since := 99.0                       # seconds since the last shot
 
@@ -80,6 +81,9 @@ static func for_unit(build: Build, info: Dictionary) -> GunCycle:
 		c.free_clears += int(malf.get("free_clears_per_mag", 0))
 		c.clear_s = float(rec.get("handling", {}).get("clear_time_s", c.clear_s))
 		c.next_round = c.next_round or n["id"] == "mag_internal_rotary"
+		c.pace *= 1.0 + float(rec.get("cycle", {}).get("cycle_time_pct", 0.0)) * 0.01
+		if n["id"] == "mag_dual_helix_spindle":      # the second helix keeps feeding
+			c.clear_s = 0.5
 		c.stop_mult *= float(malf.get("stoppage_mult", 1.0))
 		c.misfire_mult *= float(malf.get("misfire_mult", 1.0))
 		c.dirt_mult *= float(malf.get("dirt_penalty_mult", 1.0))
@@ -136,7 +140,7 @@ func rounds() -> int:
 
 ## Seconds between two shots at the earliest.
 func interval() -> float:
-	return 60.0 / maxf(float(stats.get("fire_rate", 600.0)), 10.0)
+	return 60.0 / maxf(float(stats.get("fire_rate", 600.0)), 10.0) * pace
 
 ## Margin of a step right now, and what takes points off it: [margin, [[why, points], ...]] biggest first.
 func margin(step: String) -> Array:
@@ -241,7 +245,6 @@ func clear_time() -> float:
 func clear() -> void:
 	if not jammed():
 		return
-	free_left = maxi(0, free_left - 1)
 	if state["stop"] in ["no_fire", "double_feed"]:
 		state["chamber"] = 0
 	state["stop"] = ""
@@ -269,6 +272,8 @@ func load_one() -> void:
 		state["chamber"] = 1
 	else:
 		state["mag"] = mini(full_mag(), int(state["mag"]) + 1)
+	if int(state["mag"]) >= full_mag():
+		free_left = free_clears
 
 ## A cylinder or a breech is chamber and magazine in one; a box gun takes a full magazine on top of the round in the chamber.
 func full_mag() -> int:

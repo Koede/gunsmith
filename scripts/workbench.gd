@@ -1613,7 +1613,7 @@ func _ammo_text(unit: Dictionary) -> String:
 		for m in rec.get("modifiers", []):
 			t += "  %s\n" % _mod_line(m)
 		if rec.get("special", "") != "":
-			t += "[i]%s[/i]%s\n" % [rec["special"], "  [color=#889](not in the game yet)[/color]" if Words.later(rec) else ""]
+			t += "[i]%s[/i]%s\n" % [rec["special"], Words.later_note(rec)]
 		t += "\n"
 	return t.trim_suffix("\n")
 
@@ -1640,7 +1640,7 @@ func _part_text(pid: String) -> String:
 	for st in rec.get("settings", []):
 		t += "Set to %s: %s\n" % [String(st["label"]).to_lower(), ", ".join(st.get("modifiers", []).map(func(m): return _mod_line(m)))] if not st.get("modifiers", []).is_empty() else ""
 	if rec.get("special", "") != "":
-		t += "[i]%s[/i]%s\n" % [rec["special"], "  [color=#889](not in the game yet)[/color]" if Words.later(rec) else ""]
+		t += "[i]%s[/i]%s\n" % [rec["special"], Words.later_note(rec)]
 	for row in [["Needs: ", rec.get("requires", []).map(Words.entry_tag)], ["Needs one of: ", rec.get("requires_any", []).map(Words.entry_tag)],
 			["Won't go with: ", rec.get("forbids", []).map(Words.entry_tag)], ["Counts as: ", Words.wanted_tags(rec)]]:
 		if not row[1].is_empty():

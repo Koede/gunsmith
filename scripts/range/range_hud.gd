@@ -265,7 +265,8 @@ func _gun_state(at: Vector2, touch: bool) -> void:
 		var bar := Rect2(at.x + 42, y - 4, w - 52, 6)
 		draw_rect(bar, Color(1, 1, 1, 0.13))
 		draw_rect(Rect2(bar.position, Vector2(bar.size.x * row[1] / 100.0, 6)), RED if row[1] >= row[3][1] else AMBER if row[1] >= row[3][0] else Color(0.45, 0.72, 0.85))
-	_text("Jam chance %s" % ("none" if risk < 0.005 else "%d%% a shot" % ceili(risk * 100.0)), Vector2(at.x + 10, at.y + 69), 11, DIM if risk < 0.005 else AMBER if risk < 0.15 else RED)
+	var what := "Dud" if g.units.all(func(u): return u.next_round) else "Jam"
+	_text(what + " chance %s" % ("none" if risk < 0.005 else "%d%% a shot" % ceili(risk * 100.0)), Vector2(at.x + 10, at.y + 69), 11, DIM if risk < 0.005 else AMBER if risk < 0.15 else RED)
 
 ## What needs saying in the middle: a stoppage and its cause, what the hands are doing, the result of a string.
 func _middle(mid: Vector2, low: float, bad: GunCycle, touch: bool) -> void:

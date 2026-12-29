@@ -7,8 +7,15 @@ extends Node3D
 const COLORS := {"lsr_green_beam": Color(0.2, 1.0, 0.3), "lsr_rainbow_laser": Color.WHITE}
 const INFRARED := ["lsr_ir_pointer"]
 ## Parts whose special effect the catalog puts off, but that work here all the same (see `Words.later`).
-const WORKS := ["lsr_ir_pointer", "lsr_red_dot_beam", "lsr_green_beam", "lsr_grip_laser", "lsr_pulse_beam", "acc_combo_tracker", "trg_charge_release", "trg_charge_burst",
-	"trg_heat_gate_burst"]
+const WORKS := ["lsr_ir_pointer", "lsr_red_dot_beam", "lsr_green_beam", "lsr_grip_laser", "acc_combo_tracker", "trg_charge_release", "trg_charge_burst",
+	"trg_heat_gate_burst", "opt_grand_stack", "opt_needle_scope", "pin_cock_and_fire_hammer", "opt_rusted_barn_dot", "opt_match_stretch_variable",
+	"spr_silent_return_spring", "buf_silent_buffer", "mz_team_pennant", "mz_ceremonial_sabre_lug"]
+## Half of what the card says works.
+const PARTLY := ["opt_glowvial_flip_pair", "opt_glowvial_dot_post", "opt_glowvial_night_notch", "fgp_pivot_ball", "rel_auto_drop_release", "rcv_pocket_twin"]
+## The catalog does not put these off, but nothing here does what they say.
+const IDLE := ["rcv_ricochet_gun", "rcv_twin_tube_lever", "mag_split_dual_feed", "mag_dual_belt_switcher", "mag_over_under_duo", "rcv_choir_cylinder",
+	"acc_smoke_puff_mortar", "acc_bubble_cannon", "acc_paint_splat_gun", "acc_sound_whistle_pod", "lgt_pressure_switch_light", "mag_fol_glow",
+	"gas_burst_timer_gas", "grp_steepback", "saf_dead_man_safety", "opt_range_readout_dot", "lsr_pulse_beam"]
 
 var range_node: FiringRange
 var lasers: Array = []                 # [{"id", "dot": MeshInstance3D, "mat", "ir", "fan"}]
@@ -17,6 +24,14 @@ var catcher := 0                       # rounds since the catcher last gave one 
 var has := {}                          # part id -> true
 var charge := {}                       # {"hold_s", "rounds" or 1} for a trigger that fires on release
 var vented := false
+var spin := 0.0                        # 0..1, how far a rotary has come up to speed
+var spare := true                      # the second cylinder is loaded
+var roll := 1.0                        # what the Gambler bore makes of the damage until the next reload
+var reserve := 0                       # rounds in the stock that wander into the tube
+var _thrift := 0
+var _wander := 0.0
+var breath := 0.0                      # share of the sway that a held breath takes away
+var blocked := ""                      # why this gun must not fire at all as it is built
 var _streaks: Array = []
 var _paper: CPUParticles3D
 
@@ -31,6 +46,73 @@ func read(build: Build) -> void:
 			charge = {"hold_s": float(cyc["charge_burst"]["hold_s"]), "rounds": int(cyc["charge_burst"]["rounds"]), "mode": "burst"}
 		if "aim_laser" in rec.get("tags", []):
 			_laser(n)
+		breath = maxf(breath, float(rec.get("handling", {}).get("hold_breath_pct", 0.0)) * 0.01)
+		if Build.setting_of(n).get("id", "") == "folded" and (cyc.get("fire_blocked_when_folded", false) or n["id"] == "rcv_karst_folding"):
+			blocked = "It does not fire while it is folded.\nUnfold it on the bench."
+	if has.has("rcv_coilrail_prototype"):
+		charge = {"hold_s": 1.5, "rounds": 1, "mode": "semi", "tiers": 3}
+	reserve = 8 if has.has("mag_buttstock_reservoir") else 0
+
+## Why the trigger does nothing right now, or "".
+func stopped() -> String:
+	if blocked != "":
+		return blocked
+	if range_node.rest < 1.0 and (has.has("rcv_tripod_heavy") or has.has("bpd_tripod_mount")):
+		return "It fires only when it is rested.\nPress Rest first."
+	return ""
+
+## What drills must not carry in or out.
+func keep() -> Dictionary:
+	return {"vented": vented, "catcher": catcher, "spare": spare, "roll": roll, "reserve": reserve, "_thrift": _thrift}
+
+func fresh() -> void:
+	for k in keep():
+		set(k, {"vented": false, "catcher": 0, "spare": true, "roll": 1.0, "reserve": 8 if has.has("mag_buttstock_reservoir") else 0, "_thrift": 0}[k])
+
+func give_back(d: Dictionary) -> void:
+	for k in d:
+		set(k, d[k])
+
+## A rotary comes up to speed, a spool climbs in steps: how much of its rate the gun has for this shot.
+func rate(in_string: int) -> float:
+	if has.has("rcv_whirlwind_rotary"):
+		return lerpf(0.3, 1.0, spin)
+	if has.has("rcv_spool_sidearm"):
+		return 1.0 + 0.08 * mini(3, in_string / 4)
+	return 1.0
+
+func damage(charged: float) -> float:
+	var d := roll
+	if charge.has("tiers"):
+		d *= 1.0 + 0.2 * floorf(charged * float(charge["tiers"]) + 0.001)
+	return d
+
+## A reload is over.
+func reloaded() -> void:
+	reserve = 8 if has.has("mag_buttstock_reservoir") else 0
+	if has.has("brl_gambler_experimental_bore"):
+		roll = 1.16 if randf() < 0.5 else 0.92
+		range_node.say("The bore rolls %s damage." % ("more" if roll > 1.0 else "less"))
+
+func every_frame(delta: float) -> void:
+	var g := range_node
+	spin = clampf(spin + (delta / 1.5 if g.fire_held and g.action.is_empty() else -delta / 2.0), 0.0, 1.0)
+	if g.units.is_empty():
+		return
+	var u: GunCycle = g.units[0]
+	if has.has("rcv_solstice_arc") and g.modes.size() > 1:
+		if g.mode == "semi" and float(u.state["heat"]) >= 60.0:
+			g.mode = "auto"
+			g.say("Hot enough: full auto.")
+		elif g.mode == "auto" and float(u.state["heat"]) < 30.0:
+			g.mode = "semi"
+	if reserve > 0 and u.since > 1.0 and g.action.is_empty() and int(u.state["mag"]) < u.full_mag():
+		_wander += delta
+		if _wander > 0.7:
+			_wander = 0.0
+			reserve -= 1
+			u.state["mag"] = int(u.state["mag"]) + 1
+			g.sfx.play("mag", -20.0, 1.5)
 
 
 # ---------------------------------------------------------------- lasers
@@ -115,7 +197,7 @@ func _process(_delta: float) -> void:
 		l["dot"].position = on - dir * minf(0.02 + away * 0.002, 0.2)
 		var wide := 0.03 + away * 0.0075 / g.zoom_now()
 		if l["fan"]:
-			wide = maxf(wide, away * float(g.chosen()[0].stats.get("spread", 5.0)) * (0.001 if g.ads > 0.8 else 0.002) * 2.0 / 0.9) if not g.units.is_empty() else wide
+			wide = maxf(wide, away * float(g.chosen()[0].stats.get("spread", 5.0)) * g.past_range(g.chosen()[0]) * (0.001 if g.ads > 0.8 else 0.002) * 2.0 / 0.9) if not g.units.is_empty() else wide
 		l["dot"].scale = Vector3.ONE * wide
 		if l["id"] == "lsr_rainbow_laser":
 			l["mat"].albedo_color = Color.from_hsv(fmod(g._clock * 0.25, 1.0), 0.85, 1.0)
@@ -132,9 +214,16 @@ func shot(u: GunCycle, load: String, muzzle: Vector3, at: Vector2) -> void:
 		catcher += 1
 		if catcher >= 10 and int(u.state["mag"]) < u.full_mag():
 			catcher = 0
-			u.state["mag"] = int(u.state["mag"]) + 1
+			_give(u)
 			g.sfx.play("mag", -14.0, 1.4)
 			g.say("The case catcher gives a round back.")
+	if g.mode == "burst" and has.has("trg_thrift_burst"):
+		_thrift += 1
+		if _thrift >= 10:
+			_thrift = 0
+			_give(u)
+	if has.has("acc_mag_click_counter_plate"):
+		g.sfx.play("click", -14.0, 1.8)
 	if has.has("mag_spg_chime") and u.capacity >= 4 and u.rounds() == ceili(u.capacity * 0.25):
 		g.sfx.play("ring", -14.0, 2.2)
 	if has.has("acc_cooler_pack") and not vented and float(u.state["heat"]) >= GunCycle.CRITICAL:
@@ -143,8 +232,18 @@ func shot(u: GunCycle, load: String, muzzle: Vector3, at: Vector2) -> void:
 		g.sfx.play("cough", -8.0, 0.5)
 		g.say("The cooler pack vents the heat, once a visit.")
 
+## One round back into the gun: into the chamber when that is empty, or it could not be fired.
+func _give(u: GunCycle) -> void:
+	if int(u.state["chamber"]) == 0 and not u.jammed():
+		u.state["chamber"] = 1
+	else:
+		u.state["mag"] = mini(u.full_mag(), int(u.state["mag"]) + 1)
+
 ## Seconds that the action stays shut after this shot, or 0.
-func lockout(u: GunCycle, string_s: float) -> float:
+func lockout(u: GunCycle, string_s: float, in_string: int) -> float:
+	if has.has("rcv_spool_sidearm") and in_string >= 16:
+		range_node.say("Spooled out: it cools for a moment.")
+		return 1.5
 	for id in has:
 		var c: Dictionary = PartDB.get_part(id).get("cycle", {})
 		if c.has("lockout_after_s") and string_s >= float(c["lockout_after_s"]):
