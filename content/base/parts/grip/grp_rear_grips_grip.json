@@ -122,7 +122,7 @@
   "rarity": 0,
   "price": 40,
   "complexity": 1,
-  "special": "Snap-Aim: target switch time -15%",
+  "special": "Snap-Aim: after a hit the gun is on the next target 15% sooner",
   "category": "grip",
   "kind": "part",
   "requires": [],

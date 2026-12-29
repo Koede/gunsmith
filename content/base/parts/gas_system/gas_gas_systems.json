@@ -528,14 +528,15 @@
   "rarity": 1,
   "price": 105,
   "complexity": 1,
-  "requires": [
-   "mode:burst"
-  ],
-  "special": "Timed Cycle: shortens delay between bursts",
+  "requires": [],
+  "special": "Timed Cycle: the wait between bursts is a fifth shorter",
   "category": "gas_system",
   "kind": "part",
   "forbids": [],
-  "requires_any": [],
+  "requires_any": [
+   "mode:burst",
+   "burst_ok"
+  ],
   "scope": "build",
   "offers": [],
   "span": 1,

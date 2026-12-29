@@ -518,7 +518,7 @@ func pose(delta: float, what: String, f: float, cycling: bool, rounds: int, rack
 				to_l = knob - grab["left"]
 				fast_l = 26.0
 				on_knob = true
-		"load":
+		"load", "lane":
 			to_l = feed + Vector3(-0.02, -0.012 - 0.05 * absf(cos(PI * f)), 0.0) - grab["left"]
 		"clear":
 			to_l = knob - grab["left"]

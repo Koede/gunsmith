@@ -48,6 +48,8 @@ var free_left := 0
 var pace := 1.0                         # time of one cycle against the usual
 var clear_s := 0.0                      # a fixed time to clear, when a part gives one
 var since := 99.0                       # seconds since the last shot
+var lanes := false                      # half of its rounds are in a second lane: `capacity` is what one lane holds
+var burst_pause := 0.25                 # seconds from the end of a burst until the next can start
 
 static func for_unit(build: Build, info: Dictionary) -> GunCycle:
 	var c := GunCycle.new()
@@ -63,14 +65,16 @@ static func for_unit(build: Build, info: Dictionary) -> GunCycle:
 		elif String(t).begins_with("layout:"):
 			c.layout = String(t).get_slice(":", 1)
 	c.capacity = maxi(1, int(c.stats.get("magazine_size", 1)))
-	var load: Dictionary = PartDB.loads.get(info["load"], {})
-	c.power = {"hush": 0.8, "hot": 1.2}.get(load.get("power", "std"), 1.0)
-	c.pellets = pellets_of(info["caliber"], info["load"])
+	c.lanes = not AmmoLanes.holder(build, c.unit).is_empty()
+	if c.lanes:
+		c.capacity = maxi(1, c.capacity / 2)
+	c.loaded_with(info["caliber"], info["load"])
 	var inside := {}
 	Validator._subtree_tags(c.unit, -1, inside)
 	c.suppressed = inside.has("suppressor")
 	build.walk(func(n, _p): c.flash *= float(PartDB.get_part(n["id"]).get("physics", {}).get("flash_scale", 1.0)), c.unit)
 	c.flash = clampf(c.flash, 0.1, 2.0)
+	var pauses := 1.0
 	var others := []                        # parts of the other barrels are no business of this one
 	for o in build.fire_units():
 		if o["node"]["uid"] != c.unit["uid"]:
@@ -84,6 +88,8 @@ static func for_unit(build: Build, info: Dictionary) -> GunCycle:
 		c.clear_s = float(rec.get("handling", {}).get("clear_time_s", c.clear_s))
 		c.next_round = c.next_round or n["id"] == "mag_internal_rotary"
 		c.pace *= 1.0 + float(rec.get("cycle", {}).get("cycle_time_pct", 0.0)) * 0.01
+		c.burst_pause = float(rec.get("cycle", {}).get("burst_pause_s", c.burst_pause))
+		pauses *= 1.0 + float(rec.get("cycle", {}).get("burst_pause_pct", 0.0)) * 0.01
 		if n["id"] == "mag_dual_helix_spindle":      # the second helix keeps feeding
 			c.clear_s = 0.5
 		c.stop_mult *= float(malf.get("stoppage_mult", 1.0))
@@ -94,6 +100,7 @@ static func for_unit(build: Build, info: Dictionary) -> GunCycle:
 		c.bleed_shot += float(phys.get("heat_bleed_per_shot", 0.0))
 		c.bleed_s += float(phys.get("heat_bleed_per_s", 0.0))
 		c.foul_s += float(phys.get("foul_decay_per_s", 0.0))
+	c.burst_pause *= pauses
 	c.next_round = c.next_round or c.layout == "revolver"
 	c.free_left = c.free_clears
 	var s = c.unit.get("state")
@@ -103,6 +110,8 @@ static func for_unit(build: Build, info: Dictionary) -> GunCycle:
 		if not c.state.has(k):
 			c.state[k] = fresh[k]
 	c.state["mag"] = clampi(int(c.state["mag"]), 0, c.full_mag())
+	if c.lanes:
+		c.state["other"] = clampi(int(c.state.get("other", c.capacity)), 0, c.full_mag() + 1)
 	if c.state.has("at"):                   # it went on cooling on the bench, or while the game was closed
 		c._cool(maxf(0.0, Time.get_unix_time_from_system() - float(c.state["at"])))
 	if not STOPPAGES.has(c.state["stop"]):
@@ -124,6 +133,11 @@ static func parts_for(build: Build, others: Array) -> Array:
 			out.append(n)
 		todo.append_array(n["children"].values())
 	return out
+
+## What the kind of round changes in the way the gun cycles.
+func loaded_with(cal: String, load: String) -> void:
+	power = {"hush": 0.8, "hot": 1.2}.get(PartDB.loads.get(load, {}).get("power", "std"), 1.0)
+	pellets = pellets_of(cal, load)
 
 ## Shot loads send a cloud; everything else one bullet.
 static func pellets_of(cal: String, load: String) -> int:
@@ -265,7 +279,7 @@ func handling_scale() -> float:
 func reload_time() -> float:
 	var t := float(stats.get("reload_time", 2.4)) * handling_scale()
 	if loose():
-		return maxf(0.22, t * 2.2 / maxf(full_mag(), 1))
+		return maxf(0.22, t * 2.2 / maxf(full_mag() * (2 if lanes else 1), 1))
 	return t * (1.15 if int(state["chamber"]) == 0 else 1.0)
 
 ## Tubes are filled round by round, and firing stops it: what is in is in.
@@ -275,8 +289,10 @@ func loose() -> bool:
 func load_one() -> void:
 	if int(state["chamber"]) == 0:
 		state["chamber"] = 1
-	else:
-		state["mag"] = mini(full_mag(), int(state["mag"]) + 1)
+	elif int(state["mag"]) < full_mag():
+		state["mag"] = int(state["mag"]) + 1
+	elif other_short():                      # the lane that feeds comes first
+		state["other"] = int(state["other"]) + 1
 	if int(state["mag"]) >= full_mag():
 		free_left = free_clears
 
@@ -285,10 +301,19 @@ func full_mag() -> int:
 	return capacity - 1 if layout in ["revolver", "break_action"] or capacity == 1 else capacity
 
 func can_reload() -> bool:
-	return not jammed() and (int(state["mag"]) < full_mag() or int(state["chamber"]) == 0)
+	return not jammed() and missing() > 0
+
+func other_short() -> bool:
+	return lanes and int(state["other"]) < capacity
+
+## Rounds that still go in, the second lane included.
+func missing() -> int:
+	return maxi(0, full_mag() - int(state["mag"])) + 1 - int(state["chamber"]) + (capacity - int(state["other"]) if other_short() else 0)
 
 func reload() -> void:
 	free_left = free_clears
+	if lanes:
+		state["other"] = maxi(capacity, int(state["other"]))
 	state["mag"] = full_mag()
 	if int(state["chamber"]) == 0:
 		state["mag"] = capacity - 1

@@ -12,9 +12,6 @@ const WORKS := ["lsr_ir_pointer", "lsr_red_dot_beam", "lsr_green_beam", "lsr_gri
 	"spr_silent_return_spring", "buf_silent_buffer", "mz_team_pennant", "mz_ceremonial_sabre_lug"]
 ## Half of what the card says works.
 const PARTLY := ["opt_glowvial_flip_pair", "opt_glowvial_dot_post", "opt_glowvial_night_notch", "fgp_pivot_ball", "rel_auto_drop_release", "rcv_pocket_twin"]
-## The catalog does not put these off, but nothing here does what they say.
-const IDLE := ["rcv_ricochet_gun", "rcv_twin_tube_lever", "mag_split_dual_feed", "mag_dual_belt_switcher", "mag_over_under_duo", "rcv_choir_cylinder",
-	"gas_burst_timer_gas", "grp_steepback", "saf_dead_man_safety"]
 
 var range_node: FiringRange
 var tracers := 0                       # 1: every third round, 2: the last three
@@ -35,6 +32,11 @@ var _ping_from := -1.0
 var _warned := false
 var unlock := 0.0                      # 1 when the owner lock has opened
 var _reading := false
+var safe := false                      # a dead-man safety has gone on by itself
+var _safe_s := 0.0                     # after how many seconds it does that, or 0
+var _loose_s := 0.0                    # how long nobody has had a hand on the gun
+var _snap := 1.0                       # how much faster the gun swings on to the next target
+var _bank: MeshInstance3D              # rings the place where a shot off the wall comes down
 var _streaks: Array = []
 var _paper: CPUParticles3D
 
@@ -47,6 +49,8 @@ func read(build: Build) -> void:
 			charge = {"hold_s": float(cyc["charge_shot"]["hold_s"]), "rounds": 1, "mode": "semi"}
 		elif cyc.has("charge_burst"):
 			charge = {"hold_s": float(cyc["charge_burst"]["hold_s"]), "rounds": int(cyc["charge_burst"]["rounds"]), "mode": "burst"}
+		_safe_s = maxf(_safe_s, float(rec.get("handling", {}).get("auto_safe_s", 0.0)))
+		_snap /= 1.0 + float(rec.get("handling", {}).get("target_switch_pct", 0.0)) * 0.01
 		breath = maxf(breath, float(rec.get("handling", {}).get("hold_breath_pct", 0.0)) * 0.01)
 		if Build.setting_of(n).get("id", "") == "folded" and (cyc.get("fire_blocked_when_folded", false) or n["id"] == "rcv_karst_folding"):
 			blocked = "It does not fire while it is folded.\nUnfold it on the bench."
@@ -58,12 +62,37 @@ func read(build: Build) -> void:
 func stopped() -> String:
 	if blocked != "":
 		return blocked
+	if safe:                                                        # this pull only takes it off
+		grip(true)
+		return "Safety off.\nPull again."
+	grip()
 	if has.has("acc_owner_lock") and unlock < 1.0:                  # the first touch of the trigger reads the hand
 		_reading = true
 		return "Locked to you.\nReading your hand..."
 	if range_node.rest < 1.0 and (has.has("rcv_tripod_heavy") or has.has("bpd_tripod_mount")):
 		return "It fires only when it is rested.\nPress Rest first."
 	return ""
+
+## Somebody has a hand on the gun. `off`: and takes the safety off.
+func grip(off := false) -> void:
+	_loose_s = 0.0
+	if off:
+		safe = false
+
+## How far a swing of the gun carries. Right after a hit, a grip made for it takes the gun on to the next target sooner.
+func snap(by: Vector2) -> float:
+	var g := range_node
+	var up: bool = g.target_kind == "Pop-ups" and g._pop >= 0 and g._pop_t < 1.2
+	if _snap <= 1.0 or by == Vector2.ZERO or not (up or g.target_kind in ["Plates", "Table"] and g._clock - g._last_hit < 1.2):
+		return 1.0
+	var spots: Array = g.junk.props.filter(func(p): return not p["done"] and is_instance_valid(p["body"])).map(func(p): return p["body"].global_position) if g.junk != null \
+		else g._targets.filter(func(t): return t["down"] <= 0.0).map(func(t): return Vector3(t["x"], t["y"], -g.distance))
+	for s in spots:
+		var way: Vector3 = s - g.eye()
+		var to := Vector2(rad_to_deg(atan2(way.x, -way.z)), rad_to_deg(atan2(way.y, -way.z))) - g.aim()
+		if to.length() > by.length() * _snap and to.normalized().dot(by.normalized()) > 0.8:
+			return _snap
+	return 1.0
 
 ## What drills must not carry in or out.
 func keep() -> Dictionary:
@@ -123,6 +152,14 @@ func every_frame(delta: float) -> void:
 		if unlock >= 1.0:
 			g.sfx.play("ring", -14.0, 1.6)
 			g.say("Unlocked. It is yours.")
+	if _safe_s > 0.0 and not safe:
+		_loose_s = 0.0 if g.fire_held or g.ads_on or not g.action.is_empty() else _loose_s + delta
+		if _loose_s >= _safe_s:
+			safe = true
+			g.sfx.play("click", -8.0, 0.7)
+			g.say("The safety goes on by itself.")
+	if has.has("rcv_ricochet_gun"):
+		_show_bank()
 	spin = clampf(spin + (delta / 1.5 if g.fire_held and g.action.is_empty() else -delta / 2.0), 0.0, 1.0)
 	if g.units.is_empty():
 		return
@@ -178,6 +215,52 @@ func ends_at(from: Vector3, dir: Vector3) -> Vector3:
 	elif dir.y > 1e-5:
 		far = minf(far, (3.2 - from.y) / dir.y)
 	return from + dir * far
+
+# ---------------------------------------------------------------- off the wall
+
+## A shot that would run into a wall, the floor or the ceiling before it is as far as the target, from a gun whose shots
+## bounce: {"at": where it meets the wall, "to": where it then crosses the target's plane, "stops": it meets another wall first}. `p` is on that plane.
+func bank(from: Vector3, p: Vector2) -> Dictionary:
+	if not has.has("rcv_ricochet_gun"):
+		return {}
+	var h := FiringRange.LANE_HALF
+	var near := 1.0
+	var to := p
+	for w in [[0, h], [0, -h], [1, 0.0], [1, 3.2]]:
+		var a: float = from[w[0]]
+		var b: float = p[w[0]]
+		var out: bool = b > w[1] if w[1] > a else b < w[1]
+		if out and (w[1] - a) / (b - a) < near:
+			near = (w[1] - a) / (b - a)
+			to = p
+			to[w[0]] = 2.0 * w[1] - b
+	if near >= 1.0:
+		return {}
+	return {"at": from.lerp(Vector3(p.x, p.y, -range_node.distance), near), "to": to, "stops": absf(to.x) > h or to.y < 0.0 or to.y > 3.2}
+
+func bounced(from: Vector3, b: Dictionary) -> void:
+	var g := range_node
+	_streak(from.lerp(b["at"], minf(0.5, 1.2 / from.distance_to(b["at"]))) - Vector3(0, 0.1, 0), b["at"])
+	if not b["stops"]:
+		_streak(b["at"], Vector3(b["to"].x, b["to"].y, -g.distance))
+	g.sfx.play("ring", clampf(-12.0 - from.distance_to(b["at"]) * 0.1, -20.0, -12.0), 2.3)
+
+## Aimed at a wall, a ring shows where the shot ends up.
+func _show_bank() -> void:
+	var g := range_node
+	if _bank == null:
+		_bank = MeshInstance3D.new()
+		_bank.mesh = QuadMesh.new()
+		_bank.material_override = GunLights._glow_mat(Color(0.4, 1.0, 1.0, 1.0), GunLights.ring())
+		_bank.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(_bank)
+	var a := g.aim()
+	var e := g.eye()
+	var b := bank(e, Vector2(tan(deg_to_rad(a.x)) * g.distance, e.y + tan(deg_to_rad(a.y)) * g.distance))
+	_bank.visible = not b.is_empty() and not b["stops"]
+	if _bank.visible:
+		_bank.position = Vector3(b["to"].x, b["to"].y, 0.05 - g.distance)
+		_bank.scale = Vector3.ONE * (0.22 + g.distance * 0.022)
 
 # ---------------------------------------------------------------- shots
 

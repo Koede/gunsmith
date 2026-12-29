@@ -511,7 +511,7 @@
     "scope": "host"
    }
   ],
-  "special": "Toggle ammo types in one beat",
+  "special": "Two Belts: a load of its own on each, and half a second to switch",
   "category": "magazine",
   "kind": "part",
   "forbids": [],

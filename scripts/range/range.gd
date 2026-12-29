@@ -138,6 +138,11 @@ var _always := {}
 var _users: Array = []                 # parts that change with use
 var _ahead := 0
 var _ahead_in := 0.0
+var _mixed := false                    # there is more than one kind of round in the gun
+var _loads := ""                       # what feeds every barrel now, as one word
+var _by_load := {}                     # that word -> the conditions that count with it
+var wheel := []                        # the chambers being filled one by one in the list of rounds, and how far that is
+var wheel_at := 0
 var _moments := {}                     # which conditions hold, as a string of 0 and 1 -> Stats.compute
 var _in_string := 0                    # shots in the current string of fire (not the ten on the card)
 var _string_from := 0.0
@@ -270,6 +275,17 @@ func _glow_key() -> String:
 func _load_gun() -> void:
 	units.clear()
 	unit_info.clear()
+	_by_load.clear()
+	_moments.clear()
+	_mixed = false
+	_loads = ""
+	for u in build.fire_units():                # the chamber that is up says what is fired first
+		_mixed = _mixed or AmmoLanes.mixed(build, u["node"]) or not AmmoLanes.holder(build, u["node"]).is_empty()
+		if not AmmoLanes.holder(build, u["node"]).is_empty():
+			AmmoLanes.holder(build, u["node"])["load"] = AmmoLanes.other_load(build, u["node"])
+		if AmmoLanes.mixed(build, u["node"]):
+			var size := maxi(1, int(Stats.compute(build)["build"].get("magazine_size", 1)))
+			AmmoLanes.set_chambers(build, u["node"], AmmoLanes.chambers(build, u["node"], size))
 	var full := Stats.compute(build)
 	gun_stats = full["build"]
 	_conds = Moment.on_gun(build, Validator.not_counted(build))
@@ -584,15 +600,26 @@ func now(i: int) -> Dictionary:
 
 ## Give a barrel the numbers that hold for its next shot. Working them out takes a moment, so each mix of conditions is kept.
 func _use_moment(i: int) -> void:
-	if _conds.is_empty():
+	if _conds.is_empty() and not _mixed:
 		return
 	var full := _worked_out(now(i))
 	units[i].stats = full["units"][unit_info[i]["at"]]["stats"]
 	gun_stats = full["build"]
 	active = full["active"]
 
+## A barrel gets another kind of round while the gun is up: the other lane, or the next chamber.
+func _fed(i: int) -> void:
+	var l := Validator.active_load(build, units[i].unit)
+	unit_info[i]["load"] = l
+	units[i].loaded_with(unit_info[i]["cal"], l)
+	_loads = ",".join(unit_info.map(func(u): return u["load"])) + ":"
+	if not _by_load.has(_loads):
+		_by_load[_loads] = Moment.on_gun(build, Validator.not_counted(build))
+	_conds = _by_load[_loads]
+	_use_moment(i)
+
 func _worked_out(d: Dictionary) -> Dictionary:
-	var key := ""
+	var key := _loads
 	for c in _conds:
 		key += "1" if Moment.holds(c[0], d if c[1] == null else Moment.for_part(d, c[1])) else "0"
 	if not _moments.has(key):
@@ -1090,13 +1117,28 @@ func gravity() -> float:
 func pick_ammo(open_: bool) -> void:
 	ammo = []
 	ammo_page = 0
+	if not open_ and not wheel.is_empty():      # closed halfway: what was picked so far goes in, the rest stays
+		var list := wheel
+		wheel = []
+		if wheel_at > 0:
+			_new_rounds(func():
+				units[0].state.merge({"mag": 0, "chamber": 0, "up": 0, "stop": "", "causes": []}, true)
+				AmmoLanes.set_chambers(build, units[0].unit, list))
+			return
 	if open_ and drill == null and action.is_empty() and not units.is_empty():
 		release_fire(true)
 		var u: Dictionary = chosen()[0].unit
 		var ch := Validator.unit_chain(build, u)
 		var now_cal := Validator.active_caliber(build, u)
 		var now_load := Validator.active_load(build, u)
-		if ch["usable"].size() > 1:
+		if AmmoLanes.mixed(build, u):
+			if wheel.is_empty():
+				wheel = AmmoLanes.chambers(build, u, units[0].capacity)
+				wheel_at = 0
+			now_load = wheel[wheel_at]
+			if wheel_at > 0:
+				ammo.append({"cal": now_cal, "load": wheel[wheel_at - 1], "name": "The rest like that one", "says": load_name(wheel[wheel_at - 1]), "on": false, "round": false, "rest": true})
+		if ch["usable"].size() > 1 and wheel_at == 0:
 			for c in ch["usable"]:
 				ammo.append({"cal": c, "load": "", "name": PartDB.calibers.get(c, {}).get("name", c), "says": Words.FAMILIES.get(PartDB.calibers.get(c, {}).get("caliber_family", ""), ""), "on": c == now_cal, "round": true})
 		var loads := Validator.loads_for(build, u).filter(func(l): return l != "load_ball")
@@ -1109,13 +1151,22 @@ func pick_ammo(open_: bool) -> void:
 
 ## The hands take out what is in the gun and put the chosen round in. Every barrel in use that takes it gets it.
 func load_with(row: Dictionary) -> void:
+	if not wheel.is_empty() and not row["round"]:      # one chamber after the other
+		var to: int = wheel.size() if row.has("rest") else wheel_at + 1
+		for k in range(wheel_at, to):
+			wheel[k] = row["load"]
+		wheel_at = to
+		sfx.play("mag", -12.0, 1.3)
+		pick_ammo(wheel_at < wheel.size())
+		return
+	wheel = []
+	wheel_at = 0
 	pick_ammo(false)
 	if row["on"]:
 		return
-	bench._remember(bench._came_from)      # the bench can take it back
-	for i in units.size():
-		_rest_feed(i)
-	_open_sight(false)
+	_new_rounds(_put_in.bind(row))
+
+func _put_in(row: Dictionary) -> void:
 	for u in chosen():
 		var node: Dictionary = u.unit
 		if not row["cal"] in Validator.unit_chain(build, node)["usable"]:
@@ -1126,6 +1177,14 @@ func load_with(row: Dictionary) -> void:
 		elif Validator.active_caliber(build, node) == row["cal"] and (row["load"] == "" or row["load"] in Validator.loads_for(build, node)):
 			node["load"] = row["load"]
 		u.state.merge({"mag": 0, "chamber": 0, "stop": "", "causes": []}, true)
+
+## The gun is emptied, `put` changes what goes in, and the hands load it.
+func _new_rounds(put: Callable) -> void:
+	bench._remember(bench._came_from)      # the bench can take it back
+	for i in units.size():
+		_rest_feed(i)
+	_open_sight(false)
+	put.call()
 	var was := {"mode": mode, "link": link, "unlock": tricks.unlock}
 	tricks.queue_free()
 	_moments.clear()
@@ -1144,11 +1203,22 @@ func ammo_name() -> String:
 		return ""
 	var i: int = maxi(0, units.find(chosen()[0]))
 	var load_: String = unit_info[i]["load"]
+	if AmmoLanes.mixed(build, units[i].unit) and units[i].rounds() > 0:
+		var all := AmmoLanes.chambers(build, units[i].unit, units[i].capacity)
+		var up := int(units[i].state.get("up", 0))
+		return load_name(load_) + ("" if units[i].rounds() < 2 else ", then " + load_name(all[(up + 1) % all.size()]))
+	if units[i].lanes:
+		return "%s: %s" % [AmmoLanes.names(build, units[i].unit)[0], load_name(load_)]
 	return PartDB.calibers.get(unit_info[i]["cal"], {}).get("name", "") + ("" if load_ in ["", "load_ball", "load_native"] else ", " + String(PartDB.loads.get(load_, {}).get("name", "")))
 
 func _free_mouse(yes: bool) -> void:
 	if not hud.touch_screen() and DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if yes else Input.MOUSE_MODE_CAPTURED
+
+func _sends_shot(u: GunCycle) -> bool:
+	if AmmoLanes.mixed(build, u.unit):
+		return AmmoLanes.chambers(build, u.unit, u.capacity).any(func(l): return GunCycle.pellets_of(Validator.active_caliber(build, u.unit), l) > 1)
+	return u.pellets > 1
 
 func start_drill(r: Dictionary) -> void:
 	picking = false
@@ -1156,7 +1226,7 @@ func start_drill(r: Dictionary) -> void:
 		_free_mouse(false)
 		say("This gun cannot fire.\nThe bench says what is missing.")
 		return
-	if r.get("one_bullet", false) and chosen().any(func(u): return u.pellets > 1):
+	if r.get("one_bullet", false) and chosen().any(_sends_shot):
 		_free_mouse(false)
 		say("%s counts single holes.\nLoad a slug, or fire another barrel." % r["name"])
 		return
@@ -1164,10 +1234,11 @@ func start_drill(r: Dictionary) -> void:
 	if drill == null:
 		bench._keep()                            # the gun as it is; nothing is written while a drill is on
 		_save_in = 0.0
-		_before = {"tricks": tricks.keep(), "free": units.map(func(u): return u.free_left), "cases": _held_cases, "parts": _users.map(func(n): return n.get("state", {}).duplicate(true)), "target": target_kind, "distance": distance, "lights": lights, "guns": units.map(func(u): return u.state.duplicate(true))}
+		_before = {"tricks": tricks.keep(), "free": units.map(func(u): return u.free_left), "cases": _held_cases, "parts": _users.map(func(n): return n.get("state", {}).duplicate(true)), "target": target_kind, "distance": distance, "lights": lights, "guns": units.map(func(u): return u.state.duplicate(true)), "feeds": units.map(func(u): return [u.unit.get("load", ""), AmmoLanes.holder(build, u.unit).get("load", "?"), AmmoLanes.holder(build, u.unit).get("setting", "")])}
 	drill = RangeDrill.new(r)
 	toys.clear_air()
 	tricks.unlock = 1.0                          # the hand on the gun is known by now
+	tricks.grip(true)
 	card_age = 99.0
 	card = {}
 	action = {}
@@ -1190,6 +1261,8 @@ func start_drill(r: Dictionary) -> void:
 		if from.get("empty", false):
 			u.state["chamber"] = 0
 			u.state["mag"] = 0
+		if u.lanes:
+			u.state["other"] = 0 if from.get("empty", false) else u.capacity
 	tricks.fresh()
 	_held_cases = mini(_held_cases, 0)
 	distance = int(r["distance"])
@@ -1216,6 +1289,15 @@ func stop_drill() -> void:
 		units[i].free_left = _before["free"][i]
 		for k in _before["guns"][i]:
 			units[i].state[k] = _before["guns"][i][k]
+		if _mixed:
+			units[i].unit["load"] = _before["feeds"][i][0]
+			if units[i].lanes:
+				var h := AmmoLanes.holder(build, units[i].unit)
+				h["setting"] = _before["feeds"][i][2]
+				h.erase("load")
+				if _before["feeds"][i][1] != "?":
+					h["load"] = _before["feeds"][i][1]
+			_fed(i)
 	action = {}
 	for i in units.size():
 		_rest_feed(i)
@@ -1370,6 +1452,8 @@ func _try_fire() -> bool:
 			sfx.play("click" if stop == "no_fire" else "rack", -8.0)
 	for i in fired:
 		_shot(i, units[i], i == fired[-1])
+	for i in fired + ([turn[0]] if dud and fired.is_empty() else []):
+		_next_chamber(i)
 	_burst_left = maxi(0, _burst_left - 1)
 	if mode != "auto" and _burst_left <= 0 and not _fanning:
 		_wants_release = true
@@ -1392,6 +1476,8 @@ func _try_fire() -> bool:
 			_turn = turn[0] + 1
 			every /= maxi(1, units.filter(func(u): return not u.jammed() and u.rounds() > 0).size())
 		_cool += every / tricks.rate(_in_string)
+		if mode == "burst" and _burst_left == 0:
+			_cool += units[fired[0]].burst_pause
 		var shut := tricks.lockout(units[fired[0]], _clock - _string_from, _in_string)
 		if shut > 0.0:
 			_cool += shut
@@ -1410,7 +1496,7 @@ func _try_fire() -> bool:
 		_wants_release = true
 		_charged = false
 		_charge = 0.0
-		say("A dud. The next one is up." if dud and fired.is_empty() and units[turn[0]].rounds() > 0 else "A dud, and it was the last one." if dud else "Empty. Reload.")
+		say("A dud. The next one is up." if dud and fired.is_empty() and units[turn[0]].rounds() > 0 else "A dud, and it was the last one." if dud else _empty_says())
 	return not fired.is_empty() and _cool <= 0.0
 
 ## Something changed that has to be kept: written a moment later, and at once when the page goes to the background.
@@ -1419,6 +1505,47 @@ func _touched() -> void:
 		return
 	_save_in = 1.0
 	bench._bench_dirty = 1.0
+
+func _next_chamber(i: int) -> void:
+	var u: GunCycle = units[i]
+	if not AmmoLanes.mixed(build, u.unit):
+		return
+	u.state["up"] = (int(u.state.get("up", 0)) + 1) % u.capacity
+	AmmoLanes.bring_up(build, u.unit, AmmoLanes.chambers(build, u.unit, u.capacity))
+	_fed(i)
+
+func _empty_says() -> String:
+	var two := lane_units().filter(func(i): return int(units[i].state["other"]) > 0)
+	return "Empty. Reload." if two.is_empty() else "%s is empty.\nSwitch or reload." % AmmoLanes.names(build, units[two[0]].unit)[0]
+
+## The barrels in use that have a second lane.
+func lane_units() -> Array:
+	return range(units.size()).filter(func(i): return units[i].lanes and units[i] in chosen())
+
+## The other lane feeds. It takes a moment, and the gun can not fire meanwhile.
+func press_lane() -> void:
+	var those := lane_units()
+	if those.is_empty() or not action.is_empty() or drill != null and drill.phase != "run":
+		return
+	if jammed_unit() != null:
+		say("Clear it first.")
+		return
+	if drill != null and drill.rec.get("one_bullet", false) and those.any(func(i): return GunCycle.pellets_of(unit_info[i]["cal"], AmmoLanes.other_load(build, units[i].unit)) > 1):
+		say("%s counts single holes.\nThe other lane holds shot." % drill.rec["name"])
+		return
+	if _charging >= 0.0:
+		release_fire(true)
+	sfx.play("click", -8.0, 0.8)
+	start("lane", AmmoLanes.switch_time(build, units[those[0]].unit), func():
+		for i in those:
+			AmmoLanes.swap(build, units[i].unit, units[i].capacity)
+			_fed(i)
+		sfx.play("rack", -10.0, 1.25)
+		var u: GunCycle = units[those[0]]
+		say("%s: %s, %d left" % [AmmoLanes.names(build, u.unit)[0], load_name(unit_info[those[0]]["load"]), u.rounds()]))
+
+static func load_name(l: String) -> String:
+	return "Standard" if l in ["", "load_ball", "load_native"] else String(PartDB.loads.get(l, {}).get("name", ""))
 
 ## The barrels this pull is for. In turn: the next one that can fire.
 func _pulled() -> Array:
@@ -1553,13 +1680,20 @@ func _land(b: Dictionary) -> void:
 	var p := Vector2(tan(deg_to_rad(b["aim"].x)) * d + b["off"].x * d, b["eye"].y + tan(deg_to_rad(b["aim"].y)) * d + b["off"].y * d)
 	var hit := false
 	var score := 0
+	var from: Vector3 = b["eye"]
+	var bank := tricks.bank(from, p)              # off the wall, and on to somewhere else
+	if not bank.is_empty():
+		tricks.bounced(from, bank)
+		p = bank["to"]
+		from = bank["at"]
+	var stopped: bool = bank.get("stops", false)
 	var at := Vector2(p.x, p.y - TARGET_Y) * 100.0
-	var eaten: bool = toys.catches(b["eye"], Vector3(p.x, p.y, -d) - b["eye"])       # by a bubble
-	if junk != null and not eaten:
+	var eaten: bool = toys.catches(from, Vector3(p.x, p.y, -d) - from)       # by a bubble
+	if junk != null and not eaten and not stopped:
 		var on := Vector3(p.x, p.y, -d)
-		hit = junk.hit(b["eye"], b["eye"] + (on - b["eye"]) * 1.25, b["dmg"] / maxf(b["n"], 1.0), b["pen"])
+		hit = junk.hit(from, from + (on - from) * 1.25, b["dmg"] / maxf(b["n"], 1.0) * (1.0 if bank.is_empty() else 0.8), b["pen"])
 	for t in _targets:
-		if t["down"] > 0.0 or eaten:
+		if t["down"] > 0.0 or eaten or stopped:
 			continue
 		var tx: float = t["x"]
 		var rel := Vector2(p.x - tx, p.y - t["y"])
@@ -1579,8 +1713,10 @@ func _land(b: Dictionary) -> void:
 			break
 	if hit:
 		_hit_t = _clock
-	elif not eaten:
-		_puff(p)
+		if not bank.is_empty():
+			say("Off the wall!")
+	elif not eaten and not stopped:
+		_puff(p, from)
 	if b["shot"] == 0:
 		return
 	# a cloud counts once, by its best pellet
@@ -1622,11 +1758,10 @@ func _hole(p: Vector2) -> void:
 	mi.position = Vector3(p.x, p.y, 0.009)                 # in front of any paint
 	_holes.add_child(mi)
 
-func _puff(p: Vector2) -> void:
+func _puff(p: Vector2, from := EYE) -> void:
 	# it goes on to the back wall
-	var back := 108.0
-	var at := Vector3(p.x, p.y, -distance) - EYE
-	at = EYE + at * (back / float(distance))
+	var at := Vector3(p.x, p.y, -distance) - from
+	at = from + at * ((-108.0 - from.z) / minf(at.z, -0.1))
 	at.x = clampf(at.x, -LANE_HALF + 0.05, LANE_HALF - 0.05)
 	at.y = clampf(at.y, 0.03, 3.1)
 	if _puffs.size() > 10:
@@ -2117,7 +2252,7 @@ func _place_gun(delta: float) -> void:
 
 ## Another round goes in after this one: the gun stays up.
 func _more_to_load() -> bool:
-	return action.get("name", "") == "load" and not _stop_loading and units.any(func(u): return u.loose() and u.full_mag() - int(u.state["mag"]) + 1 - int(u.state["chamber"]) > 1)
+	return action.get("name", "") == "load" and not _stop_loading and units.any(func(u): return u.loose() and u.missing() > 1)
 
 ## The old feed goes down and out, the new one comes up and in.
 func _move_feed(f: float) -> void:
@@ -2135,9 +2270,12 @@ func turn(px: Vector2) -> void:
 	if picking or fun_open or not ammo.is_empty() or drill != null and drill.phase == "done":
 		return
 	var k: float = 0.11 / zoom_now() * (1.0 if hud.touch_screen() else 0.6)
-	look += Vector2(px.x, -px.y) * k
+	tricks.grip()
+	var by := Vector2(px.x, -px.y) * k
+	look += by * tricks.snap(by)
 
 func _press(id: String) -> void:
+	tricks.grip()
 	if id.begins_with("drill:"):
 		start_drill(RangeDrill.all()[int(id.get_slice(":", 1))])
 		return
@@ -2173,6 +2311,7 @@ func _press(id: String) -> void:
 		"aim": ads_on = not ads_on and action.is_empty()
 		"reload": press_reload()
 		"mode": next_mode()
+		"lane": press_lane()
 		"link": next_link()
 		"clean": press_clean()
 		"lights": set_lights(LIGHTS[(LIGHTS.find(lights) + 1) % LIGHTS.size()])
@@ -2255,6 +2394,7 @@ func _input(ev: InputEvent) -> void:
 			match ev.keycode:
 				KEY_R: _press("reload")
 				KEY_V: _press("mode")
+				KEY_S: _press("lane")
 				KEY_X: _press("link")
 				KEY_C: _press("clean")
 				KEY_T: _press("target")

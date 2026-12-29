@@ -102,7 +102,7 @@
     "scope": "host"
    }
   ],
-  "special": "Toggle between two ammo types",
+  "special": "Two Tubes: a load of its own in each, and half a second to switch",
   "category": "magazine",
   "kind": "part",
   "forbids": [],

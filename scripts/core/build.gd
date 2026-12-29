@@ -119,6 +119,7 @@ func install(parent: Dictionary, key: String, part_id: String) -> Dictionary:
 			if node["uid"] in up and u["node"].has("state"):
 				u["node"]["state"]["mag"] = 1e6
 				u["node"]["state"]["chamber"] = 1
+				u["node"]["state"].erase("other")
 	return node
 
 ## An adapter, coupler or mount goes in between: the part it is fitted over moves into the adapter's own slot when that takes it.

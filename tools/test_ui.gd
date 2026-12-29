@@ -500,6 +500,8 @@ func _tricks(bench: Node) -> void:
 	await _lights(bench)
 	await _counters(bench)
 	await _toys(bench)
+	await _two_kinds(bench)
+	await _last_parts(bench)
 	_check(Words.later(PartDB.get_part("mz_wirecutter_bayonet")) and not Words.later(PartDB.get_part("lsr_green_beam")), "a part says when its special effect is not in the game")
 
 ## Lamps, infrared and the pressure switch.
@@ -632,6 +634,185 @@ func _toys(bench: Node) -> void:
 	_check(not r.toys.any() and r.tricks.pace() == 1.0, "and none of them helps in a drill")
 	r.leave()
 	await _frames(2)
+
+## Guns with more than one kind of round in them.
+func _two_kinds(bench: Node) -> void:
+	for want in [["rcv_ridge_r1", "mag_split_dual_feed"], ["", "mag_dual_belt_switcher"], ["", "mag_over_under_duo"], ["rcv_twin_tube_lever", ""]]:
+		var r := await _with_lanes(bench, want[0], want[1])
+		if r == null:
+			continue
+		r.set_process(false)
+		var u: GunCycle = r.units[r.lane_units()[0]]
+		var i: int = r.lane_units()[0]
+		var what: String = want[1] if want[1] != "" else want[0]
+		_check(u.lanes and u.capacity == int(u.stats["magazine_size"]) / 2, "%s holds %d a lane" % [what, u.capacity])
+		u.reload()
+		var first: String = r.unit_info[i]["load"]
+		r.press_fire()
+		r._process(0.02)
+		r.release_fire()
+		for k in 60:
+			r._process(0.02)
+		var left := u.rounds()
+		var other := int(u.state["other"])
+		r.press_lane()
+		_check(r.action.get("name", "") == "lane", "%s takes a moment to switch" % what)
+		for k in 60:
+			r._process(0.02)
+		_check(r.unit_info[i]["load"] != first and u.rounds() == other and int(u.state["other"]) == left, "%s: the other lane feeds, with its own load and count" % what)
+		_check(Validator.active_load(bench.build, u.unit) == r.unit_info[i]["load"], "and the gun knows it")
+		r.press_lane()
+		for k in 60:
+			r._process(0.02)
+		_check(r.unit_info[i]["load"] == first and u.rounds() == left, "and back again")
+		r.start_drill(RangeDrill.all()[1])
+		_check(int(u.state["other"]) == u.capacity, "a drill starts with both lanes full")
+		r.drill.phase = "run"
+		r.press_lane()
+		for k in 60:
+			r._process(0.02)
+		r.stop_drill()
+		_check(r.unit_info[i]["load"] == first and u.rounds() == left, "and leaves them as they were")
+		for k in 400:
+			if not u.can_reload():
+				break
+			r.press_reload()
+			for m in 30:
+				r._process(0.1)
+		_check(not u.can_reload() and int(u.state["other"]) >= u.capacity, "a reload fills both")
+		var code := Saves.to_code(bench.build)
+		var again := Saves.from_code(code)
+		_check(again != null and AmmoLanes.other_load(again, again.node_at(u.path)) == AmmoLanes.other_load(bench.build, u.unit), "a code knows both loads")
+		r.set_process(true)
+		r.leave()
+		await _frames(2)
+		bench.select_slot(u.path + [bench.AMMO])
+		await _frames(2)
+		var before := Validator.active_load(bench.build, u.unit)
+		_check(bench._settings.size() == 2, "the ammo list has a chip for each lane")
+		bench.choose_setting(bench._settings.filter(func(s): return not s["current"])[0]["id"])
+		_check(Validator.active_load(bench.build, bench.build.node_at(u.path)) != before, "and switches on the bench")
+		bench.undo()
+		_check(Validator.active_load(bench.build, bench.build.node_at(u.path)) == before and AmmoLanes.holder(bench.build, bench.build.node_at(u.path)).has("load"), "undo switches back")
+	var c := await _with(bench, "rcv_choir_cylinder", [])
+	c.set_process(false)
+	var cyl: GunCycle = c.units[0]
+	var fired := []
+	for k in cyl.capacity:
+		fired.append([c.unit_info[0]["load"], cyl.pellets])
+		c.press_fire()
+		c._process(0.02)
+		c.release_fire()
+		for m in 100:
+			c._process(0.02)
+	_check(cyl.rounds() == 0 and fired[0] != fired[1] and fired[0] == fired[2], "each chamber fires its own shell: %s" % str(fired))
+	c.press_reload()
+	for m in 100:
+		c._process(0.1)
+	c.pick_ammo(true)
+	_check(c.wheel.size() == cyl.capacity, "the list asks for one chamber after the other")
+	c._press("ammo:%d" % c.ammo.find_custom(func(a): return a["load"] == "load_bird"))
+	c._press("ammo:%d" % c.ammo.find_custom(func(a): return a["load"] == "load_slug"))
+	c._press("ammo:0")
+	_check(c.ammo.is_empty() and AmmoLanes.chambers(bench.build, c.units[0].unit, 4) == ["load_bird", "load_slug", "load_slug", "load_slug"], "a bird shell first and slugs behind it")
+	for m in 100:
+		c._process(0.1)
+	_check(c.unit_info[0]["load"] == "load_bird" and c.units[0].rounds() == c.units[0].capacity, "and the hands load it")
+	c.set_process(true)
+	c.leave()
+	await _frames(2)
+	bench.select_slot(["fu_1", bench.AMMO])
+	await _frames(2)
+	bench.choose_setting("2")
+	bench._choose_round(bench._rows.filter(func(x): return x["id"] == "load_hbuck")[0])
+	_check(AmmoLanes.chambers(bench.build, bench.build.node_at(["fu_1"]), 4)[2] == "load_hbuck", "the bench fills one chamber")
+	bench.choose_setting("all")
+	bench._choose_round(bench._rows.filter(func(x): return x["id"] == "load_buck")[0])
+	_check(AmmoLanes.chambers(bench.build, bench.build.node_at(["fu_1"]), 4) == ["load_buck", "load_buck", "load_buck", "load_buck"], "or all of them")
+
+func _with_lanes(bench: Node, receiver: String, id: String) -> FiringRange:
+	for rid in [receiver] if receiver != "" else PartDB.by_category["receiver"]:
+		bench.build = Build.for_receiver(rid)
+		Autofill.fill(bench.build)
+		if id != "":
+			var on := false
+			for n in bench.build.all_nodes():
+				for s in bench.build.slots_of_node(n):
+					if not on and s["key"] == "feed" and Validator.can_install(bench.build, n, s, id)["ok"]:
+						bench.build.install(n, s["key"], id)
+						on = true
+			if not on:
+				continue
+		bench.selected_path = []
+		bench._rebuild()
+		bench.open_range()
+		await _frames(2)
+		if bench.range_scene != null and not bench.range_scene.lane_units().is_empty():
+			print("  %s on %s" % [id, rid])
+			return bench.range_scene
+		if bench.range_scene != null:
+			bench.range_scene.leave()
+			await _frames(2)
+	_check(false, "%s fits a gun that fires" % id)
+	return null
+
+## Shots off the wall, a short wait between bursts, a grip that snaps on, a safety that goes on by itself.
+func _last_parts(bench: Node) -> void:
+	var r := await _with(bench, "rcv_ricochet_gun", [])
+	r.set_process(false)
+	r.set_target("Paper")
+	var e := r.eye()
+	# straight at the mirror image of the target behind the right wall
+	var p := Vector2(2.0 * FiringRange.LANE_HALF, FiringRange.TARGET_Y)
+	var b := r.tricks.bank(e, p)
+	_check(absf(b["to"].x) < 0.01 and not b["stops"] and absf(b["at"].x - FiringRange.LANE_HALF) < 0.01, "a shot at the wall comes back to the middle")
+	_check(r.tricks.bank(e, Vector2(0, 1.4)).is_empty(), "one at the target does not touch the wall")
+	r._land({"t": 0.0, "aim": Vector2(rad_to_deg(atan2(p.x, r.distance)), rad_to_deg(atan2(p.y - e.y, r.distance))), "off": Vector2.ZERO, "shot": 1, "n": 1, "last": true, "dmg": 30.0, "pen": 20.0, "eye": e})
+	_check(r.shots.size() == 1 and r.shots[0]["hit"] and r.shots[0]["score"] >= 9, "and hits")
+	r.look = Vector2(rad_to_deg(atan2(p.x, r.distance)), 0)
+	r._process(0.02)
+	_check(r.tricks._bank.visible, "a ring shows where it goes")
+	r.set_process(true)
+	r.leave()
+	await _frames(2)
+	r = await _with(bench, "rcv_ridge_r1", ["grp_steepback", "saf_dead_man_safety"])
+	r.set_process(false)
+	r.set_target("Plates")
+	r.look = Vector2(0, 0)
+	r._last_hit = -99.0
+	_check(r.tricks.snap(Vector2(0.2, 0)) == 1.0, "a grip does nothing on its own")
+	r._last_hit = r._clock
+	_check(is_equal_approx(r.tricks.snap(Vector2(0.2, 0)), 1.0 / 0.85) and r.tricks.snap(Vector2(0, 0.2)) == 1.0, "after a hit it helps on the way to the next target, and nowhere else")
+	for k in 60:
+		r._process(0.1)
+	_check(r.tricks.safe, "nobody has a hand on it: the safety goes on")
+	var had: int = r.units[0].rounds()
+	r.press_fire()
+	r._process(0.05)
+	r.release_fire()
+	_check(r.units[0].rounds() == had and not r.tricks.safe, "the first pull takes it off")
+	r.press_fire()
+	r._process(0.05)
+	r.release_fire()
+	_check(r.units[0].rounds() == had - 1, "the second one fires")
+	r.set_process(true)
+	r.leave()
+	await _frames(2)
+	var waits := []
+	for ids in [["brl_glidecycle_mid_gas", "trg_pause_reset_burst"], ["trg_pause_reset_burst", "brl_glidecycle_mid_gas", "gas_burst_timer_gas"], ["trg_quick_reset_burst"]]:
+		r = await _with(bench, "rcv_ridge_r1", ids)
+		r.set_process(false)
+		r.mode = "burst"
+		r.press_fire()
+		for k in 200:
+			r._process(0.005)
+			if r._burst_left == 0 and r._cool > 0.0:
+				break
+		waits.append(r._cool - r.units[0].interval())
+		r.set_process(true)
+		r.leave()
+		await _frames(2)
+	_check(absf(waits[0] - 0.25) < 0.02 and absf(waits[1] - 0.20) < 0.02 and absf(waits[2]) < 0.02, "the wait between bursts is a fifth shorter with timed gas: %s" % str(waits))
 
 func _with(bench: Node, receiver: String, ids: Array) -> FiringRange:
 	bench.build = Build.for_receiver(receiver)
