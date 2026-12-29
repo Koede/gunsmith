@@ -181,13 +181,17 @@ func _thumbs(mid: Vector2, touch: bool) -> void:
 	if g._streak >= 2 and g.tricks != null and g.tricks.has.has("acc_combo_tracker"):
 		_text("Combo x%d" % g._streak, Vector2(0, mid.y + 64.0), 18, AMBER, HORIZONTAL_ALIGNMENT_CENTER, size.x)
 	var px := 10.0 if g.links.size() < 2 else 170.0
+	var lanes := g.lane_units()
+	if not lanes.is_empty():
+		var u: GunCycle = g.units[lanes[0]]
+		px = _pill("lane", Vector2(px, low - 138.0), ("" if touch else "S  ") + "To %s: %d" % [AmmoLanes.names(g.build, u.unit)[1], int(u.state["other"])])
 	if not touch and g.toys.any():
 		px = _pill("toy", Vector2(px, low - 138.0), "Q  " + g.toys.label() + ("" if g.toys.filled() >= 1.0 else " in %d" % ceili(g.toys.up()["ready"] - g._clock)))
 	if not touch and g.glow.switched():
 		_pill("glow", Vector2(px, low - 138.0), "E  " + ("Hold for light" if g.glow.modes.is_empty() else "Lights: " + g.glow.mode.to_lower() + (", hold for more" if g.glow.squeezed() else "")))
 	if g.links.size() > 1:
 		_pill("link", Vector2(10, low - 138.0), {"All": "All barrels", "In turn": "Barrels in turn"}.get(g.link, g.link + " only"))
-	_working(Vector2(12, low - (148.0 if g.links.size() > 1 or not touch and (g.glow.switched() or g.toys.any()) else 102.0)))
+	_working(Vector2(12, low - (148.0 if g.links.size() > 1 or not lanes.is_empty() or not touch and (g.glow.switched() or g.toys.any()) else 102.0)))
 	if g.drill == null or g.drill.phase == "run":
 		_middle(mid, low, bad, touch)
 
@@ -241,8 +245,9 @@ func _ammo_list(keys: bool) -> void:
 	var tall := 50.0 + rows * (h + 6.0) + 4.0
 	var box := Rect2((size.x - w) * 0.5, maxf(4.0, (size.y - tall) * 0.5), w, tall)
 	_box(box, Color(0.07, 0.08, 0.10, 0.96), 14)
-	_text("Load", box.position + Vector2(14, 31), 18)
-	_pill("ammo", box.position + Vector2(w - 84, 4), "N  Close" if keys else "Close", 76, Color(0.20, 0.23, 0.28))
+	_text("Load" if g.wheel.is_empty() else "Chamber %d of %d" % [g.wheel_at + 1, g.wheel.size()], box.position + Vector2(14, 31), 18)
+	var shut := "Close" if g.wheel.is_empty() or g.wheel_at == 0 else "Done"
+	_pill("ammo", box.position + Vector2(w - 84, 4), "N  " + shut if keys else shut, 76, Color(0.20, 0.23, 0.28))
 	if pages > 1:
 		_pill("more", box.position + Vector2(w - 184, 4), "More %d/%d" % [g.ammo_page % pages + 1, pages], 94, Color(0.16, 0.44, 0.55))
 	for i in range(from, mini(from + fit, g.ammo.size())):
@@ -351,6 +356,26 @@ func _working(at: Vector2) -> void:
 		draw_string_outline(ThemeDB.fallback_font, Vector2(at.x, y), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 4, Color(0, 0, 0, 0.6))
 		_text(t, Vector2(at.x, y), 11, GREEN if lines[i][1] else AMBER)
 
+const KINDS := [Color(0.93, 0.36, 0.28), Color(0.36, 0.72, 1.0), Color(1.0, 0.80, 0.30), Color(0.48, 0.86, 0.48), Color(0.82, 0.58, 1.0)]
+
+## The chambers of a cylinder that holds different rounds, the one that is up on the left. A color for each kind.
+func _wheel(right: Vector2, u: GunCycle) -> void:
+	var all := AmmoLanes.chambers(range_node.build, u.unit, u.capacity)
+	var kinds := []
+	for l in all:
+		if not l in kinds:
+			kinds.append(l)
+	var step := minf(13.0, 92.0 / all.size())
+	for k in all.size():
+		var at := right - Vector2((all.size() - k) * step - 6.0, 0)
+		var col: Color = KINDS[kinds.find(all[(int(u.state.get("up", 0)) + k) % all.size()]) % KINDS.size()]
+		if k < u.rounds():
+			draw_circle(at, step * 0.38, col, true, -1.0, true)
+		else:
+			draw_arc(at, step * 0.34, 0, TAU, 16, Color(col, 0.45), 1.2, true)
+		if k == 0:
+			draw_arc(at, step * 0.38 + 2.5, 0, TAU, 20, INK, 1.4, true)
+
 func _gun_state(at: Vector2, touch: bool) -> void:
 	var g := range_node
 	var w := 176.0 if size.x > 380.0 else 150.0
@@ -382,7 +407,11 @@ func _gun_state(at: Vector2, touch: bool) -> void:
 			continue
 		_text("+%d" % u.state["chamber"], Vector2(x, at.y + 30), 14, DIM if int(u.state["chamber"]) > 0 else RED)
 		x += 28
-	if g.units.size() == 1:
+	if AmmoLanes.mixed(g.build, g.units[0].unit):
+		_wheel(Vector2(at.x + w - 12, at.y + 22), g.units[0])
+	elif g.tricks.safe:
+		_text("Safe", Vector2(at.x, at.y + 28), 13, AMBER, HORIZONTAL_ALIGNMENT_RIGHT, w - 10)
+	elif g.units.size() == 1:
 		_text(g.mode.capitalize() if g.mode != "manual" else "By hand", Vector2(at.x, at.y + 28), 12, DIM, HORIZONTAL_ALIGNMENT_RIGHT, w - 10)
 	var heat := 0.0
 	var foul := 0.0
@@ -406,7 +435,7 @@ func _middle(mid: Vector2, low: float, bad: GunCycle, touch: bool) -> void:
 	# clear of the thumbs' buttons and of the view of the target
 	var y := size.y * 0.60 if not touch else 214.0 if size.y > size.x else 84.0
 	if not g.action.is_empty():
-		var label: String = {"reload": "Reloading", "load": "Loading one by one, fire to stop", "clear": "Clearing", "clean": "Cleaning"}[g.action["name"]]
+		var label: String = {"reload": "Reloading", "load": "Loading one by one, fire to stop", "clear": "Clearing", "clean": "Cleaning", "lane": "Switching"}[g.action["name"]]
 		if bad != null:
 			label = GunCycle.STOPPAGES[bad.state["stop"]]["clear"]
 		var w := maxf(140.0, _wide(label, 15)) + 24.0

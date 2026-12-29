@@ -1453,7 +1453,7 @@
     "manual"
    ]
   },
-  "special": "Mixed Chambers: each chamber can hold a different shell type",
+  "special": "Mixed Chambers: pick the shell for each chamber; they fire in that order",
   "category": "receiver",
   "kind": "part",
   "requires": [],

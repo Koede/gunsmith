@@ -1163,7 +1163,7 @@
     "role": "acc"
    }
   ],
-  "special": "Toggle between two ammo types; toggling costs one beat",
+  "special": "Two Lanes: half of it for one load, half for another; half a second to switch",
   "category": "magazine",
   "kind": "part",
   "requires": [],

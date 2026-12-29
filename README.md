@@ -7,7 +7,8 @@ internals, then take the build to the firing range. All names are fictional.
   whose parts help each other, and a shelf that keeps what came off.
 - **The range:** paper, plates, pop-ups, a runner and a table of things to break, from 10 to 100 m. Recoil, reloads, jams with a cause, heat and dirt, day to
   night, resting on the counter, eleven drills with medals, and four switches just for fun. Lasers,
-  lamps, counters and the toys on the rail work there (Light button or E, Gadget button or Q).
+  lamps, counters and the toys on the rail work there (Light button or E, Gadget button or Q) Some guns hold two kinds of
+  round at once (S switches), and one a shell of your choice in each chamber.
 
 ## Picking this up with Claude
 

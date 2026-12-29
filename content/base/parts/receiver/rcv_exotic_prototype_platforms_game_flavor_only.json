@@ -606,7 +606,7 @@
     "role": "rail_top"
    }
   ],
-  "special": "Bounce: one ricochet before impact",
+  "special": "Bounce: shots bounce once off the walls, and a ring shows where they end up",
   "category": "receiver",
   "kind": "part",
   "requires": [],

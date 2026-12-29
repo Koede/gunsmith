@@ -492,3 +492,18 @@ for _id, _says in {
     "acc_cleaning_pod": "Auto Clean: brushes the dirt out while you do not fire",
 }.items():
     add(_id, special=_says)
+
+# Parts that got their effect at the range last: more than one kind of round in the gun, shots off the wall, and small habits.
+for _id, _says in {
+    "rcv_ricochet_gun": "Bounce: shots bounce once off the walls, and a ring shows where they end up",
+    "rcv_twin_tube_lever": "Dual Tube: a load of its own in each tube, and 1 s to switch",
+    "mag_split_dual_feed": "Two Lanes: half of it for one load, half for another; half a second to switch",
+    "mag_dual_belt_switcher": "Two Belts: a load of its own on each, and half a second to switch",
+    "mag_over_under_duo": "Two Tubes: a load of its own in each, and half a second to switch",
+    "rcv_choir_cylinder": "Mixed Chambers: pick the shell for each chamber; they fire in that order",
+    "gas_burst_timer_gas": "Timed Cycle: the wait between bursts is a fifth shorter",
+    "grp_steepback": "Snap-Aim: after a hit the gun is on the next target 15% sooner",
+    "saf_dead_man_safety": "Auto-Safe: goes on after 5 s without a hand on the gun; the next pull takes it off",
+}.items():
+    add(_id, special=_says)
+add("gas_burst_timer_gas", set={"requires": [], "requires_any": ["mode:burst", "burst_ok"]})       # a burst trigger makes bursts as well

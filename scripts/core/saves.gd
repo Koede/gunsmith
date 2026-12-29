@@ -60,7 +60,7 @@ static func _clean(d, depth: int, budget: Array) -> Dictionary:
 			out[k] = d[k]
 	if d.get("state") is Dictionary:
 		var s := {}
-		for k in ["chamber", "mag", "heat", "foul", "shots", "used", "loads"]:
+		for k in ["chamber", "mag", "heat", "foul", "shots", "used", "loads", "other", "up"]:
 			if d["state"].get(k) is float or d["state"].get(k) is int:
 				s[k] = clampf(float(d["state"][k]), 0.0, 100.0 if k in ["heat", "foul"] else 1.0 if k == "chamber" else 1e7)
 		if d["state"].get("at") is float or d["state"].get("at") is int:         # when it was last hot: see GunCycle

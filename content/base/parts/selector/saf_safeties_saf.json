@@ -548,7 +548,7 @@
   "rarity": 0,
   "price": 30,
   "complexity": 1,
-  "special": "Auto-Safe: safe re-engages after 5s without gripping",
+  "special": "Auto-Safe: goes on after 5 s without a hand on the gun; the next pull takes it off",
   "category": "selector",
   "kind": "part",
   "requires": [],

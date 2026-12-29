@@ -13,6 +13,12 @@ Where the code differs from, or fills a gap in, `docs/design/HANDOFF.md`.
   sights while you aim. The fifteen hand-made magazines have a place for a counter, measured by `tools/side_mounts.gd`.
 - **Toys on the rail** (`RangeGadgets`, `scripts/range/gadgets.gd`): paint, foam rocket, gel, glitter, smoke, bubbles, whistle, scanner and confetti. The Gadget button (Q)
   carries the name of the next one that is ready. They are off in a drill, a drill starts with clear air, and a card made with their help is not kept for comparing.
+- **More than one kind of round** (`AmmoLanes`, `scripts/core/ammo_lanes.gd`): two lanes that a button (S) switches between, or a load of its own in each chamber of
+  the Choir Cylinder. The fire unit's `load` is always what fires next, so stats and rules know nothing of the rest; the other load(s) are the `load` of the part
+  that holds them, and counts are in the unit's `state` (`other`, `up`). On the bench the ammo list has a chip for each lane or chamber.
+- **Shots off the wall** (`RangeTricks.bank`): the Ricochet Gun's shots mirror once on a wall, the floor or the ceiling at 80% damage; a ring shows where they come down.
+- **Bursts** are followed by a wait of 0.25 s (`burst_pause_s`, `burst_pause_pct`). A dead-man safety goes on after 5 s without a hand on the gun. The Steepback grip makes
+  each swing towards the next target carry 1/0.85 as far for 1.2 s after a hit.
 - **Side rails.** The catalog's `rail_side_l` and `rail_side_r` roles are read as one role, `rail_side`, so lights and lasers fit every
   guard with a side rail. Only two guards had one, so every handguard that is not a pump forend now takes an accessory on each side, on a pad that
   shows once it is used; `tools/side_mounts.gd` measures where, into `data/side_mounts.json`. Rail lights, lasers and gadgets go under a barrel as well, and the

@@ -74,6 +74,7 @@ var slot_strip: TouchList
 var chip_row: TouchList
 var setting_row: TouchList             # the positions of a part that switches
 var _settings: Array = []
+var _chamber := -1                      # which chamber of a mixed cylinder the ammo list is for; -1 for all
 var part_grid: TouchList
 var build_grid: TouchList
 var info: RichTextLabel
@@ -972,6 +973,11 @@ func undo() -> void:
 			var same := build.node_at(before.path_of(n["uid"])) if n.has("state") else {}
 			if not same.is_empty():
 				same["state"] = n["state"]
+	for f in build.fire_units() if before.root["id"] == build.root["id"] else []:       # the lane that feeds goes back, and its rounds with it
+		var was: Dictionary = before.node_at(f["path"])
+		var h := AmmoLanes.holder(build, f["node"])
+		if not h.is_empty() and not was.is_empty() and Build.setting_of(AmmoLanes.holder(before, was)) != Build.setting_of(h) and f["node"].get("state", {}).has("mag"):
+			AmmoLanes.cross(f["node"]["state"], _in_a_lane(f["node"]))
 	build.stash = u["stash"].map(func(e): return {"node": build.from_dict(e["tree"]), "reason": e["reason"], "path": e["path"]})
 	build.default_finish = u["finish"]
 	selected_path = u["path"]
@@ -1392,6 +1398,9 @@ func _ammo_rows(unit: Dictionary) -> void:
 	var ch := Validator.unit_chain(build, unit)
 	var now := Validator.active_caliber(build, unit)
 	var load_now := Validator.active_load(build, unit)
+	if AmmoLanes.mixed(build, unit):
+		var wheel := _wheel(unit)
+		load_now = wheel[mini(_chamber, wheel.size() - 1)] if _chamber >= 0 else wheel[0] if wheel.count(wheel[0]) == wheel.size() else "?"
 	for c in ch["usable"] + ch["barrel"].filter(func(x): return not x in ch["usable"]):
 		var rec: Dictionary = PartDB.calibers.get(c, {})
 		var ok: bool = c in ch["usable"]
@@ -1416,7 +1425,17 @@ func _choose_round(r: Dictionary) -> void:
 		return
 	_remember()
 	var before: Dictionary = Stats.compute(build)["build"]
-	_ammo_unit()["caliber" if r["family"] == "Rounds" else "load"] = r["id"]
+	var unit := _ammo_unit()
+	if r["family"] == "Loads" and AmmoLanes.mixed(build, unit):
+		var list := _wheel(unit)
+		for k in list.size():
+			if _chamber < 0 or _chamber == k:
+				list[k] = r["id"]
+		AmmoLanes.set_chambers(build, unit, list)
+	else:
+		if AmmoLanes.unit_of(build, AmmoLanes.holder(build, unit)).get("uid", -1) == unit["uid"]:      # the other lane keeps what it had
+			AmmoLanes.holder(build, unit)["load"] = AmmoLanes.other_load(build, unit)
+		unit["caliber" if r["family"] == "Rounds" else "load"] = r["id"]
 	_rebuild()
 	var change := _difference(before, Stats.compute(build)["build"])
 	_say("[b]%s[/b]%s" % [r["name"], "\n" + change if change != "" else said])
@@ -1424,6 +1443,16 @@ func _choose_round(r: Dictionary) -> void:
 ## Put the selected part in another of its positions.
 func choose_setting(id: String) -> void:
 	var node := _node_at(selected_path)
+	var fed := _ammo_unit()
+	if not fed.is_empty() and AmmoLanes.mixed(build, fed):
+		_chamber = -1 if id == "all" else int(id)
+		_rebuild()
+		return
+	if not fed.is_empty():
+		node = AmmoLanes.holder(build, fed)
+	if not node.is_empty() and AmmoLanes.two_lanes(node["id"]):
+		_switch_lane(node, id)
+		return
 	if node.is_empty() or Build.setting_of(node).get("id", "") == id:
 		return
 	_remember()
@@ -1435,11 +1464,46 @@ func choose_setting(id: String) -> void:
 		change = "[color=#fc3]The gun cannot fire like this: no round fits every part.[/color]"
 	_say("[b]%s: %s[/b]%s" % [PartDB.get_part(node["id"])["name"], Build.setting_of(node).get("label", ""), "\n" + change if change != "" else ""])
 
+## Another lane feeds: what is in it is what the stats and the ammo list are about from now on.
+func _switch_lane(node: Dictionary, id: String) -> void:
+	var unit := AmmoLanes.unit_of(build, node)
+	if Build.setting_of(node).get("id", "") == id:
+		return
+	_remember()
+	if unit.is_empty():                            # not on a barrel that fires
+		node["setting"] = id
+	else:
+		AmmoLanes.swap(build, unit, _in_a_lane(unit))
+	_rebuild()
+	if not unit.is_empty():
+		_say("[b]%s: %s[/b]\nIt feeds now. Pick its load under Ammo." % [AmmoLanes.names(build, unit)[0], FiringRange.load_name(Validator.active_load(build, unit))])
+
+func _in_a_lane(unit: Dictionary) -> int:
+	for u in Stats.compute(build)["units"]:
+		if build.node_at(u["path"]).get("uid", -1) == unit["uid"]:
+			return maxi(1, int(u["stats"].get("magazine_size", 1)) / 2)
+	return 1
+
+## The loads of the chambers of a gun that mixes them.
+func _wheel(unit: Dictionary) -> Array:
+	return AmmoLanes.chambers(build, unit, maxi(1, int(Stats.compute(build)["build"].get("magazine_size", 1))))
+
 func _refresh_settings() -> void:
 	var node := _node_at(selected_path)
 	_settings = []
 	var all: Array = PartDB.get_part(node["id"]).get("settings", []) if not node.is_empty() else []
-	if all.any(func(x): return not x.get("modifiers", []).is_empty() or x.has("family") or x.has("active_slot")):      # the others change nothing yet
+	if not _ammo_unit().is_empty():                # what the pick is for: one of two lanes, or a chamber
+		var unit := _ammo_unit()
+		var h := AmmoLanes.holder(build, unit)
+		if not h.is_empty():
+			all = PartDB.get_part(h["id"])["settings"]
+			node = h
+		elif AmmoLanes.mixed(build, unit):
+			_chamber = mini(_chamber, _wheel(unit).size() - 1)
+			_settings.append({"id": "all", "label": "All", "current": _chamber < 0})
+			for k in _wheel(unit).size():
+				_settings.append({"id": str(k), "label": "Chamber %d" % (k + 1), "current": _chamber == k})
+	if all.any(func(x): return not x.get("modifiers", []).is_empty() or x.has("family") or x.has("active_slot")) or not node.is_empty() and AmmoLanes.two_lanes(node["id"]):      # the others change nothing yet
 		for s in all:
 			_settings.append({"id": s["id"], "label": s["label"], "current": Build.setting_of(node).get("id", "") == s["id"]})
 	setting_row.visible = _settings.size() > 1
@@ -2217,6 +2281,8 @@ func _read_out() -> void:
 		var full := int(u["stats"].get("magazine_size", 0))
 		if u["stats"].has("_dormant") or full <= 0:
 			continue
+		if not AmmoLanes.holder(build, build.node_at(u["path"])).is_empty():      # a counter counts the lane that feeds
+			full /= 2
 		var s = build.node_at(u["path"]).get("state")
 		s = s if s is Dictionary else {}
 		all.append({"path": u["path"], "rounds": mini(int(s.get("mag", full - 1)), full) + int(s.get("chamber", 1)), "full": full + 1, "shots": s.get("shots", 0), "heat": 0.0,

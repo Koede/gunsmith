@@ -1620,7 +1620,7 @@
     "manual"
    ]
   },
-  "special": "Dual Tube: toggle between two loaded ammo types in 1s",
+  "special": "Dual Tube: a load of its own in each tube, and 1 s to switch",
   "category": "receiver",
   "kind": "part",
   "requires": [],

@@ -47,7 +47,7 @@ const _TAGS := {
 	"feed:internal": "an internal magazine", "feed:break": "a break action", "feed:cluster": "a barrel cluster",
 	"fam:rim": "rimfire ammo", "fam:inter": "rifle ammo", "fam:full": "full-power ammo", "fam:shot": "shotgun ammo",
 	"fam:pistol": "pistol ammo", "fam:mag": "magnum ammo", "layout:bullpup": "a bullpup layout",
-	"mode:auto": "full auto", "mode:semi": "semi auto", "mode:burst": "a burst mode",
+	"mode:auto": "full auto", "mode:semi": "semi auto", "mode:burst": "a burst mode", "burst_ok": "a burst trigger",
 	"rail_under": "a rail underneath", "rail_any": "a rail", "rail_top": "a top rail", "fu_bay": "room for a second barrel",
 	"cheek_slot": "room for a cheek rest", "muzzle_mount": "a mount at the muzzle", "speedloader_slot": "room for a speedloader",
 	"barrel_nut": "a barrel nut", "scope_tube": "a tube scope", "reticle_slot": "a swappable reticle", "dual_ammo": "a two-ammo barrel",
@@ -147,7 +147,7 @@ const _OPS := {"gte": ">=", "lte": "<=", "gt": ">", "lt": "<", "eq": "=", "ne": 
 
 ## The catalog puts this part's special effect off, and nothing here makes up for it.
 static func later(rec: Dictionary) -> bool:
-	return rec["id"] in RangeTricks.IDLE or rec.get("deferred", []).any(func(d): return String(d).begins_with("deferred:")) and not rec["id"] in RangeTricks.WORKS
+	return rec.get("deferred", []).any(func(d): return String(d).begins_with("deferred:")) and not rec["id"] in RangeTricks.WORKS
 
 static func later_note(rec: Dictionary) -> String:
 	if not later(rec):
