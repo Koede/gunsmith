@@ -7,7 +7,7 @@
    "desc": "Heavy, plain and hard to break.",
    "tiers": [
     {
-     "count": 3,
+     "count": 4,
      "modifiers": [
       {
        "stat": "durability",
@@ -22,7 +22,7 @@
      ]
     },
     {
-     "count": 5,
+     "count": 6,
      "modifiers": [
       {
        "stat": "recoil_v",
@@ -45,7 +45,7 @@
    "desc": "Light parts for quick hands.",
    "tiers": [
     {
-     "count": 3,
+     "count": 4,
      "modifiers": [
       {
        "stat": "handling",
@@ -55,7 +55,7 @@
      ]
     },
     {
-     "count": 5,
+     "count": 6,
      "modifiers": [
       {
        "stat": "reload_time",
@@ -78,7 +78,7 @@
    "desc": "Quiet, cool and out of sight.",
    "tiers": [
     {
-     "count": 3,
+     "count": 4,
      "modifiers": [
       {
        "stat": "noise",
@@ -88,7 +88,7 @@
      ]
     },
     {
-     "count": 5,
+     "count": 6,
      "modifiers": [
       {
        "stat": "heat_gain",
@@ -111,7 +111,7 @@
    "desc": "Made for one exact shot.",
    "tiers": [
     {
-     "count": 3,
+     "count": 4,
      "modifiers": [
       {
        "stat": "spread",
@@ -121,7 +121,7 @@
      ]
     },
     {
-     "count": 5,
+     "count": 6,
      "modifiers": [
       {
        "stat": "steadiness",
@@ -144,7 +144,7 @@
    "desc": "Faster, louder, more of it.",
    "tiers": [
     {
-     "count": 3,
+     "count": 4,
      "modifiers": [
       {
        "stat": "fire_rate",
@@ -154,7 +154,7 @@
      ]
     },
     {
-     "count": 5,
+     "count": 6,
      "modifiers": [
       {
        "stat": "damage",

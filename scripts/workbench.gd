@@ -479,7 +479,7 @@ func _make_parts_page() -> void:
 	chip_row = TouchList.new()
 	chip_row.sideways = true
 	chip_row.custom_minimum_size.y = 36
-	chip_row.painter = func(c, i): PartCards.chip(c, _chips[i]["text"], _chips[i]["key"] == _filter)
+	chip_row.painter = func(c, i): PartCards.chip(c, _chips[i]["text"], _chips[i]["key"] == _filter, false, _chips[i].get("stripe", Color.TRANSPARENT))
 	chip_row.tapped.connect(func(i): set_filter(_chips[i]["key"]))
 	v.add_child(chip_row)
 	setting_row = TouchList.new()
@@ -1433,7 +1433,7 @@ func _refresh_chips() -> void:
 	for h in PartDB.makers:
 		var made := _rows.filter(func(r): return r.get("maker", "") == h).size()
 		if made > 0 and made < _rows.size():
-			_chips.append({"key": "m:" + h, "text": "%s %d" % [PartDB.makers[h]["name"], made]})
+			_chips.append({"key": "m:" + h, "text": "%s %d" % [PartDB.makers[h]["name"], made], "stripe": Color(PartDB.makers[h]["color"])})
 	if not _chips.any(func(c): return c["key"] == _filter):
 		_filter = "all"
 	chip_row.widths = _chips.map(func(c): return PartCards.chip_width(c["text"]))
@@ -1491,7 +1491,7 @@ func _on_card(i: int) -> void:
 	elif change == "":
 		text += "\n" + String(PartDB.get_part(pid).get("desc", ""))
 	if made_bonus != "":
-		text += "\n[color=#7d7]%s[/color]" % made_bonus
+		text += made_bonus
 	_say(text + _came_off(shelved))
 
 func _describe(pid: String, lead: String) -> String:
@@ -1528,6 +1528,7 @@ func _came_off(before: int) -> String:
 var made_bonus := ""                   # what the last part completed, for the note under the gun
 
 func install_part(pid: String) -> bool:
+	made_bonus = ""
 	var sel := _slot_of_selection()
 	if sel.is_empty() or sel["offer"].is_empty():
 		# swapping the root receiver: keep the compatible children
@@ -1542,11 +1543,15 @@ func install_part(pid: String) -> bool:
 		_refresh_info(pid)
 		return false
 	var key: String = selected_path[selected_path.size() - 1]
-	var had: Array = Stats.makers_of(build, Validator.not_counted(build))["modifiers"]
+	var had: Array = Stats.makers_of(build, Validator.not_counted(build))["tiers"]
 	build.install(sel["parent"], key, pid)
 	_rebuild()
-	var has: Array = Stats.makers_of(build, Validator.not_counted(build))["modifiers"]
-	made_bonus = "" if has.size() <= had.size() else "Makers bonus: " + ", ".join(has.filter(func(m): return not m in had).map(func(m): return Words.modifier(m)))
+	var has: Array = Stats.makers_of(build, Validator.not_counted(build))["tiers"]
+	for row in [["#7d7", "bonus", has.filter(func(t): return not t in had)], ["#fc3", "bonus lost", had.filter(func(t): return not t in has)]]:
+		for t in row[2]:
+			var house: Dictionary = PartDB.makers.get(t[0], PartDB.variety)
+			var mods: Array = PartDB.variety["modifiers"] if t[0] == "variety" else house["tiers"][t[1]]["modifiers"]
+			made_bonus += "\n[color=%s]%s %s: %s[/color]" % [row[0], house["name"], row[1], ", ".join(mods.map(func(m): return Words.modifier(m)))]
 	return true
 
 func _on_remove() -> void:

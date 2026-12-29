@@ -15,20 +15,20 @@ SHARE = 0.13        # of a category, for each house
 
 MAKERS = [
     {"id": "halvorn", "name": "Halvorn Works", "color": "d98a3d", "desc": "Heavy, plain and hard to break.",
-     "tiers": [{"count": 3, "modifiers": [{"stat": "durability", "op": "add", "value": 8}, {"stat": "reliability", "op": "add", "value": 3}]},
-               {"count": 5, "modifiers": [{"stat": "recoil_v", "op": "mul_pct", "value": -8}, {"stat": "recoil_h", "op": "mul_pct", "value": -8}]}]},
+     "tiers": [{"count": 4, "modifiers": [{"stat": "durability", "op": "add", "value": 8}, {"stat": "reliability", "op": "add", "value": 3}]},
+               {"count": 6, "modifiers": [{"stat": "recoil_v", "op": "mul_pct", "value": -8}, {"stat": "recoil_h", "op": "mul_pct", "value": -8}]}]},
     {"id": "kestrel", "name": "Kestrel-Vane", "color": "5fb0e6", "desc": "Light parts for quick hands.",
-     "tiers": [{"count": 3, "modifiers": [{"stat": "handling", "op": "add", "value": 4}]},
-               {"count": 5, "modifiers": [{"stat": "reload_time", "op": "mul_pct", "value": -12}, {"stat": "handling", "op": "add", "value": 3}]}]},
+     "tiers": [{"count": 4, "modifiers": [{"stat": "handling", "op": "add", "value": 4}]},
+               {"count": 6, "modifiers": [{"stat": "reload_time", "op": "mul_pct", "value": -12}, {"stat": "handling", "op": "add", "value": 3}]}]},
     {"id": "ombra", "name": "Ombra", "color": "9a86d6", "desc": "Quiet, cool and out of sight.",
-     "tiers": [{"count": 3, "modifiers": [{"stat": "noise", "op": "add", "value": -5}]},
-               {"count": 5, "modifiers": [{"stat": "heat_gain", "op": "mul_pct", "value": -15}, {"stat": "noise", "op": "add", "value": -5}]}]},
+     "tiers": [{"count": 4, "modifiers": [{"stat": "noise", "op": "add", "value": -5}]},
+               {"count": 6, "modifiers": [{"stat": "heat_gain", "op": "mul_pct", "value": -15}, {"stat": "noise", "op": "add", "value": -5}]}]},
     {"id": "vanta", "name": "Vanta", "color": "6fc49a", "desc": "Made for one exact shot.",
-     "tiers": [{"count": 3, "modifiers": [{"stat": "spread", "op": "mul_pct", "value": -8}]},
-               {"count": 5, "modifiers": [{"stat": "steadiness", "op": "add", "value": 5}, {"stat": "range", "op": "mul_pct", "value": 8}]}]},
+     "tiers": [{"count": 4, "modifiers": [{"stat": "spread", "op": "mul_pct", "value": -8}]},
+               {"count": 6, "modifiers": [{"stat": "steadiness", "op": "add", "value": 5}, {"stat": "range", "op": "mul_pct", "value": 8}]}]},
     {"id": "halo_forge", "name": "Halo Forge", "color": "e06c8c", "desc": "Faster, louder, more of it.",
-     "tiers": [{"count": 3, "modifiers": [{"stat": "fire_rate", "op": "mul_pct", "value": 6}]},
-               {"count": 5, "modifiers": [{"stat": "damage", "op": "mul_pct", "value": 6}, {"stat": "magazine_size", "op": "mul_pct", "value": 10}]}]},
+     "tiers": [{"count": 4, "modifiers": [{"stat": "fire_rate", "op": "mul_pct", "value": 6}]},
+               {"count": 6, "modifiers": [{"stat": "damage", "op": "mul_pct", "value": 6}, {"stat": "magazine_size", "op": "mul_pct", "value": 10}]}]},
 ]
 # one part from every house
 VARIETY = {"id": "variety", "name": "Variety pack", "makers": 5, "modifiers": [{"stat": "steadiness", "op": "add", "value": 4}]}

@@ -302,7 +302,7 @@ func _test_ammo_and_units() -> void:
 	_test_cycle()
 	_test_makers()
 
-## Parts of one house help each other, from the third on; a part that counts for nothing does not.
+## Parts of one house help each other, from the fourth on; a part that counts for nothing does not.
 func _test_makers() -> void:
 	var b := _filled("rcv_harrow_standard")
 	var made := func(h: String, k: int):
@@ -315,17 +315,17 @@ func _test_makers() -> void:
 			i += 1
 	made.call("", 0)
 	var plain: Dictionary = Stats.compute(b)["build"]
-	made.call("halvorn", 2)
-	check(is_equal_approx(Stats.compute(b)["build"]["durability"], plain["durability"]), "two parts of a house bring nothing")
 	made.call("halvorn", 3)
+	check(is_equal_approx(Stats.compute(b)["build"]["durability"], plain["durability"]), "three parts of a house bring nothing")
+	made.call("halvorn", 4)
 	var three: Dictionary = Stats.compute(b)["build"]
-	check(is_equal_approx(three["durability"], minf(100.0, plain["durability"] + 8.0)) and is_equal_approx(three["recoil_v"], plain["recoil_v"]), "three make it last longer")
-	made.call("halvorn", 5)
-	check(Stats.compute(b)["build"]["recoil_v"] < plain["recoil_v"] - 1.0, "five also cut the recoil")
-	made.call("kestrel", 3)
+	check(is_equal_approx(three["durability"], minf(100.0, plain["durability"] + 8.0)) and is_equal_approx(three["recoil_v"], plain["recoil_v"]), "four make it last longer")
+	made.call("halvorn", 6)
+	check(Stats.compute(b)["build"]["recoil_v"] < plain["recoil_v"] - 1.0, "six also cut the recoil")
+	made.call("kestrel", 4)
 	check(is_equal_approx(Stats.compute(b)["build"]["handling"], plain["handling"] + 4.0), "handling is counted once for the gun")
 	var m := Stats.makers_of(b, {b.root["uid"]: true})
-	check(m["count"]["kestrel"] == 2 and m["modifiers"].is_empty(), "a refused part does not count")
+	check(m["count"]["kestrel"] == 3 and m["modifiers"].is_empty(), "a refused part does not count")
 	for id in PartDB._made_by:
 		if PartDB.parts.has(id):
 			PartDB.parts[id]["maker"] = PartDB._made_by[id]

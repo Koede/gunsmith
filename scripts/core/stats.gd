@@ -145,7 +145,8 @@ static func mods_of(node: Dictionary) -> Array:
 
 const HELD := ["handling", "steadiness"]          # worked out for the whole gun, not for each barrel
 
-## Parts of one house help each other (handoff feature 15, rule 16): {"count": {house: n}, "modifiers": [...], "variety": bool}.
+## Parts of one house help each other (handoff feature 15, rule 16): {"count": {house: n}, "modifiers": [...], "variety": bool,
+## "tiers": [[house, index], ...]}.
 static func makers_of(build: Build, off: Dictionary) -> Dictionary:
 	var count := {}
 	for n in build.all_nodes():
@@ -153,14 +154,18 @@ static func makers_of(build: Build, off: Dictionary) -> Dictionary:
 		if h != "" and not off.has(n["uid"]):
 			count[h] = count.get(h, 0) + 1
 	var mods := []
+	var tiers := []                        # [house, which tier] for each one reached
 	for h in count:
-		for t in PartDB.makers[h]["tiers"]:
+		for i in PartDB.makers[h]["tiers"].size():
+			var t: Dictionary = PartDB.makers[h]["tiers"][i]
 			if count[h] >= int(t["count"]):
 				mods.append_array(t["modifiers"])
+				tiers.append([h, i])
 	var all: bool = count.size() >= int(PartDB.variety["makers"])
 	if all:
 		mods.append_array(PartDB.variety["modifiers"])
-	return {"count": count, "modifiers": mods, "variety": all}
+		tiers.append(["variety", 0])
+	return {"count": count, "modifiers": mods, "variety": all, "tiers": tiers}
 
 ## Full computation. Returns {build:{stat:value}, units:[{id, caliber, stats, state}], conditional: n, idle: n}.
 ## `build` holds "_dormant": true when no unit can fire. Refused parts keep their weight and count for nothing else.

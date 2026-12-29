@@ -217,8 +217,10 @@ static func slot_row(c: Control, id: String, title: String, required: bool, curr
 	if current:
 		c.draw_style_box(_box(Color.TRANSPARENT, CYAN, 2), Rect2(x - 6.0, 0, c.size.x - x + 6.0, c.size.y))
 
-static func chip(c: Control, title: String, current: bool, square := false) -> void:
+static func chip(c: Control, title: String, current: bool, square := false, stripe := Color.TRANSPARENT) -> void:
 	c.draw_style_box(_box(Color(0.20, 0.55, 0.68) if current else CARD, Color.TRANSPARENT, 0, 6 if square else 16), Rect2(0, 2, c.size.x, c.size.y - 4))
+	if stripe.a > 0.0:                      # the same colour as under the cards
+		c.draw_rect(Rect2(14, c.size.y - 7, c.size.x - 28, 2.5), stripe)
 	_text(c, title, Vector2(0, c.size.y * 0.5 - 10), c.size.x, 14, Color.WHITE if current else Color(0.82, 0.85, 0.89), 1, true)
 
 static func chip_width(title: String) -> float:
