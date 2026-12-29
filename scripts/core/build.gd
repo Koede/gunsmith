@@ -112,6 +112,13 @@ func install(parent: Dictionary, key: String, part_id: String) -> Dictionary:
 			_reseat(old, node)
 			_wrap(old, node)
 	_feed_units(node)
+	if PartDB.get_part(part_id).get("category", "") == "magazine":        # a new magazine comes full; the gun cuts the number to size
+		for u in fire_units():
+			var up: Array = []
+			walk(func(n, _p): up.append(n["uid"]), u["node"])
+			if node["uid"] in up and u["node"].has("state"):
+				u["node"]["state"]["mag"] = 1e6
+				u["node"]["state"]["chamber"] = 1
 	return node
 
 ## An adapter, coupler or mount goes in between: the part it is fitted over moves into the adapter's own slot when that takes it.
@@ -367,6 +374,8 @@ func swap_receiver(part_id: String) -> Dictionary:
 			# bundle is seated afresh too, because the new receiver may have another magazine well
 			var fresh := make_node(want, unit["finish"])
 			_reseat(unit, fresh)
+			if unit.has("state"):                 # the barrel stays as hot and dirty as it was
+				fresh["state"] = unit["state"]
 			node["children"][slot_id] = fresh
 	return node
 

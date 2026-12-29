@@ -432,7 +432,9 @@
     }
    }
   ],
-  "tags": [],
+  "tags": [
+   "rail_any"
+  ],
   "fits": {
    "type": "handguard",
    "standard": "hg_a",

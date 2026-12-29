@@ -20,6 +20,7 @@ const STOPPAGES := {
 	"short_stroke": {"name": "Short stroke", "clear": "Rack", "time": 1.2, "says": "The action did not travel all the way"},
 }
 
+var path: Array = []                    # where it sits in the build
 var unit: Dictionary                    # the fire unit's node in the build
 var stats: Dictionary
 var state: Dictionary                   # chamber, mag, heat, foul, shots, stop, causes
@@ -50,7 +51,8 @@ var since := 99.0                       # seconds since the last shot
 
 static func for_unit(build: Build, info: Dictionary) -> GunCycle:
 	var c := GunCycle.new()
-	c.unit = build.node_at(info["path"])
+	c.path = info["path"]
+	c.unit = build.node_at(c.path)
 	c.stats = info["stats"]
 	var tags := PartDB.tags_of(build.root["id"])
 	for t in tags:
@@ -101,6 +103,8 @@ static func for_unit(build: Build, info: Dictionary) -> GunCycle:
 		if not c.state.has(k):
 			c.state[k] = fresh[k]
 	c.state["mag"] = clampi(int(c.state["mag"]), 0, c.full_mag())
+	if c.state.has("at"):                   # it went on cooling on the bench, or while the game was closed
+		c._cool(maxf(0.0, Time.get_unix_time_from_system() - float(c.state["at"])))
 	if not STOPPAGES.has(c.state["stop"]):
 		c.state["stop"] = ""
 	c.unit["state"] = c.state
@@ -148,9 +152,9 @@ func margin(step: String) -> Array:
 	var heat: float = state["heat"]
 	var off := []
 	off.append(["an unreliable build", (78.0 - float(stats.get("reliability", 78.0))) * 0.5])
-	off.append(["dirt in the action", foul * (30.0 if step != "pin" else 18.0)])
+	off.append(["dirt in the action", foul * (25.0 if step != "pin" else 15.0)])
 	if step == "eject":
-		off.append(["a hot chamber", 14.0 if heat >= CRITICAL else 7.0 if heat >= HOT else 0.0])
+		off.append(["a hot chamber", 12.0 if heat >= CRITICAL else 6.0 if heat >= HOT else 0.0])
 	elif step == "feed":
 		off.append(["a magazine filled to the brim", 5.0 if int(state["mag"]) >= capacity - 2 and capacity > 20 else 0.0])
 	elif step == "gas":
@@ -256,11 +260,12 @@ func clear() -> void:
 func handling_scale() -> float:
 	return clampf(1.0 + 0.004 * (50.0 - float(stats.get("handling", 50.0))), 0.7, 1.5)
 
-## An empty gun takes a little longer: the action has to be sent home. For a tube this is the time of one round.
+## An empty gun takes a little longer: the action has to be sent home. For a tube this is the time of one round; a full tube
+## takes 2.2 times the gun's reload time, however long it is (feature 09).
 func reload_time() -> float:
 	var t := float(stats.get("reload_time", 2.4)) * handling_scale()
 	if loose():
-		return t * 0.6
+		return maxf(0.22, t * 2.2 / maxf(full_mag(), 1))
 	return t * (1.15 if int(state["chamber"]) == 0 else 1.0)
 
 ## Tubes are filled round by round, and firing stops it: what is in is in.
@@ -293,15 +298,24 @@ func clean() -> void:
 	state["foul"] = 0.0
 	state["heat"] = 0.0
 
+func _cool(seconds: float) -> void:
+	state["heat"] = float(state["heat"]) * pow(2.0, -minf(seconds, 9999.0) * cool_mult / 14.0)
+	if float(state["heat"]) < 0.5:
+		state["heat"] = 0.0
+
+## A hot barrel shoots wider (feature 06 rule 19).
+func heat_spread() -> float:
+	return 1.30 if float(state["heat"]) >= CRITICAL else 1.18 if float(state["heat"]) >= HOT else 1.0
+
 func tick(delta: float) -> void:
-	state["heat"] = float(state["heat"]) * pow(2.0, -delta * cool_mult / 14.0) - (bleed_s * delta if since < 1.0 else 0.0)
+	_cool(delta)
+	state["heat"] = maxf(0.0, float(state["heat"]) - (bleed_s * delta if since < 1.0 else 0.0))
+	state["at"] = Time.get_unix_time_from_system()
 	since += delta
 	if kicks_clear and state["stop"] == "stovepipe" and since > 0.3:
 		clear()
 	if foul_s > 0.0 and since > 5.0:
 		state["foul"] = maxf(0.0, float(state["foul"]) - foul_s * delta)
-	if float(state["heat"]) < 0.5:
-		state["heat"] = 0.0
 
 ## The ways this gun can fire, simplest first: what the receiver does, replaced by a selector's own list, plus what a trigger adds.
 static func modes_of(build: Build) -> Array:

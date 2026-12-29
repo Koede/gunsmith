@@ -72,7 +72,7 @@ func _draw() -> void:
 			draw_arc(mid, tube * 0.93, 0, TAU, 80, Color(0.35, 0.37, 0.4, 0.5), 1.5, true)
 		draw_circle(mid, 2.6, Color(1.0, 0.15, 0.1), true, -1.0, true)
 	elif g.ads < 0.5 and g.action.is_empty():
-		var gap := 7.0 + float(g.chosen()[0].stats.get("spread", 5.0)) * 1.4 if not g.units.is_empty() else 10.0
+		var gap: float = 7.0 + float(g.chosen()[0].stats.get("spread", 5.0)) * g.chosen()[0].heat_spread() * 1.4 if not g.units.is_empty() else 10.0
 		for d in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
 			draw_line(mid + d * gap, mid + d * (gap + 8.0), Color(1, 1, 1, 0.8), 2.0)
 	var struck := 1.0 - (g._clock - g._hit_t) / 0.22        # it hit: seen even when the kick throws the target out of the glass
@@ -225,6 +225,9 @@ func _working(at: Vector2) -> void:
 	for a in range_node.active:
 		var good: bool = Words.good(a["m"]["stat"], float(a["m"].get("value", 0.0)))
 		seen["%s %s" % [a["id"], good]] = ["%s: %s" % [_up(Words.state(a["m"]["state"])), PartDB.get_part(a["id"])["name"]], good]        # the last step of a ladder says it
+	for u: GunCycle in range_node.chosen():
+		if u.heat_spread() > 1.0:
+			seen["hot"] = ["Hot barrel: wider groups", false]
 	var lines: Array = seen.values()
 	if lines.size() > 3:
 		lines = lines.slice(0, 2) + [["and %d more" % (lines.size() - 2), true]]

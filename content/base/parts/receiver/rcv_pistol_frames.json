@@ -727,6 +727,7 @@
    "cycle:blowback",
    "fam:pistol",
    "feed:box",
+   "fold_hinge",
    "heat_gauge",
    "layout:conventional",
    "mode:auto",
@@ -864,7 +865,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_stock",
-    "role": "stock"
+    "role": "stock",
+    "also_accepts": [
+     "stk_fold"
+    ]
    }
   ],
   "special": "Spool Meter: fire rate ramps up while held, and a full meter triggers a short cooldown",
@@ -1681,6 +1685,7 @@
    "cycle:blowback",
    "fam:pistol",
    "feed:box",
+   "fold_hinge",
    "layout:conventional",
    "mode:semi",
    "muzzle_mount",
@@ -1830,7 +1835,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_stock",
-    "role": "stock"
+    "role": "stock",
+    "also_accepts": [
+     "stk_fold"
+    ]
    }
   ],
   "special": "Brace Mode: the handling penalty vanishes when a brace is fitted",

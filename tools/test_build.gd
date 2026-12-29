@@ -330,6 +330,25 @@ func _test_ammo_and_units() -> void:
 		cut.append(100.0 - Stats.fold(100.0, range(n).map(func(_i): return part.call("mul_pct", -20)), "recoil_v"))
 	check(is_equal_approx(cut[0], 20.0) and cut[1] < 40.0 and cut[1] > 30.0 and cut[3] > cut[2] and cut[4] < 76.0, "recoil cuts fade: %s" % [cut])
 	check(is_equal_approx(Stats.fold(100.0, range(4).map(func(_i): return part.call("mul_pct", 20)), "recoil_v"), 180.0), "added recoil counts in full")
+	# --- heat and dirt stay with the barrel, heat goes with time, and a new magazine is full
+	var worn := _filled("rcv_harrow_standard")
+	var fired := GunCycle.for_unit(worn, Stats.compute(worn)["units"][0])
+	fired.state.merge({"heat": 80.0, "foul": 40.0, "mag": 3, "stop": "stovepipe", "at": Time.get_unix_time_from_system() - 14.0}, true)
+	var colder := GunCycle.for_unit(worn, Stats.compute(worn)["units"][0])
+	check(colder.state["heat"] > 30.0 and colder.state["heat"] < 48.0 and colder.state["foul"] == 40.0, "a gun left alone cools (%.1f)" % colder.state["heat"])
+	worn = Saves.unpack(Saves.pack(worn))
+	check(worn.root["children"]["fu_1"]["state"].has("at"), "a save knows when the gun was hot")
+	worn.swap_receiver("rcv_ridge_r1")
+	check(worn.root["children"]["fu_1"]["state"]["foul"] == 40.0 and worn.root["children"]["fu_1"]["state"]["stop"] == "stovepipe", "another receiver does not clean the barrel")
+	worn.install(worn.root["children"]["fu_1"], "feed", worn.root["children"]["fu_1"]["children"]["feed"]["id"])
+	var filled := GunCycle.for_unit(worn, Stats.compute(worn)["units"][0])
+	check(int(filled.state["mag"]) == filled.full_mag(), "a new magazine comes full (%d of %d)" % [filled.state["mag"], filled.full_mag()])
+	filled.state["heat"] = 75.0
+	check(filled.heat_spread() > 1.0, "a hot barrel shoots wider")
+	for id in ["rcv_barrow_pump", "rcv_dry_creek_lever"]:
+		var tube := _filled(id)
+		var t := GunCycle.for_unit(tube, Stats.compute(tube)["units"][0])
+		check(t.loose() and absf(t.reload_time() * t.full_mag() - 2.2 * float(t.stats["reload_time"]) * t.handling_scale()) < 0.6, "%s: a whole tube takes 2.2 times the reload time" % id)
 	# --- you look through one glass: a second one helps a quarter as much
 	var glass := func(v, kind): return {"m": {"stat": "spread", "op": "mul_pct", "value": v}, "kind": kind}
 	var single := 100.0 - Stats.fold(100.0, [glass.call(-16, "glass:optic")], "spread")
