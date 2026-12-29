@@ -376,6 +376,9 @@ func swap_receiver(part_id: String) -> Dictionary:
 			_reseat(unit, fresh)
 			if unit.has("state"):                 # the barrel stays as hot and dirty as it was
 				fresh["state"] = unit["state"]
+				if rec.get("tags", []).any(func(t): return t in ["layout:revolver", "layout:break_action"]):
+					for k in ["stop", "causes"]:       # a cylinder cannot have a rifle's stoppage
+						fresh["state"].erase(k)
 			node["children"][slot_id] = fresh
 	return node
 

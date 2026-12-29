@@ -18,6 +18,16 @@ static func total(build: Build, stat: String) -> float:
 			"weight": t += float(rec.get("mass_kg", 0.0))
 	return t
 
+## "With magnum ammo" asks what is loaded, not what the parts could take: on a gun for two families only one counts at a time.
+static func _with_ammo(tags: Dictionary, when, loaded: Dictionary) -> Dictionary:
+	if loaded.is_empty() or not "fam:" in str(when) or when is Dictionary and when.get("scope", "build") == "self":
+		return tags
+	var t := loaded.duplicate()
+	for k in tags:
+		if not String(k).begins_with("fam:"):
+			t[k] = true
+	return t
+
 static func _when_ok(m: Dictionary, tags: Dictionary) -> bool:
 	if not m.has("when"):
 		return true
@@ -209,6 +219,16 @@ static func _compute(build: Build, now: Dictionary) -> Dictionary:
 		chains.append(ch)
 		if not ch["state"] in DEAD:
 			live_units += 1
+	var loaded := {}                                      # uid -> families of the rounds in its fire unit; 0: of the whole gun
+	for i in units.size():
+		var cal := Validator.active_caliber(build, units[i]["node"])
+		var fam: String = PartDB.calibers.get(cal, {}).get("caliber_family", "")
+		if fam != "":
+			var inside: Array = []
+			_collect(units[i]["node"], inside)
+			for x in inside:
+				loaded[x["uid"]] = {"fam:" + fam: true}
+			loaded[0] = loaded.get(0, {}).merged({"fam:" + fam: true})
 	var applies := {}                                  # uid -> modifiers that hold on this gun
 	for n in build.all_nodes():
 		var list := []
@@ -224,7 +244,7 @@ static func _compute(build: Build, now: Dictionary) -> Dictionary:
 					live = Moment.holds(m["state"], Moment.for_part(now, n) if Moment.counts_use(m) else now)
 				if not live:
 					continue
-				if m.has("when") and not _when_ok(m, Validator.tags_in_scope(build, pm, n, m["when"].get("scope", "build") if m["when"] is Dictionary else "build", tags)):
+				if m.has("when") and not _when_ok(m, _with_ammo(Validator.tags_in_scope(build, pm, n, m["when"].get("scope", "build") if m["when"] is Dictionary else "build", tags), m["when"], loaded.get(n["uid"], loaded.get(0, {})))):
 					out["idle"] += 1
 				else:
 					list.append({"m": m, "kind": kind})

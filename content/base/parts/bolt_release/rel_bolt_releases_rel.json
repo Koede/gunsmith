@@ -266,9 +266,7 @@
    }
   ],
   "tags": [],
-  "deferred": [
-   "deferred: no gloves in v1"
-  ],
+  "deferred": [],
   "fits": {
    "type": "bolt_release",
    "standard": "rel_a",

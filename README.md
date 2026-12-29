@@ -68,7 +68,7 @@ The chips filter the list. Drag the handle to make the sheet taller or put it aw
 | Drills | G | **Drills** |
 | Back to the bench | B or Esc | **Bench** |
 
-The dropdown starts with seven finished example builds (★), then lists all 104 receivers (grouped by class). Picking a receiver seats its default fire-unit bundle and auto-fills the required slots and the common optional ones. Swapping the receiver keeps every part that still fits and shelves the rest.
+The dropdown starts with eight finished example builds (★), then lists all 104 receivers (grouped by class). Picking a receiver seats its default fire-unit bundle and auto-fills the required slots and the common optional ones. Swapping the receiver keeps every part that still fits and shelves the rest.
 
 ## Layout
 

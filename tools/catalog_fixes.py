@@ -379,3 +379,11 @@ for _p, _c in {"trg_sniper_hair_wall": 190, "trg_cadence_match": 200, "trg_custo
 
 # Shells need the long cylinder of the Magpie Two-Bore; the ordinary one is for the short rounds revolvers fire.
 add("mag_revolving_cylinder", ammo={"accepts_families": ["pistol", "mag"]})
+
+# These work now; the notes that put them off are out of date.
+for _p in ("trg_cadence_match", "trg_roller_match", "rel_triangle_pad", "rcv_gambler_lever_scatter"):
+    add(_p, set={"deferred": []})
+add("opt_dual_aperture_flip", set={"special": "Toggle: large gives aiming +2, small gives accuracy +2"})
+add("hg_carbine_short_guard", set={"special": "Corner-Cut: handles even better indoors"})
+add("mag_grip_extension_plate", set={"special": "A fuller grip: less recoil"})
+_bal("saf_paddle_selector", "Paddle Selector", ("steadiness", ADD, 2.5), ("handling", ADD, 1.5))    # the grip safety beat it outright

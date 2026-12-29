@@ -117,6 +117,7 @@ var ammo: Array = []                   # rows of the open list of rounds, or emp
 var ammo_page := 0
 var fun := {}                          # switches for fun that are on (feature 14 rule 31); gone when you leave
 var fun_open := false
+var _tap := {}                         # a finger that went down on the ammo box and has not moved yet
 const FUN := [["giant", "Giant targets", "Paper and steel at twice the size"], ["slow", "Slow motion", "Everything at two fifths of its speed"],
 	["low_gravity", "Low gravity", "Cases, cans and splinters float"], ["touchy", "Everything explodes", "Whatever breaks on the table goes off"]]
 var _before := {}                      # target, distance, lights and gun as they were before it
@@ -840,8 +841,9 @@ func set_target(kind: String) -> void:
 				t["down"] = 2.0
 				t["lie"] = 1.0
 				_targets.append(t)
-				_bar(Vector3(0.05, at[1] - 0.2, 0.05), Vector3(at[0], (at[1] - 0.2) * 0.5, -0.03))
-				_bar(Vector3(0.36, 0.05, 0.12), Vector3(at[0], at[1] - 0.2, -0.03))
+				var foot: float = at[1] - 0.175 * big() - 0.025
+				_bar(Vector3(0.05, foot, 0.05), Vector3(at[0], foot * 0.5, -0.03))
+				_bar(Vector3(0.36, 0.05, 0.12), Vector3(at[0], foot, -0.03))
 		"Table":
 			junk = RangeJunk.new()
 			junk.gravity = gravity()
@@ -882,6 +884,7 @@ func _run_pops(delta: float) -> void:
 			_pop = next.pick_random()
 			_pop_t = 0.0
 			_targets[_pop]["down"] = 0.0
+			_targets[_pop]["swing"] = 0.0
 			sfx.play("click", -14.0, 0.7)
 		return
 	_pop_t += delta
@@ -895,7 +898,7 @@ func _run_pops(delta: float) -> void:
 	_pop = -1
 	_pop_t = randf_range(0.7, 2.0)
 	if pops >= POPS and drill == null:
-		if not shots.is_empty():
+		if string_shot > 0:
 			_close_string()
 		_pops_again(4.0)
 
@@ -1078,7 +1081,7 @@ func load_with(row: Dictionary) -> void:
 	_load_gun()
 	mode = was["mode"] if was["mode"] in modes else mode
 	link = was["link"] if was["link"] in links else link
-	new_string()
+	set_target(target_kind)                 # half a round of plates with the old ammo does not count for the new
 	_streak = 0
 	_touched()
 	press_reload()
@@ -1801,8 +1804,8 @@ func _rest_feed(i: int) -> void:
 
 func _process(delta: float) -> void:
 	_clock += delta
-	card_age += delta
-	message_age += delta
+	card_age += delta / Engine.time_scale       # read at the same pace in slow motion
+	message_age += delta / Engine.time_scale
 	_cool = maxf(-delta, _cool - delta)      # what is left over of a frame counts for the next shot
 	if _save_in > 0.0:
 		_save_in -= delta
@@ -2132,14 +2135,22 @@ func _input(ev: InputEvent) -> void:
 		if ev.pressed:
 			var z := hud.zone_at(ev.position)
 			_touches[ev.index] = z if z != "" else "look"
-			if z != "":
+			if z == "ammo" and ammo.is_empty():       # the box lies where a thumb aims: it opens on a tap, not on a drag
+				_touches[ev.index] = "look"
+				_tap = {"finger": ev.index, "at": ev.position}
+			elif z != "":
 				_press(z)
 		else:
+			if _tap.get("finger", -1) == ev.index:
+				_tap = {}
+				_press("ammo")
 			if _touches.get(ev.index, "") == "fire":
 				release_fire()
 			_touches.erase(ev.index)
 		get_viewport().set_input_as_handled()
 	elif ev is InputEventScreenDrag:
+		if _tap.get("finger", -1) == ev.index and ev.position.distance_to(_tap["at"]) > 12.0:
+			_tap = {}
 		if _touches.get(ev.index, "") in ["look", "fire"]:        # the thumb on Fire can steer as well
 			turn(ev.relative)
 		get_viewport().set_input_as_handled()

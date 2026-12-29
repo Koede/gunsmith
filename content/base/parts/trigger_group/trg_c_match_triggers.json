@@ -190,9 +190,7 @@
   "tags": [
    "match_trigger"
   ],
-  "deferred": [
-   "deferred: no rapid-fire bonus decay exists in v1"
-  ],
+  "deferred": [],
   "fits": {
    "type": "trigger_group",
    "standard": "trg_a",
@@ -361,9 +359,7 @@
   "tags": [
    "match_trigger"
   ],
-  "deferred": [
-   "deferred: the Stb bonus holds at sustained semi rate (no rapid-fire decay exists in v1)"
-  ],
+  "deferred": [],
   "fits": {
    "type": "trigger_group",
    "standard": "trg_a",
@@ -371,7 +367,7 @@
   },
   "mass_kg": 0.06,
   "rarity": 1,
-  "price": 200,
+  "price": 375,
   "complexity": 1,
   "special": "Steady Cadence: the steadiness bonus doubles from the third shot of a string in semi auto",
   "category": "trigger_group",

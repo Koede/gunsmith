@@ -1620,10 +1620,7 @@
    "trick_reload",
    "tube_under"
   ],
-  "deferred": [
-   "deferred: a perfect spin-reload sets the next shell to Dmg +1 (the trick-reload minigame is deferred)",
-   "extra.style` is stored"
-  ],
+  "deferred": [],
   "ammo": {
    "accepts_families": [
     "shot"

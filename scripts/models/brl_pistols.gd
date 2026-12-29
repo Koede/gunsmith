@@ -116,10 +116,10 @@ static func brl_vent_rib_revolver(d: Draw) -> void:
 # Magpie barrels: a bore wide enough for a shell with shallow rifling for the slug, black tube under a white rib.
 static func _magpie(d: Draw, long: float) -> void:
 	_tail(d, 10.4)
-	d.z("steel_dark")
+	d.z("metal")
 	B.tube(d, [0, 11.2, 8, 11.2, 11, 10.2, long - 12, 9.8, long - 9, 11.0, long - 1, 11.0, long, 10.2], 6.9)
 	d.z("nickel").solid([0, 7, 1, long - 4, 7, 1, long - 7, 14.5, 1, 0, 14.5, 1], -3.2, 3.2, 0.6)
-	d.z("steel_dark").solid([2, -7, 1, long * 0.62, -7, 1, long * 0.56, -17, 5, 8, -19, 5, 2, -17, 2], -5, 5, 1.6)
+	d.z("metal").solid([2, -7, 1, long * 0.62, -7, 1, long * 0.56, -17, 5, 8, -19, 5, 2, -17, 2], -5, 5, 1.6)
 	d.z("nickel").side2(Draw.oblong(long * 0.28, -12.6, long * 0.36, 3.2), 4.6, 5.6, 0.2)
 	for i in 6:
 		var a := i * TAU / 6.0

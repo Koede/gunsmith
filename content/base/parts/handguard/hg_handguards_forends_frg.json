@@ -537,7 +537,7 @@
     "role": "rail_cover"
    }
   ],
-  "special": "Corner-Cut: handling bonus doubled indoors",
+  "special": "Corner-Cut: handles even better indoors",
   "category": "handguard",
   "kind": "part",
   "requires": [],
@@ -545,7 +545,6 @@
   "requires_any": [],
   "scope": "build",
   "span": 1,
-  "length_mm": 154,
   "uid": 1645,
   "since": 1,
   "part_family": "hg_handguards_forends_frg"

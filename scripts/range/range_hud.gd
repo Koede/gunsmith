@@ -109,13 +109,17 @@ func _free_pills(x: float, keys: bool, touch: bool) -> float:
 	x = _pill("target", Vector2(x, 8), ("T  " if keys else "") + g.target_kind)
 	x = _pill("distance", Vector2(x, 8), ("D  " if keys else "") + "%d m" % g.distance)
 	x = _pill("clean", Vector2(x, 8), "C  Clean" if keys else "Clean")
-	x = _pill("lights", Vector2(x, 8), ("L  " if keys else "") + g.lights)
+	var narrow := size.x < 400.0               # the lights go down a row on a small phone
+	if not narrow:
+		x = _pill("lights", Vector2(x, 8), ("L  " if keys else "") + g.lights)
 	if not touch:
 		x = _pill("rest", Vector2(x, 8), ("Z  " if keys else "") + ("Stand up" if g.resting else "Rest on the counter"))
 	var won := RangeDrill.medals_won()
 	var label := ("G  " if keys else "") + ("Drills" if won == 0 else "Drills %d/%d" % [won, RangeDrill.all().size()])
 	var row := 54.0 if size.x < 560.0 else 8.0
 	x = _pill("drills", Vector2(8.0 if size.x < 560.0 else x, row), label)
+	if narrow:
+		x = _pill("lights", Vector2(x, row), g.lights)
 	return _pill("fun", Vector2(x, row), "U  Fun" if keys else "Fun", 0.0, PANEL if g.fun.is_empty() else Color(0.16, 0.44, 0.55, 0.85))
 
 func _thumbs(mid: Vector2, touch: bool) -> void:
@@ -459,7 +463,7 @@ func _target_view(at: Vector2, s: float) -> void:
 		for r in FiringRange.RINGS_CM:
 			draw_arc(c, r * k, 0, TAU, 40, Color(0.5, 0.5, 0.5, 0.6), 0.8, true)
 		for i in g.shots.size():
-			var p: Vector2 = g.shots[i]["at"]
+			var p: Vector2 = g.shots[i]["at"] / g.big()
 			if p.length() < 40.0 and g.shots[i]["hit"]:
 				var q := c + Vector2(p.x, -p.y).limit_length(27.5) * k
 				draw_circle(q, 2.8, CYAN if i == g.shots.size() - 1 else AMBER, true, -1.0, true)
@@ -475,7 +479,7 @@ func _target_view(at: Vector2, s: float) -> void:
 			var t: Dictionary = g._targets[i]
 			var row := g.target_kind == "Plates"       # they stand close together: spread over the picture
 			var q := c + Vector2((i - (n - 1) * 0.5) * (s - 16.0) / n if row else t["x"] / FiringRange.LANE_HALF * (s * 0.5 - 8.0), 0)
-			draw_circle(q, maxf(3.0, t["r"] * (48.0 if row else 60.0)), Color(0.35, 0.37, 0.4) if t["down"] > 0.0 else GREEN if t["swing"] > 0.0 else INK, true, -1.0, true)
+			draw_circle(q, maxf(3.0, t["r"] / g.big() * (48.0 if row else 60.0)), Color(0.35, 0.37, 0.4) if t["down"] > 0.0 else GREEN if t["swing"] > 0.0 else INK, true, -1.0, true)
 	var score := 0
 	for h in g.shots:
 		score += h["score"]

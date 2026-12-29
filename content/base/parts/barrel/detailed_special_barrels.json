@@ -849,6 +849,46 @@
     "op": "add",
     "value": -3,
     "label": "Magpie Short Barrel"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 160,
+    "label": "Magpie Short Barrel",
+    "when": {
+     "has": "fam:shot",
+     "scope": "fire_unit"
+    }
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -16,
+    "label": "Magpie Short Barrel",
+    "when": {
+     "has": "fam:shot",
+     "scope": "fire_unit"
+    }
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 40,
+    "label": "Magpie Short Barrel",
+    "when": {
+     "has": "fam:shot",
+     "scope": "fire_unit"
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 40,
+    "label": "Magpie Short Barrel",
+    "when": {
+     "has": "fam:shot",
+     "scope": "fire_unit"
+    }
    }
   ],
   "fits": {
@@ -888,7 +928,7 @@
   "rarity": 2,
   "complexity": 1,
   "span": 1,
-  "special": "Shells open up fast: best on what is close",
+  "special": "Shells open up fast and kick hard: best on what is close",
   "category": "barrel",
   "kind": "part",
   "part_family": "magpie",
@@ -933,6 +973,46 @@
     "op": "add",
     "value": -7,
     "label": "Magpie Long Barrel"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 130,
+    "label": "Magpie Long Barrel",
+    "when": {
+     "has": "fam:shot",
+     "scope": "fire_unit"
+    }
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -14,
+    "label": "Magpie Long Barrel",
+    "when": {
+     "has": "fam:shot",
+     "scope": "fire_unit"
+    }
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 30,
+    "label": "Magpie Long Barrel",
+    "when": {
+     "has": "fam:shot",
+     "scope": "fire_unit"
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 30,
+    "label": "Magpie Long Barrel",
+    "when": {
+     "has": "fam:shot",
+     "scope": "fire_unit"
+    }
    }
   ],
   "fits": {
@@ -972,7 +1052,7 @@
   "rarity": 2,
   "complexity": 1,
   "span": 1,
-  "special": "Reaches further with the slug and keeps the shell together",
+  "special": "The slug reaches further than from the short barrel, and shells stay a little closer together",
   "category": "barrel",
   "kind": "part",
   "part_family": "magpie",

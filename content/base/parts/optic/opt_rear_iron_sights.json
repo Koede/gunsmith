@@ -720,7 +720,7 @@
   "rarity": 2,
   "price": 45,
   "complexity": 1,
-  "special": "Toggle: large gives aiming +2, small gives accuracy +3. Switching takes 1 action.",
+  "special": "Toggle: large gives aiming +2, small gives accuracy +2",
   "category": "optic",
   "kind": "part",
   "requires": [],

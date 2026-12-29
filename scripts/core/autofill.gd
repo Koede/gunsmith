@@ -103,6 +103,10 @@ static func make_work(build: Build, keys: Array) -> void:
 			for key in ["barrel", "feed", "bolt"]:
 				if host.get("children", {}).has(key):
 					build.remove(host, key)
+	var own: String = PartDB.get_part(build.root["id"]).get("part_family", "")
+	for i in range(build.stash.size() - 1, -1, -1):          # its own barrel and feed may still be on the shelf
+		if i < build.stash.size() and own != "" and PartDB.get_part(build.stash[i]["node"]["id"]).get("part_family", "") == own:
+			build.put_back(i)
 	fill(build, keys)
 
 static func fill(build: Build, optional_ids: Array = COMMON, depth := 0) -> void:
