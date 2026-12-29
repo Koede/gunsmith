@@ -87,7 +87,7 @@
    {
     "stat": "spread",
     "op": "mul_pct",
-    "value": -32,
+    "value": -24,
     "label": "Grand Stack"
    },
    {

@@ -1002,11 +1002,14 @@
    {
     "stat": "damage",
     "op": "mul_pct",
-    "value": 24,
-    "label": "Breacher Pump",
-    "state": {
-     "hit_class": "barrier"
-    }
+    "value": 16,
+    "label": "Breacher Pump"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Breacher Pump"
    }
   ],
   "extra": {
@@ -1161,7 +1164,7 @@
     "role": "handguard"
    }
   ],
-  "special": "Breach Round: +3 damage versus barriers and doors",
+  "special": "Breach Round: a wide, heavy hit",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -1590,6 +1593,15 @@
     "op": "mul_pct",
     "value": -8,
     "label": "Gambler Lever Scatter"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 24,
+    "label": "Gambler Lever Scatter",
+    "state": {
+     "first_after": "reload"
+    }
    }
   ],
   "extra": {
@@ -1629,7 +1641,7 @@
     "manual"
    ]
   },
-  "special": "Flip-Cock: a perfect spin-reload sets the next shell to damage +1",
+  "special": "Flip-Cock: the first shell after a reload hits a quarter harder",
   "category": "receiver",
   "kind": "part",
   "requires": [],

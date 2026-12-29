@@ -23,7 +23,7 @@
     "value": 15,
     "label": "Rhythm Chain",
     "state": {
-     "beat_shots": {
+     "shot_in_string": {
       "eq": 3
      }
     }
@@ -42,7 +42,7 @@
   "rarity": 0,
   "price": 110,
   "complexity": 2,
-  "special": "Timed Pull: every 3rd on-beat shot damage +15%",
+  "special": "Timed Pull: the third shot of a string does damage +15%",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -126,8 +126,9 @@
     "value": -12,
     "label": "Metronome Pull",
     "state": {
-     "beat_gap_s": {
-      "lte": 0.1
+     "mode": "semi",
+     "shot_in_string": {
+      "gte": 2
      }
     }
    },
@@ -137,8 +138,9 @@
     "value": -12,
     "label": "Metronome Pull",
     "state": {
-     "beat_gap_s": {
-      "lte": 0.1
+     "mode": "semi",
+     "shot_in_string": {
+      "gte": 2
      }
     }
    }
@@ -153,7 +155,7 @@
   "rarity": 0,
   "price": 110,
   "complexity": 2,
-  "special": "Even Cadence: control +8 when shots land within 0.1s of the beat",
+  "special": "Even Cadence: recoil -12% from the second shot of a string in semi auto",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -400,7 +402,13 @@
    {
     "stat": "fire_rate",
     "op": "mul_pct",
-    "value": 30,
+    "value": 22,
+    "label": "Overdrive Trigger"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": -6,
     "label": "Overdrive Trigger"
    },
    {

@@ -10,8 +10,7 @@ Where the code differs from, or fills a gap in, `docs/design/HANDOFF.md`.
 - **Autofill** prefers a part with a detailed model among equally common ones.
 - **Side rails.** The catalog's `rail_side_l` and `rail_side_r` roles are read as one role, `rail_side`, so lights and lasers fit every
   guard with a side rail.
-- **Placeholder axes.** Placeholder models use the workbench axes (+X toward the muzzle, +Y up), not the handoff's -Z.
-  Convert when real art arrives.
+- **Axes.** Models use the workbench axes (+X toward the muzzle, +Y up), not the handoff's -Z.
 - **Optic mounting.** The importer gives every receiver an `optic_cut` slot (cut_s on pistols, revolvers, SMGs and exotics,
   cut_l elsewhere) and every barrel a front sight slot unless it has a fixed post.
 - **Pistol triggers.** The catalog has no `trg_p` trigger parts, so pistol and revolver trigger slots also accept `trg_a`.
@@ -60,6 +59,10 @@ Where the code differs from, or fills a gap in, `docs/design/HANDOFF.md`.
 - **Prices** of the 336 parts whose table has no cost column follow what the part does (`price_by_worth` in
   `tools/import_catalog.py`), and so does their rarity. They all cost 100 before. Quick fill does not
   look at these worked-out prices.
+- **One glass counts.** Scopes and reticles after the best one count a quarter (`SIGHT_FACTOR`): rails used to fill up with scopes. Iron sights are apart.
+- **Balance pass of 29 Dec** (end of `tools/catalog_fixes.py`): 60 parts that a cheaper sibling beat in every number got one thing they are best or
+  second best at, 26 that won everywhere were cut back, rifles start more reliable and levers steadier. About 157 parts are still beaten on numbers
+  alone; most of them are novelties, info gadgets and night sights.
 - Three adapters that could be chained into themselves for a bonus each time now go on once per chain.
 
 ## Range
@@ -90,7 +93,7 @@ bench; the model is lent, not copied.
   linking modules (feature 05) are not asked for.
 - **Table** (`junk.gd`): cans, bottles, melons, a crate and a keg as rigid bodies, frozen until the first hit. Broken pieces are
   only drawn, not simulated, to keep phones fast.
-- **Situations** (`scripts/core/moment.gd`): about 290 modifiers carry a `state` such as `{"braced": true}`. `now()` in range.gd says how things stand
+- **Situations** (`scripts/core/moment.gd`): about 360 modifiers carry a `state` such as `{"braced": true}`. `now()` in range.gd says how things stand
   for a barrel's next shot, `Stats.compute(build, now)` counts the ones that hold, and the screen names them in green. Each mix of conditions is worked out
   once and kept. Conditions the range has no notion of (weather, moving, armor) are in `Moment.NOT_YET`; the part's card says so. How the gun is held,
   folded and hung with add-ons counts on the bench too. A string of fire ends after 2 s (D-231); a pause is 1 s.

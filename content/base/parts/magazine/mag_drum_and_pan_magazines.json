@@ -754,6 +754,12 @@
     "op": "add",
     "value": 15,
     "label": "Tanker Drum"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -6,
+    "label": "Tanker Drum"
    }
   ],
   "tags": [
@@ -820,11 +826,11 @@
   "forbids": [],
   "requires_any": [],
   "scope": "build",
-  "rarity": 1,
+  "rarity": 0,
   "complexity": 1,
   "span": 1,
   "price_guessed": true,
-  "price": 135,
+  "price": 125,
   "uid": 1208,
   "since": 1,
   "part_family": "mag_drum_and_pan_magazines"

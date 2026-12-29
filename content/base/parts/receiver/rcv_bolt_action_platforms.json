@@ -1195,6 +1195,12 @@
     "op": "mul_pct",
     "value": 8,
     "label": "Split-Frame Packer"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 8,
+    "label": "Split-Frame Packer"
    }
   ],
   "extra": {

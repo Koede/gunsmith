@@ -1416,6 +1416,30 @@
     "op": "add",
     "value": -9,
     "label": "Bastion Gun"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 5,
+    "label": "Bastion Gun"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Bastion Gun"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Bastion Gun"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 6,
+    "label": "Bastion Gun"
    }
   ],
   "extra": {
@@ -1851,7 +1875,7 @@
    {
     "stat": "handling",
     "op": "add",
-    "value": -3,
+    "value": 8,
     "label": "Pacer Light Support"
    }
   ],

@@ -254,6 +254,12 @@
     "op": "mul_pct",
     "value": 10,
     "label": "Gate-Loaded Rotary"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Gate-Loaded Rotary"
    }
   ],
   "tags": [
@@ -285,7 +291,7 @@
   "complexity": 1,
   "span": 1,
   "price_guessed": true,
-  "price": 25,
+  "price": 35,
   "uid": 1243,
   "since": 1,
   "part_family": "mag_internal_and_fixed_magazines"

@@ -21,7 +21,7 @@
    "noise": 70,
    "heat_gain": 30,
    "durability": 80,
-   "reliability": 78,
+   "reliability": 86,
    "handling": 70,
    "steadiness": 50,
    "reload_time": 2.4
@@ -308,7 +308,7 @@
    "noise": 70,
    "heat_gain": 30,
    "durability": 80,
-   "reliability": 78,
+   "reliability": 86,
    "handling": 70,
    "steadiness": 50,
    "reload_time": 2.4

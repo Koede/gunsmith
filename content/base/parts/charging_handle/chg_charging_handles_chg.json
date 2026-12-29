@@ -77,7 +77,14 @@
   "name": "Oversized Gripper",
   "desc": "Big paddle, glove-friendly",
   "impl": "D",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Oversized Gripper"
+   }
+  ],
   "tags": [],
   "deferred": [
    "deferred: no gloves in v1"
@@ -113,7 +120,13 @@
    {
     "stat": "handling",
     "op": "add",
-    "value": -1.5,
+    "value": 4,
+    "label": "Compact Nub"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 6,
     "label": "Compact Nub"
    }
   ],
@@ -198,6 +211,12 @@
     "stat": "reliability",
     "op": "add",
     "value": 4,
+    "label": "Fixed-Fold Handle"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 3,
     "label": "Fixed-Fold Handle"
    }
   ],
@@ -319,7 +338,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": -5,
+    "value": -8,
     "label": "Quiet-Charge"
    },
    {
@@ -413,7 +432,14 @@
   "name": "Mirror Lever",
   "desc": "Pure left side",
   "impl": "D",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 4,
+    "label": "Mirror Lever"
+   }
+  ],
   "tags": [],
   "deferred": [
    "deferred: handedness is not modeled in v1"

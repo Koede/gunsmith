@@ -48,8 +48,7 @@
   "rarity": 0,
   "complexity": 1,
   "span": 1,
-  "price_guessed": true,
-  "price": 70,
+  "price": 40,
   "uid": 1074,
   "since": 1,
   "part_family": "mz_muzzle_brakes"
@@ -724,13 +723,13 @@
    {
     "stat": "recoil_v",
     "op": "mul_pct",
-    "value": -12,
+    "value": -18,
     "label": "Shell Brake Ring"
    },
    {
     "stat": "recoil_h",
     "op": "mul_pct",
-    "value": -12,
+    "value": -6,
     "label": "Shell Brake Ring"
    },
    {
@@ -763,7 +762,7 @@
   "complexity": 1,
   "span": 1,
   "price_guessed": true,
-  "price": 70,
+  "price": 75,
   "uid": 1086,
   "since": 1,
   "part_family": "mz_muzzle_brakes"

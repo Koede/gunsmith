@@ -174,7 +174,7 @@
    "durability": 85,
    "reliability": 84,
    "handling": 68,
-   "steadiness": 50,
+   "steadiness": 66,
    "reload_time": 3.4
   },
   "defaults": {
@@ -373,7 +373,7 @@
    "durability": 85,
    "reliability": 84,
    "handling": 68,
-   "steadiness": 50,
+   "steadiness": 66,
    "reload_time": 3.4
   },
   "defaults": {
@@ -567,7 +567,7 @@
    "durability": 85,
    "reliability": 84,
    "handling": 68,
-   "steadiness": 50,
+   "steadiness": 66,
    "reload_time": 3.4
   },
   "defaults": {
@@ -764,7 +764,7 @@
    "durability": 85,
    "reliability": 84,
    "handling": 68,
-   "steadiness": 50,
+   "steadiness": 66,
    "reload_time": 3.4
   },
   "defaults": {
@@ -949,7 +949,7 @@
    "durability": 85,
    "reliability": 84,
    "handling": 68,
-   "steadiness": 50,
+   "steadiness": 66,
    "reload_time": 3.4
   },
   "defaults": {
@@ -1163,7 +1163,7 @@
    "durability": 85,
    "reliability": 84,
    "handling": 68,
-   "steadiness": 50,
+   "steadiness": 66,
    "reload_time": 3.4
   },
   "defaults": {
@@ -1346,7 +1346,7 @@
    "durability": 85,
    "reliability": 84,
    "handling": 68,
-   "steadiness": 50,
+   "steadiness": 66,
    "reload_time": 3.4
   },
   "defaults": {
@@ -1370,12 +1370,18 @@
     "label": "Saltlick Ladder-Sight"
    },
    {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Saltlick Ladder-Sight"
+   },
+   {
     "stat": "spread",
     "op": "mul_pct",
-    "value": -8,
+    "value": -12,
     "label": "Saltlick Ladder-Sight",
     "state": {
-     "ladder_match": true
+     "braced": true
     }
    }
   ],
@@ -1440,7 +1446,7 @@
     "scope": "subtree"
    }
   ],
-  "special": "Ladder Set: hold to set range, bonus accuracy at that range",
+  "special": "Ladder Set: reaches far, and shoots tighter when braced",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -1535,7 +1541,7 @@
    "durability": 85,
    "reliability": 84,
    "handling": 68,
-   "steadiness": 50,
+   "steadiness": 66,
    "reload_time": 3.4
   },
   "defaults": {
@@ -1556,6 +1562,12 @@
     "stat": "reload_time",
     "op": "mul_pct",
     "value": 10,
+    "label": "Twin-Tube Lever"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "mul_pct",
+    "value": 30,
     "label": "Twin-Tube Lever"
    }
   ],
@@ -1726,7 +1738,7 @@
    "durability": 85,
    "reliability": 84,
    "handling": 68,
-   "steadiness": 50,
+   "steadiness": 66,
    "reload_time": 3.4
   },
   "defaults": {

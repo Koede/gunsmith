@@ -49,6 +49,15 @@
     "op": "add",
     "value": 4,
     "label": "Two-Point Sling"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 10,
+    "label": "Two-Point Sling",
+    "state": {
+     "braced": true
+    }
    }
   ],
   "tags": [
@@ -69,7 +78,7 @@
   "requires": [
    "stock_mount"
   ],
-  "special": "Braced Hold: reduces sway",
+  "special": "Braced Hold: steadiness +10 more when braced",
   "category": "sling",
   "kind": "part",
   "forbids": [],
@@ -86,7 +95,20 @@
   "name": "Haul Sling",
   "desc": "Padded for heavy weapons",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Haul Sling"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Haul Sling"
+   }
+  ],
   "handling": {
    "weight_offset_kg": -0.5
   },
@@ -125,7 +147,14 @@
   "name": "Bungee Sling",
   "desc": "Quick",
   "impl": "D",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Bungee Sling"
+   }
+  ],
   "handling": {
    "draw_time_pct": -10
   },
@@ -260,7 +289,14 @@
   "name": "Silent Sling",
   "desc": "Quiet",
   "impl": "D",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -4,
+    "label": "Silent Sling"
+   }
+  ],
   "tags": [
    "sling"
   ],

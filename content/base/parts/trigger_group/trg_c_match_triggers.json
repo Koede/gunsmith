@@ -173,6 +173,18 @@
     "op": "mul_pct",
     "value": 6,
     "label": "Roller Match"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Roller Match",
+    "state": {
+     "mode": "semi",
+     "shot_in_string": {
+      "gte": 2
+     }
+    }
    }
   ],
   "tags": [
@@ -190,7 +202,7 @@
   "rarity": 0,
   "price": 160,
   "complexity": 1,
-  "special": "Roll Through: rapid semi shots lose no steadiness bonus",
+  "special": "Roll Through: rapid semi shots group tighter",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -332,6 +344,18 @@
     "op": "mul_pct",
     "value": 2,
     "label": "Cadence Match"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 9,
+    "label": "Cadence Match",
+    "state": {
+     "mode": "semi",
+     "shot_in_string": {
+      "gte": 3
+     }
+    }
    }
   ],
   "tags": [
@@ -347,9 +371,9 @@
   },
   "mass_kg": 0.06,
   "rarity": 1,
-  "price": 375,
+  "price": 200,
   "complexity": 1,
-  "special": "Steady Cadence: steadiness bonus held at sustained semi-auto rate",
+  "special": "Steady Cadence: the steadiness bonus doubles from the third shot of a string in semi auto",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -395,7 +419,7 @@
   },
   "mass_kg": 0.06,
   "rarity": 3,
-  "price": 1328,
+  "price": 640,
   "complexity": 1,
   "special": "Tuned: steadiness bonus scales 12-18 with crafting skill",
   "category": "trigger_group",

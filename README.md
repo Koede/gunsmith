@@ -76,8 +76,9 @@ content/base/parts/   part records, one folder per category: generated catalog f
 content/base/data/   calibers, loads, effects, patterns, stats, reasons, ids.lock.json; data/finishes.json
 scripts/core/         PartDB (loader and indexes), Build (part tree), Validator (rules, reasons, caliber chain), Stats (calculator), Autofill
 scripts/modeling/     MeshBuilder (high-poly geometry), ModelBuilder (zones, anchors, groups, LOD), Mats (PBR), Kit
-scripts/parts/        legacy hand-built part models, kept as art stand-ins for later
-scripts/modeling/placeholder.gd  generated stand-in for parts without a model of their own
+scripts/parts/        the first hand-built part models, still used by 60 parts
+scripts/models/       the drawn models of all other parts
+scripts/modeling/placeholder.gd  generated stand-in for a new part without a model
 scripts/range/        the firing range: lane and aiming, what is drawn over it, hands, things to break, drills, sounds
 scripts/workbench.gd  the workbench scene (UI, camera, assembly, x-ray, explode, animation)
 tools/                import_catalog.py (HANDOFF Part 5 -> content/base), check.gd, test_build.gd, test_ui.gd, shot.sh, build_web.sh
@@ -89,7 +90,8 @@ docs/                 format, art pipeline, design docs
 ```
 godot --headless --path . -s tools/check.gd        # builds every part, verifies anchors, prints triangle counts
 godot --headless --path . -s tools/test_build.gd   # rules: slots, standards, tags, swap keeps children, round trip
-godot --headless --path . -s tools/test_ui.gd       # mouse clicks in the Build tree select slots without errors
+godot --headless --path . -s tools/test_ui.gd       # plays the bench, the range and the drills by touch and mouse
+godot --headless --path . -s tools/check_fit.gd    # every part fits a gun, every gun fires (-- --guns, -- --parts: one half each)
 tools/shot.sh /abs/out.png --preset carbine --cam -30,12   # headless screenshot (software Vulkan under xvfb)
 tools/shot.sh /abs/out.png --catalog optic                 # contact sheet of one category
 ```

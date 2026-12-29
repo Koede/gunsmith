@@ -764,7 +764,7 @@
    {
     "stat": "spread",
     "op": "mul_pct",
-    "value": -8,
+    "value": -24,
     "label": "Heat-Soak Holo",
     "state": {
      "warm_s": {
@@ -819,7 +819,7 @@
     "role": "opt_acc"
    }
   ],
-  "special": "Warm-up: accuracy -1 for the first 10 s, then accuracy +1 for the rest.",
+  "special": "Warm-up: accuracy -1 for the first 10 s, then accuracy +3 for the rest.",
   "category": "optic",
   "kind": "part",
   "requires": [],

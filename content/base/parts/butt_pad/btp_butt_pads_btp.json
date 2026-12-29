@@ -14,7 +14,7 @@
    {
     "stat": "recoil_h",
     "op": "mul_pct",
-    "value": -3,
+    "value": -12,
     "label": "Rubber Slab Pad"
    }
   ],
@@ -120,6 +120,28 @@
       "lte": 1
      }
     }
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Spring-Cell Pad",
+    "state": {
+     "shot_in_string": {
+      "gte": 2
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Spring-Cell Pad",
+    "state": {
+     "shot_in_string": {
+      "gte": 2
+     }
+    }
    }
   ],
   "physics": {
@@ -135,7 +157,7 @@
   "rarity": 0,
   "price": 25,
   "complexity": 1,
-  "special": "Recoil Return: recoil recovery time -10%",
+  "special": "Recoil Return: recoil -10% from the second shot of a string",
   "category": "butt_pad",
   "kind": "part",
   "requires": [],
@@ -254,19 +276,19 @@
    {
     "stat": "recoil_v",
     "op": "mul_pct",
-    "value": 4.5,
+    "value": 7.5,
     "label": "Slick Skid Pad"
    },
    {
     "stat": "recoil_h",
     "op": "mul_pct",
-    "value": 4.5,
+    "value": 7.5,
     "label": "Slick Skid Pad"
    },
    {
     "stat": "handling",
     "op": "add",
-    "value": 1.5,
+    "value": 3.75,
     "label": "Slick Skid Pad"
    }
   ],

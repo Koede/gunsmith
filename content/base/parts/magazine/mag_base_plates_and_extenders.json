@@ -192,12 +192,6 @@
   "impl": "S",
   "modifiers": [
    {
-    "stat": "handling",
-    "op": "add",
-    "value": 3,
-    "label": "Grip Extension Plate"
-   },
-   {
     "stat": "recoil_v",
     "op": "mul_pct",
     "value": -6,
@@ -208,24 +202,6 @@
     "op": "mul_pct",
     "value": -6,
     "label": "Grip Extension Plate"
-   },
-   {
-    "stat": "recoil_v",
-    "op": "mul_pct",
-    "value": -6,
-    "label": "Grip Extension Plate",
-    "state": {
-     "hands": "one"
-    }
-   },
-   {
-    "stat": "recoil_h",
-    "op": "mul_pct",
-    "value": -6,
-    "label": "Grip Extension Plate",
-    "state": {
-     "hands": "one"
-    }
    }
   ],
   "extra": {
@@ -255,7 +231,7 @@
   "complexity": 1,
   "span": 1,
   "price_guessed": true,
-  "price": 25,
+  "price": 20,
   "uid": 1269,
   "since": 1,
   "part_family": "mag_base_plates_and_extenders"
@@ -438,10 +414,7 @@
     "stat": "handling",
     "op": "add",
     "value": -3,
-    "label": "Weighted Tungsten Plate",
-    "state": {
-     "moving": true
-    }
+    "label": "Weighted Tungsten Plate"
    }
   ],
   "tags": [],

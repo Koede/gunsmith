@@ -344,7 +344,7 @@
   },
   "mass_kg": 0.35,
   "rarity": 2,
-  "price": 247,
+  "price": 130,
   "complexity": 1,
   "special": "Dense Core: the biggest control bonus, with a sluggish rate",
   "category": "buffer",
@@ -368,19 +368,13 @@
    {
     "stat": "recoil_v",
     "op": "mul_pct",
-    "value": -13.5,
+    "value": -9,
     "label": "Dual-Mass Buffer"
    },
    {
     "stat": "recoil_h",
     "op": "mul_pct",
-    "value": -13.5,
-    "label": "Dual-Mass Buffer"
-   },
-   {
-    "stat": "reliability",
-    "op": "add",
-    "value": 4,
+    "value": -9,
     "label": "Dual-Mass Buffer"
    },
    {
@@ -529,13 +523,19 @@
    {
     "stat": "recoil_v",
     "op": "mul_pct",
-    "value": -4.5,
+    "value": -6,
     "label": "Adaptive Sleeve Buffer"
    },
    {
     "stat": "recoil_h",
     "op": "mul_pct",
-    "value": -4.5,
+    "value": -6,
+    "label": "Adaptive Sleeve Buffer"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
     "label": "Adaptive Sleeve Buffer"
    }
   ],

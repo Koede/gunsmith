@@ -8,13 +8,13 @@
    {
     "stat": "recoil_v",
     "op": "mul_pct",
-    "value": -6,
+    "value": -15,
     "label": "Vertical Grip"
    },
    {
     "stat": "recoil_h",
     "op": "mul_pct",
-    "value": -6,
+    "value": -3,
     "label": "Vertical Grip"
    }
   ],
@@ -62,7 +62,19 @@
    {
     "stat": "handling",
     "op": "add",
-    "value": 2,
+    "value": 4,
+    "label": "Angled Grip"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": 3,
+    "label": "Angled Grip"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": 3,
     "label": "Angled Grip"
    }
   ],
@@ -249,7 +261,14 @@
   "name": "Insulated Grip",
   "desc": "Resists heat",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Insulated Grip"
+   }
+  ],
   "malf": {
    "immune": [
     "hand_heat",

@@ -147,13 +147,13 @@
    {
     "stat": "recoil_v",
     "op": "mul_pct",
-    "value": -21,
+    "value": -6,
     "label": "Pause-Reset Burst"
    },
    {
     "stat": "recoil_h",
     "op": "mul_pct",
-    "value": -21,
+    "value": -6,
     "label": "Pause-Reset Burst"
    },
    {
@@ -161,6 +161,24 @@
     "op": "mul_pct",
     "value": -6,
     "label": "Pause-Reset Burst"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Pause-Reset Burst",
+    "state": {
+     "mode": "burst"
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Pause-Reset Burst",
+    "state": {
+     "mode": "burst"
+    }
    }
   ],
   "cycle": {
@@ -324,7 +342,14 @@
   "name": "Hybrid Burst-Semi",
   "desc": "Switch between burst and semi",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2,
+    "label": "Hybrid Burst-Semi"
+   }
+  ],
   "handling": {
    "swap_s": 0.4
   },
@@ -458,7 +483,7 @@
   },
   "mass_kg": 0.07,
   "rarity": 1,
-  "price": 281,
+  "price": 150,
   "complexity": 2,
   "special": "Charge-Up: hold up to 1.5s, the longer the hold the longer the burst, release fires",
   "category": "trigger_group",
