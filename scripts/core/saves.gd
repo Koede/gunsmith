@@ -66,6 +66,8 @@ static func _clean(d, depth: int, budget: Array) -> Dictionary:
 		if d["state"].get("at") is float or d["state"].get("at") is int:         # when it was last hot: see GunCycle
 			s["at"] = clampf(float(d["state"]["at"]), 0.0, 1e11)
 		s["stop"] = str(d["state"].get("stop", ""))
+		if d["state"].get("causes") is Array:
+			s["causes"] = d["state"]["causes"].filter(func(c): return c is Array and c.size() == 2 and c[0] is String and (c[1] is float or c[1] is int)).slice(0, 6)
 		out["state"] = s
 	var keys := PartDB.slots_of(id).map(func(s): return s["key"])
 	var kids = d.get("children", {})

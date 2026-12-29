@@ -128,8 +128,8 @@ static func _fill_node(build: Build, node: Dictionary, optional_ids: Array, dept
 		var want: bool = slot["offer"].get("rule", "optional") == "required" or (slot["id"] in optional_ids)
 		if slot["id"] == "sight_front" and _has_front_sight(build.root):
 			want = false                           # the guard and the barrel both have a place for one
-		if slot["id"] == "rail_top" and node != build.root:
-			want = false                           # the sight goes on the receiver, not far out on the guard
+		if slot["id"] == "rail_top" and (node != build.root or node["children"].keys().any(func(k): return String(k).begins_with("rail_top"))):
+			want = false                           # one sight, on the receiver, not far out on the guard
 		if slot["id"] in ["grip", "muzzle"] and handgun:
 			want = false                           # a sidearm looks finished with its own grip and a bare muzzle
 		if slot["id"] == "pin" and not PartDB.get_part(build.root["id"]).get("asset", {}).get("unit_anchors", {}).has("pin"):

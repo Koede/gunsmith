@@ -649,6 +649,7 @@ def finish_record(rec, section, heads, state):
             rec[k] = plain(rec[k])
     if cat != "receiver":
         apply_fix(rec)
+        rec["modifiers"] = [m for m in rec.get("modifiers", []) if m["op"] == "set" or m["value"] != 0]      # "velocity +0" says nothing
     if "suppressor" in rec["tags"]:                        # the table counts noise in small steps; a can has to be worth its weight
         for m in rec.get("modifiers", []) + [m for x in rec.get("settings", []) for m in x.get("modifiers", [])]:
             if m["stat"] == "noise" and m["op"] == "add" and m["value"] < 0:

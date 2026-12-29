@@ -71,12 +71,6 @@
   "impl": "S",
   "modifiers": [
    {
-    "stat": "velocity",
-    "op": "add",
-    "value": 0,
-    "label": "Subcaliber Insert Liner"
-   },
-   {
     "stat": "range",
     "op": "add",
     "value": -10,
