@@ -14,6 +14,8 @@ var bench: Node
 var gun: Node3D
 var right: Node3D
 var left_: Node3D
+var _open: Node3D
+var _fist: Node3D
 var pistol := false
 var trigger := Vector3.ZERO
 var grab := {"right": Vector3.ZERO, "left": Vector3.ZERO}   # where each palm rests
@@ -27,7 +29,7 @@ var _feed: Node3D
 var _feed_at := Vector3.ZERO
 var _off := {"right": Vector3.ZERO, "left": Vector3.ZERO}   # how far each hand is from its hold right now
 var _pump := AABB()
-var _faces: Array = []                 # [category, node, PackedVector3Array in gun space, AABB]
+var _faces: Array = []                 # [category, mesh, its place on the gun, AABB, triangles once they are needed]
 
 func build(b: Node, g: Node3D) -> void:
 	bench = b
@@ -45,9 +47,17 @@ func _collect() -> void:
 		var cat: String = PartDB.get_part(node.get_meta("part_id", "")).get("category", "")
 		if cat in ["optic", "optic_mount", "laser", "light", "sling", "bipod", "reticle", "ejection_port", "recoil_spring", "firing_pin", "chamber"]:
 			continue
+		# the coarsest detail level will do, and there is a quarter as much of it
+		var coarse := {}
 		for mi in bench._meshes_of(node):
+			var n := String(mi.name)
+			var at := n.rfind("lod")
+			var key2 := [mi.get_parent(), n.substr(0, at) if at >= 0 else n]
+			if not coarse.has(key2) or n > String(coarse[key2].name):
+				coarse[key2] = mi
+		for mi in coarse.values():
 			var t: Transform3D = inv * mi.global_transform
-			_faces.append([cat, mi, t, t * mi.mesh.get_aabb()])
+			_faces.append([cat, mi, t, t * mi.mesh.get_aabb(), null])
 
 ## The parts of the model that move have names; the hands follow them.
 func _find_moving() -> void:
@@ -70,10 +80,10 @@ func _find_moving() -> void:
 		var cat: String = PartDB.get_part(part.get_meta("part_id", "")).get("category", "") if part != null else ""
 		if n == "trigger" and cat == "trigger_group":
 			trigger = Vector3(box.get_center().x, box.position.y + box.size.y * 0.4, 0.0)
-		elif n == "lever":
+		elif n == "lever" and cat == "receiver":
 			_lever = g
 			_lever_rest = inv * g.global_transform
-		elif n == "own_handguard":
+		elif n == "own_handguard" and cat == "receiver":
 			_pump = box
 		var rank: int = 4 if cat == "charging_handle" else 3 if n == "own_charging_handle" else 2 if n == "slide" and cat == "receiver" else 1 if cat == "bolt" else 0
 		if rank > best:
@@ -108,12 +118,19 @@ func _cut(at: Vector3, normal: Vector3, keep: Callable, near: Callable) -> Array
 		var reach := absf(normal.x) * box.size.x * 0.5 + absf(normal.y) * box.size.y * 0.5 + absf(normal.z) * box.size.z * 0.5
 		if absf((c - at).dot(normal)) > reach:
 			continue
-		var v: PackedVector3Array = f[2] * f[1].mesh.get_faces()
+		if f[4] == null:
+			f[4] = f[2] * f[1].mesh.get_faces()
+		var v: PackedVector3Array = f[4]
+		var off := at.dot(normal)
 		for i in range(0, v.size(), 3):
-			var d := [(v[i] - at).dot(normal), (v[i + 1] - at).dot(normal), (v[i + 2] - at).dot(normal)]
-			for e in [[0, 1], [1, 2], [2, 0]]:
-				if (d[e[0]] < 0.0) != (d[e[1]] < 0.0):
-					var p: Vector3 = v[i + e[0]].lerp(v[i + e[1]], d[e[0]] / (d[e[0]] - d[e[1]]))
+			var a := v[i].dot(normal) - off
+			var b := v[i + 1].dot(normal) - off
+			var e := v[i + 2].dot(normal) - off
+			if (a < 0.0) == (b < 0.0) and (b < 0.0) == (e < 0.0):
+				continue
+			for pair in [[a, b, 0, 1], [b, e, 1, 2], [e, a, 2, 0]]:
+				if (pair[0] < 0.0) != (pair[1] < 0.0):
+					var p: Vector3 = v[i + pair[2]].lerp(v[i + pair[3]], pair[0] / (pair[0] - pair[1]))
 					if near.call(p):
 						out.append([p, f])
 	return out
@@ -145,6 +162,7 @@ func _right_hand() -> void:
 			top = a
 			if z != Vector3.INF:
 				axis = (z - a).normalized()
+	top.x = maxf(top.x, trigger.x - 0.085)
 	axis.z = 0.0
 	axis = axis.normalized()
 	var fwd := Vector3(-axis.y, axis.x, 0.0)
@@ -184,6 +202,23 @@ func _ring(cut: Array, at: Vector3, f: Vector3, r: Vector3, half_f: float, half_
 # ---------------------------------------------------------------- the other hand
 
 func _left_hand() -> void:
+	left_ = Node3D.new()
+	add_child(left_)
+	var fore := AABB()
+	for f in _faces:
+		if f[0] == "foregrip":
+			fore = f[3] if fore.size == Vector3.ZERO else fore.merge(f[3])
+	if fore.size.y > 0.06 and fore.size.x < 0.09:                  # a post: held like the grip, from the other side
+		pistol = false
+		var posts := []
+		var is_fore := func(f): return f[0] == "foregrip"
+		for i in 4:
+			var at := Vector3(fore.get_center().x, fore.end.y - 0.022 - GAP * i, 0.0)
+			posts.append(_ring(_cut(at, Vector3.UP, is_fore, func(_p): return true), at, Vector3.RIGHT, Vector3.FORWARD, 0.016, 0.014))
+		grab["left"] = posts[1]["c"]
+		_open = _hand(posts, Vector3.DOWN, Vector3.RIGHT, Vector3.FORWARD, [112.0, 62.0, 12.0, -38.0], 165.0, [205.0, 238.0, 262.0], Vector3(-0.80, -0.44, -0.40).normalized(), Vector3.INF)
+		_finish_left()
+		return
 	var front := _best_front()
 	if pistol or front.is_empty():
 		# round the first hand, a finger lower
@@ -198,7 +233,7 @@ func _left_hand() -> void:
 			ring["b"] += FINGER * 1.7
 			rings.append(ring)
 		var f: Vector3 = right.get_meta("fwd")
-		left_ = _hand(rings, axis, f, Vector3.FORWARD, [100.0, 58.0, 14.0, -22.0], 140.0, [165.0, 128.0, 100.0], Vector3(-0.88, -0.36, -0.42).normalized(), Vector3.INF)
+		_open = _hand(rings, axis, f, Vector3.FORWARD, [100.0, 58.0, 14.0, -22.0], 140.0, [165.0, 128.0, 100.0], Vector3(-0.88, -0.36, -0.42).normalized(), Vector3.INF)
 		grab["left"] = rings[1]["c"]
 	else:
 		var x: float = front["x"]
@@ -210,11 +245,21 @@ func _left_hand() -> void:
 			var low: float = g["c"].y - g["a"]
 			g["a"] = minf(g["a"], 0.026)
 			g["c"] = Vector3(at.x, front["low"] + g["a"], g["c"].z)
-		left_ = _hand(rings, Vector3.LEFT, Vector3.DOWN, Vector3.BACK, [38.0, 78.0, 118.0, 152.0], -12.0, [-62.0, -92.0, -118.0], Vector3(-0.80, -0.50, -0.38).normalized(), Vector3.INF)
+		_open = _hand(rings, Vector3.LEFT, Vector3.DOWN, Vector3.BACK, [38.0, 78.0, 118.0, 152.0], -12.0, [-62.0, -92.0, -118.0], Vector3(-0.80, -0.50, -0.38).normalized(), Vector3.INF)
 		_hold_on = front["node"]
 		_hold_rest = gun.global_transform.affine_inverse() * _hold_on.global_transform
 		grab["left"] = Vector3(x, front["low"], 0.0)
-	add_child(left_)
+	_finish_left()
+
+## The second shape of this hand: closed over a handle, a slide or a knob from behind and above.
+func _finish_left() -> void:
+	left_.add_child(_open)
+	var rings := []
+	for i in 4:
+		rings.append({"c": grab["left"] + Vector3(0, 0, -GAP * i + 0.008), "a": 0.009, "b": 0.009})
+	_fist = _hand(rings, Vector3.FORWARD, Vector3.UP, Vector3.LEFT, [42.0, -8.0, -62.0, -112.0], 95.0, [135.0, 175.0, 205.0], Vector3(-0.72, -0.42, -0.55).normalized(), Vector3.INF)
+	left_.add_child(_fist)
+	_fist.visible = false
 
 ## Where the other hand can go: the front grip or handguard, or whatever hangs lowest an arm's length ahead of the trigger.
 func _best_front() -> Dictionary:
@@ -227,6 +272,10 @@ func _best_front() -> Dictionary:
 		if f[0] == "magazine" and f[3].position.y < -0.08 and f[3].position.x > trigger.x - 0.02:
 			feed_end = maxf(feed_end, f[3].end.x)
 	var xs := []
+	for f in _faces:
+		if f[0] == "foregrip":
+			xs.append(f[3].get_center().x)
+			break
 	if _pump.size != Vector3.ZERO:
 		xs.append(_pump.get_center().x)
 	elif guard.size != Vector3.ZERO:
@@ -282,8 +331,8 @@ func _hand(rings: Array, axis: Vector3, f: Vector3, r: Vector3, bend: Array, pal
 		_ball(glove, j[1], thick * 1.08)
 		knuckles.append(j[0])
 		heels.append(on.call(ring, lerpf(bend[0], palm, 0.55), thick * 0.9))
-	for k in 10:                                               # the back of the hand and its heel, closed from finger to finger
-		var u := k / 3.0
+	for k in 16:                                               # the back of the hand and its heel, closed from finger to finger
+		var u := k / 5.0
 		var i0 := mini(int(u), 2)
 		var to := across * (u - 1.5) * 0.0125
 		_rod(glove, knuckles[i0].lerp(knuckles[i0 + 1], u - i0), wrist + to, FINGER * 1.22)
@@ -354,6 +403,9 @@ func pose(delta: float, what: String, f: float, cycling: bool, rack: bool) -> vo
 	var fast_l := 16.0
 	var knob: Vector3 = _now(_knob, _knob_at) if _knob != null else grab["right"] + Vector3(0, 0.06, 0)
 	var feed: Vector3 = _now(_feed, _feed_at) if _feed != null else grab["left"]
+	if feed.y > -0.06:                                             # not a box that hangs down: stay under the frame
+		feed = Vector3(feed.x, minf(feed.y, -0.055), -0.03)
+	var on_knob := false
 	match what:
 		"reload":
 			if f < 0.74 or not rack:
@@ -363,15 +415,19 @@ func pose(delta: float, what: String, f: float, cycling: bool, rack: bool) -> vo
 			elif f < 0.98:
 				to_l = knob - grab["left"]
 				fast_l = 26.0
+				on_knob = true
 		"load":
 			to_l = feed + Vector3(-0.02, -0.012 - 0.05 * absf(cos(PI * f)), 0.0) - grab["left"]
 		"clear":
 			to_l = knob - grab["left"]
 			fast_l = 26.0
+			on_knob = true
 		"clean":
 			to_l = Vector3(sin(f * TAU * 2.5) * 0.09 - 0.05, 0.045, -0.02)
 	if what == "" and cycling and _knob != null and _lever == null and _pump.size == Vector3.ZERO:
 		to_r = knob - grab["right"] + Vector3(0.0, -0.01, 0.012)
+	_fist.visible = on_knob
+	_open.visible = not on_knob
 	_off["left"] = _off["left"].lerp(to_l, 1.0 - exp(-delta * fast_l))
 	_off["right"] = _off["right"].lerp(to_r, 1.0 - exp(-delta * 24.0))
 	var inv := gun.global_transform.affine_inverse()

@@ -189,7 +189,17 @@ func _muzzle_of(path: Array) -> Vector3:
 
 func _port() -> Vector3:
 	var n: Node3D = bench._part_nodes.get("ejection_port")
-	return gun.global_transform.affine_inverse() * n.global_position if n != null else Vector3(0.02, 0.045, 0.02)
+	if n != null:
+		return gun.global_transform.affine_inverse() * n.global_position
+	for key in bench._part_nodes:                       # built into the frame: beside the front of the bolt
+		if PartDB.get_part(bench._part_nodes[key].get_meta("part_id", "")).get("category", "") == "bolt":
+			var box := AABB()
+			for mi in bench._meshes_of(bench._part_nodes[key]):
+				var b := _on_gun(mi)
+				box = b if box.size == Vector3.ZERO else box.merge(b)
+			if box.size != Vector3.ZERO:
+				return Vector3(box.end.x - box.size.x * 0.28, box.get_center().y, box.end.z + 0.004)
+	return Vector3(-0.02, 0.0, 0.02)
 
 func _on_gun(mi: MeshInstance3D) -> AABB:
 	return (gun.global_transform.affine_inverse() * mi.global_transform) * mi.mesh.get_aabb()
