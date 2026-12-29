@@ -75,6 +75,11 @@ func _draw() -> void:
 		var gap := 7.0 + float(g.chosen()[0].stats.get("spread", 5.0)) * 1.4 if not g.units.is_empty() else 10.0
 		for d in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
 			draw_line(mid + d * gap, mid + d * (gap + 8.0), Color(1, 1, 1, 0.8), 2.0)
+	var struck := 1.0 - (g._clock - g._hit_t) / 0.22        # it hit: seen even when the kick throws the target out of the glass
+	if struck > 0.0:
+		for d in [Vector2(1, 1), Vector2(1, -1), Vector2(-1, 1), Vector2(-1, -1)]:
+			draw_line(mid + d * 7.0, mid + d * 14.0, Color(0, 0, 0, 0.5 * struck), 4.0, true)
+			draw_line(mid + d * 7.0, mid + d * 14.0, Color(CYAN, struck), 2.5, true)
 	var touch := touch_screen()
 	# along the top: where to
 	var keys := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED        # no pointer to press them with: name the keys
@@ -114,6 +119,8 @@ func _thumbs(mid: Vector2, touch: bool) -> void:
 		_round_button("fire", Vector2(size.x - 62, low - 58), 48, "FIRE", g.fire_held, Color(0.50, 0.16, 0.13, 0.82))
 		if g._charging >= 0.0:
 			draw_arc(Vector2(size.x - 62, low - 58), 53, -PI * 0.5, -PI * 0.5 + TAU * g.charged_by(), 48, AMBER if g.charged_by() < 1.0 else GREEN, 5.0, true)
+		elif g.mode == "manual" and g._cycle_t >= 0.0 and g._cycle_time > 0.4:        # through a scope the bolt is not seen
+			draw_arc(Vector2(size.x - 62, low - 58), 53, -PI * 0.5, -PI * 0.5 + TAU * g._cycle_t, 48, INK, 4.0, true)
 		_round_button("aim", Vector2(size.x - 62, low - 160), 36, "Aim", g.ads_on)
 		_round_button("reload", Vector2(size.x - 160, low - 40), 36, "Clear" if bad != null else "Reload", false, Color(0.62, 0.42, 0.08, 0.9) if bad != null else PANEL)
 		if g.modes.size() > 1:
