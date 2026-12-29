@@ -114,7 +114,7 @@ static func active_load(build: Build, unit: Dictionary) -> String:
 	var l: String = unit.get("load", "")
 	if l == "":
 		return ""
-	return l if load_suits(l, PartDB.calibers.get(active_caliber(build, unit), {}).get("caliber_family", "")) else ""
+	return l if l in loads_for(build, unit) else ""
 
 ## Loads that suit a round: made for its family, and with what they ask for in the barrel (feature 03).
 static func loads_for(build: Build, unit: Dictionary) -> Array:

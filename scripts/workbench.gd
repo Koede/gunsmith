@@ -7,6 +7,7 @@ var build := Build.new()
 var selected_path: Array = []          # anchors from root to the selected slot
 var model_root: Node3D
 var cam: Camera3D
+var _env: Environment
 var cam_target := Vector3(0.05, 0.0, 0.0)
 var yaw := -32.0
 var pitch := 14.0
@@ -93,6 +94,7 @@ var _undo_stack: Array = []
 var keep_bench := false                 # write the gun on the bench down after every change, and start with it next time
 var _bench_dirty := 0.0
 var _delete_btn: Button
+var _build_row: HBoxContainer
 var _photos := {}                       # own build id -> texture
 
 func _ready() -> void:
@@ -106,13 +108,15 @@ func _ready() -> void:
 	_build_ui()
 	var args := _parse_args()
 	var preset_id: String = args.get("preset", "carbine")
-	keep_bench = DisplayServer.get_name() != "headless" and not args.has("shot")
+	keep_bench = DisplayServer.get_name() != "headless" and not args.has("shot") and get_tree().current_scene == self      # not under a tool
 	_apply_preset(preset_id)
 	if keep_bench and not args.has("preset"):
 		var left := Saves.load_bench()
 		if not left.is_empty():
 			build = left["build"]
 			_set_preset(left["base"])
+		if Saves.trouble != "":
+			_say("[b]Welcome back[/b]\n[color=#fc3]%s[/color]" % Saves.trouble)
 	if args.has("finish"):
 		_set_all_finish(args["finish"])
 	if args.has("catalog"):
@@ -209,6 +213,7 @@ void fragment() {
 
 func _make_environment() -> void:
 	var env := Environment.new()
+	_env = env
 	var sky := Sky.new()
 	var sm := ProceduralSkyMaterial.new()
 	sm.sky_top_color = Color(0.50, 0.58, 0.72)
@@ -264,6 +269,7 @@ func _make_environment() -> void:
 	fm.shader.code = MAT_SHADER
 	fm.render_priority = -10                # under the see-through shells of the x-ray view
 	floor_mi.material_override = fm
+	floor_mi.layers = 2
 	add_child(floor_mi)
 	cam = Camera3D.new()
 	cam.fov = 38
@@ -454,7 +460,7 @@ func _make_parts_page() -> void:
 	slot_strip.painter = func(c, i):
 		var s: Dictionary = _slots[i]
 		if s.has("round"):
-			PartCards.round_tile(c, s["round"], s["load"], s["label"], s["path"] == selected_path)
+			PartCards.round_tile(c, s["round"], s["load"], s["label"], s["path"] == selected_path, s["bad"])
 			return
 		PartCards.slot(c, s["id"], s["label"], s["required"], s["path"] == selected_path)
 	slot_strip.tapped.connect(func(i): select_slot(_slots[i]["path"]))
@@ -490,7 +496,7 @@ func _make_slots_page() -> void:
 	slot_list.painter = func(c, i):
 		var s: Dictionary = _slots[i]
 		if s.has("round"):
-			PartCards.round_row(c, s["round"], s["load"], s["label"], s["path"] == selected_path, s["path"].size())
+			PartCards.round_row(c, s["round"], s["load"], s["label"], s["path"] == selected_path, s["path"].size(), s["bad"])
 			return
 		PartCards.slot_row(c, s["id"], s["label"], s["required"], s["path"] == selected_path, s["path"].size())
 	slot_list.tapped.connect(func(i): select_slot(_slots[i]["path"]))
@@ -499,13 +505,8 @@ func _make_slots_page() -> void:
 func _make_builds_page() -> void:
 	var v := VBoxContainer.new()
 	_pages["Builds"] = v
-	var row := HBoxContainer.new()
-	v.add_child(row)
 	_delete_btn = _button("Delete", _on_delete_build)
-	for b in [_button("Save", save_build), _button("Copy code", _on_copy_code), _button("Use code", _on_use_code), _delete_btn]:
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.add_theme_font_size_override("font_size", 14)
-		row.add_child(b)
+	_build_row = _row([_button("Save", save_build), _button("Save as new", save_build.bind(true)), _delete_btn])
 	build_grid = TouchList.new()
 	build_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	build_grid.painter = func(c, i):
@@ -522,6 +523,14 @@ func _make_builds_page() -> void:
 	build_grid.tapped.connect(open_preset)
 	v.add_child(build_grid)
 
+func _row(buttons: Array) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	for b in buttons:
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.add_theme_font_size_override("font_size", 14)
+		row.add_child(b)
+	return row
+
 ## The list of builds changed: show it, still on the build that is open.
 func _fill_presets(open_id := "") -> void:
 	var id: String = open_id if open_id != "" else _open_build().get("id", "")
@@ -536,6 +545,7 @@ func _open_build() -> Dictionary:
 	return presets[_preset_index] if _preset_index >= 0 and _preset_index < presets.size() else {}
 
 func _set_preset(id: String) -> void:
+	_bench_dirty = 0.6
 	_preset_index = -1
 	for i in presets.size():
 		if presets[i]["id"] == id:
@@ -547,54 +557,77 @@ func _set_preset(id: String) -> void:
 	_delete_btn.text = "Delete"
 	_delete_btn.disabled = not _open_build().has("own")
 
-## Save the gun on the bench: over the open build when that is one of the player's own, else as a new one.
-func save_build() -> void:
+## Save the gun on the bench: over the open build when it is the player's own and still on the same receiver, else as a new one.
+func save_build(as_new := false) -> void:
 	var open := _open_build()
-	var name: String = open["name"] if open.has("own") else Saves.fresh_name(PartDB.get_part(build.root["id"])["name"])
-	var id := Saves.save(build, name, open.get("own", ""), _photo())
+	var over := ""
+	if open.has("own") and not as_new:
+		var old := Saves.load_build(open["own"])
+		if old != null and old.root["id"] == build.root["id"]:
+			over = open["own"]
+	var name: String = open["name"] if over != "" else Saves.fresh_name(PartDB.get_part(build.root["id"])["name"])
+	var id := Saves.save(build, name, over)
 	if id == "":
 		_say("[b]Not saved[/b]\nThis device does not let the game keep files.")
 		return
-	_photos.erase(id)
+	# the steps that led here belong to this build now: Undo and Save again must not make a second one
+	for i in range(_undo_stack.size() - 1, -1, -1):
+		if _undo_stack[i]["preset"] != open.get("id", ""):
+			break
+		_undo_stack[i]["preset"] = "own:" + id
 	_fill_presets("own:" + id)
 	build_grid.reveal(_preset_index)
-	_say("[b]Saved as %s[/b]\n%s" % [name, "Your build is up to date." if open.has("own") else "It is the first card under Builds."])
+	_say("[b]Saved as %s[/b]\n%s" % [name, "Your build is up to date." if over != "" else "Your builds come first in the list."])
+	_take_photo(id)
 
-## A picture of the gun as it stands, for the card.
-func _photo() -> Image:
+## A picture of the whole gun for the card, taken by a camera of its own that does not see the slot markers.
+func _take_photo(id: String) -> void:
 	if DisplayServer.get_name() == "headless":
-		return null
-	var img := get_viewport().get_texture().get_image()
-	var k := img.get_width() / _logical_size().x
-	var box := Rect2()
+		return
+	var vp := SubViewport.new()
+	vp.size = Vector2i(528, 320)
+	vp.world_3d = get_viewport().find_world_3d()
+	vp.msaa_3d = Viewport.MSAA_4X
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(vp)
+	var c := Camera3D.new()
+	c.fov = 30
+	c.near = 0.01
+	c.cull_mask = 1
+	vp.add_child(c)
 	var whole := _build_box()
-	for i in 8:
-		var q := cam.unproject_position(whole.get_endpoint(i))
-		box = Rect2(q, Vector2.ZERO) if i == 0 else box.expand(q)
-	box = box.grow(8.0).intersection(_free)
-	if box.size.x < 20.0 or box.size.y < 20.0:
-		return null
-	img = img.get_region(Rect2i(Rect2(box.position * k, box.size * k)))
-	var f := minf(264.0 / img.get_width(), 160.0 / img.get_height())
-	img.resize(maxi(1, int(img.get_width() * f)), maxi(1, int(img.get_height() * f)), Image.INTERPOLATE_LANCZOS)
-	return img
+	var view := Basis.from_euler(Vector3(deg_to_rad(-12.0), deg_to_rad(-22.0), 0))
+	var t := tan(deg_to_rad(15.0)) * 0.95
+	c.transform = Transform3D(view, whole.get_center() + view.z * _far_enough(whole, view, t * 528.0 / 320.0, t, Vector2.ZERO))
+	c.environment = _env.duplicate()
+	c.environment.background_color = PartPicture.BG_MODEL        # like the other cards
+	c.current = true
+	for i in 2:
+		await RenderingServer.frame_post_draw
+	var img := vp.get_texture().get_image()
+	vp.queue_free()
+	img.resize(264, 160, Image.INTERPOLATE_LANCZOS)
+	Saves.save_photo(id, img)
+	_photos.erase(id)
+	build_grid.redraw_all()
 
 func _on_delete_build() -> void:
 	var open := _open_build()
 	if not open.has("own"):
 		return
 	if _delete_btn.text == "Delete":
-		_delete_btn.text = "Sure?"           # a second tap deletes; anything else puts the button back
 		_say("[b]Delete %s?[/b]\nTap Sure to delete the saved build. The gun stays on the bench." % open["name"])
+		_delete_btn.text = "Sure?"           # a second tap deletes; whatever else happens puts the button back
 		return
 	Saves.erase(open["own"])
+	_photos.erase(open["own"])
 	_fill_presets("none")
 	_say("[b]%s deleted[/b]\nIt is still on the bench. Save keeps it." % open["name"])
 
 func _on_copy_code() -> void:
 	var code := Saves.to_code(build)
 	DisplayServer.clipboard_set(code)
-	_say("[b]Code copied[/b]\nPaste it anywhere. Use code turns it back into this gun.")
+	_say("[b]Code copied[/b]\n%s" % ("If your browser allowed it, you can paste it anywhere." if OS.has_feature("web") else "Paste it anywhere. Use code turns it back into this gun."))
 
 func _on_use_code() -> void:
 	var text := ""
@@ -608,7 +641,7 @@ func _on_use_code() -> void:
 func use_code(text: String) -> bool:
 	var b := Saves.from_code(text)
 	if b == null:
-		_say("[b]No build code found[/b]\nCopy a code that starts with GS1 first.")
+		_say("[b]No build code found[/b]\nA code starts with GS1. %s" % ("Your browser may not let this page ask for one." if text == "" and OS.has_feature("web") else "Copy the whole of it."))
 		return false
 	_remember()
 	build = b
@@ -616,7 +649,7 @@ func use_code(text: String) -> bool:
 	selected_path = []
 	_rebuild()
 	_frame_build()
-	_say("[b]%s[/b]\nBuilt from the code." % PartDB.get_part(build.root["id"])["name"])
+	_say("[b]%s[/b]\nBuilt from the code. %s" % [PartDB.get_part(build.root["id"])["name"], Saves.trouble])
 	return true
 
 func _make_options_page() -> void:
@@ -665,6 +698,10 @@ func _make_options_page() -> void:
 	lo.item_selected.connect(func(i): force_lod = i - 1; _apply_lod_override())
 	rv.add_child(lo)
 	rv.add_child(_button("Frame build (F)", _frame_build))
+	var cl := Label.new()
+	cl.text = "This gun as a line of text"
+	rv.add_child(cl)
+	rv.add_child(_row([_button("Copy code", _on_copy_code), _button("Use code", _on_use_code)]))
 	for c in rv.get_children():
 		c.mouse_filter = Control.MOUSE_FILTER_PASS      # so a drag that starts on a control still scrolls the page
 
@@ -690,10 +727,15 @@ func _place_pages() -> void:
 		var p: Control = _pages[t]
 		if p.get_parent() != null:
 			p.get_parent().remove_child(p)
+	if _build_row.get_parent() != null:
+		_build_row.get_parent().remove_child(_build_row)
 	if compact:
 		for t in TABS:
 			_sheet_body.add_child(_pages[t])
+		_pages["Builds"].add_child(_build_row)
+		_pages["Builds"].move_child(_build_row, 0)
 	else:
+		_left_box.add_child(_build_row)           # the builds themselves are in the list above it
 		_left_box.add_child(_pages["Slots"])
 		_left_box.add_child(_pages["Parts"])
 		_left_box.move_child(_actions, -1)
@@ -711,6 +753,7 @@ func _show_pages() -> void:
 		b.set_pressed_no_signal(b.text == _tab)
 
 func show_tab(t: String) -> void:
+	_delete_btn.text = "Delete"
 	_tab = t
 	if _sheet_size == 0:
 		_sheet_size = 1
@@ -847,26 +890,30 @@ func undo() -> void:
 
 func open_preset(i: int) -> void:
 	_remember()
-	_apply_preset(presets[i]["id"])
+	if not _apply_preset(presets[i]["id"]):
+		_undo_stack.pop_back()
+		_set_preset(presets[i]["id"])         # so that Delete can clear it away
+		_say("[b]%s[/b]\nThis saved build cannot be read. Delete takes it off the list." % presets[i]["name"])
+		return
 	_rebuild()
 	_frame_build()
-	_say("[b]%s[/b]\nPick a slot, or tap a part of the gun." % presets[i]["name"])
+	_say("[b]%s[/b]\n%s" % [presets[i]["name"], Saves.trouble if presets[i].has("own") and Saves.trouble != "" else "Pick a slot, or tap a part of the gun."])
 
 func _say(text: String) -> void:
+	_delete_btn.text = "Delete"
 	note.text = text
 	_layout()
 
 # --- presets / data ---------------------------------------------------------------------
 
-func _apply_preset(preset_id: String) -> void:
+func _apply_preset(preset_id: String) -> bool:
 	for i in presets.size():
 		if presets[i]["id"] == preset_id:
 			var fin := build.default_finish
 			if presets[i].has("own"):
 				var own := Saves.load_build(presets[i]["own"])
 				if own == null:
-					_say("[b]%s[/b]\nThis saved build cannot be read." % presets[i]["name"])
-					return
+					return false
 				build = own
 				fin = own.default_finish
 			elif presets[i].has("tree"):
@@ -878,7 +925,8 @@ func _apply_preset(preset_id: String) -> void:
 			build.default_finish = fin
 			selected_path = []
 			_set_preset(preset_id)
-			return
+			return true
+	return false
 
 func _on_finish(i: int) -> void:
 	_remember()
@@ -1038,6 +1086,7 @@ func _add_gizmo(parent: Node3D, xf: Transform3D, path: Array, offer: Dictionary)
 	mi.set_meta("inside", offer.get("rule", "optional") != "required" and offer["type"] in INSIDE_TYPES)
 	mi.visible = show_anchors and _marker_reachable(mi)
 	mi.set_meta("gizmo", true)
+	mi.layers = 2                            # the photo camera leaves these out
 	mi.set_meta("path", path)
 	if sel:
 		mi.scale = Vector3.ONE * 1.5
@@ -1177,6 +1226,8 @@ func _ammo_rows(unit: Dictionary) -> void:
 		var ok: bool = c in ch["usable"]
 		_rows.append({"id": c, "round": c, "load": "", "name": rec.get("name", c), "state": PartCards.OK if ok else PartCards.BLOCKED, "current": c == now, "model": true,
 			"why": "" if ok else "The barrel takes it, but the rest of the gun does not", "number": Words.FAMILIES.get(rec.get("caliber_family", ""), ""), "family": "Rounds"})
+	if now == "":
+		return                      # nothing to load
 	var plain := {"id": "", "round": now, "load": "", "name": "Standard load", "state": PartCards.OK, "current": load_now == "", "model": true, "why": "", "number": "", "family": "Loads"}
 	var loads := Validator.loads_for(build, unit).map(func(l): return {"id": l, "round": now, "load": l, "name": PartDB.loads[l]["name"], "state": PartCards.OK, "current": l == load_now, "model": true, "why": "", "number": "", "family": "Loads"})
 	loads.sort_custom(func(a, b): return a["name"] < b["name"])
@@ -1209,17 +1260,23 @@ func choose_setting(id: String) -> void:
 	node["setting"] = id
 	_rebuild()
 	var change := _difference(before, Stats.compute(build)["build"])
+	if Stats.compute(build)["build"].has("_dormant") and not before.has("_dormant"):
+		change = "[color=#fc3]The gun cannot fire like this: no round fits every part.[/color]"
 	_say("[b]%s: %s[/b]%s" % [PartDB.get_part(node["id"])["name"], Build.setting_of(node).get("label", ""), "\n" + change if change != "" else ""])
 
 func _refresh_settings() -> void:
 	var node := _node_at(selected_path)
 	_settings = []
-	if not node.is_empty():
-		for s in PartDB.get_part(node["id"]).get("settings", []):
+	var all: Array = PartDB.get_part(node["id"]).get("settings", []) if not node.is_empty() else []
+	if all.any(func(x): return not x.get("modifiers", []).is_empty() or x.has("family") or x.has("active_slot")):      # the others change nothing yet
+		for s in all:
 			_settings.append({"id": s["id"], "label": s["label"], "current": Build.setting_of(node).get("id", "") == s["id"]})
 	setting_row.visible = _settings.size() > 1
 	setting_row.widths = _settings.map(func(x): return PartCards.chip_width(x["label"]))
 	setting_row.set_items(_settings.size())
+	for i in _settings.size():
+		if _settings[i]["current"]:
+			setting_row.reveal(i)
 
 func _difference(before: Dictionary, after: Dictionary) -> String:
 	var d := {}
@@ -1266,10 +1323,11 @@ func _walk_slots(node: Dictionary, path: Array, label: String, required: bool, s
 	if node.is_empty():
 		return
 	if PartDB.is_unit(PartDB.get_part(node["id"])) and node["children"].has("barrel"):
+		var ch := Validator.unit_chain(build, node)
 		var cal := Validator.active_caliber(build, node)
-		if cal != "":
+		if cal != "" or not ch["barrel"].is_empty():
 			seen["Ammo"] = seen.get("Ammo", 0) + 1
-			_slots.append({"path": path + [AMMO], "id": cal, "round": cal, "load": Validator.active_load(build, node), "label": "Ammo" if seen["Ammo"] == 1 else "Ammo %d" % seen["Ammo"], "required": false})
+			_slots.append({"path": path + [AMMO], "id": cal, "round": cal if cal != "" else ch["barrel"][0], "load": Validator.active_load(build, node), "label": "Ammo" if seen["Ammo"] == 1 else "Ammo %d" % seen["Ammo"], "required": false, "bad": cal == ""})
 	for s in build.slots_of_node(node):
 		_walk_slots(node["children"].get(s["key"], {}), path + [s["key"]], PartCards.slot_label(s["key"]), s["offer"].get("rule", "optional") == "required", seen)
 
@@ -1358,6 +1416,8 @@ func _show_rows(jump: bool) -> void:
 			"model": return r["model"]
 		return "f:" + r["family"] == _filter)
 	part_grid.set_items(_shown.size(), jump)
+	if jump and not _shown.is_empty() and _shown[0].get("family", "") == "Rounds":
+		return                      # the rounds come first; the load further down can wait
 	if jump:
 		for i in _shown.size():
 			if _shown[i]["current"]:
@@ -1633,13 +1693,16 @@ func _fit_dist(aabb: AABB) -> float:
 	var t := tan(deg_to_rad(cam.fov * 0.5)) / maxf(vs.y, 1.0)          # half the view's height, per px of the screen
 	var tx := t * maxf(_free.size.x - 16.0, 60.0)
 	var ty := t * maxf(_free.size.y - (56.0 if compact else 0.0), 60.0)
-	var view := Basis.from_euler(Vector3(deg_to_rad(-pitch), deg_to_rad(yaw), 0)).inverse()
+	var view := Basis.from_euler(Vector3(deg_to_rad(-pitch), deg_to_rad(yaw), 0))
 	var shift := (_view_centre() - vs * 0.5) * 2.0 * t                # the camera steps aside by this much, so near corners move further
+	return clampf(_far_enough(aabb, view, tx, ty, shift), 0.3, 8.0)
+
+func _far_enough(aabb: AABB, view: Basis, tx: float, ty: float, shift: Vector2) -> float:
 	var d := 0.0
 	for i in 8:
-		var c := view * (aabb.get_endpoint(i) - aabb.get_center())
+		var c := view.inverse() * (aabb.get_endpoint(i) - aabb.get_center())
 		d = maxf(d, c.z + maxf(absf(c.x + shift.x * c.z) / tx, absf(c.y - shift.y * c.z) / ty))
-	return clampf(d, 0.3, 8.0)
+	return d
 
 func _frame_build() -> void:
 	var aabb := _build_box()
@@ -1865,6 +1928,16 @@ func _anchor_gizmos_all() -> Array:
 				out.append(c)
 	return out
 
+## Write the bench down, if it changed since the last time.
+func _keep() -> void:
+	_bench_dirty = 0.0
+	if keep_bench:
+		Saves.save_bench(build, _open_build().get("id", ""))
+
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT] and _bench_dirty > 0.0:
+		_keep()
+
 func _process(delta: float) -> void:
 	if turntable:
 		yaw += delta * 14.0
@@ -1884,8 +1957,8 @@ func _process(delta: float) -> void:
 	cam.v_offset = off.y
 	if _bench_dirty > 0.0:
 		_bench_dirty -= delta
-		if _bench_dirty <= 0.0 and keep_bench:
-			Saves.save_bench(build, _open_build().get("id", ""))
+		if _bench_dirty <= 0.0:
+			_keep()
 	if animate:
 		anim_t = fmod(anim_t + delta * 0.6, 1.0)
 	_apply_animation()

@@ -6,9 +6,11 @@ extends RefCounted
 const VERSION := 1
 const CODE_HEAD := "GS1-"
 const MAX_PARTS := 300
-const MAX_DEPTH := 16
+const MAX_DEPTH := 80
 
 static var dir := "user://builds/"          # tests point this elsewhere
+static var trouble := ""                 # what the last read had to leave out, in words
+static var _lost := 0
 static var bench_file := "user://bench.json"
 
 static func pack(build: Build, name := "") -> Dictionary:
@@ -18,6 +20,8 @@ static func pack(build: Build, name := "") -> Dictionary:
 
 ## The build in a record, or null when there is no receiver to start from.
 static func unpack(d) -> Build:
+	trouble = ""
+	_lost = 0
 	if not d is Dictionary:
 		return null
 	var budget := [MAX_PARTS]
@@ -29,6 +33,8 @@ static func unpack(d) -> Build:
 	var fin = d.get("finish", "")
 	if fin is String and Mats.finishes.has(fin):
 		b.default_finish = fin
+	if _lost > 0:
+		trouble = "%d part%s no longer in the game and left out." % [_lost, " is" if _lost == 1 else "s are"]
 	var shelf = d.get("stash", [])
 	if shelf is Array:
 		for e in shelf:
@@ -43,6 +49,7 @@ static func _clean(d, depth: int, budget: Array) -> Dictionary:
 		return {}
 	var id: String = PartDB.renames.get(d["id"], d["id"])
 	if PartDB.get_part(id).is_empty():
+		_lost += 1
 		return {}
 	budget[0] -= 1
 	var out := {"id": id, "finish": d["finish"] if d.get("finish") is String and Mats.finishes.has(d["finish"]) else "", "children": {}}
@@ -84,18 +91,23 @@ static func save_bench(build: Build, base: String) -> bool:
 static func load_bench() -> Dictionary:
 	var d = _read(bench_file)
 	var b := unpack(d)
+	if b == null and FileAccess.file_exists(bench_file):
+		DirAccess.rename_absolute(bench_file, bench_file + ".bad")         # kept, in case a later version can read it
+		trouble = "The gun from last time could not be read."
 	return {} if b == null else {"build": b, "base": str(d.get("base", ""))}
 
 ## Save under `id` ("" makes a new one). Returns the id, or "" when it could not be written.
-static func save(build: Build, name: String, id := "", photo: Image = null) -> String:
+static func save(build: Build, name: String, id := "") -> String:
 	DirAccess.make_dir_recursive_absolute(dir)
 	if id == "":
 		id = "bld_%x" % (Time.get_unix_time_from_system() * 1000.0)
 	if not _write(dir + id + ".json", pack(build, name)):
 		return ""
-	if photo != null:
-		photo.save_png(dir + id + ".png")
 	return id
+
+static func save_photo(id: String, img: Image) -> void:
+	if FileAccess.file_exists(dir + id + ".json"):            # the build may have been deleted meanwhile
+		img.save_png(dir + id + ".png")
 
 ## Saved builds, newest first: [{id, name, updated, tree}].
 static func list() -> Array:
@@ -167,10 +179,19 @@ static func _long(a, depth := 0) -> Dictionary:
 
 ## The build a code stands for, or null when it is not one.
 static func from_code(text: String) -> Build:
-	var t := text.strip_edges()
-	if not t.begins_with(CODE_HEAD) or t.length() > 20000:
+	if text.length() > 40000:
 		return null
-	t = t.substr(CODE_HEAD.length())
+	# chat apps break lines and add quotes: find the code in whatever came along
+	var find := RegEx.create_from_string("GS1-[A-Za-z0-9_-]+")
+	for from in [text, RegEx.create_from_string("\\s+").sub(text, "", true)]:
+		var m := find.search(from)
+		var b := _decode(m.get_string()) if m != null else null
+		if b != null:
+			return b
+	return null
+
+static func _decode(code: String) -> Build:
+	var t := code.substr(CODE_HEAD.length())
 	if t.length() < 8 or t.substr(4).sha1_text().left(4) != t.left(4):
 		return null
 	t = t.substr(4).replace("-", "+").replace("_", "/")

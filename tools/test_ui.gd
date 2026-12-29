@@ -317,6 +317,36 @@ func _saves(bench: Node) -> void:
 		if bench.use_code(t) and Validator.audit(bench.build).is_empty() or JSON.stringify(bench.build.to_dict()) != before and PartDB.get_part(bench.build.root["id"]).is_empty():
 			wrong += 1
 	_check(wrong == 0, "a broken code does no harm")
+	_check(bench.use_code("look: `" + code + "`, nice") and bench.use_code(code.insert(60, "\n  ")), "a code is found between other words and over two lines")
+	# Save, Undo, Save again is one build; another receiver is another build
+	for b in Saves.list():
+		Saves.erase(b["id"])
+	bench._fill_presets("none")
+	bench._apply_preset("carbine")
+	bench._undo_stack.clear()
+	bench.selected_path = ["grip"]
+	bench._on_remove()
+	bench.save_build()
+	bench.undo()
+	bench.save_build()
+	_check(Saves.list().size() == 1, "Save, Undo, Save keeps one build")
+	bench.selected_path = []
+	bench.install_part("rcv_longwatch_sniper")
+	bench.save_build()
+	_check(Saves.list().size() == 2, "on another receiver Save makes another build")
+	bench.save_build(true)
+	_check(Saves.list().size() == 3, "Save as new makes a copy")
+	bench._on_delete_build()
+	bench.show_tab("Options")
+	bench._on_delete_build()
+	bench.show_tab("Parts")
+	_check(Saves.list().size() == 3, "Delete forgets the first tap when something else happens")
+	# a tall stack of extenders survives
+	var deep := {"id": "ext_folding_rail", "children": {}}
+	for i in 30:
+		deep = {"id": "ext_folding_rail", "children": {PartDB.slots_of("ext_folding_rail")[0]["key"]: deep}}
+	var tall := Saves.unpack({"root": {"id": "rcv_harrow_standard", "children": {PartDB.slots_of("rcv_harrow_standard")[0]["key"]: deep}}})
+	_check(tall.all_nodes().size() == 32 and Saves.from_code(Saves.to_code(tall)).all_nodes().size() == 32, "a tall stack is saved whole (%d)" % tall.all_nodes().size())
 	# the bench: written down after a change, and back at the next start
 	bench.open_preset(8)
 	Saves.save_bench(bench.build, bench._open_build()["id"])

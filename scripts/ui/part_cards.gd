@@ -148,25 +148,27 @@ static func round(c: Control, cal: String, load: String, title: String, mark: St
 	if current:
 		c.draw_style_box(_box(Color.TRANSPARENT, CYAN, 2), r)
 
-static func round_tile(c: Control, cal: String, load: String, title: String, current: bool) -> void:
+static func round_tile(c: Control, cal: String, load: String, title: String, current: bool, bad := false) -> void:
 	var r := Rect2(Vector2.ZERO, c.size)
 	c.draw_style_box(_box(Color(0.12, 0.27, 0.34) if current else CARD), r)
 	var pic := Rect2(3, 3, c.size.x - 6, c.size.y - 21)
 	c.draw_rect(pic, PartPicture.BG_MODEL)
-	_draw_round(c, pic, cal, load)
+	_draw_round(c, pic, cal, load, 0.42 if bad else 1.0)
+	if bad:
+		_no_sign(c, pic.position + Vector2(11, 11))
 	_text(c, title, Vector2(3, c.size.y - 17), c.size.x - 6, 11, Color(0.86, 0.89, 0.93), 1, true)
 	if current:
 		c.draw_style_box(_box(Color.TRANSPARENT, CYAN, 2), r)
 
-static func round_row(c: Control, cal: String, load: String, title: String, current: bool, depth: int) -> void:
-	var name: String = PartDB.calibers.get(cal, {}).get("name", cal)
+static func round_row(c: Control, cal: String, load: String, title: String, current: bool, depth: int, bad := false) -> void:
+	var name: String = "No round fits every part" if bad else PartDB.calibers.get(cal, {}).get("name", cal)
 	if load != "":
 		name += ", " + String(PartDB.loads[load]["name"])
 	slot_row(c, "", title, false, current, depth, name)
 	var h := c.size.y - 6.0
 	var pic := Rect2(6.0 + minf(depth, 6) * 12.0, 3, h * 1.65, h)
 	c.draw_rect(pic, PartPicture.BG_MODEL)
-	_draw_round(c, pic, cal, load)
+	_draw_round(c, pic, cal, load, 0.42 if bad else 1.0)
 
 static func _no_sign(c: Control, at: Vector2) -> void:
 	c.draw_circle(at, 9, Color(0.05, 0.06, 0.08), true, -1.0, true)
