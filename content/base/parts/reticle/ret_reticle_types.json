@@ -4,7 +4,14 @@
   "name": "Plain Crosshair",
   "desc": "Simple.",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -2,
+    "label": "Plain Crosshair"
+   }
+  ],
   "tags": [
    "reticle"
   ],
@@ -26,7 +33,7 @@
     "scope": "host"
    }
   ],
-  "special": "Honest cross: no clutter, no benefit.",
+  "special": "Honest cross: nothing in the way of the aim",
   "category": "reticle",
   "kind": "part",
   "forbids": [],
@@ -282,7 +289,14 @@
   "name": "Ring-Dot",
   "desc": "Circle plus dot.",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Ring-Dot"
+   }
+  ],
   "handling": {
    "ads_mult": 0.92
   },

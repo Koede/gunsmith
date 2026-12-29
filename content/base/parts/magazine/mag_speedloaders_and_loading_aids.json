@@ -54,7 +54,13 @@
    {
     "stat": "reload_time",
     "op": "mul_pct",
-    "value": -20,
+    "value": -18,
+    "label": "Moon Clip"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
     "label": "Moon Clip"
    }
   ],
@@ -99,7 +105,7 @@
    {
     "stat": "reload_time",
     "op": "mul_pct",
-    "value": -10,
+    "value": -12,
     "label": "Half-Moon Clip"
    }
   ],
@@ -249,7 +255,13 @@
    {
     "stat": "reload_time",
     "op": "mul_pct",
-    "value": -10,
+    "value": -8,
+    "label": "Mag Fill Tool"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 3,
     "label": "Mag Fill Tool"
    }
   ],
@@ -294,7 +306,7 @@
    {
     "stat": "reload_time",
     "op": "mul_pct",
-    "value": -20,
+    "value": -22,
     "label": "Loader Block"
    }
   ],
@@ -325,7 +337,7 @@
   "complexity": 1,
   "span": 1,
   "price_guessed": true,
-  "price": 25,
+  "price": 30,
   "uid": 1262,
   "since": 1,
   "part_family": "mag_speedloaders_and_loading_aids"
@@ -339,7 +351,13 @@
    {
     "stat": "reload_time",
     "op": "mul_pct",
-    "value": -10,
+    "value": -16,
+    "label": "Funnel Dump Pouch"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1.5,
     "label": "Funnel Dump Pouch"
    }
   ],
@@ -387,7 +405,13 @@
    {
     "stat": "reload_time",
     "op": "mul_pct",
-    "value": -20,
+    "value": -28,
+    "label": "Loader Belt"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -2.5,
     "label": "Loader Belt"
    }
   ],
@@ -418,7 +442,7 @@
   "complexity": 1,
   "span": 1,
   "price_guessed": true,
-  "price": 25,
+  "price": 30,
   "uid": 1264,
   "since": 1,
   "part_family": "mag_speedloaders_and_loading_aids"

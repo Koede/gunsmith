@@ -340,7 +340,14 @@
   "name": "Smoke Dispersal Cone",
   "desc": "Cone that diffuses smoke",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -3,
+    "label": "Smoke Dispersal Cone"
+   }
+  ],
   "physics": {
    "flash_scale": 0.59
   },
@@ -372,7 +379,7 @@
   "complexity": 1,
   "span": 1,
   "price_guessed": true,
-  "price": 60,
+  "price": 65,
   "uid": 1094,
   "since": 1,
   "part_family": "mz_flash_hiders"

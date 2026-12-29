@@ -368,13 +368,13 @@
    {
     "stat": "recoil_v",
     "op": "mul_pct",
-    "value": -12,
+    "value": -14,
     "label": "Spiral Vortex"
    },
    {
     "stat": "recoil_h",
     "op": "mul_pct",
-    "value": -12,
+    "value": -8,
     "label": "Spiral Vortex"
    },
    {

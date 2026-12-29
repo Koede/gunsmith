@@ -373,7 +373,14 @@
   "name": "Silent Latch Flip",
   "desc": "Magnet-latched flip with no delay.",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Silent Latch Flip"
+   }
+  ],
   "optic": {
    "zoom": 1,
    "ads_mult": 1.0,
@@ -456,7 +463,14 @@
   "name": "Co-Witness Twin",
   "desc": "Matched flip pair that lines up under a red dot.",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -2,
+    "label": "Co-Witness Twin"
+   }
+  ],
   "optic": {
    "zoom": 1,
    "ads_mult": 1.0,

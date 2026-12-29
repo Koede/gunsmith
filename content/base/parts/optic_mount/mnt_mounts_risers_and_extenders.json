@@ -472,7 +472,14 @@
   "name": "Absolute Co-Witness Mount",
   "desc": "Aligns irons with the optic center.",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -2,
+    "label": "Absolute Co-Witness Mount"
+   }
+  ],
   "optic": {
    "prof_mm": 5
   },
@@ -521,7 +528,14 @@
   "name": "Lower-Third Mount",
   "desc": "Irons in the lower third of the optic.",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
+    "label": "Lower-Third Mount"
+   }
+  ],
   "optic": {
    "prof_mm": 5
   },

@@ -708,6 +708,12 @@
     "op": "mul_pct",
     "value": 8,
     "label": "Breach Standoff Choke"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -5,
+    "label": "Breach Standoff Choke"
    }
   ],
   "extra": {
@@ -735,7 +741,7 @@
   "complexity": 1,
   "span": 1,
   "price_guessed": true,
-  "price": 55,
+  "price": 60,
   "uid": 1155,
   "since": 1,
   "part_family": "mz_choke_tubes"

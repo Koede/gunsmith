@@ -455,7 +455,7 @@
    {
     "stat": "reload_time",
     "op": "mul_pct",
-    "value": -10,
+    "value": -12,
     "label": "Pull-Tab Plate"
    }
   ],
@@ -598,7 +598,13 @@
    {
     "stat": "reload_time",
     "op": "mul_pct",
-    "value": -10,
+    "value": -8,
+    "label": "Magnetic Seat Plate"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1,
     "label": "Magnetic Seat Plate"
    }
   ],

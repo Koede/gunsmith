@@ -32,7 +32,14 @@
   "id": "chg_ridge_tac",
   "name": "Ridge Wing Handle",
   "desc": "Oversized winged latch, easy to run with gloves.",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Ridge Wing Handle"
+   }
+  ],
   "fits": {
    "type": "charging_handle",
    "standard": "chg_a",

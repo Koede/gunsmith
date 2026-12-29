@@ -3,7 +3,14 @@
   "id": "mz_prong_flash",
   "name": "Ember Prong Flash Hider",
   "desc": "Six-slot hider.",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 2,
+    "label": "Ember Prong Flash Hider"
+   }
+  ],
   "physics": {
    "flash_scale": 0.3
   },
@@ -197,7 +204,14 @@
   "id": "mz_lantern_cage",
   "name": "Lantern Cage Hider",
   "desc": "Open four-tine cage around the bore cone.",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Lantern Cage Hider"
+   }
+  ],
   "physics": {
    "flash_scale": 0.25
   },
@@ -283,7 +297,14 @@
   "id": "mz_wren_birdcage",
   "name": "Wren Birdcage Hider",
   "desc": "Five slots and a closed bottom.",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -5,
+    "label": "Wren Birdcage Hider"
+   }
+  ],
   "physics": {
    "flash_scale": 0.35
   },
@@ -414,7 +435,20 @@
   "id": "mz_vortex",
   "name": "Vortex Twist Hider",
   "desc": "Tines cut at a twist so they seem to spiral.",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Vortex Twist Hider"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1,
+    "label": "Vortex Twist Hider"
+   }
+  ],
   "physics": {
    "flash_scale": 0.22
   },

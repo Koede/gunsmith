@@ -34,9 +34,9 @@
   "desc": "Flat shoe for a clean break.",
   "modifiers": [
    {
-    "stat": "handling",
-    "op": "add",
-    "value": 1,
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -3,
     "label": "Ridge Flat Shoe Trigger"
    }
   ],
@@ -74,6 +74,12 @@
     "op": "add",
     "value": 1,
     "label": "Talon Hook Trigger"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 2,
+    "label": "Talon Hook Trigger"
    }
   ],
   "fits": {
@@ -106,9 +112,9 @@
   "desc": "Broad cupped shoe, wider than the blade.",
   "modifiers": [
    {
-    "stat": "handling",
+    "stat": "steadiness",
     "op": "add",
-    "value": 1,
+    "value": 2,
     "label": "Saddle Wide-Shoe Trigger"
    }
   ],
@@ -144,7 +150,7 @@
    {
     "stat": "handling",
     "op": "add",
-    "value": 1,
+    "value": 2,
     "label": "Lattice Skeleton Trigger"
    }
   ],
@@ -176,7 +182,14 @@
   "id": "trg_grater_serr",
   "name": "Grater Serrated Trigger",
   "desc": "Curved blade with grooves across the face.",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 0.75,
+    "label": "Grater Serrated Trigger"
+   }
+  ],
   "fits": {
    "type": "trigger_group",
    "standard": "trg_a",
@@ -207,9 +220,9 @@
   "desc": "Flat shoe with a hinged tab in the middle of the face.",
   "modifiers": [
    {
-    "stat": "handling",
+    "stat": "reliability",
     "op": "add",
-    "value": 1,
+    "value": 2,
     "label": "Latchface Bladed Trigger"
    }
   ],
@@ -241,7 +254,20 @@
   "id": "trg_longbow",
   "name": "Longbow Trigger",
   "desc": "Long, deeply swept blade that sits low in the guard.",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Longbow Trigger"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -3,
+    "label": "Longbow Trigger"
+   }
+  ],
   "fits": {
    "type": "trigger_group",
    "standard": "trg_a",
@@ -275,6 +301,12 @@
     "stat": "handling",
     "op": "add",
     "value": 1,
+    "label": "Drop Toe Trigger"
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -2,
     "label": "Drop Toe Trigger"
    }
   ],
@@ -390,7 +422,14 @@
   "id": "trg_channel_flute",
   "name": "Channel Fluted Trigger",
   "desc": "Curved blade with a channel milled down the face.",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 2,
+    "label": "Channel Fluted Trigger"
+   }
+  ],
   "fits": {
    "type": "trigger_group",
    "standard": "trg_a",
@@ -421,9 +460,15 @@
   "desc": "Rubber pad moulded over a curved steel blade.",
   "modifiers": [
    {
-    "stat": "handling",
+    "stat": "steadiness",
     "op": "add",
     "value": 1,
+    "label": "Grippad Overmold Trigger"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 0.75,
     "label": "Grippad Overmold Trigger"
    }
   ],
@@ -493,9 +538,15 @@
   "desc": "Flat face with a ledge halfway down.",
   "modifiers": [
    {
-    "stat": "handling",
+    "stat": "steadiness",
     "op": "add",
-    "value": 1,
+    "value": 1.5,
+    "label": "Twostep Trigger"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -1.5,
     "label": "Twostep Trigger"
    }
   ],

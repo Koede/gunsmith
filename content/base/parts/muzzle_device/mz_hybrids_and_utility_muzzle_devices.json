@@ -8,19 +8,19 @@
    {
     "stat": "recoil_v",
     "op": "mul_pct",
-    "value": -6,
+    "value": -5,
     "label": "Brake-Flash Combo"
    },
    {
     "stat": "recoil_h",
     "op": "mul_pct",
-    "value": -6,
+    "value": -5,
     "label": "Brake-Flash Combo"
    },
    {
     "stat": "noise",
     "op": "add",
-    "value": 4,
+    "value": 1,
     "label": "Brake-Flash Combo"
    }
   ],

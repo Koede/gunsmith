@@ -365,7 +365,14 @@
   "name": "Solar Lamp",
   "desc": "Recharges outdoors",
   "impl": "D",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 3,
+    "label": "Solar Lamp"
+   }
+  ],
   "power": {
    "battery_steps": 2,
    "recharge": "daylight"

@@ -93,7 +93,14 @@
   "name": "Digital Counter",
   "desc": "Electronic readout",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Digital Counter"
+   }
+  ],
   "economy": {
    "cost_step": 2
   },
@@ -169,7 +176,20 @@
   "name": "Notch Gauge",
   "desc": "Tactile notches on the body",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -2,
+    "label": "Notch Gauge"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 0.5,
+    "label": "Notch Gauge"
+   }
+  ],
   "tags": [
    "ammo_count"
   ],
@@ -204,7 +224,14 @@
   "name": "Colour-Band Tab",
   "desc": "Colour band marks the loaded ammo type",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 1,
+    "label": "Colour-Band Tab"
+   }
+  ],
   "economy": {
    "cost_step": -1
   },
