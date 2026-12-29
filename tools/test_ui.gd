@@ -472,6 +472,50 @@ func _range(bench: Node) -> void:
 	for k in 10:
 		r._process(0.05)
 	_check(r.string_shot == 3 and r.shots.size() == 3, "a tap shorter than a frame fires the barrels that can (%d)" % r.string_shot)
+	# one barrel at a time, or in turn
+	for u2 in r.units:
+		u2.state.merge({"stop": "", "mag": 100, "chamber": 1, "shots": 0}, true)
+	r.mode = "semi"
+	var pull := func():
+		r._cool = 0.0
+		r.press_fire()
+		r._process(0.02)
+		r.release_fire()
+	r.link = "Barrel 2"
+	pull.call()
+	_check(r.units.map(func(u3): return int(u3.state["shots"])) == [0, 1, 0, 0], "barrel 2 fires alone")
+	r.link = "In turn"
+	r._turn = 0
+	r.units[2].state["stop"] = "stovepipe"
+	for k in 4:
+		pull.call()
+	_check(r.units.map(func(u3): return int(u3.state["shots"])) == [2, 2, 0, 1], "in turn goes round and skips a stuck one: %s" % [r.units.map(func(u3): return int(u3.state["shots"]))])
+	r.link = "All"
+	# the table: a bottle breaks, the keg throws the rest about, and a cleared table is laid again
+	r.set_distance(10)
+	r.set_target("Table")
+	await _frames(3)
+	await physics_frame
+	await physics_frame
+	var things: int = r.junk.left_over()
+	for p2 in r.junk.props:
+		if p2["kind"] in ["bottle", "keg"]:
+			var to: Vector3 = p2["body"].global_position
+			r.junk.hit(r.EYE, r.EYE + (to - r.EYE) * 1.2, 70.0)
+			await physics_frame
+	for k in 40:
+		await physics_frame
+	_check(things == 13 and r.junk.left_over() < 9, "things break and fall (%d of %d left)" % [r.junk.left_over(), things])
+	for p2 in r.junk.props:
+		p2["done"] = true
+	r.shots.append({"at": Vector2.ZERO, "hit": true, "score": 0, "t": 1.0, "shot": 1, "off": Vector2.ZERO})
+	for k in 12:
+		r._process(0.1)
+	_check(r.card.get("kind", "") == "Table", "a cleared table makes a card")
+	for k in 40:
+		r._process(0.1)
+	_check(r.junk.left_over() == 13, "and is laid again")
+	r.set_target("Paper")
 	r.mode = "auto"
 	for u2 in r.units:
 		u2.state.merge({"stop": "", "mag": 100, "chamber": 1, "shots": 0}, true)

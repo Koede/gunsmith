@@ -4,7 +4,7 @@ extends Node
 ## once, because working them out takes a phone too long.
 
 const RATE := 22050
-const NAMES := ["bang", "cough", "ring", "click", "rack", "mag", "case", "thud", "card"]
+const NAMES := ["bang", "cough", "ring", "click", "rack", "mag", "case", "thud", "card", "clank", "glass", "splat", "boom"]
 const DIR := "res://content/base/range/"
 
 var _players: Array = []
@@ -40,7 +40,7 @@ func shot(noise: float, damage: float, suppressed: bool) -> void:
 static func make(name: String) -> AudioStreamWAV:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(name)
-	var secs: float = {"bang": 0.7, "cough": 0.22, "ring": 1.4, "click": 0.05, "rack": 0.22, "mag": 0.16, "case": 0.25, "thud": 0.12, "card": 0.3}.get(name, 0.1)
+	var secs: float = {"bang": 0.7, "cough": 0.22, "ring": 1.4, "click": 0.05, "rack": 0.22, "mag": 0.16, "case": 0.25, "thud": 0.12, "card": 0.3, "clank": 0.35, "glass": 0.6, "splat": 0.35, "boom": 1.6}.get(name, 0.1)
 	var n := int(secs * RATE)
 	var data := PackedByteArray()
 	data.resize(n * 2)
@@ -78,6 +78,22 @@ static func make(name: String) -> AudioStreamWAV:
 			"thud":
 				low = lerpf(low, w, 0.15)
 				v = low * 1.6 * exp(-t * 45.0)
+			"clank":
+				for k in [[1240.0, 0.4, 22.0], [2210.0, 0.25, 26.0], [3890.0, 0.2, 34.0]]:
+					v += sin(TAU * k[0] * t) * k[1] * exp(-t * k[2])
+				v += w * 0.6 * exp(-t * 120.0)
+			"glass":
+				v = w * 0.7 * exp(-t * 55.0)
+				for k in [[0.0, 3100.0], [0.03, 4700.0], [0.07, 3900.0], [0.12, 5600.0], [0.19, 4300.0], [0.27, 6100.0]]:
+					if t >= k[0]:
+						v += sin(TAU * k[1] * t) * 0.3 * exp(-(t - k[0]) * 32.0)
+			"splat":
+				low = lerpf(low, w, 0.08)
+				v = low * 2.6 * exp(-t * 20.0) * (0.7 + 0.3 * sin(TAU * 31.0 * t))
+			"boom":
+				low = lerpf(low, w, 0.12)
+				low2 = lerpf(low2, w, 0.02)
+				v = w * 0.6 * exp(-t * 60.0) + low * 1.5 * exp(-t * 9.0) + low2 * 4.5 * exp(-t * 3.2) + sin(TAU * 44.0 * t) * 0.6 * exp(-t * 5.0)
 			"card":
 				v = sin(TAU * (660.0 if t < 0.12 else 880.0) * t) * 0.35 * exp(-fmod(t, 0.12) * 12.0)
 		data.encode_s16(i * 2, int(clampf(v * 0.8, -1.0, 1.0) * 32000.0))
