@@ -182,7 +182,7 @@ static func lsr_range_ping_laser(d: Draw) -> void:
 	d.z("steel_dark").tube(22, 32, 10, 7, 20, 5, 0.6).z("lens_coat").cx(26, 28, 7.2, 20, 5, 0.1)
 	_eye(d, 31, 24, -9, 4)
 	d.z("screen").box(-35, -33, 13, 28, -10, 10, 0.4)
-	d.at(-35, 0, 0, 0, -90).text("240", 0, 17, 0, 1, 6, "glow_green").home()
+	d.at(-35, 0, 0, 0, -90).live("240", 0, 17, 0, 1, 6, "glow_green").home()
 	d.z("paint_orange").cy(-8, 0, 31, 35, 6, 1)
 
 static func lsr_dual_spectrum_laser(d: Draw) -> void:

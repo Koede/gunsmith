@@ -498,6 +498,7 @@ func _tricks(bench: Node) -> void:
 	r.leave()
 	await _frames(2)
 	await _lights(bench)
+	await _counters(bench)
 	_check(Words.later(PartDB.get_part("mz_wirecutter_bayonet")) and not Words.later(PartDB.get_part("lsr_green_beam")), "a part says when its special effect is not in the game")
 
 ## Lamps, infrared and the pressure switch.
@@ -540,6 +541,39 @@ func _lights(bench: Node) -> void:
 	r.glow.set_mode("Laser")
 	r._process(0.1)
 	_check(r.glow.beams.filter(func(b): return b["beam"].visible or b["dot"].visible).size() == 1 and r._night_eye() < 0.5, "each kind has its place on the switch")
+	r.leave()
+	await _frames(2)
+
+## Counters, windows and gauges show what is in the gun.
+func _counters(bench: Node) -> void:
+	bench._apply_preset("carbine")
+	for id in ["acc_ammo_counter", "acc_mag_translucent_window"]:
+		for n in bench.build.all_nodes():
+			for s in bench.build.slots_of_node(n):
+				if not n["children"].has(s["key"]) and not bench.build.all_nodes().any(func(x): return x["id"] == id) and Validator.can_install(bench.build, n, s, id)["ok"]:
+					bench.build.install(n, s["key"], id)
+	bench._rebuild()
+	bench.open_range()
+	await _frames(2)
+	var r: FiringRange = bench.range_scene
+	var u: GunCycle = r.units[0]
+	var said := func() -> Mesh: return r.readouts.list.filter(func(e): return e["kind"] == "digits")[0]["node"].mesh
+	var behind := func() -> int: return r.readouts.list.filter(func(e): return e["kind"] == "round" and e["node"].visible).size()
+	r._process(0.02)
+	_check(said.call() == GunReadouts.digits(str(u.rounds())) and behind.call() == 6, "a counter shows the rounds and the window is full")
+	u.state["mag"] = 9
+	r._process(0.02)
+	_check(said.call() == GunReadouts.digits("10") and behind.call() == 2, "both follow the magazine (%d behind the window)" % behind.call())
+	r.leave()
+	await _frames(2)
+	var left := GunReadouts.new()
+	left.gather(bench._part_nodes, [])
+	_check(left.list.any(func(e): return e["kind"] == "digits"), "the bench has them too")
+	r = await _with(bench, "rcv_ridge_r1", ["lsr_range_ping_laser"])
+	r.ads_on = true
+	for k in 40:
+		r._process(0.05)
+	_check(r.tricks.pinged > r._clock and r.active.any(func(a): return a["id"] == "lsr_range_ping_laser"), "holding the aim pings the target")
 	r.leave()
 	await _frames(2)
 

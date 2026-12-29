@@ -95,6 +95,7 @@ var _flash_light: OmniLight3D
 var _puffs: Array = []
 var _flash_left := 0.0
 var glow: GunLights                    # the lasers and lamps on the gun
+var readouts: GunReadouts              # counters, windows and gauges on the gun
 var _swing := Basis.IDENTITY            # how far the gun is turned away from where the sights point, while the hands are busy
 var _flash_frames := 0
 var _shadows: Array = []
@@ -212,6 +213,8 @@ func enter(from: Node) -> void:
 		_shadows.append([l, l.shadow_enabled])
 		l.shadow_enabled = false                # made for a gun on a mat, not one at arm's length
 		_lit.append([l, l.light_energy])
+	readouts = GunReadouts.new()
+	readouts.gather(bench._part_nodes, bench._animated)
 	glow = GunLights.new()
 	add_child(glow)
 	var nose := Vector3.ZERO
@@ -559,7 +562,7 @@ func now(i: int) -> Dictionary:
 		"hit_streak": _streak, "hit_class": "target",
 		"target_moving": target_kind == "Runner", "target_switch": target_kind in ["Plates", "Pop-ups", "Table"] and _clock - _last_hit < 1.2,
 		"charged": _charged, "light_level": LEVEL[lights], "nv": night_vision(),
-		"lamp": glow != null and glow.lit(), "ir_lamp": glow != null and glow.lit_infrared() and light_tube(), "target_marked": tricks != null and tricks.marked(),
+		"lamp": glow != null and glow.lit(), "ir_lamp": glow != null and glow.lit_infrared() and light_tube(), "target_marked": tricks != null and tricks.marked(), "pinged": tricks != null and tricks.pinged > _clock, "ranged": _ads_since >= 0.0 and _clock - _ads_since >= 1.0,
 		"load_power": PartDB.loads.get(unit_info[i]["load"], {}).get("power", "std"), "cal_family": PartDB.calibers.get(unit_info[i]["cal"], {}).get("caliber_family", ""),
 	}
 	d.merge(_always)
@@ -649,6 +652,19 @@ func next_glow() -> void:
 	var ir_only: bool = glow.mode == "Infrared" or glow.mode == "On" and glow.infrared()
 	say("%s." % {"On": "Lights on", "All on": "Lasers and lights on", "Laser": "Laser on", "Light": "Light on", "Infrared": "Infrared on", "Off": "Lights off"}[glow.mode]
 		+ ("\nOnly a night sight can see it." if ir_only and not light_tube() else ""))
+
+func _read_out() -> void:
+	if units.is_empty() or readouts.list.is_empty():
+		return
+	var first := units.find(chosen()[0])
+	var all := []
+	for i in units.size():
+		var u: GunCycle = units[i]
+		all.append({"path": u.path, "rounds": u.rounds(), "full": u.full_mag() + 1, "shots": u.state["shots"], "heat": u.state["heat"], "load": unit_info[i]["load"],
+			"ready": int(u.state["chamber"]) > 0 and not u.jammed()})
+	if first > 0 and not readouts.has(["opt_fire_unit_readout_dot"]):
+		all.push_front(all.pop_at(first))
+	readouts.update(all, {"streak": _streak, "range": distance, "ping": distance if tricks.pinged > _clock else "--"})
 
 func _shine() -> void:
 	var from := eye()
@@ -1846,6 +1862,7 @@ func _process(delta: float) -> void:
 	_place_gun(delta)
 	_move_smoke(delta)
 	_shine()
+	_read_out()
 	_show_heat()
 	if not units.is_empty():
 		var first: int = _pulled()[0]

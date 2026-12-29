@@ -1278,7 +1278,7 @@ func _apply_selection_highlight(inst: Node3D, path: Array) -> void:
 func _meshes_of(inst: Node3D) -> Array:
 	var out := []
 	for c in inst.get_children():
-		if c is MeshInstance3D and not c.has_meta("gizmo"):
+		if c is MeshInstance3D and not c.has_meta("gizmo") and not c.has_meta("readout"):
 			out.append(c)
 		elif c is Node3D and c.has_meta("anim"):
 			for cc in c.get_children():
@@ -2204,6 +2204,24 @@ func _light_up(yes: bool) -> void:
 		glow = GunLights.new()
 		add_child(glow)
 		glow.gather(_part_nodes)
+		_read_out()
+
+## The counters and gauges on the gun show what is in it.
+func _read_out() -> void:
+	var readouts := GunReadouts.new()
+	readouts.gather(_part_nodes, _animated)
+	if readouts.list.is_empty():
+		return
+	var all := []
+	for u in Stats.compute(build)["units"]:
+		var full := int(u["stats"].get("magazine_size", 0))
+		if u["stats"].has("_dormant") or full <= 0:
+			continue
+		var s = build.node_at(u["path"]).get("state")
+		s = s if s is Dictionary else {}
+		all.append({"path": u["path"], "rounds": mini(int(s.get("mag", full - 1)), full) + int(s.get("chamber", 1)), "full": full + 1, "shots": s.get("shots", 0), "heat": 0.0,
+			"load": u["load"], "ready": int(s.get("chamber", 1)) > 0 and s.get("stop", "") == ""})
+	readouts.update(all, {})
 
 ## What the switch on the gun starts at: a laser that is set to infrared starts there.
 func glow_mode() -> String:

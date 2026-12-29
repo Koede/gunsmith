@@ -281,14 +281,19 @@ static func _add_side_mounts(id: String, b: ModelBuilder) -> void:
 	if not side_mounts.has(id):
 		return
 	var p: Array = side_mounts[id]
+	if p.size() == 3:                          # a magazine: counters and the like lie flat on its right side
+		b.anchor_at("slot_acc", Vector3(p[0], p[1], p[2]) * 0.001)
+		return
 	for i in 2:
 		var key: String = ["rail_side_r", "rail_side_l"][i]
 		var side := 1.0 - i * 2.0
-		var z: float = p[2 + i * 2]
-		var pad: float = p[3 + i * 2] + 1.0
-		b.anchor_at("slot_" + key, Vector3(p[0], p[1], z * side) * 0.001, Vector3(90.0 * side, 0, 0))
+		var x: float = p[i * 4]
+		var y: float = p[1 + i * 4]
+		var z: float = p[2 + i * 4]
+		var pad: float = p[3 + i * 4] + 1.0
+		b.anchor_at("slot_" + key, Vector3(x, y, z * side) * 0.001, Vector3(90.0 * side, 0, 0))
 		b.begin_group("pad_" + key)
-		b.mb("steel_dark").add_box(Vector3(44, 20, pad) * 0.001, 0.0008, Transform3D(Basis.IDENTITY, Vector3(p[0], p[1], (z - pad * 0.5 + 0.2) * side) * 0.001))
+		b.mb("steel_dark").add_box(Vector3(44, 20, pad) * 0.001, 0.0008, Transform3D(Basis.IDENTITY, Vector3(x, y, (z - pad * 0.5 + 0.2) * side) * 0.001))
 		b.end_group()
 
 ## Draw one part at quality q. Every slot of the record gets its anchor, looked up in this order: `asset.anchors` (slot

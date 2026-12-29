@@ -12,7 +12,7 @@ const PULSE := [[0.0, 0.0], [0.08, 1.0], [0.4, 0.0], [1.0, 0.0]]
 static func acc_ammo_counter(d: Draw) -> void:
 	C.base(d, -20, 20, 7, "steel_dark", "bolt", 1)
 	d.z("polymer").solid([-30, 6, 3, 28, 6, 3, 28, 24, 3, -18, 34, 4, -30, 30, 3], -16, 16, 2.4)
-	d.z("screen").at(-31, 0, 0, 0, -90).solid(Draw.rect(-13, 13, 9, 27, 2), -0.6, 0.8, 0.2).text("30", 0, 12, 0.8, 1, 11, "glow_amber").home()
+	d.z("screen").at(-31, 0, 0, 0, -90).solid(Draw.rect(-13, 13, 9, 27, 2), -0.6, 0.8, 0.2).live("30", 0, 12, 0.8, 1, 11, "glow_amber").home()
 	d.z("paint_orange").cy(16, -6, 24, 28, 4, 0.8).z("paint_green").cy(16, 6, 24, 28, 4, 0.8)
 
 static func acc_cleaning_pod(d: Draw) -> void:
@@ -38,7 +38,7 @@ static func acc_wind_flag(d: Draw) -> void:
 static func acc_combo_tracker(d: Draw) -> void:
 	C.base(d, -20, 20, 7, "metal", "bolt", 1)
 	d.z("metal").box(-28, 26, 6, 30, -14, 14, 3)
-	d.at(-28, 0, 0, 0, -90).z("screen").solid(Draw.rect(-12, 12, 8, 27, 2), -0.4, 0.8, 0.2).text("x9", 0, 11, 0.8, 1, 10, "glow_violet").home()
+	d.at(-28, 0, 0, 0, -90).z("screen").solid(Draw.rect(-12, 12, 8, 27, 2), -0.4, 0.8, 0.2).live("x9", 0, 11, 0.8, 1, 10, "glow_violet").home()
 	for i in 5:
 		d.z("glow_violet" if i < 3 else "steel_dark").box(-18 + i * 9, -12 + i * 9, 29.4, 31 + i * 2, -9, 9, 0.6)
 
@@ -156,33 +156,34 @@ static func acc_mag_translucent_window(d: Draw) -> void:
 	d.z("steel_dark").solid(Draw.oblong(0, 0, 58, 20, 90), -0.6, 2, 0.6, [Draw.oblong(0, 0, 50, 12, 90)])
 	d.z("glass").solid(Draw.oblong(0, 0, 50, 12, 90), 0, 1.4, 0.1)
 	for i in 6:
-		d.z("brass").cx(-5, 3, 2.6, -20 + i * 8, 0.6, 0.4)
+		d.own_group("round_%d" % i).z("brass").cx(-5, 3, 2.6, -20 + i * 8, 0.6, 0.4).still()
 		d.z("mark_white").solid(Draw.rect(6.2, 9, -20.4 + i * 8, -19.6 + i * 8), 1.8, 2.4, 0)
 
 static func acc_mag_click_counter_plate(d: Draw) -> void:
 	_plate(d, "brass", 34, 40, 3.6)
 	d.z("ivory").solid(Draw.rect(-13, 13, -2, 13, 1.6), 3.4, 4.4, 0.2)
-	for i in 2:
-		d.text(["2", "7"][i], -6 + i * 12, 1, 4.4, 1, 9, "steel_dark")
+	d.live("27", 0, 1, 4.4, 1, 9, "steel_dark")
 	d.move("wheel", "rotate", Vector3(0, 0, 1), 36, Vector3(0, -11, 0), TAP)
 	d.z("steel_dark").knurl("z", 0, -11, 3, 8, 6.4, 18, 0.9, 0.5).still()
 
 static func acc_mag_digital_counter(d: Draw) -> void:
 	_plate(d, "steel_dark", 36, 30, 7, 5)
 	d.z("screen").solid(Draw.rect(-14, 14, -7, 11, 2), 6.6, 7.6, 0.2)
-	d.text("28", 0, -4, 7.6, 1, 11, "glow_green")
+	d.live("28", 0, -4, 7.6, 1, 11, "glow_green")
 	d.z("paint_red").solid(d.circ(-10, -11, 2), 6.8, 8, 0.3).z("glow_green").solid(Draw.oblong(8, -11, 9, 2), 6.8, 7.4, 0)
 
 static func acc_mag_tracer_counter(d: Draw) -> void:
 	_plate(d, "metal", 26, 46, 4)
 	for i in 3:
-		d.z("brass").cx(-9, 2, 3.4, -13 + i * 13, 4, 0.5).z("glow_red").turn([2, 3.2, 6, 2.4, 10, 0], -13 + i * 13, 4, 14)
+		d.z("steel_dark").cx(-9, 8, 2.6, -13 + i * 13, 2.2, 0.4)
+		d.own_group("last_%d" % i).z("brass").cx(-9, 2, 3.4, -13 + i * 13, 4, 0.5).z("glow_red").turn([2, 3.2, 6, 2.4, 10, 0], -13 + i * 13, 4, 14).still()
 
 static func acc_mag_notch_gauge(d: Draw) -> void:
 	d.z("nickel").solid([-6, -26, 2, 4, -26, 2, 4, 26, 2, -6, 26, 2], -0.6, 3, 0.7)
 	for i in 8:
 		var w := 9.0 if i % 4 == 0 else 5.0
 		d.z("steel_dark").solid(Draw.rect(2, 4 + w, -23.6 + i * 6.6, -20.8 + i * 6.6, 0.8), 1, 4.6, 0.5)
+	d.own_group("gauge").z("paint_red").solid([-9, -2.4, 0.6, -1, 0, 0.3, -9, 2.4, 0.6], 2.6, 5, 0.4).still()
 
 static func acc_mag_colour_band_tab(d: Draw) -> void:
 	var z := ["paint_red", "paint_yellow", "paint_green", "paint_blue"]

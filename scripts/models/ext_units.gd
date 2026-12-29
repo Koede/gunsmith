@@ -225,9 +225,10 @@ static func ext_dual_mode_cassette(d: Draw) -> void:
 static func ext_smart_cassette(d: Draw) -> void:
 	_box(d, "steel_dark", Draw.rect(-28, 28, -17, 17, 4), 10, 1.6)
 	d.z("screen").plan(Draw.rect(-23, 23, -12, 7, 2), 9.6, 10.6, 0.2)
-	_say(d, "148", 6, -2, 10.7, 12, "glow_green")
+	d.at(6, 10.7, -2, -90, 0, 180).live("148", 0, -6, 0, 1, 12, "glow_green").home()
 	for i in 4:
-		d.z("glow_red" if i == 0 else "glow_amber").box(-19 + i * 0.1, -14, 10.5, 11, -10 + i * 4, -7.6 + i * 4, 0)
+		d.z("steel_dark").box(-19, -14, 10.4, 10.7, -10 + i * 4, -7.6 + i * 4, 0)
+		d.own_group("heat_%d" % (3 - i)).z("glow_red" if i == 0 else "glow_amber").box(-19 + i * 0.1, -14, 10.5, 11, -10 + i * 4, -7.6 + i * 4, 0).still()
 	d.z("nickel").box(-16, -4, 9.6, 11.6, 10, 14, 0.6).box(4, 16, 9.6, 11.6, 10, 14, 0.6)
 
 static func ext_hot_swap_cassette(d: Draw) -> void:

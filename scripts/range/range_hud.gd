@@ -75,6 +75,8 @@ func _draw() -> void:
 		var gap: float = 7.0 + float(g.chosen()[0].stats.get("spread", 5.0)) * g.chosen()[0].heat_spread() * 1.4 if not g.units.is_empty() else 10.0
 		for d in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
 			draw_line(mid + d * gap, mid + d * (gap + 8.0), Color(1, 1, 1, 0.8), 2.0)
+	if g.ads > 0.5 and g.readouts != null and not g.units.is_empty():
+		_beside_sights(mid)
 	var struck := 1.0 - (g._clock - g._hit_t) / 0.22        # it hit: seen even when the kick throws the target out of the glass
 	if struck > 0.0:
 		for d in [Vector2(1, 1), Vector2(1, -1), Vector2(-1, 1), Vector2(-1, -1)]:
@@ -103,6 +105,34 @@ func _draw() -> void:
 	_thumbs(mid, touch)
 	if drill != null and drill.phase == "done":
 		_drill_result(drill, mid, keys)
+
+## What the counters and gauges on the gun say, where the eye is while it aims.
+func _beside_sights(mid: Vector2) -> void:
+	var g := range_node
+	var r := g.readouts
+	var u: GunCycle = g.chosen()[0]
+	var x := mid.x - 58.0
+	var say_ := func(t: String, y: float, px: int, col: Color) -> void:
+		var at := Vector2(x - _wide(t, px), mid.y + y)
+		draw_string_outline(ThemeDB.fallback_font, at, t, HORIZONTAL_ALIGNMENT_LEFT, -1, px, 5, Color(0, 0, 0, 0.75))
+		_text(t, at, px, col)
+	if r.has(GunReadouts.COUNTS):
+		say_.call(str(u.rounds()), 62.0, 28, RED if u.rounds() <= GunReadouts.LOW else AMBER)
+	if r.has(["ext_smart_cassette"]):
+		say_.call("%d fired" % int(u.state["shots"]), 80.0, 12, GREEN)
+	if r.has(["opt_range_readout_dot"]) and g._clock - g._ads_since > 1.0 and g._ads_since >= 0.0 or g.tricks.pinged > g._clock or g.tricks.has.has("trg_rangefinder_wall") and g.fire_held:
+		say_.call("%d m" % g.distance, -46.0, 16, RED.lightened(0.2))
+	if r.has(["opt_heat_gauge_optic", "ext_smart_cassette"]):
+		var heat := 0.0
+		for v: GunCycle in g.units:
+			heat = maxf(heat, v.state["heat"])
+		draw_arc(mid, 52.0, PI * 0.80, PI * 1.20, 24, Color(0, 0, 0, 0.6), 7.0, true)
+		if heat > 1.0:
+			draw_arc(mid, 52.0, PI * 0.80, PI * (0.80 + 0.40 * heat / 100.0), 24, RED if heat >= GunCycle.HOT else AMBER if heat >= 40.0 else CYAN, 4.0, true)
+	if r.has(["opt_fire_unit_readout_dot"]):
+		for i in g.units.size():
+			var v: GunCycle = g.units[i]
+			draw_circle(mid + Vector2((i - (g.units.size() - 1) * 0.5) * 16.0, 62.0), 5.0, RED if v.jammed() else GREEN if int(v.state["chamber"]) > 0 else AMBER, true, -1.0, true)
 
 func _free_pills(x: float, keys: bool, touch: bool) -> float:
 	var g := range_node
