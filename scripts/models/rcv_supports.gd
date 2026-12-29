@@ -32,9 +32,9 @@ static func rcv_siege_belt_rifle(d: Draw) -> void:
 	d.z("steel_dark").solid([-116, -6, 2, -60, -6, 2, -56, 6, 2, -112, 6, 2], 26, 32, 1.4, [], [[-110, -3, 1, -66, -3, 1, -63, 3, 1, -107, 3, 1]], [], 4, "hole")
 	# charging handle in its slot
 	d.z("steel_bright").move("cocking_handle", "slide", Vector3(-1, 0, 0), 120, Vector3.ZERO, COCK).box(-40, -18, -26, -18, 24, 34, 1).cz(-30, -22, 33, 58, 5.0, 1.6).still()
-	# carrying handle
-	d.z("steel_dark").strap([-14, 34, -12, 62, -20, 78, -34, 82], 9, 5.0, 4)
-	d.z("wood").cx(-122, -30, 8.5, 83, 0, 3)
+	# carrying handle, folded to the right: upright it would stand in front of the sights
+	d.at(0, 36, 0, 68).z("steel_dark").strap([-14, -2, -12, 26, -20, 42, -34, 46], 9, 5.0, 4)
+	d.z("wood").cx(-122, -30, 8.5, 47, 0, 3).home()
 	# trigger housing and guard
 	d.z("metal").body([-168, -43, 0, -46, -43, 0, -52, -56, 4, -108, -56, 3, -112, -64, 3, -146, -64, 4, -168, -52, 8], 30, 2)
 	C.guard(d, -56, -54, -120, -62, -94, 13, 4.4)
@@ -93,7 +93,7 @@ static func rcv_whirlwind_rotary(d: Draw) -> void:
 	# motor cap, cable, carry bar
 	d.z("paint_orange").cx(-262, -250, 24, 0, 0, 3)
 	d.z("rubber").wire([Vector3(-240, -20, 28), Vector3(-200, -30, 38), Vector3(-160, -26, 42), Vector3(-130, -18, 41)], 3.4, 6)
-	d.z("steel_dark").strap([-84, 44, -76, 72, -50, 80, -20, 80], 10, 5, 4).z("rubber").cx(-52, 12, 8, 81, 0, 3)
+	d.at(0, 44, 0, 68).z("steel_dark").strap([-84, 0, -76, 28, -50, 36, -20, 36], 10, 5, 4).z("rubber").cx(-52, 12, 8, 37, 0, 3).home()      # folded aside, clear of the sights
 	for x in [-226, -176]:
 		d.z("steel_dark").turn([x - 5, 33.6, x - 4, 36, x + 4, 36, x + 5, 33.6], 0, 0, 36)
 	C.tail(d, -276, 20)

@@ -195,7 +195,7 @@ func _process(_delta: float) -> void:
 		if not show:
 			continue
 		l["dot"].position = on - dir * minf(0.02 + away * 0.002, 0.2)
-		var wide := 0.03 + away * 0.0075 / g.zoom_now()
+		var wide := 0.03 + away * 0.018 / g.zoom_now()
 		if l["fan"]:
 			wide = maxf(wide, away * float(g.chosen()[0].stats.get("spread", 5.0)) * g.past_range(g.chosen()[0]) * (0.001 if g.ads > 0.8 else 0.002) * 2.0 / 0.9) if not g.units.is_empty() else wide
 		l["dot"].scale = Vector3.ONE * wide

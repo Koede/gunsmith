@@ -387,7 +387,7 @@ func _tricks(bench: Node) -> void:
 	r._process(1.0)
 	_check(u.rounds() == had - 1, "a cancelled pull does nothing")
 	_check(r.tricks.lasers.size() == 1, "one laser, one dot")
-	_check(is_equal_approx(r.tricks.ends_at(r.eye(), Vector3(0, tan(atan2(FiringRange.TARGET_Y - r.eye().y, 25.0)), -1).normalized()).z, -25.0), "the dot lies on the target")
+	_check(is_equal_approx(r.tricks.ends_at(r.eye(), Vector3(0, tan(atan2(FiringRange.TARGET_Y - r.eye().y, float(r.distance))), -1).normalized()).z, -float(r.distance)), "the dot lies on the target")
 	_check(absf(r.tricks.ends_at(r.eye(), Vector3(1, 0, -1).normalized()).x - FiringRange.LANE_HALF) < 0.01, "or on the wall")
 	r.leave()
 	await _frames(2)
@@ -722,6 +722,50 @@ func _range(bench: Node) -> void:
 	r.leave()
 	await _frames(2)
 	_check(bench.model_root.visible and bench.range_scene == null, "and the gun is back on the bench")
+	# the range is as it was left, and the last result is there to compare with
+	bench.range_kept["target"] = "Plates"
+	bench.range_kept["distance"] = 50
+	bench.range_kept["mode"] = "no such mode"
+	bench.range_kept["cards"] = {"Plates 50": {"time": 9.0}}
+	bench.open_range()
+	r = bench.range_scene
+	_check(r.target_kind == "Plates" and r.distance == 50 and r.last_cards.has("Plates 50") and r.mode in r.modes, "the range is as it was left")
+	r.resting = true
+	for k in 20:
+		r._process(0.05)
+	var low := r.rest
+	r.units[0].state["mag"] = 0
+	r.press_reload()
+	for k in 12:
+		r._process(0.05)
+	_check(low == 1.0 and r.rest < 0.2 and not r.action.is_empty(), "the gun comes off the counter for a reload")
+	r.leave()
+	bench.range_kept = {}
+	await _frames(2)
+	# iron sights: the eye behind the rear one, the tip of the front one on the aim
+	for id in ["rcv_heirloom_bolt", "rcv_dry_creek_lever", "rcv_twin_gorge"]:
+		bench._apply_preset(id)
+		bench._rebuild()
+		bench.open_range()
+		r = bench.range_scene
+		await _frames(1)
+		r.set_process(false)
+		r.ads_on = true
+		for k in 40:
+			r._process(0.05)
+		var front: Node3D
+		for key in bench._part_nodes:
+			if String(key).get_slice("|", String(key).get_slice_count("|") - 1).begins_with("sight_front"):
+				front = bench._part_nodes[key]
+		var tip := AABB()
+		for mi in bench._meshes_of(front):
+			var box := r._on_gun(mi)
+			tip = box if tip.size == Vector3.ZERO else tip.merge(box)
+		var seen: Vector3 = r.cam.global_transform.affine_inverse() * (r.gun.global_transform * Vector3(tip.position.x, tip.end.y, tip.get_center().z))
+		_check(seen.z < 0.0 and Vector2(seen.x, seen.y).length() / -seen.z < 0.004, "%s: the front sight is on the aim (%.4f)" % [id, Vector2(seen.x, seen.y).length() / -seen.z])
+		r.set_process(true)
+		r.leave()
+		await _frames(1)
 	# four barrels, one of them stuck: a string still ends; and the rate does not hang on the frame rate
 	bench._apply_preset("rcv_whirlwind_rotary")
 	bench._rebuild()

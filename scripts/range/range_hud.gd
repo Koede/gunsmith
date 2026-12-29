@@ -209,12 +209,15 @@ func _drill_result(d: RangeDrill, mid: Vector2, _keys: bool) -> void:
 	_pill("again", r.position + Vector2(12, 124), "Again", w * 0.5 - 18.0, Color(0.16, 0.44, 0.55))
 	_pill("stop", r.position + Vector2(w * 0.5 + 6.0, 124), "Done", w * 0.5 - 18.0, Color(0.20, 0.23, 0.28))
 
+func _up(t: String) -> String:
+	return t.left(1).to_upper() + t.substr(1)
+
 ## Parts whose situation has come: what they do for the next shot, the newest lines nearest the counter.
 func _working(at: Vector2) -> void:
 	var seen := {}
 	for a in range_node.active:
 		var good: bool = Words.good(a["m"]["stat"], float(a["m"].get("value", 0.0)))
-		seen["%s %s" % [a["id"], good]] = ["%s: %s" % [PartDB.get_part(a["id"])["name"], Words.state(a["m"]["state"])], good]        # the last step of a ladder says it
+		seen["%s %s" % [a["id"], good]] = ["%s: %s" % [_up(Words.state(a["m"]["state"])), PartDB.get_part(a["id"])["name"]], good]        # the last step of a ladder says it
 	var lines: Array = seen.values()
 	if lines.size() > 3:
 		lines = lines.slice(0, 2) + [["and %d more" % (lines.size() - 2), true]]
@@ -272,7 +275,7 @@ func _gun_state(at: Vector2, touch: bool) -> void:
 func _middle(mid: Vector2, low: float, bad: GunCycle, touch: bool) -> void:
 	var g := range_node
 	# clear of the thumbs' buttons and of the view of the target
-	var y := size.y * 0.60 if not touch else 214.0
+	var y := size.y * 0.60 if not touch else 214.0 if size.y > size.x else 84.0
 	if not g.action.is_empty():
 		var label: String = {"reload": "Reloading", "load": "Loading one by one, fire to stop", "clear": "Clearing", "clean": "Cleaning"}[g.action["name"]]
 		if bad != null:
@@ -286,13 +289,17 @@ func _middle(mid: Vector2, low: float, bad: GunCycle, touch: bool) -> void:
 	if bad != null:
 		var s: Dictionary = GunCycle.STOPPAGES[bad.state["stop"]]
 		var w := minf(size.x - 20.0, 360.0)
+		var causes: Array = bad.state["causes"].map(func(c): return "%s %d%%" % [c[0], c[1]])
+		var why := "Because of " + ", ".join(causes) if not causes.is_empty() else ""
+		while _wide(why, 12) > w - 16.0:                       # the biggest causes come first
+			causes.pop_back()
+			why = "Because of " + ", ".join(causes) + " and more" if not causes.is_empty() else ""
 		var r := Rect2(mid.x - w * 0.5, y - 26, w, 84)
 		_box(r, Color(0.20, 0.09, 0.05, 0.88))
 		_text(s["name"], Vector2(r.position.x, y - 4), 18, AMBER, HORIZONTAL_ALIGNMENT_CENTER, w)
 		_text(s["says"], Vector2(r.position.x, y + 14), 13, INK, HORIZONTAL_ALIGNMENT_CENTER, w)
-		var why: Array = bad.state["causes"].map(func(c): return "%s %d%%" % [c[0], c[1]])
-		_text("Because of " + why[0] if not why.is_empty() else "", Vector2(r.position.x, y + 31), 12, DIM, HORIZONTAL_ALIGNMENT_CENTER, w)
-		_text((", ".join(why.slice(1)) if why.size() > 1 else ("Tap Clear" if touch else "Press R to clear it")), Vector2(r.position.x, y + 47), 12, DIM, HORIZONTAL_ALIGNMENT_CENTER, w)
+		_text(why, Vector2(r.position.x, y + 31), 12, DIM, HORIZONTAL_ALIGNMENT_CENTER, w)
+		_text("Tap Clear" if touch else "Press R to clear it", Vector2(r.position.x, y + 49), 13, CYAN, HORIZONTAL_ALIGNMENT_CENTER, w)
 		return
 	if g.card_age < (6.0 if g.string_shot == 0 else 2.5) and not g.card.is_empty():
 		_card(mid, y)
@@ -311,6 +318,7 @@ func _middle(mid: Vector2, low: float, bad: GunCycle, touch: bool) -> void:
 func _card(mid: Vector2, y: float) -> void:
 	var c := range_node.card
 	var before: Dictionary = c["before"]
+	var last: String = "last time" if before.get("gun", c["gun"]) == c["gun"] else "the " + before["gun"]
 	var lines := []
 	var head := ""
 	match c["kind"]:
@@ -323,22 +331,22 @@ func _card(mid: Vector2, y: float) -> void:
 			else:
 				lines.append("Three hits on the paper make a group")
 			if before.get("group", 0.0) > 0.0 and c["group"] > 0.0:
-				lines.append("%+.1f cm and %+d points against last time" % [c["group"] - before["group"], c["score"] - before["score"]])
+				lines.append("%+.1f cm and %+d points against %s" % [c["group"] - before["group"], c["score"] - before["score"], last])
 		"Plates":
 			head = "%.1f seconds" % c["time"]
 			lines.append("Five plates with %d shots at %d m" % [c["shots"], c["distance"]])
 			if not before.is_empty():
-				lines.append("%+.1f s against last time" % (c["time"] - before["time"]))
+				lines.append("%+.1f s against %s" % [c["time"] - before["time"], last])
 		"Table":
 			head = "%.1f seconds" % c["time"]
 			lines.append("The whole table with %d shot%s at %d m" % [c["shots"], "" if c["shots"] == 1 else "s", c["distance"]])
 			if not before.is_empty():
-				lines.append("%+.1f s against last time" % (c["time"] - before["time"]))
+				lines.append("%+.1f s against %s" % [c["time"] - before["time"], last])
 		"Runner":
 			head = "%d of %d hits" % [c["hits"], c["shots"]]
 			lines.append("Moving plate at %d m" % c["distance"])
 			if not before.is_empty():
-				lines.append("%+d hits against last time" % (c["hits"] - before["hits"]))
+				lines.append("%+d hits against %s" % [c["hits"] - before["hits"], last])
 	if c["jams"] > 0:
 		lines.append("%d stoppage%s" % [c["jams"], "" if c["jams"] == 1 else "s"])
 	var w := minf(size.x - 20.0, 320.0)
@@ -374,8 +382,9 @@ func _target_view(at: Vector2, s: float) -> void:
 		var n: int = g._targets.size()
 		for i in n:
 			var t: Dictionary = g._targets[i]
-			var q := c + Vector2(t["x"] / FiringRange.LANE_HALF * (s * 0.5 - 8.0), 0)
-			draw_circle(q, maxf(4.0, t["r"] * 60.0), Color(0.35, 0.37, 0.4) if t["down"] > 0.0 else GREEN if t["swing"] > 0.0 else INK, true, -1.0, true)
+			var row := g.target_kind == "Plates"       # they stand close together: spread over the picture
+			var q := c + Vector2((i - (n - 1) * 0.5) * (s - 16.0) / n if row else t["x"] / FiringRange.LANE_HALF * (s * 0.5 - 8.0), 0)
+			draw_circle(q, maxf(3.0, t["r"] * (75.0 if row else 60.0)), Color(0.35, 0.37, 0.4) if t["down"] > 0.0 else GREEN if t["swing"] > 0.0 else INK, true, -1.0, true)
 	var score := 0
 	for h in g.shots:
 		score += h["score"]
