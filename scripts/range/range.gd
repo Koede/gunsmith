@@ -14,6 +14,11 @@ const STRING_SHOTS := 10
 const EYE := Vector3(0, 1.6, 0)
 const TARGET_Y := 1.45
 const LANE_HALF := 2.4
+const REST_EYE := 1.30                  # with the elbows on the counter
+const LIGHTS := ["Day", "Dusk", "Night"]
+const LEVEL := {"Day": ["day"], "Dusk": ["dusk", "dim"], "Night": ["night", "dim"]}
+const LIT := {"Day": 1.0, "Dusk": 0.30, "Night": 0.035}
+const STRING_GAP := 2.0                 # seconds without a shot that end a string (D-231)
 const PAPER := "res://content/base/range/paper.res"
 const SEE_THROUGH := ["glass", "lens_coat", "screen", "hole"]
 
@@ -87,6 +92,31 @@ var _stop_loading := false              # a shot ends the filling of a tube
 var _runner_t := 0.0
 var _touches := {}                     # finger -> zone id or "look"
 
+# how things stand, for parts whose numbers count only in some situations
+var lights := "Day"
+var resting := false
+var rest := 0.0                        # 0 standing, 1 down on the counter
+var active: Array = []                 # what counts for the next shot: [{"id": part, "m": modifier}]
+var _conds: Array = []
+var _always := {}
+var _moments := {}                     # which conditions hold, as a string of 0 and 1 -> Stats.compute
+var _in_string := 0                    # shots in the current string of fire (not the ten on the card)
+var _string_from := 0.0
+var _last_shot := -99.0
+var _fresh_mag := false
+var _reloads := 0
+var _streak := 0
+var _bursts := 0
+var _last_hit := -99.0
+var _ads_since := -1.0
+var _down_since := 0.0
+var _has := {}                         # what is on the gun: "bipod", "stock"
+var _burst := 3
+var _ads_mult := 1.0
+var _aspect := 1.0
+var _lit: Array = []                   # [light, energy by day]
+var _glow: Array = []                  # [callable that takes 0..1]
+
 # ---------------------------------------------------------------- coming and going
 
 func enter(from: Node) -> void:
@@ -134,9 +164,14 @@ func enter(from: Node) -> void:
 	_load_gun()
 	set_target(target_kind)
 	cam.current = true
-	for l in bench.find_children("*", "DirectionalLight3D", true, false):
+	for l in bench.find_children("*", "Light3D", true, false):
+		if not l is DirectionalLight3D:
+			continue
 		_shadows.append([l, l.shadow_enabled])
 		l.shadow_enabled = false                # made for a gun on a mat, not one at arm's length
+		_lit.append([l, l.light_energy])
+	_weapon_lights()
+	set_lights(bench.range_lights)
 	if not hud.touch_screen() and DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	sfx.play("rack", -8.0)
@@ -160,6 +195,11 @@ func leave() -> void:
 		_stuck.queue_free()
 	for l in _shadows:
 		l[0].shadow_enabled = l[1]
+	for l in _lit:
+		l[0].light_energy = l[1]
+	bench.range_lights = lights
+	for l in _torches:
+		l["node"].queue_free()
 	left.emit()
 
 func _load_gun() -> void:
@@ -167,13 +207,17 @@ func _load_gun() -> void:
 	unit_info.clear()
 	var full := Stats.compute(build)
 	gun_stats = full["build"]
-	for u in full["units"]:
+	_conds = Moment.on_gun(build)
+	_always = Moment.always(build)
+	_read_parts()
+	for k in full["units"].size():
+		var u: Dictionary = full["units"][k]
 		if u["stats"].has("_dormant") or int(u["stats"].get("magazine_size", 0)) <= 0:
 			continue
 		units.append(GunCycle.for_unit(build, u))
 		var path: Array = u["path"]
 		var feed: Node3D = bench._part_nodes.get("|".join(path + ["feed"]))
-		unit_info.append({"feed": feed, "feed_rest": feed.transform if feed != null else Transform3D.IDENTITY, "muzzle": _muzzle_of(path), "port": _port()})
+		unit_info.append({"at": k, "cal": u["caliber"], "load": u["load"], "feed": feed, "feed_rest": feed.transform if feed != null else Transform3D.IDENTITY, "muzzle": _muzzle_of(path), "port": _port()})
 	links = ["All"]
 	if units.size() > 1:
 		links.append("In turn")
@@ -323,6 +367,161 @@ func _open_sight(open_: bool) -> void:
 		if sight.get("shut", false) or z in SEE_THROUGH or z.begins_with("glow_") or z == "emissive_red":
 			mi.visible = not open_
 
+# ---------------------------------------------------------------- how things stand
+
+func eye() -> Vector3:
+	return Vector3(EYE.x, lerpf(EYE.y, REST_EYE, smoothstep(0.0, 1.0, rest)), EYE.z)
+
+## Down on the counter or up again. The gun stays on the same spot of the target meanwhile.
+func _stand(delta: float) -> void:
+	if _clock - _last_shot > STRING_GAP:
+		_in_string = 0
+	if ads > 0.8:
+		if _ads_since < 0.0:
+			_ads_since = _clock
+	else:
+		_ads_since = -1.0
+	var want := 1.0 if resting else 0.0
+	if rest == want:
+		return
+	var spot := eye().y + tan(deg_to_rad(look.y)) * distance
+	rest = move_toward(rest, want, delta * 2.8)
+	look.y = rad_to_deg(atan2(spot - eye().y, float(distance)))
+	_down_since = _clock
+
+## Settings and numbers of single parts that the range itself plays with.
+func _read_parts() -> void:
+	_has = {"bipod": false}
+	_burst = 3
+	_ads_mult = 1.0
+	_aspect = 1.0
+	for n in build.all_nodes():
+		var rec := PartDB.get_part(n["id"])
+		if rec.get("category", "") in _has:
+			_has[rec["category"]] = true
+		_ads_mult *= float(rec.get("handling", {}).get("ads_mult", 1.0)) * float(rec.get("optic", {}).get("ads_mult", 1.0))
+		_aspect *= float(rec.get("physics", {}).get("spread_aspect", 1.0))
+		for d in Build.setting_of(n).get("deferred", []):
+			if String(d).begins_with("cycle.burst_count "):
+				_burst = clampi(int(String(d).get_slice(" ", 1)), 2, 6)
+	_ads_mult = clampf(_ads_mult, 0.6, 2.0)
+
+func _burst_now() -> int:
+	for n in build.all_nodes():
+		var by: Dictionary = PartDB.get_part(n["id"]).get("cycle", {}).get("burst_count_by_heat", {})
+		if not by.is_empty() and units.any(func(u): return float(u.state["heat"]) >= float(by["gte"])):
+			return int(by["count"])
+	return _burst
+
+## The words of the parts' conditions (handoff 0.7 and the catalogs), as they stand for the next shot of a barrel.
+## What the range has no notion of, such as rain, stays out: a condition on it is never true.
+func now(i: int) -> Dictionary:
+	var u: GunCycle = units[i]
+	var since := _clock - _last_shot
+	var after := []
+	if since >= 1.0:
+		after.append("pause")
+	if _fresh_mag:
+		after.append("reload")
+	if u.layout == "pump" or u.cycle == "pump":
+		after.append("pump")
+	var d := {
+		"shot_in_string": _in_string + 1, "shot_even": (int(u.state["shots"]) + 1) % 2 == 0, "string_s": _clock - _string_from if _in_string > 0 else 0.0,
+		"since_shot_s": since, "first_after": after, "burst_chain": _bursts, "mode": mode,
+		"hip": ads <= 0.8, "ads_s": _clock - _ads_since if _ads_since >= 0.0 else 0.0, "target_held_s": _clock - _ads_since if _ads_since >= 0.0 else 0.0,
+		"sight": "optic" if sight.get("dot", false) else "iron", "zoom": float(sight.get("zoom", 1.0)), "warm_s": _clock,
+		"range_band": "close" if distance < 15 else "mid" if distance <= 60 else "long", "range_m": distance,
+		"braced": rest >= 1.0, "cover_rest": rest >= 1.0, "deployed": rest >= 1.0 and _has["bipod"], "stance": ["prone", "crouch"] if rest >= 1.0 else "stand",
+		"still_s": _clock - _down_since, "moving": false, "indoors": true,
+		"heat": float(u.state["heat"]), "mag_fill": float(u.state["mag"]) / maxf(u.full_mag(), 1.0),
+		"foul_band": "clean" if float(u.state["foul"]) < 15.0 else "fouled" if float(u.state["foul"]) < 45.0 else "dirty",
+		"part_shots": int(u.state["shots"]) + 1, "part_reloads": _reloads, "hit_streak": _streak, "hit_class": "target",
+		"target_moving": target_kind == "Runner", "target_switch": target_kind in ["Plates", "Table"] and _clock - _last_hit < 1.2,
+		"light_level": LEVEL[lights], "nv": night_vision(),
+		"load_power": PartDB.loads.get(unit_info[i]["load"], {}).get("power", "std"), "cal_family": PartDB.calibers.get(unit_info[i]["cal"], {}).get("caliber_family", ""),
+	}
+	d.merge(_always)
+	if units.size() > 1 and link == "All":
+		d["link"] = "both"
+		d["linked_fire"] = true
+	return d
+
+## Give a barrel the numbers that hold for its next shot. Working them out takes a moment, so each mix of conditions is kept.
+func _use_moment(i: int) -> void:
+	if _conds.is_empty():
+		return
+	var d := now(i)
+	var key := ""
+	for c in _conds:
+		key += "1" if Moment.holds(c, d) else "0"
+	if not _moments.has(key):
+		if _moments.size() > 200:
+			_moments.clear()
+		_moments[key] = Stats.compute(build, d)
+	var full: Dictionary = _moments[key]
+	units[i].stats = full["units"][unit_info[i]["at"]]["stats"]
+	gun_stats = full["build"]
+	active = full["active"]
+
+# ---------------------------------------------------------------- light and dark
+
+var _torches: Array = []               # [{"node", "energy", "ir", "strobe", "flash"}]
+
+func set_lights(l: String) -> void:
+	lights = l
+	_relight()
+	sfx.play("click", -10.0, 0.8)
+
+func _relight() -> void:
+	var k: float = LIT[lights]
+	for l in _lit:
+		l[0].light_energy = l[1] * k
+	for g in _glow:
+		g.call(k)
+	_dim_target()
+	for t in _torches:
+		t["node"].visible = lights != "Day" and not t["flash"] and (not t["ir"] or night_vision())
+
+## The target has a lamp of its own; at night it is nearly out.
+func _dim_target() -> void:
+	var k := maxf({"Day": 1.0, "Dusk": 0.45, "Night": 0.10}[lights], _night_eye() * 2.0)
+	for t in _targets:
+		var n: Node = t["node"]
+		for mi in ([n] + n.get_children()):
+			if mi is MeshInstance3D and mi.material_override is StandardMaterial3D and mi.material_override.emission_enabled:
+				mi.material_override.emission_energy_multiplier = (0.22 if target_kind == "Paper" else 0.25) * k
+
+## Looking through a night or thermal sight.
+func night_vision() -> bool:
+	return sight.get("tint", Color.TRANSPARENT).a > 0.0 and ads > 0.9
+
+func _night_eye() -> float:
+	return 0.55 if night_vision() else 0.0
+
+## Lamps on the gun burn whenever it is not day.
+func _weapon_lights() -> void:
+	for key in bench._part_nodes:
+		var n: Node3D = bench._part_nodes[key]
+		var rec: Dictionary = PartDB.get_part(n.get_meta("part_id", ""))
+		var l: Dictionary = rec.get("light", {})
+		if l.is_empty():
+			continue
+		var s := SpotLight3D.new()
+		s.spot_range = float(l.get("range_m", 14.0)) * 2.2
+		s.spot_angle = clampf(float(l.get("cone_deg", 30.0)) * 0.5, 5.0, 40.0)
+		s.spot_attenuation = 0.6
+		s.spot_angle_attenuation = 0.5
+		s.light_energy = clampf(300.0 / s.spot_angle, 8.0, 40.0)
+		s.light_color = Color(1.0, 0.25, 0.18) if l.get("color", "") == "red" else Color(1.0, 0.98, 0.92)
+		gun.add_child(s)
+		var box := AABB()
+		for mi in bench._meshes_of(n):
+			var b := _on_gun(mi)
+			box = b if box.size == Vector3.ZERO else box.merge(b)
+		s.position = Vector3(box.end.x + 0.02, box.get_center().y, box.get_center().z)
+		s.rotation = Vector3(0, -PI * 0.5, 0)            # a lamp shines along its -Z, the gun points along +X
+		_torches.append({"node": s, "ir": l.get("ir", false), "flash": l.has("muzzle_flash_s"), "strobe": float(l.get("strobe_hz", 0.0))})
+
 # ---------------------------------------------------------------- the lane
 
 func _environment() -> Environment:
@@ -337,6 +536,11 @@ func _environment() -> Environment:
 	e.fog_enabled = true
 	e.fog_light_color = Color(0.30, 0.34, 0.38)
 	e.fog_density = 0.004
+	_glow.append(func(k: float):
+		var see := _night_eye()
+		e.ambient_light_energy = 0.9 * maxf(k, see)
+		e.background_color = Color(0.05, 0.06, 0.07) * k
+		e.fog_light_color = Color(0.30, 0.34, 0.38) * maxf(k, see * 0.4))
 	return e
 
 const WALL := """
@@ -376,6 +580,8 @@ func _wall_mat(tint: Color, kind: float, stripe := Color(0.75, 0.45, 0.12), glow
 	m.set_shader_parameter("stripe", stripe)
 	m.set_shader_parameter("kind", kind)
 	m.set_shader_parameter("glow", glow)
+	if glow > 0.0:
+		_glow.append(func(k: float): m.set_shader_parameter("glow", glow * k))
 	return m
 
 static func _paint(c: Color, rough := 0.7, metal := 0.0) -> StandardMaterial3D:
@@ -409,6 +615,7 @@ func _build_lane() -> void:
 	var lamp := StandardMaterial3D.new()
 	lamp.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	lamp.albedo_color = Color(1.0, 0.97, 0.9)
+	_glow.append(func(k: float): lamp.albedo_color = Color(1.0, 0.97, 0.9) * (1.0 if k >= 1.0 else k * 1.4))
 	for z in [4, 10, 17, 25, 34, 44, 55, 67, 80, 95]:
 		_slab(Vector3(1.5, 0.05, 0.22), Vector3(0, 3.17, -z), lamp)
 	for d in DISTANCES:
@@ -421,6 +628,7 @@ func _build_lane() -> void:
 			l.outline_size = 0
 			l.position = Vector3(side * (LANE_HALF - 0.32 - d * 0.004), 2.35, -float(d))
 			add_child(l)
+			_glow.append(func(k: float): l.modulate = Color(0.95, 0.96, 1.0) * lerpf(0.25, 1.0, k))
 			_slab(Vector3(LANE_HALF * 2, 0.004, 0.06), Vector3(0, 0.003, -float(d)), _paint(Color(0.75, 0.45, 0.12), 0.9))
 	for z in [2.5, 12.0]:
 		var o := OmniLight3D.new()
@@ -429,6 +637,7 @@ func _build_lane() -> void:
 		o.light_energy = 1.4
 		o.light_color = Color(1.0, 0.95, 0.88)
 		add_child(o)
+		_lit.append([o, o.light_energy])
 
 # ---------------------------------------------------------------- targets
 
@@ -438,7 +647,7 @@ func set_distance(d: int) -> void:
 
 ## Look at the middle of the target: the eye is higher than that.
 func _face_target() -> void:
-	look = Vector2(0.0, rad_to_deg(atan2((0.98 if target_kind == "Table" else TARGET_Y) - EYE.y, float(distance))))
+	look = Vector2(0.0, rad_to_deg(atan2((0.98 if target_kind == "Table" else TARGET_Y) - eye().y, float(distance))))
 
 func set_target(kind: String) -> void:
 	if kind != target_kind or _holder == null or not is_equal_approx(_holder.position.z, -float(distance)):
@@ -496,6 +705,7 @@ func set_target(kind: String) -> void:
 			_bar(Vector3(LANE_HALF * 2, 0.04, 0.04), Vector3(0, TARGET_Y - 0.26, -0.03))
 	new_string()
 	string_jams = 0
+	_dim_target()
 
 func _bar(size: Vector3, at: Vector3) -> void:
 	var mi := MeshInstance3D.new()
@@ -620,7 +830,9 @@ func press_fire() -> void:
 	_stop_loading = true
 	_tapped = 0.12
 	if mode == "burst":
-		_burst_left = 3
+		_bursts = _bursts + 1 if _clock - _last_shot < 1.0 else 0
+		_burst_left = _burst_now()
+		_in_string = 0
 
 func release_fire() -> void:
 	fire_held = false
@@ -640,6 +852,7 @@ func _try_fire() -> bool:
 		if u.jammed():
 			stop = u.state["stop"]
 			continue
+		_use_moment(i)
 		var r := u.pull()
 		if r["shot"]:
 			fired.append(i)
@@ -656,6 +869,11 @@ func _try_fire() -> bool:
 		_burst_left = 0
 		_wants_release = true
 	if not fired.is_empty():
+		if _in_string == 0:
+			_string_from = _clock
+		_in_string += 1
+		_last_shot = _clock
+		_fresh_mag = false
 		_touched()
 		var every := _slowest_interval()
 		if link == "In turn":                          # the others get ready while one fires
@@ -715,13 +933,15 @@ func _shot(i: int, u: GunCycle, last: bool) -> void:
 		n = string_shot
 	var aim := look + climb
 	var spread := float(u.stats.get("spread", 5.0)) * (1.0 if ads > 0.8 else 2.0)
+	var past := clampf((distance - float(u.stats.get("range", 55.0))) / maxf(float(u.stats.get("range", 55.0)), 5.0), 0.0, 1.5)
+	spread *= 1.0 + 0.5 * past               # beyond its range a gun loses its aim and its punch
 	var fly := float(distance) / maxf(float(u.stats.get("velocity", 700.0)), 60.0)
 	for k in u.pellets:
-		var off := Vector2.from_angle(u.rng.randf() * TAU) * sqrt(u.rng.randf()) * spread * 0.001
-		_pending.append({"t": fly, "aim": aim, "off": off, "shot": n, "n": u.pellets, "last": k == u.pellets - 1 and last, "dmg": float(u.stats.get("damage", 30.0))})
+		var off := Vector2.from_angle(u.rng.randf() * TAU) * sqrt(u.rng.randf()) * spread * 0.001 * (Vector2(sqrt(_aspect), 1.0 / sqrt(_aspect)) if u.pellets > 1 else Vector2.ONE)
+		_pending.append({"t": fly, "aim": aim, "off": off, "shot": n, "n": u.pellets, "last": k == u.pellets - 1 and last, "dmg": float(u.stats.get("damage", 30.0)) * (1.0 - 0.35 * past), "pen": float(u.stats.get("penetration", 20.0)) / (u.pellets if u.pellets > 1 else 1), "eye": eye()})
 	sfx.shot(float(u.stats.get("noise", 70.0)), float(u.stats.get("damage", 30.0)), u.suppressed)
 	# the kick: up and to one side, more from the hip
-	var rv := float(u.stats.get("recoil_v", 30.0)) * (0.55 if ads_on else 0.8)
+	var rv := float(u.stats.get("recoil_v", 30.0)) * (0.55 if ads_on else 0.8) * lerpf(1.0, 0.8, rest)
 	var rh := float(u.stats.get("recoil_h", 10.0))
 	climb_v += Vector2(randf_range(-1.0, 1.0) * rh * 0.55, rv * 0.95)
 	look += Vector2(randf_range(-0.3, 0.3) * rh * 0.02, rv * 0.009)       # the part the shooter has to pull back down
@@ -733,6 +953,10 @@ func _shot(i: int, u: GunCycle, last: bool) -> void:
 	_flash.visible = true
 	_flash_light.position = Vector3(0, 0.0, -1.0)
 	_flash_light.light_energy = (0.8 if u.suppressed else 3.0) * u.flash
+	for t in _torches:
+		if t["flash"] and lights != "Day":
+			t["node"].visible = true
+			get_tree().create_timer(0.15).timeout.connect(func(): if is_instance_valid(t["node"]): t["node"].visible = false)
 	_flash_left = 0.045
 	_flash_frames = 3
 	if u.layout != "revolver" and u.layout != "break_action":
@@ -794,13 +1018,13 @@ func _show_stuck(bad: GunCycle) -> void:
 func _land(b: Dictionary) -> void:
 	# where the bullet crosses the target's plane, in metres; the sights are set for this distance
 	var d := float(distance)
-	var p := Vector2(tan(deg_to_rad(b["aim"].x)) * d + b["off"].x * d, EYE.y + tan(deg_to_rad(b["aim"].y)) * d + b["off"].y * d)
+	var p := Vector2(tan(deg_to_rad(b["aim"].x)) * d + b["off"].x * d, b["eye"].y + tan(deg_to_rad(b["aim"].y)) * d + b["off"].y * d)
 	var hit := false
 	var score := 0
 	var at := Vector2(p.x, p.y - TARGET_Y) * 100.0
 	if junk != null:
 		var on := Vector3(p.x, p.y, -d)
-		hit = junk.hit(EYE, EYE + (on - EYE) * 1.25, b["dmg"] / maxf(b["n"], 1.0))
+		hit = junk.hit(b["eye"], b["eye"] + (on - b["eye"]) * 1.25, b["dmg"] / maxf(b["n"], 1.0), b["pen"])
 	for t in _targets:
 		if t["down"] > 0.0:
 			continue
@@ -837,6 +1061,9 @@ func _land(b: Dictionary) -> void:
 		shots.append(s)
 	if not b["last"]:
 		return
+	_streak = _streak + 1 if shots.any(func(x): return x["shot"] == b["shot"] and x["hit"]) else 0
+	if _streak > 0:
+		_last_hit = _clock
 	if target_kind == "Plates":
 		if _targets.all(func(t): return t["down"] > 0.0):
 			_close_string()
@@ -935,7 +1162,9 @@ func press_reload() -> void:
 		return
 	start("reload", t, func():
 		for u in need:
-			u.reload())
+			u.reload()
+		_fresh_mag = true
+		_reloads += 1)
 
 func press_clean() -> void:
 	if action.is_empty() and not units.is_empty():
@@ -974,6 +1203,7 @@ func _process(delta: float) -> void:
 		u.tick(delta)
 	if not action.is_empty():
 		_act(delta)
+	_stand(delta)
 	for k in 4:
 		if not _try_fire():
 			break
@@ -983,6 +1213,8 @@ func _process(delta: float) -> void:
 	_move_cases(delta)
 	_settle(delta)
 	_place_gun(delta)
+	if not units.is_empty():
+		_use_moment(units.find(chosen()[0]) if link != "In turn" else _pulled()[0])
 	hud.queue_redraw()
 
 func _act(delta: float) -> void:
@@ -1079,8 +1311,14 @@ func _settle(delta: float) -> void:
 	look.x = clampf(look.x, -28.0, 28.0)
 	look.y = clampf(look.y, -30.0, 24.0)
 	var want := 1.0 if ads_on and action.is_empty() else 0.0
-	var speed := 1000.0 / clampf(150.0 + 5.0 * (100.0 - float(gun_stats.get("handling", 60.0))), 120.0, 900.0)
+	var speed := 1000.0 / clampf(150.0 + 5.0 * (100.0 - float(gun_stats.get("handling", 60.0))), 120.0, 900.0) / _ads_mult
+	var saw := night_vision()
 	ads = move_toward(ads, want, delta * speed)
+	if night_vision() != saw:
+		_relight()
+	for t in _torches:
+		if t["strobe"] > 0.0 and lights != "Day":
+			t["node"].visible = fmod(_clock * t["strobe"], 1.0) < 0.5
 	_flash_left -= delta
 	_flash_frames -= 1
 	if _flash.visible and _flash_left <= 0.0 and _flash_frames <= 0:       # seen for two frames at least
@@ -1096,7 +1334,7 @@ func _settle(delta: float) -> void:
 
 ## How far the hands wander, in degrees. Steady builds and a rested eye wander less.
 func _sway() -> Vector2:
-	var s := lerpf(0.32, 0.07, float(gun_stats.get("steadiness", 50.0)) / 100.0) * lerpf(1.6, 1.0, ads)
+	var s := lerpf(0.32, 0.07, float(gun_stats.get("steadiness", 50.0)) / 100.0) * lerpf(1.6, 1.0, ads) * lerpf(1.0, 0.22 if _has["bipod"] else 0.4, rest)
 	return Vector2(sin(_clock * 1.13) + 0.5 * sin(_clock * 2.31 + 1.0), 0.8 * sin(_clock * 1.67 + 0.6) + 0.4 * sin(_clock * 2.9)) * s
 
 func scoped() -> bool:
@@ -1110,6 +1348,7 @@ func aim() -> Vector2:
 
 func _place_gun(delta: float) -> void:
 	var a := aim()
+	cam.position = eye()
 	cam.rotation_degrees = Vector3(a.y, -a.x, 0)
 	var tall := hud.size.y > hud.size.x
 	cam.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(74.0 if tall else 56.0) * 0.5) / zoom_now()))
@@ -1192,6 +1431,8 @@ func _press(id: String) -> void:
 		"mode": next_mode()
 		"link": next_link()
 		"clean": press_clean()
+		"lights": set_lights(LIGHTS[(LIGHTS.find(lights) + 1) % LIGHTS.size()])
+		"rest": resting = not resting
 		"distance": next_distance()
 		"target": next_target()
 		"bench": leave()
@@ -1246,4 +1487,6 @@ func _input(ev: InputEvent) -> void:
 				KEY_T: _press("target")
 				KEY_D: _press("distance")
 				KEY_F: _press("aim")
+				KEY_L: _press("lights")
+				KEY_Z: _press("rest")
 				KEY_B, KEY_TAB, KEY_ESCAPE: _press("bench")

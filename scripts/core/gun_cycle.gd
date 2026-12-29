@@ -31,6 +31,15 @@ var pellets := 1
 var suppressed := false
 var flash := 1.0                        # size of the muzzle flash, by what is on the end of the barrel
 var rng := RandomNumberGenerator.new()
+# what single parts do to stoppages and heat (their `malf`, `physics` and `handling` numbers), 1 or 0 when none does
+var stop_mult := 1.0
+var misfire_mult := 1.0
+var dirt_mult := 1.0
+var clear_mult := 1.0
+var cool_mult := 1.0                    # how much faster it cools
+var bleed_shot := 0.0                   # heat and dirt that go away by themselves
+var bleed_s := 0.0
+var foul_s := 0.0
 
 static func for_unit(build: Build, info: Dictionary) -> GunCycle:
 	var c := GunCycle.new()
@@ -53,6 +62,18 @@ static func for_unit(build: Build, info: Dictionary) -> GunCycle:
 	c.suppressed = inside.has("suppressor")
 	build.walk(func(n, _p): c.flash *= float(PartDB.get_part(n["id"]).get("physics", {}).get("flash_scale", 1.0)), c.unit)
 	c.flash = clampf(c.flash, 0.1, 2.0)
+	for n in build.all_nodes():
+		var rec := PartDB.get_part(n["id"])
+		var malf: Dictionary = rec.get("malf", {})
+		var phys: Dictionary = rec.get("physics", {})
+		c.stop_mult *= float(malf.get("stoppage_mult", 1.0))
+		c.misfire_mult *= float(malf.get("misfire_mult", 1.0))
+		c.dirt_mult *= float(malf.get("dirt_penalty_mult", 1.0))
+		c.clear_mult *= 1.0 + float(rec.get("handling", {}).get("clear_time_pct", 0.0)) * 0.01
+		c.cool_mult *= 1.0 + float(phys.get("heat_decay_pct", 0.0)) * 0.01
+		c.bleed_shot += float(phys.get("heat_bleed_per_shot", 0.0))
+		c.bleed_s += float(phys.get("heat_bleed_per_s", 0.0))
+		c.foul_s += float(phys.get("foul_decay_per_s", 0.0))
 	var s = c.unit.get("state")
 	c.state = s if s is Dictionary else {}
 	var fresh := {"chamber": 1, "mag": c.capacity - 1, "heat": 0.0, "foul": 0.0, "shots": 0, "stop": "", "causes": []}
@@ -89,7 +110,7 @@ func interval() -> float:
 
 ## Margin of a step right now, and what takes points off it: [margin, [[why, points], ...]] biggest first.
 func margin(step: String) -> Array:
-	var foul := maxf(0.0, float(state["foul"]) - 15.0) / 85.0
+	var foul := maxf(0.0, float(state["foul"]) - 15.0) / 85.0 * dirt_mult
 	var heat: float = state["heat"]
 	var off := []
 	off.append(["an unreliable build", (78.0 - float(stats.get("reliability", 78.0))) * 0.5])
@@ -115,7 +136,10 @@ func steps() -> Array:
 	return ["pin", "eject", "feed", "gas"] if cycle == "gas" else ["pin", "eject", "feed"]
 
 func step_risk(step: String) -> float:
-	return clampf((PASS + JITTER - float(margin(step)[0])) / (2.0 * JITTER), 0.0, 1.0)
+	return clampf((PASS + JITTER - float(margin(step)[0])) / (2.0 * JITTER), 0.0, 1.0) * _less(step)
+
+func _less(step: String) -> float:
+	return clampf(stop_mult * (misfire_mult if step == "pin" else 1.0), 0.0, 1.0)
 
 ## The chance that the next shot ends in a stoppage: exactly the odds `pull` plays with.
 func forecast() -> float:
@@ -125,7 +149,7 @@ func forecast() -> float:
 	return 1.0 - ok
 
 func _fails(step: String) -> bool:
-	return float(margin(step)[0]) + rng.randf_range(-JITTER, JITTER) < PASS
+	return float(margin(step)[0]) + rng.randf_range(-JITTER, JITTER) < PASS and (_less(step) >= 1.0 or rng.randf() < _less(step))
 
 ## Pull the trigger once. Returns {"shot": bool, "stop": id or "", "dry": bool, "empty": no more rounds afterwards}.
 func pull() -> Dictionary:
@@ -144,7 +168,8 @@ func pull() -> Dictionary:
 	state["shots"] = int(state["shots"]) + 1
 	state["chamber"] = 0
 	state["heat"] = minf(MAX_HEAT, float(state["heat"]) + float(stats.get("heat_gain", 30.0)) * 0.06 * power)
-	state["foul"] = float(state["foul"]) + 0.45 * (1.3 if suppressed else 1.0) * (1.0 - float(state["foul"]) / 100.0)
+	state["heat"] = maxf(0.0, float(state["heat"]) - bleed_shot)
+	state["foul"] = float(state["foul"]) + 0.45 * lerpf(1.6, 0.85, float(stats.get("durability", 80.0)) / 100.0) * (1.3 if suppressed else 1.0) * (1.0 - float(state["foul"]) / 100.0)
 	var st := steps()
 	if "gas" in st and _fails("gas"):
 		out["stop"] = _stop("short_stroke", "gas")
@@ -170,7 +195,7 @@ func _stop(id: String, step: String) -> String:
 	return id
 
 func clear_time() -> float:
-	return float(STOPPAGES.get(state["stop"], {}).get("time", 0.0)) * handling_scale()
+	return float(STOPPAGES.get(state["stop"], {}).get("time", 0.0)) * handling_scale() * clear_mult
 
 ## The stoppage is worked out of the gun: the stuck round is lost, the next one goes in.
 func clear() -> void:
@@ -222,7 +247,9 @@ func clean() -> void:
 	state["heat"] = 0.0
 
 func tick(delta: float) -> void:
-	state["heat"] = float(state["heat"]) * pow(2.0, -delta / 14.0)
+	state["heat"] = float(state["heat"]) * pow(2.0, -delta * cool_mult / 14.0) - bleed_s * delta
+	if foul_s > 0.0:
+		state["foul"] = maxf(0.0, float(state["foul"]) - foul_s * delta)
 	if float(state["heat"]) < 0.5:
 		state["heat"] = 0.0
 

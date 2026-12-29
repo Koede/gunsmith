@@ -442,6 +442,23 @@ func _range(bench: Node) -> void:
 	for k in 40:
 		r._process(0.1)
 	_check(not u.jammed(), "the same button clears it")
+	# how things stand
+	_check(r.now(0)["light_level"] == ["day"] and not r.now(0)["braced"], "you start by day, standing")
+	var before := r._sway().length()
+	r._press("rest")
+	for k in 20:
+		r._process(0.05)
+	_check(r.rest == 1.0 and r.now(0)["braced"] and r.eye().y < 1.4, "Rest puts the elbows on the counter")
+	var aimed := r.eye().y + tan(deg_to_rad(r.look.y)) * r.distance
+	r._press("rest")
+	for k in 20:
+		r._process(0.05)
+	_check(absf(r.eye().y + tan(deg_to_rad(r.look.y)) * r.distance - aimed) < 0.05, "getting up keeps the aim on the same spot")
+	_check(is_finite(before), "and the hands sway")
+	r._press("lights")
+	r._press("lights")
+	_check(r.now(0)["light_level"] == ["night", "dim"], "the lights go out")
+	r._press("lights")
 	# two thumbs
 	await _frames(2)
 	r.hud.queue_redraw()

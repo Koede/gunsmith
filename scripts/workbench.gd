@@ -1658,6 +1658,8 @@ func _part_text(pid: String) -> String:
 
 func _mod_line(m: Dictionary) -> String:
 	var line := Words.modifier(m)
+	if m.get("state") is Dictionary and not Moment.possible(m["state"]):
+		return "[color=#889]%s (not at this range yet)[/color]" % line
 	if m["op"] == "set":
 		return line
 	return "[color=%s]%s[/color]" % ["#7d7" if Words.good(m["stat"], float(m.get("value", 0.0))) else "#f77", line]
@@ -2038,6 +2040,7 @@ func _keep() -> void:
 # --- the firing range ---------------------------------------------------------------------------
 
 var range_scene: FiringRange
+var range_lights := "Day"
 var _came_from: Array = []
 
 ## Take the gun to the range. It is the same model and the same build: what is fired there is fired.

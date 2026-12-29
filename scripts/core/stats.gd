@@ -167,11 +167,12 @@ static func makers_of(build: Build, off: Dictionary) -> Dictionary:
 		tiers.append(["variety", 0])
 	return {"count": count, "modifiers": mods, "variety": all, "tiers": tiers}
 
-## Full computation. Returns {build:{stat:value}, units:[{id, caliber, stats, state}], conditional: n, idle: n}.
+## Full computation. Returns {build:{stat:value}, units:[{id, caliber, stats, state}], conditional: n, idle: n, active: [...]}.
+## `now` is how things stand at the range (see Moment): modifiers with a `state` count while it holds, and `active` lists them.
 ## `build` holds "_dormant": true when no unit can fire. Refused parts keep their weight and count for nothing else.
-static func compute(build: Build) -> Dictionary:
+static func compute(build: Build, now := {}) -> Dictionary:
 	PartDB.ensure_loaded()
-	var out := {"build": {}, "units": [], "conditional": 0, "idle": 0}
+	var out := {"build": {}, "units": [], "conditional": 0, "idle": 0, "active": []}
 	if build.root.is_empty() or PartDB.get_part(build.root["id"]).is_empty():
 		return out
 	var rrec := PartDB.get_part(build.root["id"])
@@ -180,6 +181,7 @@ static func compute(build: Build) -> Dictionary:
 	var pm := Validator._parent_map(build)
 	var off := Validator.not_counted(build)
 	var units := build.fire_units()
+	now = Moment.always(build).merged(now, true)
 	# parts every unit shares: everything outside the fire-unit slots, extenders and frames included
 	var unit_uids := {}
 	for u in units:
@@ -206,12 +208,18 @@ static func compute(build: Build) -> Dictionary:
 			var rec := PartDB.get_part(n["id"])
 			var kind := "extender" if rec.get("kind", "") == "extender" and not String(rec["id"]).begins_with("ext_bundle") else "part"
 			for m in mods_of(n):
+				var live := true
 				if m.has("state"):
 					out["conditional"] += 1
-				elif m.has("when") and not _when_ok(m, Validator.tags_in_scope(build, pm, n, m["when"].get("scope", "build") if m["when"] is Dictionary else "build", tags)):
+					live = Moment.holds(m["state"], now)
+				if not live:
+					continue
+				if m.has("when") and not _when_ok(m, Validator.tags_in_scope(build, pm, n, m["when"].get("scope", "build") if m["when"] is Dictionary else "build", tags)):
 					out["idle"] += 1
 				else:
 					list.append({"m": m, "kind": kind})
+					if m.has("state"):
+						out["active"].append({"id": n["id"], "m": m})
 		applies[n["uid"]] = list
 	out["makers"] = makers_of(build, off)
 	var house_mods: Array = out["makers"]["modifiers"].map(func(m): return {"m": m, "kind": "part"})
@@ -258,7 +266,7 @@ static func compute(build: Build) -> Dictionary:
 		var ammo := {}
 		for src in [cal, PartDB.loads.get(Validator.active_load(build, u["node"]), {})]:
 			for m in src.get("modifiers", []):
-				if m.has("state") or m.has("when"):
+				if m.has("when") or m.has("state") and not Moment.holds(m["state"], now):
 					continue
 				if m["stat"] == "handling":        # felt once, however many barrels fire it
 					if not ch["state"] in DEAD:

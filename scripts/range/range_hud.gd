@@ -82,6 +82,9 @@ func _draw() -> void:
 	x = _pill("target", Vector2(x, 8), ("T  " if keys else "") + g.target_kind)
 	x = _pill("distance", Vector2(x, 8), ("D  " if keys else "") + "%d m" % g.distance)
 	x = _pill("clean", Vector2(x, 8), "C  Clean" if keys else "Clean")
+	x = _pill("lights", Vector2(x, 8), ("L  " if keys else "") + g.lights)
+	if not touch:
+		_pill("rest", Vector2(x, 8), ("Z  " if keys else "") + ("Stand up" if g.resting else "Rest on the counter"))
 	_target_view(Vector2(size.x - 118.0, 54.0) if size.x < size.y else Vector2(size.x - 124.0, 8.0), 110.0)
 	# thumbs
 	var low := size.y - (40.0 if size.y > size.x else 16.0)
@@ -92,10 +95,29 @@ func _draw() -> void:
 		_round_button("reload", Vector2(size.x - 160, low - 40), 36, "Clear" if bad != null else "Reload", false, Color(0.62, 0.42, 0.08, 0.9) if bad != null else PANEL)
 		if g.modes.size() > 1:
 			_round_button("mode", Vector2(size.x - 152, low - 122), 28, g.mode.capitalize())
+		_round_button("rest", Vector2(size.x - 142, low - 190), 28, "Rest", g.resting)
 	_gun_state(Vector2(10, low - 74.0), touch)
 	if g.links.size() > 1:
 		_pill("link", Vector2(10, low - 120.0), {"All": "All barrels", "In turn": "Barrels in turn"}.get(g.link, g.link + " only"))
+	_working(Vector2(12, low - (130.0 if g.links.size() > 1 else 84.0)))
 	_middle(mid, low, bad, touch)
+
+## Parts whose situation has come: what they do for the next shot, the newest lines nearest the counter.
+func _working(at: Vector2) -> void:
+	var seen := {}
+	for a in range_node.active:
+		seen[a["id"]] = "%s: %s" % [PartDB.get_part(a["id"])["name"], Words.state(a["m"]["state"])]        # the last step of a ladder says it
+	var lines: Array = seen.values()
+	if lines.size() > 3:
+		lines = lines.slice(0, 2) + ["and %d more" % (lines.size() - 2)]
+	var room := size.x - 200.0 if touch_screen() else 420.0
+	for i in lines.size():
+		var y := at.y - (lines.size() - 1 - i) * 16.0
+		var t: String = lines[i]
+		while _wide(t, 11) > room and t.length() > 8:
+			t = t.left(-2).strip_edges() + "…" if not t.ends_with("…") else t.left(-3).strip_edges() + "…"
+		draw_string_outline(ThemeDB.fallback_font, Vector2(at.x, y), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 4, Color(0, 0, 0, 0.6))
+		_text(t, Vector2(at.x, y), 11, GREEN)
 
 func _gun_state(at: Vector2, touch: bool) -> void:
 	var g := range_node
