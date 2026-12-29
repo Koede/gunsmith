@@ -904,6 +904,7 @@ func _add_check(parent: Control, text: String, val: bool, cb: Callable) -> void:
 # --- undo ---------------------------------------------------------------------------------
 
 func _remember() -> void:
+	build.trim_shelf()
 	_undo_stack.append({"stash": build.stash.map(func(e): return {"tree": build.to_dict(e["node"]), "reason": e["reason"], "path": e.get("path", [])}), "tree": build.to_dict(), "finish": build.default_finish, "path": selected_path, "preset": _open_build().get("id", "")})
 	if _undo_stack.size() > 40:
 		_undo_stack.pop_front()
@@ -1059,9 +1060,11 @@ func _rebuild(full: bool = true) -> void:
 		_apply_lod_override()
 	PartDB.hitch_to_slide(_part_nodes[""], _part_nodes.keys().filter(func(k): return String(k).get_slice("|", String(k).get_slice_count("|") - 1).get_slice("#", 0) in PartDB.ON_SLIDE).map(func(k): return _part_nodes[k]))
 	_apply_xray()
+	build.hold()                             # the lists and the numbers only read the gun
 	_refresh_candidates()
 	_refresh_info()
 	_update_status()
+	build.let_go()
 	_sync_finish()
 	_sync_buttons()
 	_trim_caches()
@@ -1727,8 +1730,9 @@ func _on_info_link(meta) -> void:
 	if i >= build.stash.size():
 		return
 	var part: String = PartDB.get_part(build.stash[i]["node"]["id"]).get("name", "")
-	_remember()
-	var path := build.put_back(i)
+	var from_end := build.stash.size() - i
+	_remember()                # this may drop the oldest
+	var path := build.put_back(build.stash.size() - from_end)
 	if path.is_empty():
 		_undo_stack.pop_back()
 		_say("[b]%s[/b]  [color=#f58]has no free place[/color]\nNo empty slot on this gun takes it." % part)

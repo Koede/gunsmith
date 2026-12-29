@@ -171,6 +171,13 @@ static func makers_of(build: Build, off: Dictionary) -> Dictionary:
 ## `now` is how things stand at the range (see Moment): modifiers with a `state` count while it holds, and `active` lists them.
 ## `build` holds "_dormant": true when no unit can fire. Refused parts keep their weight and count for nothing else.
 static func compute(build: Build, now := {}) -> Dictionary:
+	var mine := build.hold()                   # reading only: the parts stay where they are meanwhile
+	var out: Dictionary = build.once("stats", _compute.bind(build, now)) if now.is_empty() else _compute(build, now)
+	if mine:
+		build.let_go()
+	return out
+
+static func _compute(build: Build, now: Dictionary) -> Dictionary:
 	PartDB.ensure_loaded()
 	var out := {"build": {}, "units": [], "conditional": 0, "idle": 0, "active": []}
 	if build.root.is_empty() or PartDB.get_part(build.root["id"]).is_empty():

@@ -305,12 +305,9 @@ func _best_front() -> Dictionary:
 func _hand(rings: Array, axis: Vector3, f: Vector3, r: Vector3, bend: Array, palm: float, thumb: Array, arm: Vector3, to_trigger: Vector3) -> Node3D:
 	var on := func(ring: Dictionary, deg: float, out: float) -> Vector3:
 		return ring["c"] + f * (cos(deg_to_rad(deg)) * (ring["a"] + out)) + r * (sin(deg_to_rad(deg)) * (ring["b"] + out))
-	var glove := SurfaceTool.new()
-	glove.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var pads := SurfaceTool.new()
-	pads.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var sleeve := SurfaceTool.new()
-	sleeve.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var glove := {}                         # kind of piece -> [corners, normals]
+	var pads := {}
+	var sleeve := {}
 	var back: Vector3 = on.call(rings[1], palm, 0.016)
 	var wrist: Vector3 = back.lerp(on.call(rings[2], palm, 0.016), 0.5) + arm * 0.062
 	var across := (axis - arm * axis.dot(arm)).normalized()
@@ -344,12 +341,18 @@ func _hand(rings: Array, axis: Vector3, f: Vector3, r: Vector3, bend: Array, pal
 	_rod(glove, t0, t1, 0.0108)
 	_rod(glove, t1, t2, 0.0098)
 	_rod(pads, wrist - arm * 0.004, wrist + arm * 0.022, 0.0265)                                    # strap
-	_cone(sleeve, wrist + arm * 0.018, wrist + arm * 0.50, 0.031, 0.060)
+	_cone(sleeve, wrist + arm * 0.018, wrist + arm * 0.50)
 	var n := Node3D.new()
 	for s in [[glove, GLOVE, 0.62], [pads, PAD, 0.8], [sleeve, SLEEVE, 0.95]]:
-		s[0].generate_normals()
 		var mi := MeshInstance3D.new()
-		mi.mesh = s[0].commit()
+		mi.mesh = ArrayMesh.new()
+		for kind in s[0]:
+			var arr := []
+			arr.resize(Mesh.ARRAY_MAX)
+			arr[Mesh.ARRAY_VERTEX] = s[0][kind][0]
+			arr[Mesh.ARRAY_NORMAL] = s[0][kind][1]
+			arr[Mesh.ARRAY_INDEX] = _corners(kind, s[0][kind][0].size())
+			mi.mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
 		var m := StandardMaterial3D.new()
 		m.albedo_color = s[1]
 		m.roughness = s[2]
@@ -368,30 +371,48 @@ static func _frame(a: Vector3, b: Vector3) -> Transform3D:
 	var x := y.cross(Vector3.RIGHT if absf(y.x) < 0.8 else Vector3.UP).normalized()
 	return Transform3D(Basis(x, y, x.cross(y)), (a + b) * 0.5)
 
-func _rod(st: SurfaceTool, a: Vector3, b: Vector3, r: float) -> void:
-	var c := CapsuleMesh.new()
-	c.radius = r
-	c.height = a.distance_to(b) + r * 2.0
-	c.radial_segments = 12
-	c.rings = 4
-	st.append_from(c, 0, _frame(a, b))
+## A hand is a pile of balls and tubes. One of each is worked out once; the copies are moved into place whole.
+static var _ones := {}                  # kind -> [corners, normals, order of the corners for as many as were needed]
 
-func _ball(st: SurfaceTool, at: Vector3, r: float) -> void:
-	var s := SphereMesh.new()
-	s.radius = r
-	s.height = r * 2.0
-	s.radial_segments = 12
-	s.rings = 6
-	st.append_from(s, 0, Transform3D(Basis.IDENTITY, at))
+static func _one(kind: String) -> Array:
+	if not _ones.has(kind):
+		var m: PrimitiveMesh = SphereMesh.new() if kind == "ball" else CylinderMesh.new()
+		var v: Dictionary = {"ball": {"radius": 1.0, "height": 2.0, "radial_segments": 12, "rings": 6},
+			"rod": {"top_radius": 1.0, "bottom_radius": 1.0, "height": 1.0, "radial_segments": 12, "rings": 1, "cap_top": false, "cap_bottom": false},
+			"cone": {"top_radius": 0.060, "bottom_radius": 0.031, "height": 1.0, "radial_segments": 20, "rings": 1}}[kind]
+		for k in v:
+			m.set(k, v[k])
+		var arr := m.get_mesh_arrays()
+		_ones[kind] = [arr[Mesh.ARRAY_VERTEX], arr[Mesh.ARRAY_NORMAL], arr[Mesh.ARRAY_INDEX], arr[Mesh.ARRAY_INDEX].size()]
+	return _ones[kind]
 
-func _cone(st: SurfaceTool, a: Vector3, b: Vector3, r0: float, r1: float) -> void:
-	var c := CylinderMesh.new()
-	c.bottom_radius = r0
-	c.top_radius = r1
-	c.height = a.distance_to(b)
-	c.radial_segments = 20
-	c.rings = 1
-	st.append_from(c, 0, _frame(a, b))
+static func _corners(kind: String, corners: int) -> PackedInt32Array:
+	var one := _one(kind)
+	var n: int = corners / one[0].size()
+	while one[2].size() < n * one[3]:
+		var from: int = one[2].size() / one[3] * one[0].size()
+		for i in one[3]:
+			one[2].append(one[2][i] + from)
+	return one[2].slice(0, n * one[3])
+
+func _put(pile: Dictionary, kind: String, at: Transform3D, turn: Basis) -> void:
+	if not pile.has(kind):
+		pile[kind] = [PackedVector3Array(), PackedVector3Array()]
+	pile[kind][0].append_array(at * (_one(kind)[0] as PackedVector3Array))
+	pile[kind][1].append_array(Transform3D(turn, Vector3.ZERO) * (_one(kind)[1] as PackedVector3Array))
+
+func _rod(pile: Dictionary, a: Vector3, b: Vector3, r: float) -> void:
+	var at := _frame(a, b)
+	_put(pile, "rod", Transform3D(at.basis * Basis.from_scale(Vector3(r, a.distance_to(b), r)), at.origin), at.basis)
+	_ball(pile, a, r)
+	_ball(pile, b, r)
+
+func _ball(pile: Dictionary, at: Vector3, r: float) -> void:
+	_put(pile, "ball", Transform3D(Basis.from_scale(Vector3.ONE * r), at), Basis.IDENTITY)
+
+func _cone(pile: Dictionary, a: Vector3, b: Vector3) -> void:
+	var at := _frame(a, b)
+	_put(pile, "cone", Transform3D(at.basis * Basis.from_scale(Vector3(1.0, a.distance_to(b), 1.0)), at.origin), at.basis)
 
 # ---------------------------------------------------------------- moving them
 

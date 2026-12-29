@@ -9,6 +9,24 @@ var default_finish := "black_oxide"
 var stash: Array = []                   # [{node, reason}]
 var dormant := {}                       # path text -> true (kept flagged parts)
 static var _uid := 0
+var _known := {}                        # between hold() and let_go() nothing on the gun changes: what was worked out once
+
+## True for the call that starts it; that one has to let go. A forgotten one ends with the frame.
+func hold() -> bool:
+	if not _known.is_empty() and _known["frame"] == Engine.get_process_frames():
+		return false
+	_known = {"frame": Engine.get_process_frames()}
+	return true
+
+func let_go() -> void:
+	_known = {}
+
+func once(key: String, make: Callable):
+	if _known.is_empty() or _known["frame"] != Engine.get_process_frames():
+		return make.call()
+	if not _known.has(key):
+		_known[key] = make.call()
+	return _known[key]
 
 ## Optional fields of a node besides its part: `setting` (which mode a switchable part is in) and, on a fire unit,
 ## `caliber` and `load` (what is fed to it) and `state` (rounds, heat, dirt and stoppages, kept by GunCycle).
@@ -235,6 +253,9 @@ func walk(fn: Callable, node: Dictionary = {}, path: Array = []) -> void:
 		walk(fn, n["children"][k], path + [k])
 
 func all_nodes() -> Array:
+	return once("nodes", _all_nodes)
+
+func _all_nodes() -> Array:
 	var out := []
 	walk(func(n, _p): out.append(n))
 	return out
@@ -247,8 +268,18 @@ func node_at(path: Array) -> Dictionary:
 		n = n["children"][k]
 	return n
 
+## The shelf holds the last things that came off; the oldest leave it when it is full.
+const SHELF := 40
+
+func trim_shelf() -> void:
+	if stash.size() > SHELF:
+		stash = stash.slice(-SHELF)
+
 ## Tags of every seated part except the subtree rooted at `skip` (feature 02 rule 6, scope build).
 func tags_without(skip: Dictionary = {}) -> Dictionary:
+	return once("tags%d" % skip.get("uid", -1), _tags_without.bind(skip)).duplicate()
+
+func _tags_without(skip: Dictionary) -> Dictionary:
 	var tags := {}
 	var skip_ids := {}
 	if not skip.is_empty():
@@ -295,6 +326,9 @@ func from_dict(d: Dictionary) -> Dictionary:
 ## Fire units (feature 04): every seated bundle, on the receiver or inside a multi-barrel frame.
 ## Returns [{id, key, node, path, frames: nodes of the frames around it, families: what its slot is reserved for}].
 func fire_units() -> Array:
+	return once("units", _fire_units)
+
+func _fire_units() -> Array:
 	var out := []
 	_units_in(root, [], [], out)
 	return out

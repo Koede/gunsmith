@@ -614,10 +614,14 @@ void fragment() {
 }
 """
 
+static var _wall_shader: Shader
+
 func _wall_mat(tint: Color, kind: float, stripe := Color(0.75, 0.45, 0.12), glow := 0.0) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
-	m.shader = Shader.new()
-	m.shader.code = WALL
+	if _wall_shader == null:                  # one for all, or each wall is compiled by itself, at every visit
+		_wall_shader = Shader.new()
+		_wall_shader.code = WALL
+	m.shader = _wall_shader
 	m.set_shader_parameter("tint", tint)
 	m.set_shader_parameter("stripe", stripe)
 	m.set_shader_parameter("kind", kind)
