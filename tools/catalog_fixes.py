@@ -217,3 +217,9 @@ for _r in ["chk_prone_wedge", "chk_wick_leather_wrap"]:
 for _r, _n in {"mag_linked_secondary_feed": 10, "mag_unit_toggle_feed": 6, "mag_shell_feed_throat": 6, "mag_tube_extension_sleeve": 6,
                "mag_twin_rail_guide": 10}.items():
     add(_r, modifiers_plus=[mod("magazine_size", "set", _n, label="Rounds held")])
+
+# --- wording: rows whose text still quotes the data
+add("opt_carbine_variable", special="Short-range match: +1 range with pistol ammo.")
+for _id in ("acc_mag_rail_sleeve", "mag_rail_plate"):
+    add(_id, special="Adds a short rail to the magazine for one more accessory.")
+add("chb_series_p_carbine_fit", special="Shared crate: a pistol and a submachine gun can draw from the same box of ammo.")

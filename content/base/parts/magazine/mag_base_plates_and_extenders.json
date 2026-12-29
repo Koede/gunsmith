@@ -544,7 +544,7 @@
     "role": "rail_mag"
    }
   ],
-  "special": "Provides an accessory slot (mag_rail_slot)",
+  "special": "Adds a short rail to the magazine for one more accessory.",
   "category": "magazine",
   "kind": "part",
   "forbids": [],

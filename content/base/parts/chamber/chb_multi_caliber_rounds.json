@@ -18,7 +18,7 @@
    }
   ],
   "impl": "S",
-  "special": "Shared Crate: one pouch key cal_serp/<load> serves both a pistol unit and an SMG unit (economy hook)",
+  "special": "Shared crate: a pistol and a submachine gun can draw from the same box of ammo.",
   "tags": [],
   "category": "chamber",
   "kind": "part",

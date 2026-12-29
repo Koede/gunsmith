@@ -1,5 +1,5 @@
 extends SceneTree
-# Clicks slots in the Build tree with real mouse events and checks the tree survives.
+# Uses the workbench with real mouse and touch events, on a desktop and a phone screen.
 # Run: godot --headless --path . -s tools/test_ui.gd
 # The clicks run in a child process, so that errors the engine only prints (a bad format string, a script error) fail the test.
 
@@ -71,6 +71,15 @@ func _finger(prev: Vector2, pos: Vector2, pressed: bool, drag: bool) -> void:
 	root.push_input(t, true)
 	root.push_input(m, true)
 	await process_frame
+
+## A finger down and up on the details text, moved in between or not.
+func _swipe_info(bench: Node, moved: bool) -> void:
+	for pressed in [true, false]:
+		var ev := InputEventMouseButton.new()
+		ev.button_index = MOUSE_BUTTON_LEFT
+		ev.pressed = pressed
+		ev.global_position = Vector2(60, 600.0 - (90.0 if moved and not pressed else 0.0))
+		bench.info.gui_input.emit(ev)
 
 func _card(bench: Node, state: int) -> int:
 	for i in bench._shown.size():
@@ -189,12 +198,58 @@ func _phone(bench: Node) -> void:
 	var g: Vector2 = bench._grabber.get_global_rect().get_center()
 	await _touch(g, Vector2(g.x, 170))
 	_check(bench._sheet.size.y > 600, "dragging the handle up makes the list taller")
-	# held sideways
+	# what a change knocks off is named, and can be put back
+	bench._apply_preset("carbine")
+	bench._rebuild()
+	bench.show_tab("Parts")
+	await _frames(3)
+	bench.selected_path = ["grip"]
+	bench._on_remove()
+	bench.show_tab("Details")
+	await _frames(3)
+	_swipe_info(bench, true)
+	bench._on_info_link("shelf:0")
+	_check(bench.build.stash.size() == 1, "a swipe that starts on its name leaves it there")
+	_swipe_info(bench, false)
+	_check(bench.build.stash.size() == 1 and bench.info.text.contains("[url=shelf:0]"), "a part taken off waits in Details")
+	bench._on_info_link("shelf:0")
+	await _frames(2)
+	_check(bench.build.root["children"].has("grip") and bench.build.stash.is_empty(), "and goes back on with a tap")
+	bench.undo()
+	_check(bench.build.stash.size() == 1 and not bench.build.root["children"].has("grip"), "Undo shelves it again")
+	bench.undo()
+	# the finish can be undone too, and the list follows
+	var fin: String = bench.build.default_finish
+	bench._on_finish(3 if bench.finish_opt.selected != 3 else 4)
+	var other: String = bench.build.default_finish
+	bench.undo()
+	_check(other != fin and bench.build.default_finish == fin and bench.finish_opt.get_item_metadata(bench.finish_opt.selected) == fin, "Undo brings the old finish back")
+	# held sideways, no gun runs off its half of the screen
 	root.size = Vector2i(820, 380)
 	bench.force_size = Vector2(820, 380)
 	bench._layout()
 	await _frames(3)
+	bench.show_tab("Parts")
+	await _frames(2)
 	_check(bench._sheet.position.x > 380 and bench.part_grid.size.y > 110, "held sideways, the picker takes the right half")
+	root.size = Vector2i(932, 430)
+	bench.force_size = Vector2(932, 430)
+	bench._layout()
+	await _frames(3)
+	_check(bench.compact and bench._sheet.position.x >= 412, "so it does on a phone that is over 900 wide")
+	var cut := []
+	for p in bench.presets.filter(func(x): return not x.has("tree")):
+		bench._apply_preset(p["id"])
+		bench._rebuild()
+		bench._frame_build()
+		await _frames(2)
+		var whole: AABB = bench._build_box()
+		for k in 8:
+			var q: Vector2 = bench.cam.unproject_position(whole.get_endpoint(k))
+			if q.x < -1.0 or q.x > bench._free.end.x + 1.0 or q.y < 0.0:
+				cut.append(p["id"])
+				break
+	_check(cut.is_empty(), "no gun runs off its half of the screen %s" % [cut])
 
 ## Every part has a picture, and parts offered in the same slot do not share a drawing.
 func _pictures() -> void:
@@ -221,40 +276,53 @@ func _run() -> void:
 	bench.force_size = Vector2(1600, 900)   # the headless window is tiny; lay out as a desktop screen
 	root.add_child(bench)
 	await _frames(5)
-	var tree: Tree = bench.tree
-	var visible_items: Array = []
-	for it in tree.get_root().get_first_child().get_children():
-		if tree.get_item_area_rect(it, 0).end.y < tree.size.y and visible_items.size() < 2:
-			visible_items.append(it)
-	visible_items.reverse()
-	_check(visible_items.size() >= 1, "a slot is visible in the tree")
-	for item: TreeItem in visible_items:
-		var path: Array = item.get_metadata(0)
-		var label := item.get_text(0)
-		_click(tree.global_position + tree.get_item_area_rect(item, 0).get_center())
+	var list: TouchList = bench.slot_list
+	for i in [2, 1]:
+		var path: Array = bench._slots[i]["path"]
+		var label: String = bench._slots[i]["label"]
+		_click(list.rect_of(i).get_center())
 		await _frames(5)
 		_check(bench.selected_path == path, "click selects '%s'" % label)
-		var rebuilt := tree.get_root().get_first_child() if tree.get_root() != null else null
-		_check(rebuilt != null and rebuilt.get_child_count() > 1, "tree still filled after clicking '%s'" % label)
-		var sel := tree.get_selected()
-		_check(sel != null and sel.get_metadata(0) == path, "'%s' stays highlighted" % label)
+		_check(list.count == bench._slots.size() and list.count > 5, "the slot list stays filled after clicking '%s'" % label)
+	bench.select_slot(bench._slots[-1]["path"])
+	await _frames(4)
+	_check(list.get_global_rect().encloses(list.rect_of(list.count - 1).grow(-1)), "the slot list scrolls to the selected slot")
 	# every example build and a catalog receiver open from the list and draw
 	for id in ["marksman", "compact", "heavy", "bare", "grove", "hive", "rcv_harrow_standard"]:
 		bench._apply_preset(id)
 		bench._rebuild()
 		await _frames(2)
 		_check(bench._part_nodes.size() == bench.build.all_nodes().size(), "'%s' opens with all %d parts drawn" % [id, bench.build.all_nodes().size()])
-	# the details panel describes every part, with its stat changes written out
+	# the details panel describes every part in plain words: no ids, no data notation
+	var raw := RegEx.create_from_string("[a-z]+_[a-z0-9]+|\\w:\\w|[{}\"`<>=]")
+	var strip := RegEx.create_from_string("\\[/?[a-z]+(=[^\\]]*)?\\]")
+	var bad := {}
 	for pid in PartDB.parts:
-		bench._refresh_info(pid)
+		var hit := raw.search(strip.sub(bench._part_text(pid), "", true))
+		if hit != null:
+			bad[hit.get_string()] = pid
+	_check(bad.is_empty(), "details read as plain words (%d raw: %s)" % [bad.size(), str(bad).left(900)])
 	bench._refresh_info("mag_kestrel_30")
-	_check(bench.info.text.contains("magazine_size = 30\n"), "a set value reads '= 30'")
+	_check(bench.info.text.contains("Capacity 30"), "a set value reads 'Capacity 30'")
 	bench._refresh_info("mz_port_brake")
-	_check(bench.info.text.contains("recoil_v -20%\n") and bench.info.text.contains("noise +3\n"), "changes read '-20%' and '+3'")
+	_check(bench.info.text.contains("Recoil -20%") and bench.info.text.contains("Noise +3"), "changes read '-20%' and '+3'")
 	bench._refresh_info("mz_prong_flash")
-	_check(bench.info.text.contains("muzzle device  ·  common") and bench.info.text.contains("muzzle flash -70%"), "rarity is a word and the flash change shows")
-	bench._refresh_info("brl_longslide")
-	_check(bench.info.text.contains("velocity +25\n") and bench.info.text.contains("handling -3\n"), "a catalog part's changes read the same way")
+	_check(bench.info.text.contains("muzzle device  ·  common") and bench.info.text.contains("Muzzle flash -70%"), "rarity is a word and the flash change shows")
+	bench._refresh_info("opt_longarm_precision")
+	_check(bench.info.text.contains("Zoom: 5-25x"), "a scope says how far it zooms")
+	# reasons are words too
+	var unsaid := {}
+	for id in ["marksman", "rcv_harrow_standard", "compact"]:
+		bench._apply_preset(id)
+		bench._rebuild()
+		for s in bench._slots.duplicate():
+			bench.selected_path = s["path"]
+			bench._refresh_candidates()
+			for row in bench._rows:
+				var hit := raw.search(row["why"])
+				if hit != null:
+					unsaid[hit.get_string()] = row["why"]
+	_check(unsaid.is_empty(), "why a part won't fit reads as plain words (%d raw: %s)" % [unsaid.size(), str(unsaid).left(900)])
 	# catalog and detailed parts share one list
 	bench._apply_preset("carbine")
 	bench.selected_path = ["stock"]

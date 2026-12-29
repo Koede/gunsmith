@@ -216,8 +216,15 @@ static func _fits(crec: Dictionary, offer: Dictionary) -> bool:
 func remove(parent: Dictionary, key: String) -> void:
 	var old = parent["children"].get(key)
 	if old != null:
+		var path := path_of(parent["uid"]) + [key]
 		parent["children"].erase(key)
-		stash.append({"node": old, "reason": "removed"})
+		stash.append({"node": old, "reason": "removed", "path": path})
+
+## Where a seated part sits.
+func path_of(uid: int) -> Array:
+	var found := []
+	walk(func(n, p): if n["uid"] == uid: found.append(p))
+	return found[0] if not found.is_empty() else []
 
 func walk(fn: Callable, node: Dictionary = {}, path: Array = []) -> void:
 	var n := root if node.is_empty() else node
@@ -328,6 +335,28 @@ func swap_receiver(part_id: String) -> Dictionary:
 			_reseat(unit, fresh)
 			node["children"][slot_id] = fresh
 	return node
+
+## Put a shelved part, with everything on it, back where it was, or else in the first empty slot that takes it.
+## Returns its path, or [] when no slot does.
+func put_back(i: int) -> Array:
+	var part: Dictionary = stash[i]["node"]
+	var found := []                        # a lambda keeps no locals, but it can fill an array
+	var home: Array = stash[i].get("path", [])
+	walk(func(n, path):
+		for s in slots_of_node(n):
+			var here: Array = path + [s["key"]]
+			if n["children"].has(s["key"]) or not found.is_empty() and here != home:
+				continue
+			if _fits(PartDB.get_part(part["id"]), s["offer"]) and Validator.can_install(self, n, s, part["id"], true)["ok"]:
+				if here == home:
+					found.clear()
+				if found.is_empty():
+					found.append([n, s["key"], here]))
+	if found.is_empty():
+		return []
+	found[0][0]["children"][found[0][1]] = part
+	stash.remove_at(i)
+	return found[0][2]
 
 ## What the last swap or removal shelved, newest last; `take_stash` hands one entry back out.
 func take_stash(i: int) -> Dictionary:

@@ -1,7 +1,7 @@
 extends Node3D
 ## Workbench: assemble a build from parts, swap parts per slot, inspect (orbit, x-ray, explode, animate).
 ## Command line (after `--`): --preset <id>  --shot <file.png>  --cam yaw,pitch,dist  --xray  --explode <0..1>
-##                            --anim <0..1>  --target x,y,z  --finish <id>  --select <anchor/path>  --wire
+##                            --anim <0..1>  --target x,y,z  --tab <parts|slots|builds|options|details>  --finish <id>  --select <anchor/path>  --wire
 
 var build := Build.new()
 var selected_path: Array = []          # anchors from root to the selected slot
@@ -66,14 +66,17 @@ var _frame_btn: Button
 var _free := Rect2(0, 0, 1600, 900)    # the part of the screen the gun has to itself
 
 # UI
-var tree: Tree
+var slot_list: TouchList
 var slot_strip: TouchList
 var chip_row: TouchList
 var part_grid: TouchList
 var build_grid: TouchList
 var info: RichTextLabel
+var info_page: ScrollContainer
+var _info_from := Vector2.ZERO          # where the finger came down on it
+var _info_swiped := false
 var note: RichTextLabel
-var status: Label
+var status: RichTextLabel
 var finish_opt: OptionButton
 var preset_opt: OptionButton
 var _slots: Array = []                 # {path, id, label, required}, the strip's tiles
@@ -133,6 +136,8 @@ func _ready() -> void:
 		yaw = float(c[0]); pitch = float(c[1])
 		if c.size() > 2 and float(c[2]) > 0.0:
 			dist = float(c[2])
+	if args.has("tab"):
+		show_tab(String(args["tab"]).capitalize())
 	if args.has("shot"):
 		_shot_path = args["shot"]
 
@@ -167,6 +172,30 @@ func _load_presets() -> void:
 
 # --- environment -------------------------------------------------------------------
 
+const BACKDROP := Color(0.225, 0.25, 0.29)
+
+## The bench mat: dark, with a 5 cm grid, fading into the backdrop so that it has no edge.
+const MAT_SHADER := """
+shader_type spatial;
+render_mode cull_back;
+varying vec2 at;
+void vertex() { at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz; }
+float lines(float step_m, float width) {
+	vec2 q = at / step_m;
+	vec2 w = fwidth(q);
+	vec2 d = abs(fract(q - 0.5) - 0.5) - width;
+	vec2 l = 1.0 - smoothstep(vec2(0.0), w * 1.5, d);
+	return max(l.x, l.y) * clamp(1.0 - max(w.x, w.y) * 3.0, 0.0, 1.0);
+}
+void fragment() {
+	float grid = lines(0.05, 0.008) * 0.35 + lines(0.25, 0.004) * 0.5;
+	ALBEDO = mix(vec3(0.03, 0.035, 0.043), vec3(0.085, 0.105, 0.125), grid);
+	ROUGHNESS = 0.9;
+	SPECULAR = 0.2;
+	ALPHA = 1.0 - smoothstep(0.45, 1.7, length(at - vec2(0.05, 0.0)));
+}
+"""
+
 func _make_environment() -> void:
 	var env := Environment.new()
 	var sky := Sky.new()
@@ -179,7 +208,7 @@ func _make_environment() -> void:
 	sm.sun_angle_max = 18.0
 	sky.sky_material = sm
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.085, 0.09, 0.10)
+	env.background_color = BACKDROP
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
@@ -189,7 +218,7 @@ func _make_environment() -> void:
 	env.ssao_enabled = true
 	env.ssao_radius = 0.06
 	env.ssao_intensity = 2.0
-	env.glow_enabled = true
+	env.glow_enabled = RenderingServer.get_current_rendering_method() != "gl_compatibility"      # there it is a haze over the whole picture
 	env.glow_intensity = 0.5
 	env.glow_hdr_threshold = 1.2
 	var we := WorldEnvironment.new()
@@ -219,10 +248,10 @@ func _make_environment() -> void:
 	pm.size = Vector2(6, 6)
 	floor_mi.mesh = pm
 	floor_mi.position = Vector3(0.05, -0.30, 0)
-	var fm := StandardMaterial3D.new()
-	fm.albedo_color = Color(0.10, 0.105, 0.115)
-	fm.roughness = 0.85
-	fm.metallic = 0.0
+	var fm := ShaderMaterial.new()
+	fm.shader = Shader.new()
+	fm.shader.code = MAT_SHADER
+	fm.render_priority = -10                # under the see-through shells of the x-ray view
 	floor_mi.material_override = fm
 	add_child(floor_mi)
 	cam = Camera3D.new()
@@ -266,15 +295,32 @@ func _build_ui() -> void:
 	_make_options_page()
 	info = RichTextLabel.new()
 	info.bbcode_enabled = true
-	info.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	info.custom_minimum_size = Vector2(0, 120)
-	_pages["Details"] = info
+	info.fit_content = true
+	info.scroll_active = false
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info.mouse_filter = Control.MOUSE_FILTER_PASS      # a finger on the text scrolls the page
+	info.meta_clicked.connect(_on_info_link)
+	info.gui_input.connect(func(ev):
+		if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT:
+			if ev.pressed:
+				_info_from = ev.global_position
+			_info_swiped = ev.global_position.distance_to(_info_from) > 10.0)
+	info_page = ScrollContainer.new()
+	info_page.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	info_page.custom_minimum_size = Vector2(0, 120)
+	info_page.add_child(info)
+	_pages["Details"] = info_page
 	for t in TABS:
 		_pages[t].size_flags_vertical = Control.SIZE_EXPAND_FILL
 
 	# wide screens
 	_left_panel = PanelContainer.new()
 	_left_panel.theme = theme
+	var side := StyleBoxFlat.new()
+	side.bg_color = Color(0.105, 0.115, 0.135, 0.94)
+	side.set_corner_radius_all(10)
+	side.set_content_margin_all(8)
+	_left_panel.add_theme_stylebox_override("panel", side)
 	layer.add_child(_left_panel)
 	_left_box = VBoxContainer.new()
 	_left_panel.add_child(_left_box)
@@ -287,12 +333,14 @@ func _build_ui() -> void:
 	preset_opt.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE     # long lists open under the pointer: do not pick on release
 	preset_opt.fit_to_longest_item = false
 	preset_opt.clip_text = true
+	preset_opt.allow_reselect = true          # picking the build you are on starts it over
 	for p in presets:
 		preset_opt.add_item(p["name"])
 	preset_opt.item_selected.connect(open_preset)
 	_left_box.add_child(preset_opt)
 	_right_panel = PanelContainer.new()
 	_right_panel.theme = theme
+	_right_panel.add_theme_stylebox_override("panel", side)
 	layer.add_child(_right_panel)
 	_right_box = VBoxContainer.new()
 	_right_panel.add_child(_right_box)
@@ -358,8 +406,6 @@ func _build_ui() -> void:
 	note.scroll_active = false
 	note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	note.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	note.add_theme_font_size_override("normal_font_size", 12)
-	note.add_theme_font_size_override("bold_font_size", 14)
 	ih.add_child(note)
 	_undo_btn = _button("Undo", undo)
 	_remove_btn = _button("Remove", _on_remove)
@@ -371,15 +417,15 @@ func _build_ui() -> void:
 	_frame_btn.theme = theme
 	layer.add_child(_frame_btn)
 
-	status = Label.new()
+	status = RichTextLabel.new()
 	status.theme = theme
-	status.add_theme_font_size_override("font_size", 14)
-	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	status.custom_minimum_size.x = 200
+	status.bbcode_enabled = true
+	status.scroll_active = false
+	status.fit_content = true
 	status.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(status)
 	get_viewport().size_changed.connect(_layout)
-	_say("Tap a slot below, or a part of the gun.")
+	_say("Pick a slot, or tap a part of the gun.")
 
 func _button(text: String, cb: Callable) -> Button:
 	var b := Button.new()
@@ -415,12 +461,14 @@ func _make_parts_page() -> void:
 	v.add_child(part_grid)
 
 func _make_slots_page() -> void:
-	tree = Tree.new()
-	tree.custom_minimum_size = Vector2(0, 90)
-	tree.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tree.hide_root = true
-	tree.item_selected.connect(_on_tree_selected)
-	_pages["Slots"] = tree
+	slot_list = TouchList.new()
+	slot_list.min_cell_width = 100000.0        # one column
+	slot_list.cell_height = 44.0
+	slot_list.painter = func(c, i):
+		var s: Dictionary = _slots[i]
+		PartCards.slot_row(c, s["id"], s["label"], s["required"], s["path"] == selected_path, s["path"].size())
+	slot_list.tapped.connect(func(i): select_slot(_slots[i]["path"]))
+	_pages["Slots"] = slot_list
 
 func _make_builds_page() -> void:
 	build_grid = TouchList.new()
@@ -451,13 +499,14 @@ func _make_options_page() -> void:
 	for fid in fids:
 		finish_opt.add_item(Mats.finishes[fid]["name"])
 		finish_opt.set_item_metadata(finish_opt.item_count - 1, fid)
-	finish_opt.item_selected.connect(func(i): _set_all_finish(finish_opt.get_item_metadata(i)); _rebuild())
+	finish_opt.item_selected.connect(_on_finish)
 	rv.add_child(finish_opt)
 	_add_check(rv, "Animate firing cycle", false, func(v): animate = v)
 	_add_check(rv, "X-ray shell (see internals)", false, func(v): xray = v; _apply_xray())
 	_add_check(rv, "Turntable", false, func(v): turntable = v)
 	_add_check(rv, "Show slot markers", true, func(v): show_anchors = v; _apply_xray())
-	_add_check(rv, "Wireframe", false, func(v): get_viewport().debug_draw = Viewport.DEBUG_DRAW_WIREFRAME if v else Viewport.DEBUG_DRAW_DISABLED)
+	if not OS.has_feature("web"):          # the browser's renderer has no wireframe view
+		_add_check(rv, "Wireframe", false, func(v): get_viewport().debug_draw = Viewport.DEBUG_DRAW_WIREFRAME if v else Viewport.DEBUG_DRAW_DISABLED)
 	var el := Label.new()
 	el.text = "Explode"
 	rv.add_child(el)
@@ -469,14 +518,14 @@ func _make_options_page() -> void:
 	es.value_changed.connect(func(v): explode = v; _rebuild(false))
 	rv.add_child(es)
 	var ll := Label.new()
-	ll.text = "LOD"
+	ll.text = "Model detail"
 	rv.add_child(ll)
 	var lo := OptionButton.new()
 	lo.custom_minimum_size.y = 44
 	lo.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
-	for t in ["Auto (by distance)", "Force LOD 0 (full)", "Force LOD 1", "Force LOD 2"]:
+	for t in ["By distance", "Full", "Medium", "Low"]:
 		lo.add_item(t)
-	lo.item_selected.connect(func(i): force_lod = i - 1)
+	lo.item_selected.connect(func(i): force_lod = i - 1; _apply_lod_override())
 	rv.add_child(lo)
 	rv.add_child(_button("Frame build (F)", _frame_build))
 	for c in rv.get_children():
@@ -513,8 +562,9 @@ func _place_pages() -> void:
 		_left_box.move_child(_actions, -1)
 		_right_box.add_child(_pages["Options"])
 		_right_box.add_child(_pages["Details"])
-	tree.size_flags_stretch_ratio = 1.0 if compact else 0.55
-	slot_strip.visible = compact          # the wide screen has room for the whole slot tree
+	slot_list.size_flags_stretch_ratio = 1.0 if compact else 0.55
+	slot_list.cell_height = 44.0 if compact else 34.0
+	slot_strip.visible = compact          # the wide screen has room for the whole slot list
 	_show_pages()
 
 func _show_pages() -> void:
@@ -538,7 +588,7 @@ func _layout() -> void:
 	var vs := _logical_size()
 	var was := compact
 	var was_sideways := _sideways
-	compact = vs.x < 900.0
+	compact = vs.x < 900.0 or vs.y < 560.0      # a phone held sideways can be over 900 wide
 	_sideways = compact and vs.x > vs.y
 	if was != compact or _pages["Parts"].get_parent() == null:
 		_place_pages()
@@ -546,26 +596,31 @@ func _layout() -> void:
 		_frame_build.call_deferred()         # the gun's part of the screen has a new shape
 	_left_panel.visible = not compact
 	_right_panel.visible = not compact
-	for c in [_sheet, _infobar, _frame_btn]:
+	for c in [_sheet, _frame_btn, _undo_btn, _remove_btn]:
 		c.visible = compact
-	_undo_btn.disabled = _undo_stack.is_empty()
-	_actions.get_child(0).disabled = _undo_stack.is_empty()
-	status.add_theme_font_size_override("font_size", 11 if compact else 14)
+	_sync_buttons()
+	for k in ["normal_font_size", "bold_font_size"]:
+		status.add_theme_font_size_override(k, 11 if compact else 14)
+		note.add_theme_font_size_override(k, (12 if compact else 14) + int(k == "bold_font_size") * 2)
 	if not compact:
 		var pw := 340.0
 		_left_panel.position = Vector2(8, 8)
 		_left_panel.size = Vector2(pw, vs.y - 16.0)
 		_right_panel.size = Vector2(pw, vs.y - 16.0)
 		_right_panel.position = Vector2(vs.x - pw - 8.0, 8)
-		status.position = Vector2(360, vs.y - 60.0)
-		status.size = Vector2(maxf(100.0, vs.x - 720.0), 44.0)
-		_free = Rect2(Vector2.ZERO, vs)
+		var mid := maxf(100.0, vs.x - pw * 2.0 - 48.0)
+		status.position = Vector2(pw + 24.0, 10)
+		status.size = Vector2(mid, 0)
+		var note_h := 84.0
+		_infobar.position = Vector2(pw + 24.0, vs.y - note_h - 10.0)
+		_infobar.size = Vector2(mid, note_h)
+		_free = Rect2(pw + 16.0, 60.0, mid + 16.0, vs.y - 60.0 - note_h)
 		return
 	var bar_h := 72.0
 	_grabber.visible = not _sideways
 	_sheet_body.visible = _sideways or _drag_height >= 0.0 or _sheet_size > 0      # before the size: hidden pages take no room
 	if _sideways:
-		var x := roundf(vs.x * 0.5)
+		var x := roundf(maxf(vs.x * 0.5, vs.x - 520.0))
 		_sheet.position = Vector2(x, 0)
 		_sheet.size = Vector2(vs.x - x, vs.y)
 		_free = Rect2(0, 0, x, vs.y - bar_h)
@@ -579,9 +634,16 @@ func _layout() -> void:
 	_frame_btn.size = Vector2(72, 44)
 	_frame_btn.position = Vector2(_free.size.x - 80.0, 8)
 	status.position = Vector2(10, 8)
-	status.size = Vector2(_free.size.x - 100.0, 50.0)
+	status.size = Vector2(_free.size.x - 100.0, 0)
 
 const SHEET_BAR := 70.0                 # grabber and tabs, all that is left when the sheet is put away
+
+func _sync_buttons() -> void:
+	var node := _node_at(selected_path)
+	for b in [_undo_btn, _actions.get_child(0)]:
+		b.disabled = _undo_stack.is_empty()
+	for b in [_remove_btn, _actions.get_child(1)]:
+		b.disabled = selected_path.is_empty() or node.is_empty()      # nothing there, or the receiver itself
 
 func _sheet_height(h: float) -> float:
 	if _drag_height >= 0.0:
@@ -629,7 +691,7 @@ func _add_check(parent: Control, text: String, val: bool, cb: Callable) -> void:
 # --- undo ---------------------------------------------------------------------------------
 
 func _remember() -> void:
-	_undo_stack.append({"tree": build.to_dict(), "finish": build.default_finish, "path": selected_path, "preset": _preset_index})
+	_undo_stack.append({"stash": build.stash.map(func(e): return {"tree": build.to_dict(e["node"]), "reason": e["reason"], "path": e.get("path", [])}), "tree": build.to_dict(), "finish": build.default_finish, "path": selected_path, "preset": _preset_index})
 	if _undo_stack.size() > 40:
 		_undo_stack.pop_front()
 
@@ -639,6 +701,7 @@ func undo() -> void:
 	var u: Dictionary = _undo_stack.pop_back()
 	build = Build.new()
 	build.root = build.from_dict(u["tree"])
+	build.stash = u["stash"].map(func(e): return {"node": build.from_dict(e["tree"]), "reason": e["reason"], "path": e["path"]})
 	build.default_finish = u["finish"]
 	selected_path = u["path"]
 	_preset_index = u["preset"]
@@ -653,7 +716,7 @@ func open_preset(i: int) -> void:
 	_rebuild()
 	_frame_build()
 	build_grid.redraw_all()
-	_say("[b]%s[/b]\nTap a slot, or a part of the gun." % presets[i]["name"])
+	_say("[b]%s[/b]\nPick a slot, or tap a part of the gun." % presets[i]["name"])
 
 func _say(text: String) -> void:
 	note.text = text
@@ -678,10 +741,23 @@ func _apply_preset(preset_id: String) -> void:
 				preset_opt.select(i)
 			return
 
+func _on_finish(i: int) -> void:
+	_remember()
+	_set_all_finish(finish_opt.get_item_metadata(i))
+	_rebuild()
+	_say("[b]%s[/b]\nThe finish of the whole gun." % finish_opt.get_item_text(i))
+
+func _sync_finish() -> void:
+	for i in finish_opt.item_count:
+		if finish_opt.get_item_metadata(i) == build.default_finish:
+			finish_opt.select(i)
+
 func _set_all_finish(fid: String) -> void:
 	build.default_finish = fid
 	for n in build.all_nodes():
 		n["finish"] = fid
+	for e in build.stash:
+		build.walk(func(n, _p): n["finish"] = fid, e["node"])
 
 func _node_at(path: Array) -> Dictionary:
 	return build.node_at(path)
@@ -699,6 +775,21 @@ func _template(part_id: String, finish: String) -> Node3D:
 	if not _template_cache.has(key):
 		_template_cache[key] = PartDB.make_node(part_id, finish)
 	return _template_cache[key]
+
+## Models and meshes looked at once are kept for the next time, up to a point: browsing all day must not fill a phone's memory.
+func _trim_caches() -> void:
+	if _template_cache.size() > 160:
+		var used := {}
+		for n in build.all_nodes():
+			used[n["id"] + "|" + (n["finish"] if n["finish"] != "" else build.default_finish)] = true
+		for k in _template_cache.keys():
+			if not used.has(k):
+				_template_cache[k].free()
+				_template_cache.erase(k)
+	if _tri_cache.size() > 300:
+		_tri_cache.clear()
+	if _xray_mats.size() > 200:
+		_xray_mats.clear()
 
 func _clone(src: Node3D) -> Node3D:
 	var n: Node3D
@@ -731,16 +822,21 @@ func _rebuild(full: bool = true) -> void:
 	_animated.clear()
 	if catalog_mode:
 		_build_catalog()
-		_refresh_tree()
+		if force_lod >= 0:
+			_apply_lod_override()
 		_update_status()
 		return
 	_place(build.root, model_root, [], Transform3D.IDENTITY)
+	if force_lod >= 0:
+		_apply_lod_override()
 	PartDB.hitch_to_slide(_part_nodes[""], _part_nodes.keys().filter(func(k): return String(k).get_slice("|", String(k).get_slice_count("|") - 1).get_slice("#", 0) in PartDB.ON_SLIDE).map(func(k): return _part_nodes[k]))
 	_apply_xray()
-	_refresh_tree()
 	_refresh_candidates()
 	_refresh_info()
 	_update_status()
+	_sync_finish()
+	_sync_buttons()
+	_trim_caches()
 
 func _place(node: Dictionary, parent: Node3D, path: Array, local_xf: Transform3D, parent_tpl: Node3D = null) -> void:
 	var rec := PartDB.get_part(node["id"])
@@ -777,7 +873,7 @@ func _place(node: Dictionary, parent: Node3D, path: Array, local_xf: Transform3D
 	_apply_selection_highlight(inst, path)
 
 # Optional slots inside the gun: their markers would cover the receiver, and a tap picks markers first, so they only show
-# when the inside does (x-ray or explode). They are always in the Build tree.
+# when the inside does (x-ray or explode). They are always in the slot list.
 const INSIDE_TYPES := ["chamber", "firing_pin", "recoil_spring", "buffer"]
 
 func _marker_reachable(g: Node3D) -> bool:
@@ -910,54 +1006,7 @@ func _build_catalog() -> void:
 		z -= 0.30
 	_apply_xray()
 
-# --- tree & lists ---------------------------------------------------------------------------
-
-var _refreshing := false
-
-func _refresh_tree() -> void:
-	_refreshing = true
-	tree.clear()
-	var root_item := tree.create_item()
-	var item := tree.create_item(root_item)
-	_fill_tree(item, build.root, [], "")
-	item.set_collapsed(false)
-	_refreshing = false
-
-func _fill_tree(item: TreeItem, node: Dictionary, path: Array, slot_label: String) -> void:
-	var rec := PartDB.get_part(node["id"])
-	item.set_text(0, ("%s: " % slot_label if slot_label != "" else "") + rec["name"])
-	item.set_metadata(0, path)
-	if path == selected_path:
-		item.select(0)
-	for s in build.slots_of_node(node):
-		var child_path := path + [s["key"]]
-		var child := tree.create_item(item)
-		var label := PartCards.slot_label(s["key"])
-		if node["children"].has(s["key"]):
-			_fill_tree(child, node["children"][s["key"]], child_path, label)
-		else:
-			child.set_text(0, "%s: (empty)" % label)
-			child.set_metadata(0, child_path)
-			child.set_custom_color(0, Color(1.0, 0.8, 0.3) if s["offer"].get("rule", "optional") == "required" else Color(0.6, 0.65, 0.7))
-			if child_path == selected_path:
-				child.select(0)
-
-func _on_tree_selected() -> void:
-	if _refreshing:
-		return
-	var it := tree.get_selected()
-	if it == null:
-		return
-	selected_path = it.get_metadata(0)
-	if compact:
-		_tab = "Parts"
-		_show_pages.call_deferred()
-	# Tree refuses clear() while it is still handling the click, so rebuild afterwards.
-	_rebuild_selection_only.call_deferred()
-
-func _rebuild_selection_only() -> void:
-	# The tree is locked while it emits item_selected, so rebuild it after the signal returns.
-	_rebuild.call_deferred()
+# --- slots --------------------------------------------------------------------------------------
 
 func _slot_of_selection() -> Dictionary:
 	# returns {parent, offer, node} for the selected path; for the root, parent is empty
@@ -981,13 +1030,13 @@ func select_slot(path: Array) -> void:
 		_show_pages()
 	var node := _node_at(path)
 	if node.is_empty():
-		_say("[b]%s[/b]\nEmpty. Pick a part below." % PartCards.slot_label(path[-1]))
+		_say("[b]%s[/b]\nEmpty. Pick a part below." % _label_of(path))
 	else:
 		_say(_describe(node["id"], ""))
 
 func _refresh_slots() -> void:
 	_slots.clear()
-	_walk_slots(build.root, [], "Receiver", false)
+	_walk_slots(build.root, [], "Receiver", false, {})
 	var w := []
 	var sel := 0
 	for i in _slots.size():
@@ -997,13 +1046,23 @@ func _refresh_slots() -> void:
 	slot_strip.widths = w
 	slot_strip.set_items(_slots.size())
 	slot_strip.reveal(sel)
+	slot_list.set_items(_slots.size())
+	slot_list.reveal(sel)
 
-func _walk_slots(node: Dictionary, path: Array, label: String, required: bool) -> void:
-	_slots.append({"path": path, "id": node.get("id", ""), "label": label, "required": required})
+## `seen` counts the names given out: a gun with two barrels reads "Barrel" and "Barrel 2".
+func _walk_slots(node: Dictionary, path: Array, label: String, required: bool, seen: Dictionary) -> void:
+	seen[label] = seen.get(label, 0) + 1
+	_slots.append({"path": path, "id": node.get("id", ""), "label": label if seen[label] == 1 else "%s %d" % [label, seen[label]], "required": required})
 	if node.is_empty():
 		return
 	for s in build.slots_of_node(node):
-		_walk_slots(node["children"].get(s["key"], {}), path + [s["key"]], PartCards.slot_label(s["key"]), s["offer"].get("rule", "optional") == "required")
+		_walk_slots(node["children"].get(s["key"], {}), path + [s["key"]], PartCards.slot_label(s["key"]), s["offer"].get("rule", "optional") == "required", seen)
+
+func _label_of(path: Array) -> String:
+	for s in _slots:
+		if s["path"] == path:
+			return s["label"]
+	return PartCards.slot_label(path[-1]) if not path.is_empty() else "Receiver"
 
 ## Every part of the slot's type, sorted: fits, fits with a warning, does not fit.
 func _refresh_candidates() -> void:
@@ -1026,7 +1085,7 @@ func _refresh_candidates() -> void:
 				var r := Validator.can_install(build, sel["parent"], sel["offer"], pid)
 				if not r["ok"]:
 					state = PartCards.BLOCKED
-					why = "\n".join(r["reasons"].map(PartCards.plain_reason))
+					why = "\n".join(r["reasons"].map(Words.reason))
 				elif not r["warnings"].is_empty():
 					state = PartCards.WARN
 					why = "\n".join(r["warnings"])
@@ -1100,6 +1159,7 @@ func _on_card(i: int) -> void:
 	var change := _change_text(pid)
 	var whole := dist > _fit_dist(_build_box()) * 0.95      # the whole gun is in view: keep it so if it grows
 	_remember()
+	var shelved := build.stash.size()
 	if not install_part(pid):
 		_undo_stack.pop_back()
 		return
@@ -1112,23 +1172,35 @@ func _on_card(i: int) -> void:
 		text += "\n[color=#fc3]%s[/color]" % r["why"].replace("\n", " ")
 	elif change == "":
 		text += "\n" + String(PartDB.get_part(pid).get("desc", ""))
-	_say(text)
+	_say(text + _came_off(shelved))
 
 func _describe(pid: String, lead: String) -> String:
 	return "[b]%s%s[/b]\n%s" % [lead, PartDB.get_part(pid)["name"], PartDB.get_part(pid).get("desc", "")]
 
-## Stat changes of putting `pid` in the selected slot, better in green and worse in red.
+## Stat changes of putting `pid` in the selected slot, the biggest first, better in green and worse in red.
 func _change_text(pid: String) -> String:
 	if selected_path.is_empty():
 		return ""
-	var d := Stats.delta(build, selected_path.slice(0, selected_path.size() - 1), selected_path[selected_path.size() - 1], pid)
-	var out := []
-	for st in d:
-		if st in ["price", "weight"]:         # both are on every part; the Details tab has them
-			continue
-		var good: bool = (d[st] > 0) == (PartDB.stats_def[st]["good"] == "up")
-		out.append("[color=%s]%s %s[/color]" % ["#7d7" if good else "#f77", PartDB.stats_def[st]["abbr"], _signed(snappedf(d[st], 0.1))])
-	return "  ".join(out.slice(0, 6))
+	var d := Stats.delta(build, selected_path.slice(0, selected_path.size() - 1), selected_path[-1], pid)
+	for st in ["price", "weight", "complexity"]:         # on every part; the Details tab has them
+		d.erase(st)
+	var order := d.keys()
+	order.sort_custom(func(x, y): return _share(x, d[x]) > _share(y, d[y]))
+	return "  ".join(order.slice(0, 5).map(func(st): return _colored(st, d[st])))
+
+## How big a change is, as a share of what the stat commonly runs to.
+func _share(st: String, v: float) -> float:
+	return absf(v) / {"damage": 60.0, "fire_rate": 900.0, "velocity": 900.0, "spread": 6.0, "magazine_size": 40.0, "reload_time": 4.0}.get(st, 100.0)
+
+func _colored(st: String, change: float) -> String:
+	return "[color=%s]%s %s[/color]" % ["#7d7" if Words.good(st, change) else "#f77", Words.stat(st), Words.signed(snappedf(change, 0.1))]
+
+## What the last change took off the gun with it, in words.
+func _came_off(before: int) -> String:
+	if build.stash.size() <= before:
+		return ""
+	var names := build.stash.slice(before).map(func(e): return PartDB.get_part(e["node"]["id"]).get("name", ""))
+	return "\n[color=#fc3]Came off: %s%s[/color]" % [", ".join(names.slice(0, 3)), " and %d more" % (names.size() - 3) if names.size() > 3 else ""]
 
 func install_part(pid: String) -> bool:
 	var sel := _slot_of_selection()
@@ -1162,89 +1234,133 @@ func _on_remove() -> void:
 
 const RARITY := ["common", "uncommon", "rare", "exotic"]      # handoff glossary, C/U/R/E tier
 
-## A change with its sign and no trailing zeros: +3, -7.5 (GDScript has no %g).
-func _signed(v: float) -> String:
-	return ("+" if v >= 0.0 else "") + _plain(v)
-
-func _plain(v: float) -> String:
-	return String.num(v, 2).trim_suffix(".0")
-
 func _refresh_info(preview_id: String = "") -> void:
 	var sel := _slot_of_selection()
 	var pid := preview_id
 	if pid == "" and not sel.is_empty() and not sel["node"].is_empty():
 		pid = sel["node"]["id"]
-	if pid == "":
-		info.text = "[i]Empty slot. Pick a part from the list.[/i]"
-		return
+	info_page.scroll_vertical = 0
+	info.text = (_part_text(pid) + _fit_text(sel, pid if preview_id != "" else "") if pid != "" else "[i]Empty slot. Pick a part from the list.[/i]\n") + _gun_text() + _shelf_text()
+
+func _part_text(pid: String) -> String:
 	var rec := PartDB.get_part(pid)
-	var t := "[b]%s[/b]\n[color=#9aa]%s  ·  %s[/color]\n" % [rec["name"], String(rec["category"]).replace("_", " "), RARITY[clampi(int(rec.get("rarity", 0)), 0, 3)]]
-	t += "Weight %.2f kg   Price %d   Complexity %d\n" % [rec.get("mass_kg", 0.0), rec.get("price", 0), rec.get("complexity", 0)]
+	var t := "[b]%s[/b]\n[color=#9aa]%s  ·  %s[/color]\n" % [rec["name"], Words.plain(String(rec["category"])), RARITY[clampi(int(rec.get("rarity", 0)), 0, 3)]]
+	t += "Weight %s kg   Price %d   Complexity %d\n" % [Words.number(rec.get("mass_kg", 0.0)), rec.get("price", 0), rec.get("complexity", 0)]
 	if rec.get("desc", "") != "":
 		t += "[i]%s[/i]\n" % rec["desc"]
 	var cals := PartDB.accepted_calibers(rec)
-	if rec.get("ammo", {}).get("accepts_families", []).size() > 0:
-		t += "Ammo families: %s\n" % ", ".join(rec["ammo"]["accepts_families"])
-	elif cals.size() > 0:
-		t += "Calibers: %s\n" % ", ".join(cals.map(func(c): return PartDB.calibers.get(c, {}).get("name", c)))
-	if rec.get("tags", []).size() > 0:
-		t += "Gives: %s\n" % ", ".join(rec["tags"])
-	if rec.get("requires", []).size() > 0:
-		t += "Needs: %s\n" % ", ".join(rec["requires"].map(func(e): return e["tag"] if e is Dictionary else e))
-	if rec.get("forbids", []).size() > 0:
-		t += "Blocks: %s\n" % ", ".join(rec["forbids"].map(func(e): return e["tag"] if e is Dictionary else e))
+	if cals.size() > 0:
+		var names := cals.map(func(c): return PartDB.calibers.get(c, {}).get("name", c))
+		t += "Takes: %s\n" % (", ".join(names.slice(0, 6)) + (" and %d more" % (names.size() - 6) if names.size() > 6 else ""))
+	var zoom := PartCards.zoom_text(rec.get("optic", {}))
+	if zoom != "":
+		t += "Zoom: %s\n" % zoom
 	for mod in rec.get("modifiers", []):
-		var v: float = mod["value"]
-		var sym := ""
-		match mod["op"]:
-			"add": sym = _signed(v)
-			"mul_pct": sym = _signed(v) + "%"
-			"set": sym = "= " + _plain(v)
-			_: sym = str(v)
-		var cond := "  (when %s)" % JSON.stringify(mod["state"]) if mod.has("state") else ""
-		t += "  %s %s%s\n" % [mod["stat"], sym, cond]
+		t += "  %s\n" % _mod_line(mod)
 	if rec.get("physics", {}).has("flash_scale"):
-		t += "  muzzle flash %s%%\n" % _signed((float(rec["physics"]["flash_scale"]) - 1.0) * 100.0)
+		t += "  Muzzle flash %s%%\n" % Words.signed(snappedf((float(rec["physics"]["flash_scale"]) - 1.0) * 100.0, 0.1))
+	for st in rec.get("settings", []):
+		t += "Set to %s: %s\n" % [String(st["label"]).to_lower(), ", ".join(st.get("modifiers", []).map(func(m): return _mod_line(m)))] if not st.get("modifiers", []).is_empty() else ""
 	if rec.get("special", "") != "":
-		t += "\n[i]%s[/i]\n" % rec["special"]
-	if not sel.is_empty() and not sel["offer"].is_empty() and preview_id != "":
-		var r := Validator.can_install(build, sel["parent"], sel["offer"], pid)
-		if not r["ok"]:
-			t += "\n[color=#e55]Cannot install:\n - %s[/color]\n" % "\n - ".join(r["reasons"].map(PartCards.plain_reason))
-		else:
-			var d := Stats.delta(build, selected_path.slice(0, selected_path.size() - 1), selected_path[selected_path.size() - 1], pid)
-			if not d.is_empty():
-				t += "\n[b]Build change[/b]\n"
-				for st in d:
-					var good: bool = (d[st] > 0) == (PartDB.stats_def[st]["good"] == "up")
-					t += "  [color=%s]%s %+.1f[/color]\n" % ["#6c6" if good else "#e66", PartDB.stats_def[st]["abbr"], d[st]]
-		for w in r["warnings"]:
-			t += "\n[color=#fc3]Warning: %s[/color]\n" % w
-	var anchors := []
+		t += "[i]%s[/i]\n" % rec["special"]
+	for row in [["Needs: ", rec.get("requires", []).map(Words.entry_tag)], ["Needs one of: ", rec.get("requires_any", []).map(Words.entry_tag)],
+			["Won't go with: ", rec.get("forbids", []).map(Words.entry_tag)], ["Counts as: ", Words.wanted_tags(rec)]]:
+		if not row[1].is_empty():
+			t += "%s%s\n" % [row[0], ", ".join(row[1].map(Words.tag))]
+	var room := []
 	for o in rec.get("offers", []):
-		anchors.append(String(o["id"]))
-	if anchors.size() > 0:
-		t += "\nOffers slots: %s\n" % ", ".join(anchors)
-	info.text = t
+		var l := PartCards.slot_label(String(o["id"])).to_lower()
+		if not l in room:
+			room.append(l)
+	if room.size() > 0:
+		t += "Room for: %s\n" % ", ".join(room)
+	return t
+
+func _mod_line(m: Dictionary) -> String:
+	var line := Words.modifier(m)
+	if m["op"] == "set":
+		return line
+	return "[color=%s]%s[/color]" % ["#7d7" if Words.good(m["stat"], float(m.get("value", 0.0))) else "#f77", line]
+
+## Would the part go in the selected slot, and what would it change?
+func _fit_text(sel: Dictionary, pid: String) -> String:
+	if pid == "" or sel.is_empty() or sel["offer"].is_empty():
+		return ""
+	var r := Validator.can_install(build, sel["parent"], sel["offer"], pid)
+	if not r["ok"]:
+		return "\n[color=#e55]Won't fit:\n - %s[/color]\n" % "\n - ".join(r["reasons"].map(Words.reason))
+	var t := ""
+	var d := Stats.delta(build, selected_path.slice(0, selected_path.size() - 1), selected_path[-1], pid)
+	if not d.is_empty():
+		t += "\n[b]Change to the gun[/b]\n"
+		for st in d:
+			t += "  %s\n" % _colored(st, d[st])
+	for w in r["warnings"]:
+		t += "\n[color=#fc3]%s[/color]\n" % w
+	return t
+
+## Every number of the whole gun.
+func _gun_text() -> String:
+	var st: Dictionary = Stats.compute(build)["build"]
+	var t := "\n[b]The whole gun[/b]\n[table=2]"
+	for k in Words.STATS:
+		if st.has(k):
+			t += "[cell]%s   [/cell][cell]%s[/cell]" % [Words.stat(k), "-" if st.has("_dormant") and not k in ["weight", "price", "complexity", "handling", "steadiness"] else Words.value(k, st[k])]
+	return t + "[/table]\n"
+
+## Parts that lost their place in the last changes. Tapping one puts it back where it fits.
+func _shelf_text() -> String:
+	if build.stash.is_empty():
+		return ""
+	var t := "\n[b]Came off[/b]  (tap to put back)\n"
+	for i in range(build.stash.size() - 1, maxi(-1, build.stash.size() - 9), -1):
+		t += "  [url=shelf:%d]%s[/url]\n" % [i, PartDB.get_part(build.stash[i]["node"]["id"]).get("name", "")]
+	return t
+
+func _on_info_link(meta) -> void:
+	if not String(meta).begins_with("shelf:") or _info_swiped:
+		return                     # the text follows the finger, so the end of a swipe looks like a tap on the link
+	var i := int(String(meta).get_slice(":", 1))
+	if i >= build.stash.size():
+		return
+	var part: String = PartDB.get_part(build.stash[i]["node"]["id"]).get("name", "")
+	_remember()
+	var path := build.put_back(i)
+	if path.is_empty():
+		_undo_stack.pop_back()
+		_say("[b]%s[/b]  [color=#f58]has no free place[/color]\nNo empty slot on this gun takes it." % part)
+		return
+	selected_path = path
+	_rebuild.call_deferred()
+	_say("[b]%s[/b]\nBack on the gun." % part)
 
 func _update_status() -> void:
-	var tris := 0
-	for key in _part_nodes:
-		tris += int(_part_nodes[key].get_meta("tris", 0))
-	var issues := Validator.audit(build)
-	var cal := Validator.usable_calibers(build, null)
 	var st: Dictionary = Stats.compute(build)["build"]
-	var names := cal.map(func(c): return PartDB.calibers.get(c, {}).get("name", c))
-	var ammo_txt := "NONE"
-	if names.size() > 0:
-		ammo_txt = ", ".join(names.slice(0, 3)) + (" +%d" % (names.size() - 3) if names.size() > 3 else "")
-	var txt := "Parts %d  ·  %.2f kg  ·  Ammo: %s" % [build.all_nodes().size(), build.total_weight(), ammo_txt]
-	if not st.is_empty() and st.has("damage"):
-		txt += "\nDMG %d  ROF %d  SPR %.1f  RCV %.0f  RNG %d  REL %d  CAP %d  HND %.0f" % [st["damage"], st["fire_rate"], st["spread"], st["recoil_v"], st["range"], st["reliability"], st["magazine_size"], st["handling"]]
-	var shown := issues.filter(func(i): return i["severity"] != "info")
-	if shown.size() > 0:
-		txt += "\nCheck: " + "  ·  ".join(shown.slice(0, 3).map(func(i): return i["text"]))
-	status.text = txt
+	var lines := []
+	# what is wrong comes first: the corner is small, and the end of a long text is lost
+	var wrong := []
+	for i in Validator.audit(build):
+		var text := Words.reason(i["text"])
+		if i["severity"] != "info" and not text.get_slice(": ", text.get_slice_count(": ") - 1) in wrong.map(func(w): return w.get_slice(": ", w.get_slice_count(": ") - 1)):
+			wrong.append(text)
+	var missing := []
+	for s in _slots:
+		if s["required"] and s["id"] == "":
+			missing.append(String(s["label"]).to_lower())
+	if not missing.is_empty():
+		wrong.push_front("Still needs: " + ", ".join(missing.slice(0, 4)) + (" and more" if missing.size() > 4 else ""))
+	elif st.has("_dormant") and wrong.is_empty():
+		wrong.append("This gun cannot fire")
+	if not wrong.is_empty():
+		lines.append("[color=#fc3]%s[/color]" % "  ·  ".join(wrong.slice(0, 1 if compact else 3)))
+	var names := Validator.usable_calibers(build, null).map(func(c): return PartDB.calibers.get(c, {}).get("name", c))
+	lines.append("%s kg  ·  %s" % [Words.number(build.total_weight()), "No ammo" if names.is_empty() else ", ".join(names.slice(0, 2)) + (" +%d" % (names.size() - 2) if names.size() > 2 else "")])
+	if st.has("damage") and not st.has("_dormant"):
+		if compact and _free.size.x < 380.0:
+			lines.append("Damage %s  ·  Spread %s  ·  Recoil %d" % [Words.value("damage", st["damage"]), Words.number(snappedf(st["spread"], 0.1)), st["recoil_v"]])
+		else:
+			lines.append("Damage %s  ·  %s  ·  Spread %s  ·  Recoil %d  ·  %d rounds  ·  Handling %d" % [Words.value("damage", st["damage"]), Words.value("fire_rate", st["fire_rate"]), Words.value("spread", st["spread"]), st["recoil_v"], st["magazine_size"], st["handling"]])
+	status.text = "\n".join(lines)
 
 # --- camera / input -----------------------------------------------------------------------------
 
@@ -1260,14 +1376,24 @@ func _build_box() -> AABB:
 			first = false
 	return aabb
 
+## Where on the screen the point the camera turns around sits: the middle of what the panels leave free.
+func _view_centre() -> Vector2:
+	return _free.get_center() + (Vector2(0, 18) if compact else Vector2.ZERO)
+
 ## Camera distance that shows all of the gun.
 func _fit_dist(aabb: AABB) -> float:
-	if not compact:
-		return clampf(aabb.size.length() * 1.15, 0.3, 4.0)
-	# fit the gun's length and height to the free part of the screen
-	var t := tan(deg_to_rad(cam.fov * 0.5)) * 2.0 / maxf(_logical_size().y, 1.0)      # metres per px at 1 m
-	var wide := absf(aabb.size.x * cos(deg_to_rad(yaw))) + absf(aabb.size.z * sin(deg_to_rad(yaw)))
-	return clampf(maxf(wide * 1.14 / (t * _free.size.x), aabb.size.y * 1.25 / (t * maxf(_free.size.y - 50.0, 60.0))), 0.3, 6.0)
+	# how far back until every corner of the gun's box falls inside the free part of the screen
+	var vs := _logical_size()
+	var t := tan(deg_to_rad(cam.fov * 0.5)) / maxf(vs.y, 1.0)          # half the view's height, per px of the screen
+	var tx := t * maxf(_free.size.x - 16.0, 60.0)
+	var ty := t * maxf(_free.size.y - (56.0 if compact else 0.0), 60.0)
+	var view := Basis.from_euler(Vector3(deg_to_rad(-pitch), deg_to_rad(yaw), 0)).inverse()
+	var shift := (_view_centre() - vs * 0.5) * 2.0 * t                # the camera steps aside by this much, so near corners move further
+	var d := 0.0
+	for i in 8:
+		var c := view * (aabb.get_endpoint(i) - aabb.get_center())
+		d = maxf(d, c.z + maxf(absf(c.x + shift.x * c.z) / tx, absf(c.y - shift.y * c.z) / ty))
+	return clampf(d, 0.3, 8.0)
 
 func _frame_build() -> void:
 	var aabb := _build_box()
@@ -1380,6 +1506,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				_mouse_dragged = false
 			elif not _mouse_dragged:
 				_on_tap(ev.position)
+		elif _over_ui(ev.position):
+			return                       # a list or page that is at its end
 		elif ev.pressed and ev.button_index == MOUSE_BUTTON_WHEEL_UP:
 			dist = maxf(0.08, dist * 0.9)
 		elif ev.pressed and ev.button_index == MOUSE_BUTTON_WHEEL_DOWN:
@@ -1403,7 +1531,7 @@ func _on_tap(pos: Vector2) -> void:
 	select_slot(path)
 
 func _pick(pos: Vector2):
-	# Empty slot markers first: they are tiny, so accept a generous finger radius around each one.
+	# Right on an empty slot's marker: that slot. The markers are tiny, so away from the gun a finger may miss by more.
 	var best_slot = null
 	var best_d := 34.0
 	for g in _anchor_gizmos_all():
@@ -1416,7 +1544,7 @@ func _pick(pos: Vector2):
 		if d < best_d:
 			best_d = d
 			best_slot = g.get_meta("path")
-	if best_slot != null:
+	if best_slot != null and best_d < 12.0:
 		return best_slot
 	# Otherwise the nearest surface under the finger: AABB cull, then exact triangles.
 	var from := cam.project_ray_origin(pos)
@@ -1451,7 +1579,7 @@ func _pick(pos: Vector2):
 			if t < best_t:
 				best_t = t
 				best_path = inst.get_meta("path")
-	return best_path
+	return best_path if best_path != null else best_slot      # beside the gun the nearest marker is meant
 
 func _ray_tris(o: Vector3, d: Vector3, vs: PackedVector3Array, ix: PackedInt32Array) -> float:
 	# Moller-Trumbore over every triangle; returns the nearest hit distance along d, or -1.
@@ -1505,13 +1633,12 @@ func _process(delta: float) -> void:
 	# keep the point the camera turns around in the middle of the free part of the screen
 	var vs := _logical_size()
 	var per_px := 2.0 * dist * tan(deg_to_rad(cam.fov * 0.5)) / maxf(vs.y, 1.0)
-	var off := (_free.get_center() + (Vector2(0, 18) if compact else Vector2.ZERO) - vs * 0.5) * per_px
+	var off := (_view_centre() - vs * 0.5) * per_px
 	cam.h_offset = -off.x
 	cam.v_offset = off.y
 	if animate:
 		anim_t = fmod(anim_t + delta * 0.6, 1.0)
 	_apply_animation()
-	_apply_lod_override()
 	_frames += 1
 	if _shot_path != "" and _frames > 12:
 		RenderingServer.frame_post_draw.connect(_save_shot, CONNECT_ONE_SHOT)
@@ -1548,17 +1675,32 @@ func _apply_animation() -> void:
 			g.position = rest
 			g.basis = Basis(axis.normalized(), deg_to_rad(v * float(a.get("amount", 0.0))))
 
+## Show one detail level of every part whatever the distance; a part without that level shows its nearest finer one.
 func _apply_lod_override() -> void:
 	for key in _part_nodes:
+		var by_group := {}
 		for mi in _all_mesh_instances(_part_nodes[key]):
-			if mi.has_meta("gizmo"):
+			var n := String(mi.name)
+			var at := n.rfind("lod")
+			if mi.has_meta("gizmo") or at < 0 or not n.substr(at + 3).is_valid_int():
 				continue
-			var lod := -1
-			if String(mi.name).ends_with("lod0"): lod = 0
-			elif String(mi.name).ends_with("lod1"): lod = 1
-			elif String(mi.name).ends_with("lod2"): lod = 2
-			if lod >= 0:
-				mi.visible = (force_lod < 0 or lod == force_lod)
+			if not mi.has_meta("lod_range"):
+				mi.set_meta("lod_range", Vector2(mi.visibility_range_begin, mi.visibility_range_end))
+			var g := [mi.get_parent(), n.substr(0, at)]
+			if not by_group.has(g):
+				by_group[g] = {}
+			by_group[g][int(n.substr(at + 3))] = mi
+		for g in by_group:
+			var levels: Dictionary = by_group[g]
+			var want := force_lod
+			while want > 0 and not levels.has(want):
+				want -= 1
+			for l in levels:
+				var mi: MeshInstance3D = levels[l]
+				var range: Vector2 = mi.get_meta("lod_range") if force_lod < 0 else Vector2.ZERO
+				mi.visibility_range_begin = range.x
+				mi.visibility_range_end = range.y
+				mi.visible = force_lod < 0 or l == want
 
 func _all_mesh_instances(n: Node) -> Array:
 	var out := []
