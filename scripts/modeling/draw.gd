@@ -46,6 +46,13 @@ func move(group: String, kind: String, axis: Vector3, amount: float, pivot := Ve
 	m = b.mb(_zone)
 	return self
 
+## Start a piece that a fitted part replaces: `own("grip")` holds the grip panels drawn on the receiver, which go out of
+## sight when a part sits in its grip slot. Ends with still().
+func own(slot_id: String) -> Draw:
+	b.begin_group("own_" + slot_id)
+	m = b.mb(_zone)
+	return self
+
 func still() -> Draw:
 	b.end_group()
 	m = b.mb(_zone)

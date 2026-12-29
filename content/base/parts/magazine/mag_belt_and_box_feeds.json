@@ -42,7 +42,7 @@
     "scope": "host"
    }
   ],
-  "special": "Rel -- when wet",
+  "special": "Much worse reliability when wet",
   "category": "magazine",
   "kind": "part",
   "forbids": [],
@@ -153,7 +153,7 @@
     "scope": "host"
    }
   ],
-  "special": "Catches on cover: Hnd --- while sprinting",
+  "special": "Catches on cover: much worse handling while sprinting",
   "category": "magazine",
   "kind": "part",
   "forbids": [],
@@ -283,7 +283,7 @@
    },
    "mounted"
   ],
-  "special": "Rec - when Mounted",
+  "special": "Less recoil when Mounted",
   "category": "magazine",
   "kind": "part",
   "forbids": [],
@@ -382,7 +382,7 @@
    },
    "mounted"
   ],
-  "special": "Usable only on mounted builds (tag `mounted`)",
+  "special": "Usable only on mounted builds (tag mounted)",
   "category": "magazine",
   "kind": "part",
   "forbids": [],
@@ -445,7 +445,7 @@
     "scope": "host"
    }
   ],
-  "special": "Rubber wears: Noi bonus fades after 3 reloads",
+  "special": "Rubber wears: noise bonus fades after 3 reloads",
   "category": "magazine",
   "kind": "part",
   "forbids": [],
@@ -473,15 +473,23 @@
     "label": "Dual-Belt Switcher"
    }
   ],
+  "settings": [
+   {
+    "id": "belt_a",
+    "label": "Belt A",
+    "default": true
+   },
+   {
+    "id": "belt_b",
+    "label": "Belt B"
+   }
+  ],
   "handling": {
    "toggle_time_s": 0.5
   },
   "tags": [
    "feed:belt",
    "dual_ammo"
-  ],
-  "deferred": [
-   "settings [{\"id\":\"belt_a\",\"label\":\"Belt A\",\"default\":true},{\"id\":\"belt_b\",\"label\":\"Belt B\"}]"
   ],
   "fits": {
    "type": "feed",

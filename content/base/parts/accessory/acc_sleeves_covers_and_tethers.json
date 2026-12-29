@@ -213,7 +213,7 @@
     "role": "rail_mag"
    }
   ],
-  "special": "Provides an accessory slot (`mag_rail_slot`)",
+  "special": "Provides an accessory slot (mag_rail_slot)",
   "category": "accessory",
   "kind": "part",
   "forbids": [],

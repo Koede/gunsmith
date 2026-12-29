@@ -272,7 +272,7 @@
   "requires": [
    "rail_any"
   ],
-  "special": "Hand Lock: Stb+2 with the support hand on the cover",
+  "special": "Hand Lock: steadiness +2 with the support hand on the cover",
   "category": "rail_cover",
   "kind": "part",
   "forbids": [],

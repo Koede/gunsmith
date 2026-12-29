@@ -98,6 +98,7 @@ func _init() -> void:
 	var d := Stats.delta(rb, ["fu_1"], "barrel", "brl_longwalk_service")
 	check(d.has("velocity") and d["velocity"] > 0, "long barrel raises velocity in the preview delta: %s" % str(d.get("velocity")))
 	_test_detailed()
+	_test_ammo_and_units()
 	# --- round trip
 	var rt := Build.new()
 	rt.root = rt.from_dict(rb.to_dict())
@@ -120,9 +121,9 @@ func _flags(b: Build) -> Array:
 func _test_detailed() -> void:
 	var own := []
 	for cat in DirAccess.get_directories_at(PartDB.CONTENT + "/parts"):
-		var path := "%s/parts/%s/detailed_%s.json" % [PartDB.CONTENT, cat, cat]
-		if FileAccess.file_exists(path):
-			own.append_array(JSON.parse_string(FileAccess.get_file_as_string(path)).map(func(r): return r["id"]))
+		for f in DirAccess.get_files_at("%s/parts/%s" % [PartDB.CONTENT, cat]):
+			if f.begins_with("detailed_"):
+				own.append_array(JSON.parse_string(FileAccess.get_file_as_string("%s/parts/%s/%s" % [PartDB.CONTENT, cat, f])).map(func(r): return r["id"]))
 	check(own.size() >= 112 and own.all(func(id): return PartDB.parts.has(id) and PartDB.has_model(id)), "detailed parts loaded, each with a model: %d" % own.size())
 	# --- presets
 	for id in ["carbine", "marksman", "compact", "heavy", "grove", "hive"]:
@@ -175,3 +176,95 @@ func _test_detailed() -> void:
 			check(absf(y + 0.1087) < 0.0001, "magazine seats at the mouth of the magwell (y %.4f)" % y)
 	rn.free()
 	bn.free()
+
+func _filled(rid: String) -> Build:
+	var b := Build.for_receiver(rid)
+	Autofill.fill(b)
+	return b
+
+## Ammo, settings, several units on one gun, and which modifiers count.
+func _test_ammo_and_units() -> void:
+	# --- the round and its load change the numbers
+	var b := _filled("rcv_marshal_wheelgun")
+	var u: Dictionary = b.fire_units()[0]["node"]
+	var cals: Array = Validator.unit_chain(b, u)["usable"]
+	check(cals.size() >= 2, "the wheelgun takes several calibers: %s" % str(cals))
+	var seen := {}
+	for c in cals:
+		u["caliber"] = c
+		check(Validator.active_caliber(b, u) == c, "%s can be chosen" % c)
+		seen[int(Stats.compute(b)["build"]["damage"] * 10.0)] = true
+	check(seen.size() >= 2, "calibers give different damage")
+	var loads := Validator.loads_for(b, u)
+	check(loads.size() >= 3, "%d loads suit it" % loads.size())
+	var plain: float = Stats.compute(b)["build"]["damage"]
+	var changed := false
+	for l in loads:
+		u["load"] = l
+		changed = changed or absf(Stats.compute(b)["build"]["damage"] - plain) > 0.01
+	check(changed, "a load changes the damage")
+	u["caliber"] = "cal_ridge"
+	check(Validator.active_caliber(b, u) != "cal_ridge", "a caliber the gun cannot take is not used")
+	# --- choices survive saving
+	u["caliber"] = cals[1]
+	var copy := Build.new()
+	copy.root = copy.from_dict(b.to_dict())
+	check(copy.fire_units()[0]["node"].get("caliber", "") == cals[1], "the chosen caliber is saved with the build")
+	# --- a frame turns one unit into several, each with its own barrel
+	var p := _filled("rcv_barrow_pump")
+	p.install(p.root, "fu_1", "ext_stacked_pair")
+	Autofill.fill(p)
+	check(p.fire_units().size() == 2, "a stacked pair gives two units")
+	check(_flags(p).is_empty(), "and has no problems: %s" % str(_flags(p)))
+	check(Stats.compute(p)["build"]["magazine_size"] == 2.0, "one round per barrel")
+	p.install(p.root, "fu_1", "ext_bundle_tube")
+	check(p.fire_units().size() == 1 and p.root["children"]["fu_1"]["children"].has("barrel"), "taking the frame off keeps one barrel")
+	check(_flags(p).is_empty() and Stats.compute(p)["build"]["magazine_size"] > 2.0, "and the tube magazine comes back: %s" % str(_flags(p)))
+	# --- a barrel goes to the slot kept for its ammunition
+	var tri := _filled("rcv_harrow_standard")
+	tri.remove(tri.root, "handguard")
+	var rifle: String = tri.root["children"]["fu_1"]["children"]["barrel"]["id"]
+	tri.install(tri.root, "fu_1", "ext_triple_cluster")
+	check(tri.root["children"]["fu_1"]["children"]["unit_c"]["children"].get("barrel", {}).get("id", "") == rifle, "a rifle barrel goes to the rifle bore of a triple cluster")
+	# --- an adapter goes between the gun and its magazine
+	var ad := _filled("rcv_harrow_standard")
+	var afu: Dictionary = ad.root["children"]["fu_1"]
+	var mag: String = afu["children"]["feed"]["id"]
+	ad.install(afu, "feed", "mag_locking_well_collar")
+	check(afu["children"]["feed"]["children"].get("magazine_well", {}).get("id", "") == mag, "fitting a collar keeps the magazine")
+	ad.remove(afu["children"]["feed"], "magazine_well")
+	check(Stats.compute(ad)["build"]["magazine_size"] == 0.0, "an adapter alone holds no rounds")
+	# --- refused parts do not fire
+	var no := _filled("rcv_long_wheel")
+	no.swap_receiver("rcv_snub_wheel")
+	check(_flags(no).is_empty() or Stats.compute(no)["build"].has("_dormant"), "a gun with a refused barrel cannot fire")
+	# --- a new receiver looks at the magazine again, also when both use the same bundle
+	var sw2 := _filled("rcv_harrow_standard")
+	sw2.swap_receiver("rcv_bolt_hawk_pistol_carbine")
+	check(not _flags(sw2).any(func(t): return "connector" in t), "a rifle magazine does not stay in a pistol well")
+	# --- the shuttle uses one device at a time
+	var sh := _preset("carbine")
+	var brl: Dictionary = sh.root["children"]["fu_1"]["children"]["barrel"]
+	sh.install(brl, "muzzle", "ext_rapid_swap_shuttle")
+	var node: Dictionary = brl["children"]["muzzle"]
+	sh.install(node, "muzzle_b", "mz_port_brake")
+	var idle: float = Stats.compute(sh)["build"]["recoil_v"]
+	node["setting"] = "slot_b"
+	check(Stats.compute(sh)["build"]["recoil_v"] < idle, "the second device counts once it is switched in")
+	# --- hammer and pump: parts of the unit and of the gun
+	var c := _preset("carbine")
+	check(c.root["children"]["fu_1"]["children"].has("pin"), "the hammer sits in the fire unit")
+	# --- folding: the first `set` wins and repeated bonuses fade
+	var m := func(op, v): return {"m": {"stat": "handling", "op": op, "value": v}, "kind": "extender"}
+	check(is_equal_approx(Stats.fold(50.0, [m.call("set", 10), m.call("set", 20)], "handling"), 10.0), "the part nearest the receiver decides a set value")
+	var one := 100.0 - Stats.fold(100.0, [m.call("mul_pct", -20)], "recoil_v")
+	var three := 100.0 - Stats.fold(100.0, [m.call("mul_pct", -20), m.call("mul_pct", -20), m.call("mul_pct", -20)], "recoil_v")
+	check(three > one and three < one * 3.0, "three equal bonuses give more than one and less than triple (%.1f, %.1f)" % [one, three])
+	# --- an empty gun has no capacity
+	var e := _preset("carbine")
+	e.remove(e.root["children"]["fu_1"], "feed")
+	check(Stats.compute(e)["build"]["magazine_size"] == 0.0, "no magazine, no rounds")
+	# --- knobs and pumps
+	var bolt := _filled("rcv_willow_hunter")
+	check(Validator.can_install(bolt, bolt.root, bolt.slot_for(bolt.root, "charging_handle"), "chg_acorn_knob")["ok"], "a knob goes on a bolt gun")
+	check(not Validator.can_install(bolt, bolt.root, bolt.slot_for(bolt.root, "charging_handle"), "chg_standard_t_latch")["ok"], "a rifle latch does not")

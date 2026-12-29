@@ -41,6 +41,7 @@
    "class:smg",
    "cycle:blowback",
    "fam:pistol",
+   "fam:smg",
    "feed:box",
    "layout:conventional",
    "mode:auto",
@@ -50,7 +51,8 @@
   ],
   "ammo": {
    "accepts_families": [
-    "pistol"
+    "pistol",
+    "smg"
    ]
   },
   "class": "smg",
@@ -119,15 +121,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_p",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -227,7 +220,7 @@
     "role": "rail_top"
    }
   ],
-  "special": "Close Fury: Dmg +1 near, sharp falloff beyond",
+  "special": "Close Fury: damage +1 near, sharp falloff beyond",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -249,6 +242,9 @@
    "steadiness": 44,
    "reload_time": 2.2
   },
+  "wells": [
+   "well_p"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -279,6 +275,17 @@
   "extra": {
    "carry": 2
   },
+  "settings": [
+   {
+    "id": "unfolded",
+    "label": "Unfolded",
+    "default": true
+   },
+   {
+    "id": "folded",
+    "label": "Folded"
+   }
+  ],
   "handling": {
    "swap_s": 0.5
   },
@@ -289,10 +296,10 @@
    ]
   },
   "tags": [
-   "buf_tube",
    "class:smg",
    "cycle:blowback",
    "fam:pistol",
+   "fam:smg",
    "feed:box",
    "fold_flag",
    "fold_hinge",
@@ -303,14 +310,14 @@
    "stock_mount"
   ],
   "deferred": [
-   "settings [{\"id\":\"unfolded\",\"default\":true},{\"id\":\"folded\"}]",
    "Fold Stow: the trigger is disabled while state `fold` is `folded",
    "unfolding takes 0.5 s",
    "no slot: `buffer`"
   ],
   "ammo": {
    "accepts_families": [
-    "pistol"
+    "pistol",
+    "smg"
    ]
   },
   "class": "smg",
@@ -374,15 +381,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_p",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -451,15 +449,6 @@
     "role": "port"
    },
    {
-    "id": "buffer",
-    "type": "buffer",
-    "standard": "buf_a",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_buffer",
-    "role": "buffer"
-   },
-   {
     "id": "optic_cut",
     "type": "optic",
     "standard": "cut_s",
@@ -495,6 +484,9 @@
    "steadiness": 44,
    "reload_time": 2.2
   },
+  "wells": [
+   "well_p"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -542,6 +534,7 @@
    "class:smg",
    "cycle:blowback",
    "fam:pistol",
+   "fam:smg",
    "feed:box",
    "layout:conventional",
    "mode:auto",
@@ -556,7 +549,8 @@
   ],
   "ammo": {
    "accepts_families": [
-    "pistol"
+    "pistol",
+    "smg"
    ]
   },
   "class": "smg",
@@ -626,15 +620,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_p",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -756,6 +741,9 @@
    "steadiness": 44,
    "reload_time": 2.2
   },
+  "wells": [
+   "well_p"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -883,15 +871,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_p",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -1011,6 +990,10 @@
    "steadiness": 44,
    "reload_time": 2.2
   },
+  "wells": [
+   "well_p",
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1055,6 +1038,7 @@
    "class:smg",
    "cycle:blowback",
    "fam:pistol",
+   "fam:smg",
    "feed:box",
    "layout:conventional",
    "mode:auto",
@@ -1068,7 +1052,8 @@
   ],
   "ammo": {
    "accepts_families": [
-    "pistol"
+    "pistol",
+    "smg"
    ]
   },
   "class": "smg",
@@ -1138,15 +1123,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_p",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -1268,6 +1244,9 @@
    "steadiness": 44,
    "reload_time": 2.2
   },
+  "wells": [
+   "well_p"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1312,6 +1291,7 @@
    "class:smg",
    "cycle:blowback",
    "fam:pistol",
+   "fam:smg",
    "feed:box",
    "layout:conventional",
    "mode:auto",
@@ -1323,7 +1303,8 @@
   ],
   "ammo": {
    "accepts_families": [
-    "pistol"
+    "pistol",
+    "smg"
    ]
   },
   "class": "smg",
@@ -1338,7 +1319,7 @@
     "auto"
    ]
   },
-  "special": "Cheap Thrills: Rel drops further in dirt or sand",
+  "special": "Cheap Thrills: reliability drops further in dirt or sand",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -1399,15 +1380,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_p",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -1513,6 +1485,9 @@
    "steadiness": 44,
    "reload_time": 2.2
   },
+  "wells": [
+   "well_p"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1551,6 +1526,7 @@
    "class:smg",
    "cycle:blowback",
    "fam:pistol",
+   "fam:smg",
    "feed:box",
    "integral_suppressor",
    "layout:conventional",
@@ -1563,7 +1539,8 @@
   ],
   "ammo": {
    "accepts_families": [
-    "pistol"
+    "pistol",
+    "smg"
    ]
   },
   "class": "smg",
@@ -1579,7 +1556,12 @@
     "auto"
    ]
   },
-  "forbids": [],
+  "forbids": [
+   {
+    "tag": "cat:muzzle_device",
+    "scope": "subtree"
+   }
+  ],
   "special": "Subsonic Only: cannot use muzzle devices, shorter detection radius",
   "category": "receiver",
   "kind": "part",
@@ -1642,15 +1624,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_p",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -1754,6 +1727,9 @@
    "steadiness": 44,
    "reload_time": 2.2
   },
+  "wells": [
+   "well_p"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1792,6 +1768,7 @@
    "class:smg",
    "cycle:blowback",
    "fam:pistol",
+   "fam:smg",
    "feed:drum",
    "layout:conventional",
    "mode:auto",
@@ -1804,7 +1781,8 @@
   ],
   "ammo": {
    "accepts_families": [
-    "pistol"
+    "pistol",
+    "smg"
    ]
   },
   "class": "smg",
@@ -1820,7 +1798,12 @@
     "auto"
    ]
   },
-  "forbids": [],
+  "forbids": [
+   {
+    "tag": "feed:box",
+    "scope": "subtree"
+   }
+  ],
   "special": "Drum Lock: accepts drums only, with a long reload",
   "category": "receiver",
   "kind": "part",
@@ -1883,15 +1866,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_p",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -1995,6 +1969,9 @@
    "steadiness": 44,
    "reload_time": 2.2
   },
+  "wells": [
+   "well_p"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -2031,6 +2008,7 @@
    "cycle:blowback",
    "dual_wield",
    "fam:pistol",
+   "fam:smg",
    "feed:box",
    "layout:conventional",
    "mode:auto",
@@ -2044,7 +2022,8 @@
   ],
   "ammo": {
    "accepts_families": [
-    "pistol"
+    "pistol",
+    "smg"
    ]
   },
   "class": "smg",
@@ -2060,7 +2039,7 @@
     "auto"
    ]
   },
-  "special": "Akimbo: two equipped fire together, each at -1 Acc",
+  "special": "Akimbo: two equipped fire together, each at -1 accuracy",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -2123,15 +2102,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_p",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -2235,6 +2205,9 @@
    "steadiness": 44,
    "reload_time": 2.2
   },
+  "wells": [
+   "well_p"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },

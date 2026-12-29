@@ -51,12 +51,7 @@
   "rarity": 0,
   "price": 70,
   "complexity": 1,
-  "requires": [
-   {
-    "tag": "cat:trigger_group",
-    "scope": "host"
-   }
-  ],
+  "requires": [],
   "special": "Reach Shoe: works for small hands; does not stack",
   "category": "extender",
   "forbids": [],

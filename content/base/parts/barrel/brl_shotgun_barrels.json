@@ -67,7 +67,7 @@
    "also_fits": []
   },
   "mass_kg": 0.59,
-  "special": "Dmg+1 inside 3m",
+  "special": "Damage +1 inside 3m",
   "category": "barrel",
   "kind": "part",
   "requires": [],
@@ -167,7 +167,7 @@
     "role": "sight_front"
    }
   ],
-  "special": "Cycles any shell without Rel loss",
+  "special": "Cycles any shell without reliability loss",
   "category": "barrel",
   "kind": "part",
   "requires": [],
@@ -265,7 +265,7 @@
     "role": "sight_front"
    }
   ],
-  "special": "Acc+1 against moving targets",
+  "special": "Accuracy +1 against moving targets",
   "category": "barrel",
   "kind": "part",
   "requires": [],
@@ -452,7 +452,7 @@
     "role": "sight_front"
    }
   ],
-  "special": "Acc+1 against targets moving away",
+  "special": "Accuracy +1 against targets moving away",
   "category": "barrel",
   "kind": "part",
   "requires": [],
@@ -527,7 +527,7 @@
   "forbids": [
    "choke_thread"
   ],
-  "special": "Dense core: Dmg+1 at long range",
+  "special": "Dense core: damage +1 at long range",
   "category": "barrel",
   "kind": "part",
   "requires": [],
@@ -680,7 +680,8 @@
     "cal_flarebore",
     "cal_magnumbore",
     "cal_heavybore",
-    "cal_siegebore"
+    "cal_siegebore",
+    "cal_twinbore"
    ],
    "length_mm": 700,
    "pressure_rating": "std",
@@ -856,7 +857,7 @@
    "also_fits": []
   },
   "mass_kg": 0.66,
-  "special": "Hnd+1 for small-frame characters",
+  "special": "Handling +1 for small-frame characters",
   "category": "barrel",
   "kind": "part",
   "requires": [],

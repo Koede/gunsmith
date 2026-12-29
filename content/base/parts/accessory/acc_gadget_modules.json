@@ -71,7 +71,7 @@
   "rarity": 0,
   "price": 80,
   "complexity": 1,
-  "special": "Auto Clean: restores Rel out of combat",
+  "special": "Auto Clean: restores reliability out of combat",
   "category": "accessory",
   "kind": "part",
   "requires": [],

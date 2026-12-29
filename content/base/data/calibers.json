@@ -65,7 +65,7 @@
    }
   ],
   "impl": "S",
-  "special": "Swarm Fire: each consecutive hit on one target adds Acc+1 (max +2)",
+  "special": "Swarm Fire: each consecutive hit on one target adds accuracy +1 (max +2)",
   "tags": [
    "cal:wren",
    "fam:pistol",
@@ -197,7 +197,7 @@
    }
   ],
   "impl": "S",
-  "special": "Fragile Neck: Rel penalty doubles when Hvy is high",
+  "special": "Fragile Neck: reliability penalty doubles when heat is high",
   "tags": [
    "cal:needle",
    "fam:pistol"
@@ -250,7 +250,7 @@
    }
   ],
   "impl": "S",
-  "special": "Two-Beat: the second shot of a quick pair gets Acc+1",
+  "special": "Two-Beat: the second shot of a quick pair gets accuracy +1",
   "tags": [
    "cal:sable",
    "fam:pistol"
@@ -297,7 +297,7 @@
    }
   ],
   "impl": "S",
-  "special": "Holster-Fast: after a swap or a sprint the raise time is halved (+9 handling for the first raise, `state {\"first_after\": \"sprint\"}`)",
+  "special": "Holster-Fast: after a swap or a sprint the raise time is halved (+9 handling for the first raise, state {\"first_after\": \"sprint\"})",
   "tags": [
    "cal:pocketw",
    "fam:pistol",
@@ -363,7 +363,7 @@
    }
   ],
   "impl": "S",
-  "special": "Hot Streak: the first 6 shots of a string add no heat; later shots add double (`state {\"shot_in_string\": {\"lte\": 6}}`)",
+  "special": "Hot Streak: the first 6 shots of a string add no heat; later shots add double (state {\"shot_in_string\": {\"lte\": 6}})",
   "tags": [
    "cal:lancer",
    "fam:pistol"
@@ -538,7 +538,7 @@
    }
   ],
   "impl": "S",
-  "special": "Native Quiet: +1 Rel when suppressed, no subsonic load penalty",
+  "special": "Native Quiet: +1 reliability when suppressed, no subsonic load penalty",
   "tags": [
    "cal:dusk",
    "fam:pistol",
@@ -592,7 +592,7 @@
    }
   ],
   "impl": "S",
-  "special": "Close Quarters: Dmg+2 within arm's reach",
+  "special": "Close Quarters: damage +2 within arm's reach",
   "tags": [
    "cal:brawler",
    "fam:pistol"
@@ -651,7 +651,7 @@
    }
   ],
   "impl": "S",
-  "special": "Follow-Up: shots 2 and up in a one-second string add no extra Rcl buildup",
+  "special": "Follow-Up: shots 2 and up in a one-second string add no extra recoil buildup",
   "tags": [
    "cal:fleet",
    "fam:pistol"
@@ -758,7 +758,7 @@
    }
   ],
   "impl": "S",
-  "special": "Plink Pressure: each consecutive hit on a target adds Dmg+1 (max +3)",
+  "special": "Plink Pressure: each consecutive hit on a target adds damage +1 (max +3)",
   "tags": [
    "cal:speck",
    "fam:pistol",
@@ -939,7 +939,7 @@
    }
   ],
   "impl": "D",
-  "special": "Ugly Tumble: Bleed+1 on unarmored targets",
+  "special": "Ugly Tumble: Bleed +1 on unarmored targets",
   "tags": [
    "cal:drift",
    "fam:smg"
@@ -986,7 +986,7 @@
    }
   ],
   "impl": "S",
-  "special": "Steady Quiet: Noi does not rise during sustained fire",
+  "special": "Steady Quiet: noise does not rise during sustained fire",
   "tags": [
    "cal:hush",
    "fam:smg",
@@ -1046,7 +1046,7 @@
    }
   ],
   "impl": "S",
-  "special": "Climb: Rcl rises by 1 for every 5 shots until the trigger is released",
+  "special": "Climb: recoil rises by 1 for every 5 shots until the trigger is released",
   "tags": [
    "cal:rattler",
    "fam:smg"
@@ -1099,7 +1099,7 @@
    }
   ],
   "impl": "D",
-  "special": "Low Threat: stored as `extra.suppression -50`; no suppression model in v1",
+  "special": "Low Threat: stored as extra.suppression -50; no suppression model in v1",
   "tags": [
    "cal:fennel",
    "fam:smg",
@@ -1147,7 +1147,7 @@
    }
   ],
   "impl": "S",
-  "special": "Point-Blank Burst: Dmg+1 at close range",
+  "special": "Point-Blank Burst: damage +1 at close range",
   "tags": [
    "cal:hammer",
    "fam:smg"
@@ -1252,7 +1252,7 @@
    }
   ],
   "impl": "S",
-  "special": "Dead Zone: Dmg-1 inside close range",
+  "special": "Dead Zone: damage -1 inside close range",
   "tags": [
    "cal:whelk",
    "fam:smg",
@@ -1347,7 +1347,7 @@
    }
   ],
   "impl": "S",
-  "special": "Settled Cycle: Acc+1 more after 3 consecutive hits",
+  "special": "Settled Cycle: accuracy +1 more after 3 consecutive hits",
   "tags": [
    "cal:loom",
    "fam:smg"
@@ -1397,7 +1397,7 @@
    }
   ],
   "impl": "S",
-  "special": "Cool Chamber: every empty reload clears 2 Hvy",
+  "special": "Cool Chamber: every empty reload clears 2 heat",
   "tags": [
    "cal:cinder",
    "fam:smg"
@@ -1511,7 +1511,7 @@
    }
   ],
   "impl": "S",
-  "special": "Brusher: Stagger+1 on a target already hit once this second",
+  "special": "Brusher: Stagger +1 on a target already hit once this second",
   "tags": [
    "cal:marrow",
    "fam:inter",
@@ -1606,7 +1606,7 @@
    }
   ],
   "impl": "S",
-  "special": "Adaptive Core: the larger of Dmg or Pen applies as a bonus +1 on the next shot after a miss",
+  "special": "Adaptive Core: the larger of damage or penetration applies as a bonus +1 on the next shot after a miss",
   "tags": [
    "cal:tarn",
    "fam:inter"
@@ -1659,7 +1659,7 @@
    }
   ],
   "impl": "S",
-  "special": "Deflects: Dmg is halved against angled armor",
+  "special": "Deflects: damage is halved against angled armor",
   "tags": [
    "cal:gimlet",
    "fam:inter"
@@ -1706,7 +1706,7 @@
    }
   ],
   "impl": "S",
-  "special": "Short-Barrel Fine: no Rng loss from short barrels",
+  "special": "Short-Barrel Fine: no range loss from short barrels",
   "tags": [
    "cal:plover",
    "fam:inter"
@@ -1806,7 +1806,7 @@
    }
   ],
   "impl": "D",
-  "special": "Hammer Blow: a hit on a flinching target deals +1 Dmg",
+  "special": "Hammer Blow: a hit on a flinching target deals +1 damage",
   "tags": [
    "cal:bellow",
    "fam:inter"
@@ -1853,7 +1853,7 @@
    }
   ],
   "impl": "D",
-  "special": "Burnt Rifling: Acc drops by 1 per 30 rounds fired until the barrel cools",
+  "special": "Burnt Rifling: accuracy drops by 1 per 30 rounds fired until the barrel cools",
   "tags": [
    "cal:crake",
    "fam:inter"
@@ -1889,7 +1889,7 @@
    }
   ],
   "impl": "S",
-  "special": "Settled Shot: Acc bonus applies only when you have been still for a second",
+  "special": "Settled Shot: accuracy bonus applies only when you have been still for a second",
   "tags": [
    "cal:precisa",
    "fam:inter"
@@ -1945,7 +1945,7 @@
    }
   ],
   "impl": "S",
-  "special": "Grit Proof: Rel does not drop in dusty, wet or dirty states",
+  "special": "Grit Proof: reliability does not drop in dusty, wet or dirty states",
   "tags": [
    "cal:dune",
    "fam:inter",
@@ -1999,7 +1999,7 @@
    }
   ],
   "impl": "S",
-  "special": "Long Burst: Hvy stacks at half rate after the 20th shot of a burst",
+  "special": "Long Burst: heat stacks at half rate after the 20th shot of a burst",
   "tags": [
    "cal:fable",
    "fam:inter"
@@ -2052,7 +2052,7 @@
    }
   ],
   "impl": "S",
-  "special": "Stripped Plate: a hit that damages armor adds ArmorShred+1 for the next shot",
+  "special": "Stripped Plate: a hit that damages armor adds ArmorShred +1 for the next shot",
   "tags": [
    "cal:thorn",
    "fam:inter",
@@ -2167,7 +2167,7 @@
    }
   ],
   "impl": "S",
-  "special": "Far Reach: Dmg rises by 1 beyond long range instead of dropping",
+  "special": "Far Reach: damage rises by 1 beyond long range instead of dropping",
   "tags": [
    "cal:longshank",
    "fam:full"
@@ -2274,7 +2274,7 @@
    }
   ],
   "impl": "S",
-  "special": "Gentle Recovery: Rcl resets twice as fast between shots",
+  "special": "Gentle Recovery: recoil resets twice as fast between shots",
   "tags": [
    "cal:glide",
    "fam:full"
@@ -2382,7 +2382,7 @@
    }
   ],
   "impl": "S",
-  "special": "Overbelt: Hvy stacks twice as fast when fired full-length bursts",
+  "special": "Overbelt: heat stacks twice as fast when fired full-length bursts",
   "tags": [
    "cal:gale",
    "fam:full"
@@ -2429,7 +2429,7 @@
    }
   ],
   "impl": "D",
-  "special": "Bruiser Pen: Pen counts double against large targets",
+  "special": "Bruiser Pen: penetration counts double against large targets",
   "tags": [
    "cal:cairn",
    "fam:full",
@@ -2477,7 +2477,7 @@
    }
   ],
   "impl": "D",
-  "special": "Soft Crack: stored as `extra.alert_radius_pct -100`; no alert model in v1 (the hearing radius still follows `noise`)",
+  "special": "Soft Crack: stored as extra.alert_radius_pct -100; no alert model in v1 (the hearing radius still follows noise)",
   "tags": [
    "cal:veil",
    "fam:full",
@@ -2531,7 +2531,7 @@
    }
   ],
   "impl": "S",
-  "special": "Ammo-Hungry: Cost+1 per 3 rounds unless belt-fed",
+  "special": "Ammo-Hungry: Cost +1 per 3 rounds unless belt-fed",
   "tags": [
    "cal:hallow",
    "fam:full",
@@ -2597,7 +2597,7 @@
    }
   ],
   "impl": "S",
-  "special": "Mounted Only: a carried weapon takes Mobility-2 and Hnd-3",
+  "special": "Mounted Only: a carried weapon takes mobility -2 and handling -3",
   "tags": [
    "cal:titan",
    "fam:full",
@@ -2694,7 +2694,7 @@
    }
   ],
   "impl": "D",
-  "special": "Sizzle: the first shot of a string after a pause deals bonus Burn+1",
+  "special": "Sizzle: the first shot of a string after a pause deals bonus Burn +1",
   "tags": [
    "cal:ember",
    "fam:full"
@@ -2735,7 +2735,7 @@
    }
   ],
   "impl": "D",
-  "special": "Clean Kill: the first shot from a braced position after a pause gets +1 Acc step and damage x1.2 (`state {\"braced\": true, \"first_after\": \"pause\"}`); no \"unaware\" state exists in v1",
+  "special": "Clean Kill: the first shot from a braced position after a pause gets +1 accuracy step and damage x1.2 (state {\"braced\": true, \"first_after\": \"pause\"}); no \"unaware\" state exists in v1",
   "tags": [
    "cal:oak",
    "fam:full"
@@ -2844,7 +2844,7 @@
    }
   ],
   "impl": "S",
-  "special": "Quick Return: Rcl recovers in half the time",
+  "special": "Quick Return: recoil recovers in half the time",
   "tags": [
    "cal:hearth",
    "fam:mag"
@@ -2897,7 +2897,7 @@
    }
   ],
   "impl": "S",
-  "special": "Elephant Kill: damage x1.5 against heavy targets on a hit in the target's `crit_zone` (tagged hit boxes, if the target has one)",
+  "special": "Elephant Kill: damage x1.5 against heavy targets on a hit in the target's crit_zone (tagged hit boxes, if the target has one)",
   "tags": [
    "cal:tusk",
    "fam:mag"
@@ -2951,7 +2951,7 @@
    }
   ],
   "impl": "D",
-  "special": "Pelt Cut: Bleed+1 on every hit",
+  "special": "Pelt Cut: Bleed +1 on every hit",
   "tags": [
    "cal:pelt",
    "fam:mag"
@@ -3004,7 +3004,7 @@
    }
   ],
   "impl": "S",
-  "special": "Bloom Cost: in `light_level: night` the muzzle flash adds a 0.4 s screen flash overlay for the shooter",
+  "special": "Bloom Cost: in light_level: night the muzzle flash adds a 0.4 s screen flash overlay for the shooter",
   "tags": [
    "cal:cobalt",
    "fam:mag"
@@ -3054,7 +3054,7 @@
    }
   ],
   "impl": "S",
-  "special": "Long Throw: Pen bonus doubles beyond mid range",
+  "special": "Long Throw: penetration bonus doubles beyond mid range",
   "tags": [
    "cal:riven",
    "fam:mag",
@@ -3161,7 +3161,7 @@
    }
   ],
   "impl": "S",
-  "special": "Dual Handed: usable one-handed with no Hnd penalty",
+  "special": "Dual Handed: usable one-handed with no handling penalty",
   "tags": [
    "cal:halcyon",
    "fam:mag"
@@ -3202,7 +3202,7 @@
    }
   ],
   "impl": "S",
-  "special": "Pile Driver: a hit on a staggered target deals +2 Dmg",
+  "special": "Pile Driver: a hit on a staggered target deals +2 damage",
   "tags": [
    "cal:dirge",
    "fam:mag",
@@ -3247,7 +3247,7 @@
    }
   ],
   "impl": "D",
-  "special": "Pinhole: Pen counts triple against targets with an exposed weak point",
+  "special": "Pinhole: penetration counts triple against targets with an exposed weak point",
   "tags": [
    "cal:spire",
    "fam:mag"
@@ -3339,7 +3339,7 @@
    }
   ],
   "impl": "S",
-  "special": "Crack: Noi doubles when fired unsuppressed",
+  "special": "Crack: noise doubles when fired unsuppressed",
   "tags": [
    "cal:finch",
    "fam:rim"
@@ -3480,7 +3480,7 @@
    }
   ],
   "impl": "D",
-  "special": "Trick Shot: stored as `extra.alert_radius_pct -100`; no alert model in v1",
+  "special": "Trick Shot: stored as extra.alert_radius_pct -100; no alert model in v1",
   "tags": [
    "cal:thrush",
    "fam:rim",
@@ -3566,7 +3566,7 @@
    }
   ],
   "impl": "S",
-  "special": "Dirty Tolerant: Rel does not drop in dirty states",
+  "special": "Dirty Tolerant: reliability does not drop in dirty states",
   "tags": [
    "cal:wick",
    "fam:rim"
@@ -3607,7 +3607,7 @@
    }
   ],
   "impl": "S",
-  "special": "Rim Strain: +1 Hvy when fired at high Rate",
+  "special": "Rim Strain: +1 heat when fired at high Rate",
   "tags": [
    "cal:raven",
    "fam:rim"
@@ -3657,7 +3657,7 @@
    }
   ],
   "impl": "S",
-  "special": "Held Breath: Acc+1 more on the first shot after a pause",
+  "special": "Held Breath: accuracy +1 more on the first shot after a pause",
   "tags": [
    "cal:rook",
    "fam:rim"
@@ -3742,7 +3742,7 @@
    }
   ],
   "impl": "S",
-  "special": "Overload: pellet count +2 but Hnd-2",
+  "special": "Overload: pellet count +2 but handling -2",
   "tags": [
    "cal:heavybore",
    "fam:shot",
@@ -3985,7 +3985,7 @@
    }
   ],
   "impl": "S",
-  "special": "Hard Hitter: Stagger+1 on a point-blank hit",
+  "special": "Hard Hitter: Stagger +1 on a point-blank hit",
   "tags": [
    "cal:magnumbore",
    "fam:shot"
@@ -4062,7 +4062,7 @@
    }
   ],
   "impl": "S",
-  "special": "Slug Only: pellet loads spread widely and lose Dmg",
+  "special": "Slug Only: pellet loads spread widely and lose damage",
   "tags": [
    "cal:rifledbore",
    "fam:shot"
@@ -4113,7 +4113,7 @@
    }
   ],
   "impl": "E",
-  "special": "Collector's Mark: Cost+2 (economy hook); no score system exists",
+  "special": "Collector's Mark: Cost +2 (economy hook); no score system exists",
   "tags": [
    "cal:oddbore",
    "fam:shot"
@@ -4248,7 +4248,7 @@
    }
   ],
   "impl": "S",
-  "special": "Double Pull: each pull fires two shells (two pellet clouds 2 mrad apart, one recoil hit; this is why the row has Dmg+2 and Cap-3) and `reload_time` is x1.5 (`reload_time mul_pct +50`)",
+  "special": "Double Pull: each pull fires two shells (two pellet clouds 2 mrad apart, one recoil hit; this is why the row has damage +2 and capacity -3) and reload_time is x1.5 (reload_time mul_pct +50)",
   "tags": [
    "cal:twinbore",
    "fam:shot"
@@ -4295,7 +4295,7 @@
    }
   ],
   "impl": "S",
-  "special": "Vent: at max Hvy the weapon vents for 2 seconds",
+  "special": "Vent: at max heat the weapon vents for 2 seconds",
   "tags": [
    "cal:cell",
    "fam:special",
@@ -4337,7 +4337,7 @@
    }
   ],
   "impl": "S",
-  "special": "Clean Loader: no ejected case (no case rigid body spawns); the unit also skips the `eject` cycle step",
+  "special": "Clean Loader: no ejected case (no case rigid body spawns); the unit also skips the eject cycle step",
   "tags": [
    "cal:caseless",
    "fam:special",
@@ -4502,7 +4502,7 @@
    }
   ],
   "impl": "S",
-  "special": "Charge Up: holding fire for a second adds +1 Dmg",
+  "special": "Charge Up: holding fire for a second adds +1 damage",
   "tags": [
    "cal:coil",
    "fam:special"
@@ -4568,7 +4568,7 @@
   "desc": "Junk-fed ammo of random quality",
   "modifiers": [],
   "impl": "S",
-  "special": "Roll The Dice: each reload draws one of five outcomes from the unit RNG, equal odds: Dmg+2, Dmg+1, nothing, Rel-1, Rel-2. The outcome lasts until the next reload and is saved with the unit state",
+  "special": "Roll The Dice: each reload draws one of five outcomes from the unit RNG, equal odds: damage +2, damage +1, nothing, reliability -1, reliability -2. The outcome lasts until the next reload and is saved with the unit state",
   "tags": [
    "cal:salvage",
    "fam:special",

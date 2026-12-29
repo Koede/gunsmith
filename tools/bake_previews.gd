@@ -97,6 +97,9 @@ func _bake() -> void:
 			shard = Vector2i(int(q[0]), int(q[1]))
 			filling = true
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(CACHE))
+	root.disable_3d = true                      # nobody looks at the workbench behind the pictures: drawing it takes most of the time
+	bench.visible = false
+	bench.set_process(not filling)
 	for i in ids.size():
 		var saved := CACHE + _key(ids[i]) + ".png" if i < parts else ""
 		if filling and (i % shard.y != shard.x or i >= parts or FileAccess.file_exists(saved)):

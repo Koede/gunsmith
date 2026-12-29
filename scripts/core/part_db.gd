@@ -28,6 +28,8 @@ const LODS := [
 	{"q": 0.2, "begin": 7.0, "end": 0.0},
 ]
 
+const ON_SLIDE := ["sight_rear", "optic_cut", "sight_front"]
+
 static var parts := {}              # id -> record
 static var by_fit := {}             # "type|standard" -> Array of ids (also_fits create one key each)
 static var by_category := {}        # category -> Array of ids (sorted by name)
@@ -149,6 +151,8 @@ static func accepted_calibers(rec: Dictionary) -> Array:
 		if not (c in out):
 			out.append(c)
 	for fam in ammo.get("accepts_families", []):
+		if fam == "@barrel":                   # "whatever the barrel takes": no gate of its own
+			return []
 		for c in families.get(fam, []):
 			if not (c in out):
 				out.append(c)
@@ -156,7 +160,7 @@ static func accepted_calibers(rec: Dictionary) -> Array:
 
 static func has_ammo_gate(rec: Dictionary) -> bool:
 	var a: Dictionary = rec.get("ammo", {})
-	return not a.get("accepts", []).is_empty() or not a.get("accepts_families", []).is_empty()
+	return not "@barrel" in a.get("accepts_families", []) and (not a.get("accepts", []).is_empty() or not a.get("accepts_families", []).is_empty())
 
 ## Tags a part provides: its own, cat:<category>, cal:/fam: from ammo, and barrel length bands (loader-derived, 02 rule 6).
 static func tags_of(id: String) -> Dictionary:
@@ -184,12 +188,36 @@ static func tags_of(id: String) -> Dictionary:
 		t["rifled_bore"] = true
 	if rec["category"] == "barrel" and ammo.has("length_mm"):
 		var l: float = ammo["length_mm"]
-		t["short_barrel" if l <= 300 else ("mid_barrel" if l < 500 else "long_barrel")] = true
+		# a sidearm barrel is judged against sidearms, everything else against shoulder guns (D-244)
+		var band := [100.0, 150.0] if rec["fits"]["standard"] == "shank_s" and l <= 220.0 else [300.0, 500.0]
+		if ammo.get("bore", "") == "smooth" and t.has("fam:shot"):     # scatter guns run long: a 45 cm tube is a short one
+			band = [450.0, 640.0]
+		t["short_barrel" if l <= band[0] else ("mid_barrel" if l < band[1] else "long_barrel")] = true
+	if rec["category"] == "optic":
+		if float(rec.get("mass_kg", 0.0)) >= 0.8:
+			t["heavy_optic"] = true
+		if not t.has("iron_sight"):
+			t["optic_glass"] = true
+	if rec["category"] == "receiver":              # class gating tags (glossary 6.5)
+		var cls: String = rec.get("class", "")
+		t[{"revolver": "pistol", "smg": "pdw", "support": "heavy"}.get(cls, cls) + "_class"] = true
+		if t.has("cycle:pump"):
+			t["pump_class"] = true
+	for o in rec.get("offers", []):
+		if o["type"] in ["optic_mount", "accessory", "foregrip"] and String(o["standard"]).begins_with("rail_"):
+			t["rail_any"] = true
 	_tags[id] = t
 	return t
 
 static func is_connector(rec: Dictionary) -> bool:
 	return rec.get("kind", "") == "extender" and rec.get("subtype", "") == "connector_adapter"
+
+## A fire unit holds a barrel and a feed; a multi-barrel frame sits in the same slot but holds more units.
+static func is_unit(rec: Dictionary) -> bool:
+	return rec.get("fits", {}).get("type", "") == "fire_unit" and rec.get("offers", []).any(func(o): return o["type"] == "barrel")
+
+static func is_frame(rec: Dictionary) -> bool:
+	return rec.get("fits", {}).get("type", "") == "fire_unit" and rec.get("offers", []).any(func(o): return o["type"] == "fire_unit")
 
 ## Offered slots of a part with capacity expanded to one entry per position.
 ## Each entry: {key, id, pos, offer, anchor}. Capacity 1 uses the slot id as key; capacity n uses "id#pos".
@@ -315,12 +343,46 @@ static func _merge_lod(root: Node3D, lod_node: Node3D) -> void:
 
 ## Where slot `s` of a seated part sits, in that part's space. A slot of a unit bundle uses the position its receiver
 ## gives (`unit_anchors`) when there is one. `unit_xf` is the bundle's transform inside the receiver.
-static func slot_transform(part_node: Node3D, s: Dictionary, parent_node: Node3D = null, unit_xf := Transform3D.IDENTITY) -> Transform3D:
+## `unit_key` is the slot the bundle sits in: a gun with several units may place each feed on its own ("unit_feed_fu_2").
+static func slot_transform(part_node: Node3D, s: Dictionary, parent_node: Node3D = null, unit_xf := Transform3D.IDENTITY, unit_key := "") -> Transform3D:
 	if parent_node != null and get_part(part_node.get_meta("part_id")).get("fits", {}).get("type", "") == "fire_unit":
-		var u := parent_node.get_node_or_null(NodePath("unit_" + String(s["id"])))
+		var u := parent_node.get_node_or_null(NodePath("unit_%s_%s" % [s["id"], unit_key]))
+		if u == null:
+			u = parent_node.get_node_or_null(NodePath("unit_" + String(s["id"])))
 		if u != null:
 			return unit_xf.affine_inverse() * u.transform
 	return anchor_transform(part_node, s["anchor"])
+
+## Some receivers are drawn with a hammer or grip panels of their own; those go out of sight when a part takes their place.
+static func cover_own_part(node: Node, slot_id: String) -> void:
+	var own := node.get_node_or_null("hammer" if slot_id == "pin" else "own_" + slot_id)
+	if own is Node3D:
+		own.visible = false
+
+## Several units that load through one opening (a rotary's chute, a frame's breech) show one feed, not copies inside each other.
+static func share_feed(feed_node: Node3D, host_node: Node3D, host_tpl: Node3D, unit_key: String) -> void:
+	if host_tpl.has_node(NodePath("unit_feed_" + unit_key)) or not host_tpl.has_node(^"unit_feed"):
+		return
+	feed_node.visible = not host_node.has_meta("shows_feed")
+	host_node.set_meta("shows_feed", true)
+
+## Sights on a pistol ride back with the slide: once a gun is put together, hang them on the receiver's moving "slide" group.
+## `sights` are the seated part nodes that sit in a sight slot.
+static func hitch_to_slide(receiver_node: Node3D, sights: Array) -> void:
+	var slide := receiver_node.get_node_or_null("slide") as Node3D
+	if slide == null:
+		return
+	for n: Node3D in sights:
+		var xf := n.transform
+		var up := n.get_parent()
+		while up != receiver_node and up is Node3D:
+			xf = (up as Node3D).transform * xf
+			up = up.get_parent()
+		if up != receiver_node:
+			continue
+		n.get_parent().remove_child(n)
+		slide.add_child(n)
+		n.transform = slide.transform.affine_inverse() * xf
 
 static func anchor_transform(part_node: Node3D, anchor_id: String) -> Transform3D:
 	var n := part_node.get_node_or_null(NodePath(anchor_id))

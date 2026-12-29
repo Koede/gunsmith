@@ -18,7 +18,7 @@
    }
   ],
   "impl": "S",
-  "special": "Shared Crate: one pouch key `cal_serp/<load>` serves both a pistol unit and an SMG unit (economy hook)",
+  "special": "Shared Crate: one pouch key cal_serp/<load> serves both a pistol unit and an SMG unit (economy hook)",
   "tags": [],
   "category": "chamber",
   "kind": "part",
@@ -87,7 +87,7 @@
    }
   ],
   "impl": "S",
-  "special": "Weight Drop: Rcl does not scale with SMG Rate",
+  "special": "Weight Drop: recoil does not scale with SMG Rate",
   "tags": [],
   "category": "chamber",
   "kind": "part",
@@ -182,7 +182,7 @@
    }
   ],
   "impl": "S",
-  "special": "Soft Setting: when stepped down, Dmg-1 and Rcl-2",
+  "special": "Soft Setting: when stepped down, damage -1 and recoil -2",
   "tags": [],
   "category": "chamber",
   "kind": "part",
@@ -332,7 +332,7 @@
    }
   ],
   "impl": "S",
-  "special": "Triple Feed: any of the three, but Hvy stacks 50% faster",
+  "special": "Triple Feed: any of the three, but heat stacks 50% faster",
   "tags": [],
   "category": "chamber",
   "kind": "part",

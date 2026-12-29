@@ -208,7 +208,7 @@
   "rarity": 0,
   "price": 60,
   "complexity": 1,
-  "special": "Small Frame: fits pistols with no extra Wt",
+  "special": "Small Frame: fits pistols with no extra weight",
   "category": "light",
   "kind": "part",
   "requires": [],

@@ -37,7 +37,7 @@
    {
     "id": "pin",
     "type": "firing_pin",
-    "standard": "fu_a",
+    "standard": "pin_a",
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_pin",
@@ -110,7 +110,7 @@
    {
     "id": "pin",
     "type": "firing_pin",
-    "standard": "fu_a",
+    "standard": "pin_a",
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_pin",
@@ -179,7 +179,7 @@
    {
     "id": "pin",
     "type": "firing_pin",
-    "standard": "fu_a",
+    "standard": "pin_a",
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_pin",
@@ -248,7 +248,7 @@
    {
     "id": "pin",
     "type": "firing_pin",
-    "standard": "fu_a",
+    "standard": "pin_a",
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_pin",
@@ -317,7 +317,7 @@
    {
     "id": "pin",
     "type": "firing_pin",
-    "standard": "fu_a",
+    "standard": "pin_a",
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_pin",

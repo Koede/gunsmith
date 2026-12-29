@@ -21,7 +21,8 @@ static func slots(d: Draw, o: Dictionary) -> void:
 	d.slot("trigger_group", t[0], t[1])
 	d.slot("selector", s[0], s[1], -hw, 0, 0, 0, Vector3(1, 1, (hw * 2.0 + 2.0) / 42.0))
 	d.slot("bolt", o.get("bolt", -12.0), 0)
-	d.slot("charging_handle", o.get("chg", [rear + 12.0, 20.5])[0], o.get("chg", [0, 20.5])[1])
+	if not d.b.anchors.has("slot_charging_handle"):       # bolt guns place the knob themselves, at the end of the bolt handle
+		d.slot("charging_handle", o.get("chg", [rear + 12.0, 20.5])[0], o.get("chg", [0, 20.5])[1])
 	d.slot("spring", rear + 55.0, 0)
 	d.slot("buffer", rear + 12.0, 0)
 	var rl: Array = o.get("rel", [-58.0, -14.0])

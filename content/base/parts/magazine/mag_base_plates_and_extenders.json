@@ -98,7 +98,7 @@
     "scope": "host"
    }
   ],
-  "special": "Ext: +2 Cap on Well-S, +4 on Well-R",
+  "special": "Ext: +2 capacity on small wells, +4 on rifle wells",
   "category": "magazine",
   "kind": "part",
   "forbids": [],
@@ -129,15 +129,31 @@
   "extra": {
    "stealth": 1
   },
+  "settings": [
+   {
+    "id": "folded",
+    "label": "Folded",
+    "default": true,
+    "modifiers": [
+     {
+      "stat": "magazine_size",
+      "op": "add",
+      "value": -2,
+      "label": "Fold-Out Extender"
+     }
+    ]
+   },
+   {
+    "id": "open",
+    "label": "Unfolded"
+   }
+  ],
   "handling": {
    "toggle_time_s": 0.5
   },
   "tags": [
    "tag",
    "mag_ext"
-  ],
-  "deferred": [
-   "settings [{\"id\":\"folded\",\"label\":\"Folded\",\"default\":true,\"modifiers\":[\"magazine_size add -2\"]},{\"id\":\"open\",\"label\":\"Unfolded\"}]"
   ],
   "fits": {
    "type": "magazine_base",
@@ -151,7 +167,7 @@
     "scope": "host"
    }
   ],
-  "special": "Ext: unfolds for Cap +2 in one beat; folded gives no bonus",
+  "special": "Ext: unfolds for capacity +2 in one beat; folded gives no bonus",
   "category": "magazine",
   "kind": "part",
   "forbids": [],
@@ -225,7 +241,7 @@
     "scope": "host"
    }
   ],
-  "special": "Rec - when fired one-handed",
+  "special": "Less recoil when fired one-handed",
   "category": "magazine",
   "kind": "part",
   "forbids": [],
@@ -333,7 +349,7 @@
     "scope": "host"
    }
   ],
-  "special": "Rel - only if the mag is not fully seated",
+  "special": "Worse reliability only if the mag is not fully seated",
   "category": "magazine",
   "kind": "part",
   "forbids": [],
@@ -434,7 +450,7 @@
     "scope": "host"
    }
   ],
-  "special": "Hnd - when swinging or turning",
+  "special": "Worse handling when swinging or turning",
   "category": "magazine",
   "kind": "part",
   "forbids": [],
@@ -528,7 +544,7 @@
     "role": "rail_mag"
    }
   ],
-  "special": "Provides an accessory slot (`mag_rail_slot`)",
+  "special": "Provides an accessory slot (mag_rail_slot)",
   "category": "magazine",
   "kind": "part",
   "forbids": [],

@@ -264,7 +264,7 @@
     "role": "opt_acc"
    }
   ],
-  "special": "Holdover marks: +2 Acc when the target is at a marked distance.",
+  "special": "Holdover marks: +2 accuracy when the target is at a marked distance.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -497,7 +497,7 @@
     "role": "opt_acc"
    }
   ],
-  "special": "Short-range match: +1 Acc under mid range.",
+  "special": "Short-range match: +1 accuracy under mid range.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -527,6 +527,21 @@
    "ads_mult": 1.15,
    "eye_relief_tol_m": 0.03
   },
+  "settings": [
+   {
+    "id": "a",
+    "label": "A",
+    "default": true
+   },
+   {
+    "id": "b",
+    "label": "B"
+   },
+   {
+    "id": "c",
+    "label": "C"
+   }
+  ],
   "tags": [
    "rk_scope",
    "reticle_slot",
@@ -534,7 +549,6 @@
    "reticle_toggle"
   ],
   "deferred": [
-   "settings [{\"id\":\"a\",\"default\":true},{\"id\":\"b\"},{\"id\":\"c\"}]",
    "each setting selects one reticle id from the optic `reticle_options",
    "switching takes 1 action"
   ],
@@ -629,7 +643,7 @@
     "role": "opt_acc"
    }
   ],
-  "special": "Edge distortion: Acc falls by 1 for each step off center.",
+  "special": "Edge distortion: accuracy falls by 1 for each step off center.",
   "category": "optic",
   "kind": "part",
   "requires": [],

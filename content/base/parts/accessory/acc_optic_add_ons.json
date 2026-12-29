@@ -5,11 +5,24 @@
   "desc": "Protective flip caps.",
   "impl": "S",
   "modifiers": [],
+  "settings": [
+   {
+    "id": "open",
+    "label": "Open",
+    "default": true
+   },
+   {
+    "id": "closed",
+    "label": "Closed",
+    "deferred": [
+     "malf.immune lens_damage"
+    ]
+   }
+  ],
   "tags": [
    "optic_addon"
   ],
   "deferred": [
-   "settings [{\"id\":\"open\",\"default\":true},{\"id\":\"closed\",\"modifiers\":[\"malf.immune lens_damage\"]}]",
    "opening or closing takes 1 action",
    "closed blocks the sight view"
   ],
@@ -186,7 +199,7 @@
   "rarity": 0,
   "price": 15,
   "complexity": 1,
-  "special": "Rain skirt: ignores rain blanking, but ADS -1.",
+  "special": "Rain skirt: ignores rain blanking, but aiming -1.",
   "category": "accessory",
   "kind": "part",
   "requires": [],
@@ -373,7 +386,7 @@
   "rarity": 1,
   "price": 22,
   "complexity": 1,
-  "special": "Cant warning: +1 Acc at long range for stable aim.",
+  "special": "Cant warning: +1 accuracy at long range for stable aim.",
   "category": "accessory",
   "kind": "part",
   "requires": [],

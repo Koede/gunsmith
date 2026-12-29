@@ -36,7 +36,7 @@
   "rarity": 0,
   "price": 80,
   "complexity": 1,
-  "special": "Hip marker: the dot is visible to everyone (stored as `extra.sig`).",
+  "special": "Hip marker: the dot is visible to everyone.",
   "category": "laser",
   "kind": "part",
   "requires": [],
@@ -308,7 +308,7 @@
   "rarity": 2,
   "price": 180,
   "complexity": 2,
-  "special": "Range ping: 1 s ping gives +2 Acc against the pinged target.",
+  "special": "Range ping: 1 s ping gives +2 accuracy against the pinged target.",
   "category": "laser",
   "kind": "part",
   "requires": [],
@@ -327,12 +327,22 @@
   "desc": "Switches visible and IR.",
   "impl": "S",
   "modifiers": [],
+  "settings": [
+   {
+    "id": "visible",
+    "label": "Visible",
+    "default": true
+   },
+   {
+    "id": "ir",
+    "label": "Ir"
+   }
+  ],
   "tags": [
    "aim_laser",
    "toggle"
   ],
   "deferred": [
-   "settings [{\"id\":\"visible\",\"default\":true},{\"id\":\"ir\"}]",
    "switching takes 1 action"
   ],
   "fits": {

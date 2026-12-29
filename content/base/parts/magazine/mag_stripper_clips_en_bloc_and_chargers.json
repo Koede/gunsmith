@@ -51,7 +51,7 @@
     "role": "loader"
    }
   ],
-  "special": "Loads two clips per reload; each clip beyond the first costs one Rld step",
+  "special": "Loads two clips per reload; each clip beyond the first costs one reload speed step",
   "category": "magazine",
   "kind": "part",
   "forbids": [],
@@ -162,7 +162,7 @@
     "scope": "host"
    }
   ],
-  "special": "Rld ++ but the ring adds a noise event of 60 points on each ejection",
+  "special": "Much better reload speed but the ring adds a noise event of 60 points on each ejection",
   "category": "magazine",
   "kind": "part",
   "forbids": [],
@@ -336,6 +336,12 @@
     "op": "add",
     "value": 4,
     "label": "Twin-Rail Guide"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 10,
+    "label": "Rounds held"
    }
   ],
   "tags": [],

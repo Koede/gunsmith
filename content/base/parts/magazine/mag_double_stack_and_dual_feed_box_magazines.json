@@ -185,7 +185,7 @@
     "role": "acc"
    }
   ],
-  "special": "Hnd penalty halved when firing two-handed",
+  "special": "Handling penalty halved when firing two-handed",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -407,7 +407,7 @@
     "role": "acc"
    }
   ],
-  "special": "Rec - during bursts only",
+  "special": "Less recoil during bursts only",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -507,7 +507,7 @@
     "role": "acc"
    }
   ],
-  "special": "Pairs with any Coupler at no Rel penalty",
+  "special": "Pairs with any Coupler at no reliability penalty",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -833,7 +833,7 @@
     "role": "acc"
    }
   ],
-  "special": "No Con penalty while the stock is folded",
+  "special": "No concealment penalty while the stock is folded",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -1049,7 +1049,7 @@
     "role": "acc"
    }
   ],
-  "special": "Rec - on Fam Mag guns",
+  "special": "Less recoil on the magnum family guns",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -1077,6 +1077,17 @@
     "label": "Split Dual-Feed"
    }
   ],
+  "settings": [
+   {
+    "id": "lane_a",
+    "label": "Lane A",
+    "default": true
+   },
+   {
+    "id": "lane_b",
+    "label": "Lane B"
+   }
+  ],
   "handling": {
    "toggle_time_s": 0.5
   },
@@ -1086,7 +1097,6 @@
    "dual_ammo"
   ],
   "deferred": [
-   "settings [{\"id\":\"lane_a\",\"label\":\"Lane A\",\"default\":true},{\"id\":\"lane_b\",\"label\":\"Lane B\"}]",
    "two feed lanes of 15 rounds, each holding its own load",
    "the toggle selects which lane feeds the chamber"
   ],

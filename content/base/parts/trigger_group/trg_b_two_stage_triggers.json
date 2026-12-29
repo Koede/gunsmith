@@ -42,7 +42,7 @@
   "rarity": 0,
   "price": 80,
   "complexity": 1,
-  "special": "Wall Hold: holding at the wall for 1s adds Stb+4 on break",
+  "special": "Wall Hold: holding at the wall for 1s adds steadiness +4 on break",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -201,7 +201,7 @@
   "rarity": 0,
   "price": 80,
   "complexity": 1,
-  "special": "Hip Skip: when hip-firing, bypasses the wall at Stb-4",
+  "special": "Hip Skip: when hip-firing, bypasses the wall at steadiness -4",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -220,11 +220,53 @@
   "desc": "Stage 1 and 2 weight dial",
   "impl": "S",
   "modifiers": [],
+  "settings": [
+   {
+    "id": "light_wall",
+    "label": "Light wall",
+    "modifiers": [
+     {
+      "stat": "steadiness",
+      "op": "add",
+      "value": 6,
+      "label": "Adjustable Staging"
+     },
+     {
+      "stat": "fire_rate",
+      "op": "mul_pct",
+      "value": -6,
+      "label": "Adjustable Staging"
+     }
+    ]
+   },
+   {
+    "id": "mid",
+    "label": "Mid",
+    "default": true
+   },
+   {
+    "id": "heavy_wall",
+    "label": "Heavy wall",
+    "modifiers": [
+     {
+      "stat": "steadiness",
+      "op": "add",
+      "value": -4,
+      "label": "Adjustable Staging"
+     },
+     {
+      "stat": "fire_rate",
+      "op": "mul_pct",
+      "value": 6,
+      "label": "Adjustable Staging"
+     }
+    ]
+   }
+  ],
   "tags": [
    "tuning_ui"
   ],
   "deferred": [
-   "settings [{\"id\":\"light_wall\",\"modifiers\":[\"steadiness add +6\",\"fire_rate mul_pct -6\"]},{\"id\":\"mid\",\"default\":true},{\"id\":\"heavy_wall\",\"modifiers\":[\"steadiness add -4\",\"fire_rate mul_pct +6\"]}]",
    "stage weights are set in the tuning UI at the workbench"
   ],
   "fits": {
@@ -321,7 +363,9 @@
   "cycle": {
    "skip_wall_window_s": 0.5
   },
-  "tags": [],
+  "tags": [
+   "match_trigger"
+  ],
   "fits": {
    "type": "trigger_group",
    "standard": "trg_a",

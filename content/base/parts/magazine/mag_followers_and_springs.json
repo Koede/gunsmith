@@ -107,7 +107,7 @@
    "also_fits": []
   },
   "mass_kg": 0.01,
-  "special": "Reverts to baseline Rel below half",
+  "special": "Reverts to baseline reliability below half",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -154,7 +154,7 @@
    "also_fits": []
   },
   "mass_kg": 0.01,
-  "special": "Ignores Dur loss from dirt",
+  "special": "Ignores durability loss from dirt",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -298,7 +298,7 @@
    "also_fits": []
   },
   "mass_kg": 0.01,
-  "special": "Ignores the Wet Rel penalty",
+  "special": "Ignores the Wet reliability penalty",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -343,7 +343,7 @@
    "also_fits": []
   },
   "mass_kg": 0.01,
-  "special": "Halves the Rel loss from tall mags",
+  "special": "Halves the reliability loss from tall mags",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -388,7 +388,7 @@
    "also_fits": []
   },
   "mass_kg": 0.01,
-  "special": "Rel - in dirt",
+  "special": "Worse reliability in dirt",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -430,7 +430,7 @@
    "also_fits": []
   },
   "mass_kg": 0.01,
-  "special": "No Rel loss as the mag empties",
+  "special": "No reliability loss as the mag empties",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -513,7 +513,7 @@
    "also_fits": []
   },
   "mass_kg": 0.01,
-  "special": "A loaded mag can sit stored without Rel loss",
+  "special": "A loaded mag can sit stored without reliability loss",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -561,7 +561,7 @@
    "also_fits": []
   },
   "mass_kg": 0.01,
-  "special": "Rel + in dirt only",
+  "special": "Better reliability in dirt only",
   "category": "magazine",
   "kind": "part",
   "requires": [],

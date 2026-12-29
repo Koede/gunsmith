@@ -184,7 +184,7 @@
   "requires": [
    "fu_bay"
   ],
-  "special": "Heat-Soft: Rel-3 more above 70% heat",
+  "special": "Heat-Soft: reliability -3 more above 70% heat",
   "category": "extender",
   "forbids": [],
   "requires_any": [],
@@ -363,7 +363,7 @@
     "scope": "fire_unit"
    }
   ],
-  "special": "Heavy Spec: only the `mag` family; no penalty with heavy loads",
+  "special": "Heavy Spec: only the mag family; no penalty with heavy loads",
   "category": "extender",
   "forbids": [],
   "requires_any": [],
@@ -430,13 +430,67 @@
   "handling": {
    "swap_s": 0.3
   },
+  "settings": [
+   {
+    "id": "slow",
+    "label": "Slow",
+    "modifiers": [
+     {
+      "stat": "recoil_v",
+      "op": "mul_pct",
+      "value": -9,
+      "label": "Cadence Governor"
+     },
+     {
+      "stat": "recoil_h",
+      "op": "mul_pct",
+      "value": -9,
+      "label": "Cadence Governor"
+     },
+     {
+      "stat": "fire_rate",
+      "op": "mul_pct",
+      "value": -10,
+      "label": "Cadence Governor"
+     }
+    ]
+   },
+   {
+    "id": "mid",
+    "label": "Mid",
+    "default": true
+   },
+   {
+    "id": "fast",
+    "label": "Fast",
+    "modifiers": [
+     {
+      "stat": "fire_rate",
+      "op": "mul_pct",
+      "value": 10,
+      "label": "Cadence Governor"
+     },
+     {
+      "stat": "recoil_v",
+      "op": "mul_pct",
+      "value": 6,
+      "label": "Cadence Governor"
+     },
+     {
+      "stat": "recoil_h",
+      "op": "mul_pct",
+      "value": 6,
+      "label": "Cadence Governor"
+     }
+    ]
+   }
+  ],
   "tags": [
    "tuning_ui"
   ],
   "deferred": [
    "module.modes [\"semi\",\"auto\"]",
-   "module.link_capacity 1",
-   "settings [{\"id\":\"slow\",\"modifiers\":[\"recoil_v mul_pct -9\",\"recoil_h mul_pct -9\",\"fire_rate mul_pct -10\"]},{\"id\":\"mid\",\"default\":true},{\"id\":\"fast\",\"modifiers\":[\"fire_rate mul_pct +10\",\"recoil_v mul_pct +6\",\"recoil_h mul_pct +6\"]}]"
+   "module.link_capacity 1"
   ],
   "kind": "extender",
   "subtype": "behavior_module",
@@ -452,7 +506,7 @@
   "requires": [
    "fu_bay"
   ],
-  "special": "Rate Dial: slow (Ctl+6, Rate-5), mid, fast (Rate+5, Ctl-4)",
+  "special": "Rate Dial: slow (control +6, fire rate -5), mid, fast (fire rate +5, control -4)",
   "category": "extender",
   "forbids": [],
   "requires_any": [],

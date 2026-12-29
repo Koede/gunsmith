@@ -42,7 +42,7 @@
   "rarity": 0,
   "price": 110,
   "complexity": 2,
-  "special": "Timed Pull: every 3rd on-beat shot Dmg +15%",
+  "special": "Timed Pull: every 3rd on-beat shot damage +15%",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -92,7 +92,7 @@
   "rarity": 0,
   "price": 110,
   "complexity": 2,
-  "special": "Charge Shot: hold up to 1s, release for a Dmg +20% shot",
+  "special": "Charge Shot: hold up to 1s, release for a damage +20% shot",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -150,7 +150,7 @@
   "rarity": 0,
   "price": 110,
   "complexity": 2,
-  "special": "Even Cadence: Ctl+8 when shots land within 0.1s of the beat",
+  "special": "Even Cadence: control +8 when shots land within 0.1s of the beat",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -238,7 +238,7 @@
   "rarity": 0,
   "price": 110,
   "complexity": 2,
-  "special": "Streak: each consecutive hit adds Dmg +3% up to 5 stacks, resets on a miss",
+  "special": "Streak: each consecutive hit adds damage +3% up to 5 stacks, resets on a miss",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -260,11 +260,47 @@
   "handling": {
    "swap_s": 0.3
   },
+  "settings": [
+   {
+    "id": "fast",
+    "label": "Fast",
+    "modifiers": [
+     {
+      "stat": "fire_rate",
+      "op": "mul_pct",
+      "value": 12,
+      "label": "Mode-Flip Trigger"
+     },
+     {
+      "stat": "steadiness",
+      "op": "add",
+      "value": -4,
+      "label": "Mode-Flip Trigger"
+     }
+    ]
+   },
+   {
+    "id": "precise",
+    "label": "Precise",
+    "default": true,
+    "modifiers": [
+     {
+      "stat": "steadiness",
+      "op": "add",
+      "value": 8,
+      "label": "Mode-Flip Trigger"
+     },
+     {
+      "stat": "fire_rate",
+      "op": "mul_pct",
+      "value": -12,
+      "label": "Mode-Flip Trigger"
+     }
+    ]
+   }
+  ],
   "tags": [
    "mode_switch"
-  ],
-  "deferred": [
-   "settings [{\"id\":\"fast\",\"modifiers\":[\"fire_rate mul_pct +12\",\"steadiness add -4\"]},{\"id\":\"precise\",\"default\":true,\"modifiers\":[\"steadiness add +8\",\"fire_rate mul_pct -12\"]}]"
   ],
   "fits": {
    "type": "trigger_group",
@@ -275,7 +311,7 @@
   "rarity": 0,
   "price": 110,
   "complexity": 2,
-  "special": "Flip: fast pull gives Rate+6, Stb-4; precise pull gives Stb+8, Rate-6",
+  "special": "Flip: fast pull gives fire rate +6, steadiness -4; precise pull gives steadiness +8, fire rate -6",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -301,9 +337,33 @@
     "label": "Pressure Pull"
    }
   ],
+  "settings": [
+   {
+    "id": "half",
+    "label": "Half",
+    "modifiers": [
+     {
+      "stat": "noise",
+      "op": "add",
+      "value": -3,
+      "label": "Pressure Pull"
+     },
+     {
+      "stat": "damage",
+      "op": "mul_pct",
+      "value": -10,
+      "label": "Pressure Pull"
+     }
+    ]
+   },
+   {
+    "id": "full",
+    "label": "Full",
+    "default": true
+   }
+  ],
   "tags": [],
   "deferred": [
-   "settings [{\"id\":\"half\",\"modifiers\":[\"noise add -3\",\"damage mul_pct -10\"]},{\"id\":\"full\",\"default\":true}]",
    "the setting follows the trigger axis (half under 0.6, full above)"
   ],
   "fits": {
@@ -315,7 +375,7 @@
   "rarity": 0,
   "price": 110,
   "complexity": 2,
-  "special": "Depth: half-pull shot is quiet (Nz-3, Dmg-10%), full pull is normal",
+  "special": "Depth: half-pull shot is quiet (Nz -3, damage -10%), full pull is normal",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -368,7 +428,7 @@
   "rarity": 0,
   "price": 110,
   "complexity": 2,
-  "special": "Redline: Hat builds 2x faster beyond 60% heat",
+  "special": "Redline: heat builds 2x faster beyond 60% heat",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -507,7 +567,7 @@
   "rarity": 0,
   "price": 110,
   "complexity": 2,
-  "special": "Sync: first shot after a reload Dmg +10%",
+  "special": "Sync: first shot after a reload damage +10%",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],

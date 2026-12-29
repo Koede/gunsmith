@@ -12,6 +12,7 @@
    "fam:inter",
    "feed:box",
    "fu_bay",
+   "hammer_fired",
    "layout:conventional",
    "mod_hub",
    "mode:auto",
@@ -97,15 +98,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -263,6 +255,9 @@
    "steadiness": 50,
    "reload_time": 2.4
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -405,15 +400,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -512,7 +498,7 @@
     "role": "rail_top"
    }
   ],
-  "special": "Flex Frame: carrying more than 2 Wt of attachments adds Rel -1",
+  "special": "Flex Frame: carrying more than 2 weight of attachments adds reliability -1",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -534,6 +520,9 @@
    "steadiness": 50,
    "reload_time": 2.4
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -589,6 +578,7 @@
    "cycle:gas",
    "fam:inter",
    "feed:box",
+   "hammer_fired",
    "heavy_receiver",
    "layout:conventional",
    "mode:auto",
@@ -672,15 +662,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -778,7 +759,7 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_rail_side_l",
-    "role": "rail_side_l"
+    "role": "rail_side"
    },
    {
     "id": "rail_side_r",
@@ -821,6 +802,9 @@
    "steadiness": 50,
    "reload_time": 2.4
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -945,15 +929,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "handguard",
     "type": "handguard",
     "standard": "hg_a",
@@ -1056,6 +1031,9 @@
    "steadiness": 50,
    "reload_time": 2.4
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1113,6 +1091,7 @@
    "cycle:gas",
    "fam:full",
    "feed:box",
+   "hammer_fired",
    "layout:conventional",
    "mode:auto",
    "mode:semi",
@@ -1196,15 +1175,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -1305,7 +1275,7 @@
     "role": "bayonet"
    }
   ],
-  "special": "Sloppy Fit: fouling never reduces Rel, but Acc stays at -1",
+  "special": "Sloppy Fit: fouling never reduces reliability, but accuracy stays at -1",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -1327,6 +1297,9 @@
    "steadiness": 50,
    "reload_time": 2.4
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1461,15 +1434,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -1568,7 +1532,7 @@
     "role": "rail_top"
    }
   ],
-  "special": "Settled Shot: the first shot after a pause gets Acc +1",
+  "special": "Settled Shot: the first shot after a pause gets accuracy +1",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -1590,6 +1554,9 @@
    "steadiness": 50,
    "reload_time": 2.4
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1675,7 +1642,12 @@
   "rarity": 1,
   "price": 675,
   "complexity": 4,
-  "forbids": [],
+  "forbids": [
+   {
+    "tag": "optic_glass",
+    "scope": "subtree"
+   }
+  ],
   "special": "Burst Lock: only fires bursts, and the third round of each burst has no extra recoil",
   "category": "receiver",
   "kind": "part",
@@ -1727,15 +1699,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -1829,6 +1792,9 @@
    "steadiness": 50,
    "reload_time": 2.4
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1947,15 +1913,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -2051,7 +2008,7 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_rail_side_l",
-    "role": "rail_side_l"
+    "role": "rail_side"
    },
    {
     "id": "rail_side_r",
@@ -2139,6 +2096,9 @@
    "steadiness": 50,
    "reload_time": 2.4
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -2284,15 +2244,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -2391,7 +2342,7 @@
     "role": "rail_top"
    }
   ],
-  "special": "Quick Settle: recoil bonus applies to the first 3 shots of a string, then reverts to Rec -1",
+  "special": "Quick Settle: recoil bonus applies to the first 3 shots of a string, then reverts to recoil -1",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -2413,6 +2364,9 @@
    "steadiness": 50,
    "reload_time": 2.4
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -2549,15 +2503,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -2656,8 +2601,17 @@
     "role": "rail_top"
    }
   ],
-  "forbids": [],
-  "special": "Room Sweeper: Dmg +1 within near range, steep falloff beyond",
+  "forbids": [
+   {
+    "tag": "mid_barrel",
+    "scope": "subtree"
+   },
+   {
+    "tag": "long_barrel",
+    "scope": "subtree"
+   }
+  ],
+  "special": "Room Sweeper: damage +1 within near range, steep falloff beyond",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -2678,6 +2632,9 @@
    "steadiness": 50,
    "reload_time": 2.4
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -2799,15 +2756,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -2906,7 +2854,7 @@
     "role": "rail_top"
    }
   ],
-  "special": "Dual Family: choose fam:inter or fam:pistol; the other is locked out until you swap",
+  "special": "Dual Family: choose intermediate ammo or pistol ammo; the other is locked out until you swap",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -2928,6 +2876,10 @@
    "steadiness": 50,
    "reload_time": 2.4
   },
+  "wells": [
+   "well_r",
+   "well_p"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },

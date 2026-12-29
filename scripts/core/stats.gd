@@ -22,7 +22,7 @@ static func _when_ok(m: Dictionary, tags: Dictionary) -> bool:
 		return true
 	var w = m["when"]
 	if not (w is Dictionary):
-		return true
+		return false
 	var has = w.get("has", [])
 	if has is String:
 		has = [has]
@@ -52,39 +52,55 @@ static func _collect(node: Dictionary, out: Array, skip_units: Dictionary = {}) 
 	for c in node["children"].values():
 		_collect(c, out, skip_units)
 
-## Fold the modifiers for one stat. `mods` = [{m, kind}] where kind is "part" or "extender".
+## Fold the modifiers for one stat. `mods` = [{m, kind, share}] where kind is "part" or "extender" and `share` divides an
+## add between the fire units of the gun. Parts come before what sits on them, so the first `set` is the shallowest and wins.
 static func fold(base: float, mods: Array, stat: String) -> float:
-	var def: Dictionary = PartDB.stats_def.get(stat, {})
+	var good_up: bool = PartDB.stats_def.get(stat, {}).get("good", "up") == "up"
 	var v := base
-	var sets: Array = []
+	var set_v = null
 	var adds := 0.0
 	var pct := 0.0
 	var clamp_lo = null
 	var clamp_hi = null
-	var group_seen := {}
+	var groups := {}                                   # group -> [{gain, add, pct}], best first below
 	for e in mods:
 		var m: Dictionary = e["m"]
-		var group: String = m.get("stack_group", "ext:" + stat if e["kind"] == "extender" else "")
-		var factor := 1.0
-		var good_up: bool = def.get("good", "up") == "up"
-		if group != "":
-			var beneficial: bool = (float(m["value"]) > 0) == good_up if m["op"] != "set" else true
-			if beneficial:
-				var k: int = group_seen.get(group, 0)
-				group_seen[group] = k + 1
-				var f := EXT_FACTOR if group.begins_with("ext:") else GROUP_FACTOR
-				factor = maxf(pow(f, k), 0.2)
+		var x := float(m.get("value", 0.0))
 		match m["op"]:
-			"set": sets.append(float(m["value"]))
-			"add": adds += float(m["value"]) * factor
-			"mul_pct": pct += float(m["value"]) * factor
+			"set":
+				if set_v == null:
+					set_v = x
+				continue
 			"clamp":
 				if m.has("min"):
 					clamp_lo = float(m["min"])
 				if m.has("max"):
 					clamp_hi = float(m["max"])
-	if not sets.is_empty():
-		v = sets[sets.size() - 1]
+				continue
+		var is_add: bool = m["op"] == "add"
+		if is_add:
+			x /= maxf(float(e.get("share", 1)), 1.0)
+		var group: String = m.get("stack_group", "ext:" + stat if e["kind"] == "extender" else "")
+		if group != "" and (x > 0.0) == good_up:
+			if not groups.has(group):
+				groups[group] = []
+			groups[group].append({"gain": absf(x) if not is_add else absf(x) * 100.0 / maxf(absf(base), 1.0), "x": x, "add": is_add})
+		elif is_add:
+			adds += x
+		else:
+			pct += x
+	for g in groups:
+		var f := EXT_FACTOR if String(g).begins_with("ext:") else GROUP_FACTOR
+		var list: Array = groups[g]
+		list.sort_custom(func(a, b): return a["gain"] > b["gain"])
+		for k in list.size():
+			var part: float = list[k]["x"] * maxf(pow(f, k), 0.2)
+			if list[k]["add"]:
+				adds += part
+			else:
+				pct += part
+	if set_v != null:
+		v = set_v
 	v += adds
 	v *= maxf(1.0 + pct / 100.0, 0.10)
 	if clamp_lo != null:
@@ -99,67 +115,120 @@ static func _limit(stat: String, v: float) -> float:
 		return v
 	return clampf(v, float(def["min"]), float(def["max"]))
 
-## Full computation. Returns {build:{stat:value}, units:[{id, caliber, stats, state}], conditional: n}.
+const DEAD := ["empty", "no_barrel", "refused"]                            # unit states that cannot fire
+const SUMMED := ["damage", "recoil_v", "recoil_h", "magazine_size"]      # added up over the units of a gun
+
+## Everything a seated part changes: its own modifiers and those of the setting it is in.
+static func mods_of(node: Dictionary) -> Array:
+	var out: Array = PartDB.get_part(node["id"]).get("modifiers", [])
+	var set_mods: Array = Build.setting_of(node).get("modifiers", [])
+	return out if set_mods.is_empty() else out + set_mods
+
+## Full computation. Returns {build:{stat:value}, units:[{id, caliber, stats, state}], conditional: n, idle: n}.
+## `build` holds "_dormant": true when no unit can fire. Refused parts keep their weight and count for nothing else.
 static func compute(build: Build) -> Dictionary:
 	PartDB.ensure_loaded()
-	var out := {"build": {}, "units": [], "conditional": 0}
-	if build.root.is_empty():
+	var out := {"build": {}, "units": [], "conditional": 0, "idle": 0}
+	if build.root.is_empty() or PartDB.get_part(build.root["id"]).is_empty():
 		return out
 	var rrec := PartDB.get_part(build.root["id"])
 	var base: Dictionary = rrec.get("base_stats", {}).duplicate()
 	var tags := build.tags_without({})
+	var pm := Validator._parent_map(build)
+	var off := Validator.not_counted(build)
 	var units := build.fire_units()
+	# parts every unit shares: everything outside the fire-unit slots, extenders and frames included
 	var unit_uids := {}
 	for u in units:
 		unit_uids[u["node"]["uid"]] = true
-	# shared parts: everything outside the unit subtrees
+		for f in u["frames"]:
+			unit_uids[f["uid"]] = true
+	_drop_idle_devices(build, off)
 	var shared: Array = []
 	_collect(build.root, shared, unit_uids)
-	var rel_list: Array = []
-	var any_unit := false
+	var live_units := 0
+	var chains := []
 	for u in units:
-		var nodes: Array = shared.duplicate()
-		_collect(u["node"], nodes)
 		var ch := Validator.unit_chain(build, u["node"])
-		var cal_id: String = ch["usable"][0] if not ch["usable"].is_empty() else (ch["barrel"][0] if not ch["barrel"].is_empty() else "")
-		var ub := base.duplicate()
-		var fam: String = PartDB.calibers.get(cal_id, {}).get("caliber_family", "")
-		var fb: Dictionary = PartDB.stats_def["_family_base"].get(fam, {})
-		ub["damage"] = fb.get("damage", 30)
-		ub["velocity"] = fb.get("velocity", 780)
-		ub["penetration"] = PartDB.calibers.get(cal_id, {}).get("ballistic", {}).get("pen", 20)
-		ub["magazine_size"] = 0
-		for m in PartDB.calibers.get(cal_id, {}).get("modifiers", []):
-			pass
-		var by_stat := {}
-		for n in nodes:
+		if Validator.unit_refused(u, off):
+			ch["state"] = "refused"
+			ch["usable"] = []
+		chains.append(ch)
+		if not ch["state"] in DEAD:
+			live_units += 1
+	var applies := {}                                  # uid -> modifiers that hold on this gun
+	for n in build.all_nodes():
+		var list := []
+		if not off.has(n["uid"]):
 			var rec := PartDB.get_part(n["id"])
-			for m in rec.get("modifiers", []):
+			var kind := "extender" if rec.get("kind", "") == "extender" and not String(rec["id"]).begins_with("ext_bundle") else "part"
+			for m in mods_of(n):
 				if m.has("state"):
 					out["conditional"] += 1
-					continue
-				if not _when_ok(m, tags):
-					continue
-				if not by_stat.has(m["stat"]):
-					by_stat[m["stat"]] = []
-				by_stat[m["stat"]].append({"m": m, "kind": "extender" if rec.get("kind", "") == "extender" and rec["id"].begins_with("ext_") and not rec["id"].begins_with("ext_bundle") else "part"})
+				elif m.has("when") and not _when_ok(m, Validator.tags_in_scope(build, pm, n, m["when"].get("scope", "build") if m["when"] is Dictionary else "build", tags)):
+					out["idle"] += 1
+				else:
+					list.append({"m": m, "kind": kind})
+		applies[n["uid"]] = list
+	var any_unit := false
+	var hand_ammo: Array = []
+	for i in units.size():
+		var u: Dictionary = units[i]
+		var ch: Dictionary = chains[i]
+		var nodes: Array = shared + u["frames"]
+		var shared_n := nodes.size()
+		_collect(u["node"], nodes)
+		var cal_id: String = Validator.active_caliber(build, u["node"])
+		if cal_id == "" and not ch["barrel"].is_empty():
+			cal_id = ch["barrel"][0]
+		var ub := base.duplicate()
+		var cal: Dictionary = PartDB.calibers.get(cal_id, {})
+		var fb: Dictionary = PartDB.stats_def["_family_base"].get(cal.get("caliber_family", ""), {})
+		ub["damage"] = fb.get("damage", 30)
+		ub["velocity"] = fb.get("velocity", 780)
+		ub["penetration"] = cal.get("ballistic", {}).get("pen", 20)
+		ub["magazine_size"] = 0
+		var by_stat := {}
+		for k in nodes.size():
+			for e in applies[nodes[k]["uid"]]:
+				var st: String = e["m"]["stat"]
+				if k < shared_n and st in SUMMED and live_units > 1:
+					e = {"m": e["m"], "kind": e["kind"], "share": live_units}
+				if not by_stat.has(st):
+					by_stat[st] = []
+				by_stat[st].append(e)
 		var us := {}
 		for stat in ub:
 			us[stat] = ub[stat]
 		for stat in by_stat:
 			us[stat] = fold(float(us.get(stat, 0.0)), by_stat[stat], stat)
+		# ammo pass (rule 8.4): the round and its load fold on top of the finished gun
+		var ammo := {}
+		for src in [cal, PartDB.loads.get(Validator.active_load(build, u["node"]), {})]:
+			for m in src.get("modifiers", []):
+				if m.has("state") or m.has("when"):
+					continue
+				if m["stat"] == "handling":        # felt once, however many barrels fire it
+					if not ch["state"] in DEAD:
+						hand_ammo.append({"m": m, "kind": "part", "share": live_units})
+					continue
+				if not ammo.has(m["stat"]):
+					ammo[m["stat"]] = []
+				ammo[m["stat"]].append({"m": m, "kind": "part"})
+		for stat in ammo:
+			us[stat] = fold(float(us.get(stat, 0.0)), ammo[stat], stat)
 		# penalties pass: extra units and complexity
-		var over_units := maxi(0, units.size() - int(rrec.get("fire_unit_slots", 1)))
+		var over_units := maxi(0, units.size() - Validator.unit_limit(build))
 		var cpx := total(build, "complexity")
 		var budget: float = float(rrec.get("complexity_budget", 100))
-		var rel: float = float(us.get("reliability", 78)) - 10.0 * over_units - 0.5 * maxf(0.0, cpx - budget)
-		us["reliability"] = rel
+		us["reliability"] = float(us.get("reliability", 78)) - 10.0 * over_units - 0.5 * maxf(0.0, cpx - budget)
+		var fed: bool = u["node"]["children"].has("feed") and _holds_rounds(u["node"]["children"]["feed"], off)
 		for stat in us:
 			us[stat] = _limit(stat, float(us[stat]))
-		if ch["state"] in ["empty", "no_barrel"]:
+		us["magazine_size"] = maxf(1.0, floorf(float(us["magazine_size"]) + 0.5)) if fed else 0.0
+		if ch["state"] in DEAD:
 			us["_dormant"] = true
-		out["units"].append({"id": u["id"], "caliber": cal_id, "stats": us, "state": ch["state"]})
-		rel_list.append(us["reliability"])
+		out["units"].append({"id": u["id"], "path": u["path"], "caliber": cal_id, "load": Validator.active_load(build, u["node"]), "stats": us, "state": ch["state"], "usable": ch["usable"]})
 		any_unit = true
 	# build level
 	var b := {}
@@ -169,21 +238,16 @@ static func compute(build: Build) -> Dictionary:
 	b["complexity"] = total(build, "complexity")
 	var hand_mods: Array = []
 	var stb_mods: Array = []
-	var all_nodes: Array = []
-	_collect(build.root, all_nodes)
-	for n in all_nodes:
-		var rec := PartDB.get_part(n["id"])
-		for m in rec.get("modifiers", []):
-			if m.has("state") or not _when_ok(m, tags):
-				continue
-			var kind := "extender" if rec.get("kind", "") == "extender" and not rec["id"].begins_with("ext_bundle") else "part"
-			if m["stat"] == "handling":
-				hand_mods.append({"m": m, "kind": kind})
-			elif m["stat"] == "steadiness":
-				stb_mods.append({"m": m, "kind": kind})
+	for n in build.all_nodes():
+		for e in applies[n["uid"]]:
+			if e["m"]["stat"] == "handling":
+				hand_mods.append(e)
+			elif e["m"]["stat"] == "steadiness":
+				stb_mods.append(e)
+	hand_mods.append_array(hand_ammo)
 	var wref: float = float(rrec.get("weight_ref", 3.0))
 	var hnd := fold(float(base.get("handling", 70)), hand_mods, "handling") - 5.0 * maxf(0.0, weight - wref)
-	hnd *= 1.0 - 0.10 * maxi(0, units.size() - int(rrec.get("fire_unit_slots", 1)))
+	hnd *= 1.0 - 0.10 * maxi(0, units.size() - Validator.unit_limit(build))
 	b["handling"] = hnd
 	b["steadiness"] = fold(float(base.get("steadiness", 50)), stb_mods, "steadiness")
 	if any_unit:
@@ -191,6 +255,7 @@ static func compute(build: Build) -> Dictionary:
 		var live: Array = us.filter(func(s): return not s.has("_dormant"))
 		if live.is_empty():
 			live = us
+			b["_dormant"] = true
 		b["damage"] = _sum(live, "damage")
 		b["fire_rate"] = _max(live, "fire_rate")
 		b["velocity"] = _max(live, "velocity")
@@ -211,10 +276,34 @@ static func compute(build: Build) -> Dictionary:
 		b["reliability"] = 0.8 * mn + 0.2 * mean
 		b["magazine_size"] = _sum(live, "magazine_size")
 		b["reload_time"] = _max(live, "reload_time")
+	else:
+		b["_dormant"] = true
 	for stat in b:
-		b[stat] = _limit(stat, float(b[stat]))
+		if stat != "_dormant" and stat != "magazine_size":
+			b[stat] = _limit(stat, float(b[stat]))
 	out["build"] = b
 	return out
+
+## An adapter or coupler is no magazine: somewhere on the feed there has to be a part that says how many rounds it holds.
+static func _holds_rounds(node: Dictionary, off: Dictionary) -> bool:
+	if off.has(node["uid"]):
+		return false
+	if PartDB.get_part(node["id"]).get("modifiers", []).any(func(m): return m["stat"] == "magazine_size" and m["op"] == "set"):
+		return true
+	return node["children"].values().any(func(c): return _holds_rounds(c, off))
+
+## A shuttle holds two muzzle devices and uses one: the spare counts for its weight only.
+static func _drop_idle_devices(build: Build, off: Dictionary) -> void:
+	for n in build.all_nodes():
+		var s := Build.setting_of(n)
+		if not s.has("active_slot"):
+			continue
+		for k in n["children"]:
+			if k != s["active_slot"]:
+				var idle := []
+				_collect(n["children"][k], idle)
+				for x in idle:
+					off[x["uid"]] = true
 
 static func _sum(l: Array, k: String) -> float:
 	var t := 0.0
@@ -246,6 +335,8 @@ static func delta(build: Build, parent_path: Array, key: String, part_id: String
 	var after: Dictionary = compute(scratch)["build"]
 	var out := {}
 	for s in after:
+		if s == "_dormant" or before.has("_dormant") or after.has("_dormant") and not s in ["weight", "price", "complexity", "handling", "steadiness"]:
+			continue
 		var d: float = float(after[s]) - float(before.get(s, 0.0))
 		if absf(d) > 0.0001:
 			out[s] = d

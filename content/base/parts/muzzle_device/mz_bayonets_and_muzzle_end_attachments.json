@@ -8,20 +8,36 @@
   "extra": {
    "mel": 1
   },
+  "settings": [
+   {
+    "id": "folded",
+    "label": "Folded",
+    "default": true
+   },
+   {
+    "id": "deployed",
+    "label": "Deployed",
+    "modifiers": [
+     {
+      "stat": "handling",
+      "op": "add",
+      "value": -3,
+      "label": "Fold-Out Spike"
+     }
+    ]
+   }
+  ],
   "handling": {
    "toggle_time_s": 1
   },
   "tags": [],
-  "deferred": [
-   "settings [{\"id\":\"folded\",\"label\":\"Folded\",\"default\":true},{\"id\":\"deployed\",\"label\":\"Deployed\",\"modifiers\":[\"handling add -3\"]}]"
-  ],
   "fits": {
    "type": "bayonet_mount",
    "standard": "bayo_lug",
    "also_fits": []
   },
   "mass_kg": 0.1,
-  "special": "Folded: no Hnd penalty. Deployed: Hnd-1 and Draw 1s",
+  "special": "Folded: no handling penalty. Deployed: handling -1 and Draw 1s",
   "category": "muzzle_device",
   "kind": "part",
   "requires": [],
@@ -406,7 +422,7 @@
    "also_fits": []
   },
   "mass_kg": 0.03,
-  "special": "Cosmetic marker, no gameplay effect (deferred)",
+  "special": "Cosmetic marker, no gameplay effect",
   "category": "muzzle_device",
   "kind": "part",
   "requires": [],
@@ -441,7 +457,7 @@
    "also_fits": []
   },
   "mass_kg": 0.2,
-  "special": "Cosmetic value stored in `extra.prestige` (deferred)",
+  "special": "Cosmetic value stored in extra.prestige",
   "category": "muzzle_device",
   "kind": "part",
   "requires": [],

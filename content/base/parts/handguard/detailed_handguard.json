@@ -96,7 +96,8 @@
    }
   },
   "uid": 2237,
-  "since": 2
+  "since": 2,
+  "length_mm": 172
  },
  {
   "id": "hg_ridge_float9",
@@ -203,7 +204,8 @@
    }
   },
   "uid": 2238,
-  "since": 2
+  "since": 2,
+  "length_mm": 253
  },
  {
   "id": "hg_ridge_quad14",
@@ -338,7 +340,8 @@
    }
   },
   "uid": 2239,
-  "since": 2
+  "since": 2,
+  "length_mm": 363
  },
  {
   "id": "hg_walnut_classic",
@@ -391,7 +394,8 @@
    }
   },
   "uid": 2240,
-  "since": 2
+  "since": 2,
+  "length_mm": 180
  },
  {
   "id": "hg_hive_10",
@@ -491,7 +495,8 @@
    }
   },
   "uid": 2241,
-  "since": 2
+  "since": 2,
+  "length_mm": 268
  },
  {
   "id": "hg_slick_12",
@@ -552,7 +557,8 @@
    }
   },
   "uid": 2242,
-  "since": 2
+  "since": 2,
+  "length_mm": 305
  },
  {
   "id": "hg_delta_truss",
@@ -612,7 +618,8 @@
    }
   },
   "uid": 2243,
-  "since": 2
+  "since": 2,
+  "length_mm": 275
  },
  {
   "id": "hg_weave_11",
@@ -720,7 +727,8 @@
    }
   },
   "uid": 2244,
-  "since": 2
+  "since": 2,
+  "length_mm": 285
  },
  {
   "id": "hg_ribcage",
@@ -780,7 +788,8 @@
    }
   },
   "uid": 2245,
-  "since": 2
+  "since": 2,
+  "length_mm": 264
  },
  {
   "id": "hg_dragoon_shroud",
@@ -840,7 +849,8 @@
    }
   },
   "uid": 2246,
-  "since": 2
+  "since": 2,
+  "length_mm": 220
  },
  {
   "id": "hg_keel_wedge",
@@ -900,7 +910,8 @@
    }
   },
   "uid": 2247,
-  "since": 2
+  "since": 2,
+  "length_mm": 285
  },
  {
   "id": "hg_cooler_fin",
@@ -960,7 +971,8 @@
    }
   },
   "uid": 2248,
-  "since": 2
+  "since": 2,
+  "length_mm": 210
  },
  {
   "id": "hg_ribbed_sled",
@@ -1019,7 +1031,8 @@
    }
   },
   "uid": 2249,
-  "since": 2
+  "since": 2,
+  "length_mm": 204
  },
  {
   "id": "hg_diamond_spar",
@@ -1127,7 +1140,8 @@
    }
   },
   "uid": 2250,
-  "since": 2
+  "since": 2,
+  "length_mm": 298
  },
  {
   "id": "hg_monolith_slab",
@@ -1228,6 +1242,7 @@
    }
   },
   "uid": 2251,
-  "since": 2
+  "since": 2,
+  "length_mm": 334
  }
 ]

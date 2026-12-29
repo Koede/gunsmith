@@ -69,12 +69,7 @@
   "rarity": 0,
   "price": 90,
   "complexity": 1,
-  "requires": [
-   {
-    "tag": "cat:handguard",
-    "scope": "host"
-   }
-  ],
+  "requires": [],
   "special": "Adds one slot; does not stack",
   "category": "extender",
   "forbids": [],

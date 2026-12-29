@@ -81,7 +81,7 @@
     "role": "acc"
    }
   ],
-  "special": "Slim: Con unaffected by capacity",
+  "special": "Slim: concealment unaffected by capacity",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -186,7 +186,7 @@
     "role": "acc"
    }
   ],
-  "special": "Acc + for the first 20 rounds after loading",
+  "special": "Better accuracy for the first 20 rounds after loading",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -287,7 +287,7 @@
     "role": "acc"
    }
   ],
-  "special": "Hnd penalty is lost when the gun is fired from a rest",
+  "special": "Handling penalty is lost when the gun is fired from a rest",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -483,7 +483,7 @@
     "role": "acc"
    }
   ],
-  "special": "Rel drops after 30 rounds fired without cleaning",
+  "special": "Reliability drops after 30 rounds fired without cleaning",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -665,7 +665,7 @@
     "role": "acc"
    }
   ],
-  "special": "Con + while slung",
+  "special": "Better concealment while slung",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -766,7 +766,7 @@
     "role": "acc"
    }
   ],
-  "special": "Immune to dust and mud Rel penalties",
+  "special": "Immune to dust and mud reliability penalties",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -876,7 +876,7 @@
     "role": "acc"
    }
   ],
-  "special": "Rec - during sustained fire (10+ rounds)",
+  "special": "Less recoil during sustained fire (10+ rounds)",
   "category": "magazine",
   "kind": "part",
   "requires": [],

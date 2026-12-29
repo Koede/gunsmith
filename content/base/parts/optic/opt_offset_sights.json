@@ -252,11 +252,21 @@
    "ads_mult": 1.0,
    "eye_relief_tol_m": 0.03
   },
+  "settings": [
+   {
+    "id": "left",
+    "label": "Left",
+    "default": true
+   },
+   {
+    "id": "right",
+    "label": "Right"
+   }
+  ],
   "tags": [
    "offset_sight"
   ],
   "deferred": [
-   "settings [{\"id\":\"left\",\"default\":true},{\"id\":\"right\"}]",
    "flip side in 1 action"
   ],
   "fits": {

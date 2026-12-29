@@ -70,7 +70,7 @@
     "role": "butt_pad"
    }
   ],
-  "special": "Settle: +4 Stb after 1.5s motionless, lost on moving",
+  "special": "Settle: +4 steadiness after 1.5s motionless, lost on moving",
   "category": "stock",
   "kind": "part",
   "requires": [],
@@ -106,6 +106,61 @@
     "label": "Sixfold Tube"
    }
   ],
+  "settings": [
+   {
+    "id": "short",
+    "label": "Short",
+    "modifiers": [
+     {
+      "stat": "handling",
+      "op": "add",
+      "value": 4.5,
+      "label": "Sixfold Tube"
+     },
+     {
+      "stat": "recoil_v",
+      "op": "mul_pct",
+      "value": 6,
+      "label": "Sixfold Tube"
+     },
+     {
+      "stat": "recoil_h",
+      "op": "mul_pct",
+      "value": 6,
+      "label": "Sixfold Tube"
+     }
+    ]
+   },
+   {
+    "id": "mid",
+    "label": "Mid",
+    "default": true
+   },
+   {
+    "id": "long",
+    "label": "Long",
+    "modifiers": [
+     {
+      "stat": "recoil_v",
+      "op": "mul_pct",
+      "value": -9,
+      "label": "Sixfold Tube"
+     },
+     {
+      "stat": "recoil_h",
+      "op": "mul_pct",
+      "value": -9,
+      "label": "Sixfold Tube"
+     },
+     {
+      "stat": "handling",
+      "op": "add",
+      "value": -3.75,
+      "label": "Sixfold Tube"
+     }
+    ]
+   }
+  ],
   "handling": {
    "swap_s": 0.5,
    "pull_cm_by_setting": {
@@ -116,9 +171,6 @@
   },
   "tags": [
    "cheek_slot"
-  ],
-  "deferred": [
-   "settings [{\"id\":\"short\",\"modifiers\":[\"handling add +4.5\",\"recoil_v mul_pct +6\",\"recoil_h mul_pct +6\"]},{\"id\":\"mid\",\"default\":true},{\"id\":\"long\",\"modifiers\":[\"recoil_v mul_pct -9\",\"recoil_h mul_pct -9\",\"handling add -3.75\"]}]"
   ],
   "fits": {
    "type": "stock",
@@ -152,7 +204,7 @@
     "role": "butt_pad"
    }
   ],
-  "special": "Length presets: short (Hnd+6, Ctl-4), mid (neutral), long (Ctl+6, Hnd-5); swap 0.5s",
+  "special": "Length presets: short (handling +6, control -4), mid (neutral), long (control +6, handling -5); swap 0.5s",
   "category": "stock",
   "kind": "part",
   "forbids": [],
@@ -213,7 +265,7 @@
   "rarity": 0,
   "price": 80,
   "complexity": 1,
-  "special": "Sprint Snap: ADS time -20% on the first aim after a sprint",
+  "special": "Sprint Snap: aiming time -20% on the first aim after a sprint",
   "category": "stock",
   "kind": "part",
   "requires": [],
@@ -320,7 +372,7 @@
     "role": "butt_pad"
    }
   ],
-  "special": "Anchored: full Ctl bonus only when stationary or crouched, halved while moving",
+  "special": "Anchored: full control bonus only when stationary or crouched, halved while moving",
   "category": "stock",
   "kind": "part",
   "forbids": [],
@@ -354,6 +406,17 @@
    "pack_length_pct": -35,
    "swap_s": 0.4
   },
+  "settings": [
+   {
+    "id": "unfolded",
+    "label": "Unfolded",
+    "default": true
+   },
+   {
+    "id": "folded",
+    "label": "Folded"
+   }
+  ],
   "cycle": {
    "fire_blocked_when_folded": true
   },
@@ -361,7 +424,6 @@
    "compact_state"
   ],
   "deferred": [
-   "settings [{\"id\":\"unfolded\",\"default\":true},{\"id\":\"folded\"}]",
    "the trigger is disabled while state `fold` is `folded",
    "pack_length_pct` applies only while folded"
   ],
@@ -441,11 +503,21 @@
     }
    }
   ],
+  "settings": [
+   {
+    "id": "unfolded",
+    "label": "Unfolded",
+    "default": true
+   },
+   {
+    "id": "folded",
+    "label": "Folded"
+   }
+  ],
   "tags": [
    "compact_state"
   ],
   "deferred": [
-   "settings [{\"id\":\"unfolded\",\"default\":true},{\"id\":\"folded\"}]",
    "unlike the side hinge, firing folded is allowed at the listed penalties",
    "folded provides tag `compact_state"
   ],
@@ -461,7 +533,7 @@
   "requires": [
    "fold_hinge"
   ],
-  "special": "Fire-Folded: can fire folded at Ctl-12 and Stb-10",
+  "special": "Fire-Folded: can fire folded at control -12 and steadiness -10",
   "category": "stock",
   "kind": "part",
   "forbids": [],
@@ -514,8 +586,10 @@
   ],
   "fits": {
    "type": "stock",
-   "standard": "stk_a",
-   "also_fits": []
+   "standard": "stk_brace",
+   "also_fits": [
+    "stk_a"
+   ]
   },
   "mass_kg": 0.5,
   "rarity": 0,
@@ -658,7 +732,7 @@
   "price": 80,
   "complexity": 1,
   "forbids": [
-   "vertical_grip"
+   "cat:foregrip"
   ],
   "offers": [
    {
@@ -760,7 +834,7 @@
     "role": "butt_pad"
    }
   ],
-  "special": "Big-Round Soak: Ctl bonus x1.5 with `fam:mag` loads",
+  "special": "Big-Round Soak: control bonus x1.5 with magnum ammo loads",
   "category": "stock",
   "kind": "part",
   "requires": [],
@@ -963,7 +1037,7 @@
   "rarity": 0,
   "price": 80,
   "complexity": 1,
-  "special": "Butt-Strike: unlocks a melee move, melee Dmg +30%",
+  "special": "Butt-Strike: unlocks a melee move, melee damage +30%",
   "category": "stock",
   "kind": "part",
   "requires": [],
@@ -1205,7 +1279,7 @@
     "role": "butt_pad"
    }
   ],
-  "special": "Swing Mass: first shot of each burst Ctl+8, later shots Ctl-4",
+  "special": "Swing Mass: first shot of each burst control +8, later shots control -4",
   "category": "stock",
   "kind": "part",
   "forbids": [],
@@ -1273,7 +1347,7 @@
     "role": "butt_pad"
    }
   ],
-  "special": "Load-Agnostic: same Ctl bonus on every caliber family, no heavy-load penalty",
+  "special": "Load-Agnostic: same control bonus on every caliber family, no heavy-load penalty",
   "category": "stock",
   "kind": "part",
   "requires": [],

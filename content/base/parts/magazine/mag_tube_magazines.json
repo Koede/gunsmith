@@ -58,7 +58,7 @@
     "role": "loader"
    }
   ],
-  "special": "Counts as stock weight: Rec - on shells",
+  "special": "Counts as stock weight: less recoil on shells",
   "category": "magazine",
   "kind": "part",
   "forbids": [],
@@ -271,7 +271,7 @@
     "role": "loader"
    }
   ],
-  "special": "Rel -- in dirt or rain",
+  "special": "Much worse reliability in dirt or rain",
   "category": "magazine",
   "kind": "part",
   "forbids": [],
@@ -341,7 +341,7 @@
     "role": "loader"
    }
   ],
-  "special": "Each manual pump gives Rec - on the next shot",
+  "special": "Each manual pump gives less recoil on the next shot",
   "category": "magazine",
   "kind": "part",
   "forbids": [],
@@ -477,7 +477,7 @@
     "role": "loader"
    }
   ],
-  "special": "Cycles with the lever: no Rec penalty from recycling",
+  "special": "Cycles with the lever: no recoil penalty from recycling",
   "category": "magazine",
   "kind": "part",
   "forbids": [],
@@ -508,6 +508,12 @@
     "op": "add",
     "value": -3,
     "label": "Tube Extension Sleeve"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 6,
+    "label": "Rounds held"
    }
   ],
   "tags": [

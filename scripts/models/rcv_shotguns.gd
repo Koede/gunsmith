@@ -9,6 +9,14 @@ static func _slots(d: Draw, o: Dictionary) -> void:
 	C.slots(d, o)
 	var f: Array = o.get("feed", [0.0, -27.0])
 	d.unit("feed", f[0], f[1], 0, f[2] if f.size() > 2 else 0.0)
+	if d.b.anchors.has("slot_pump"):
+		d.b.anchors["slot_handguard"] = d.b.anchors["slot_pump"]
+
+## The receiver's own pump furniture, up to still(): a pump part in the handguard slot replaces it. Parts start at the rear
+## face of the pump, round the tube magazine.
+static func _own_pump(d: Draw, x: float, y := -28.0) -> void:
+	d.still().slot("pump", x, y)
+	d.move("own_handguard", "slide", Vector3(-1, 0, 0), 70, Vector3.ZERO, PUMP)
 
 ## Two action bars from the pump back into the receiver.
 static func _bars(d: Draw, x0: float, x1: float, y := -16.0, zz := 13.5) -> void:
@@ -34,8 +42,9 @@ static func rcv_barrow_pump(d: Draw) -> void:
 	d.z("steel_dark").screw(-190, -101, 15, 1, 3, "slot").screw(-190, -101, 15, -1, 3, "slot")
 	d.z("metal").tube(0, 14, 17, 11.5).tube(0, 10, 15.5, 12.4, -27)
 	# pump
-	d.move("pump", "slide", Vector3(-1, 0, 0), 76, Vector3.ZERO, PUMP)
+	d.move("pump", "slide", Vector3(-1, 0, 0), 70, Vector3.ZERO, PUMP)
 	_bars(d, 4, 104)
+	_own_pump(d, 94, -27)
 	d.z("wood").loft([[96, -27, 0, 20, 20, 2.6], [120, -28, 0, 22, 23, 2.4], [205, -28, 0, 22, 23, 2.4], [232, -27, 0, 19, 20, 2.4]], 4, 3)
 	d.z("wood")
 	for i in 11:
@@ -126,8 +135,9 @@ static func rcv_close_quarters_blaster(d: Draw) -> void:
 		d.z("paint_red").at(-22 - i * 21, -10, -18.4).cy(0, 0, -8, 20, 9.2, 1.6).home()
 	d.z("steel_dark").box(-118, -10, -16, -8, -29, -17.5, 1.0)
 	d.z("metal").tube(0, 10, 16, 11.5).tube(0, 10, 15, 12.4, -27)
-	d.move("pump", "slide", Vector3(-1, 0, 0), 62, Vector3.ZERO, PUMP)
+	d.move("pump", "slide", Vector3(-1, 0, 0), 70, Vector3.ZERO, PUMP)
 	_bars(d, 4, 78)
+	_own_pump(d, 66, -27)
 	d.z("polymer").body([70, -14, 3, 76, -50, 5, 164, -50, 5, 170, -36, 4, 170, -14, 3], 42, 6.0, Draw.grooves(80, 164, 8, -46, -16, 5, 0, 2), 2.0)
 	d.z("fabric").strap([78, -48, 84, -76, 120, -84, 156, -76, 162, -48], 26, 2.4, 5).z("steel_dark").box(74, 84, -52, -46, -15, 15, 1).box(156, 166, -52, -46, -15, 15, 1)
 	d.still()
@@ -159,8 +169,9 @@ static func rcv_breacher_pump(d: Draw) -> void:
 		d.box2(-196 - i * 1.8 + 6, -166 - i * 1.8 + 4, -52 - i * 12, -46 - i * 12, 14.0, 16.4, 0.8)
 	C.tail(d, -202, 19)
 	d.z("metal").tube(2, 14, 15.5, 12.4, -27)
-	d.move("pump", "slide", Vector3(-1, 0, 0), 72, Vector3.ZERO, PUMP)
+	d.move("pump", "slide", Vector3(-1, 0, 0), 70, Vector3.ZERO, PUMP)
 	_bars(d, 4, 96)
+	_own_pump(d, 88, -27)
 	d.z("polymer").solid([90, -13, 2, 90, -46, 3, 100, -52, 3, 214, -52, 3, 226, -44, 2, 226, -13, 2], -22, 22, 3.0, [], Draw.grooves(100, 220, 6, -46, -20, 11, -5, 2), Draw.grooves(100, 220, 6, -46, -20, 11, -5, 2), 3.0, "steel_dark")
 	d.z("steel_dark").solid([222, -40, 1, 236, -34, 1, 236, -30, 0.5, 222, -20, 1], -20, 20, 1).still()
 	_slots(d, {"hw": 20, "rear": -202, "top": 27.2, "fu": 2, "trg": [-126, -43], "saf": [-164, -30], "port": [-73, 7], "port_z": 20, "rear_x": -158, "cut_x": -84, "aux": [-20, -46], "bolt": -36})
@@ -182,8 +193,9 @@ static func rcv_basalt_slug(d: Draw) -> void:
 	d.loft([[-160, -18, -10, 6, 26, 2.6], [-180, -14, -10, 9, 25, 2.4], [-200, -12, -10, 12, 20, 2.4]], 2, 3)
 	C.tail(d, -198, 19)
 	d.z("metal").tube(2, 12, 15, 12.4, -27)
-	d.move("pump", "slide", Vector3(-1, 0, 0), 74, Vector3.ZERO, PUMP)
+	d.move("pump", "slide", Vector3(-1, 0, 0), 70, Vector3.ZERO, PUMP)
 	_bars(d, 4, 104)
+	_own_pump(d, 96, -28)
 	d.z("wood").turn([98, 12.6, 98, 16, 104, 20, 120, 21.5, 150, 19.5, 190, 21.5, 210, 20, 218, 15, 218, 12.6], -28, 0, 30)
 	d.z("steel_bright").turn([96, 12.6, 96, 16.6, 99, 16.6, 99, 12.6], -28, 0, 26).turn([217, 12.6, 217, 15.6, 221, 15.6, 221, 12.6], -28, 0, 26).still()
 	d.text("BASALT", -76, -20, 20.1, -1, 6.4)
@@ -223,10 +235,11 @@ static func rcv_gambler_lever_scatter(d: Draw) -> void:
 		d.z("steel_dark").patch([-60, -28, 0, -54, -20, 4, -54, -14, 4, -60, -10, 0, -66, -14, 4, -66, -20, 4], 18.5, s, 0.3)
 		d.z("paint_red").patch([-92, -30, 0, -83, -18, 4, -86, -12, 4, -92, -15, 0, -98, -12, 4, -101, -18, 4], 18.5, s, 0.3)
 		d.z("steel_dark").patch(d.circ(-124, -14, 4.4), 18.5, s, 0.3).patch(d.circ(-128.5, -21, 4.4), 18.5, s, 0.3).patch(d.circ(-119.5, -21, 4.4), 18.5, s, 0.3).patch([-122.8, -20, 0, -120.6, -29, 0, -127.4, -29, 0, -125.2, -20, 0], 18.5, s, 0.3)
-	d.z("brass").move("lever", "rotate", Vector3(0, 0, 1), -64, Vector3(-54, -40, 0), [[0.0, 0.0], [0.15, 0.0], [0.42, 1.0], [0.5, 1.0], [0.82, 0.0], [1.0, 0.0]])
+	d.z("brass").move("lever", "rotate", Vector3(0, 0, 1), 64, Vector3(-54, -40, 0), [[0.0, 0.0], [0.15, 0.0], [0.42, 1.0], [0.5, 1.0], [0.82, 0.0], [1.0, 0.0]])
 	d.body([-46, -40, 4, -46, -49, 4, -150, -50, 3, -150, -44, 2], 12, 1.6)
 	d.strap([-88, -47, -90, -62, -100, -74, -118, -74, -130, -62, -134, -48], 11, 4.0, 5)
 	d.strap([-136, -48, -140, -70, -152, -92, -182, -104, -212, -94, -220, -72, -206, -54, -176, -47, -140, -47], 13, 5.0, 6).still()
+	d.unit("pin", -140, -8, 0, 0, Vector3.ONE * 1.15)
 	d.z("steel_bright").move("hammer", "rotate", Vector3(0, 0, 1), -40, Vector3(-140, -8, 0), PUMP)
 	d.body([-145, -14, 3, -134, -14, 3, -131, 12, 2, -134, 22, 2, -142, 22, 2, -160, 28, 4, -164, 24, 1, -148, 16, 6], 9, 1.4).still()
 	d.z("wood").loft([[-178, -24, 186, 15, 14, 2.4], [-200, -25, 186, 15, 14, 2.2], [-222, -24, 182, 20, 18, 2.3]], 2, 4)

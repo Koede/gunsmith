@@ -148,7 +148,7 @@
     "role": "piggy"
    }
   ],
-  "special": "Quick ring: changing zoom costs no ADS.",
+  "special": "Quick ring: changing zoom costs no aiming.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -233,7 +233,7 @@
     "role": "piggy"
    }
   ],
-  "special": "Superior glass: Vis +1 at dusk.",
+  "special": "Superior glass: visibility +1 at dusk.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -250,20 +250,40 @@
   "name": "Side-Focus Scope",
   "desc": "Side parallax dial.",
   "impl": "S",
-  "modifiers": [
-   {
-    "stat": "spread",
-    "op": "mul_pct",
-    "value": -16,
-    "label": "Side-Focus Scope"
-   }
-  ],
+  "modifiers": [],
   "optic": {
    "zoom_min": 3,
    "zoom_max": 12,
    "ads_mult": 1.35,
    "eye_relief_tol_m": 0.03
   },
+  "settings": [
+   {
+    "id": "tuned",
+    "label": "Tuned",
+    "default": true,
+    "modifiers": [
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": -16,
+      "label": "Side-Focus Scope"
+     }
+    ]
+   },
+   {
+    "id": "off",
+    "label": "Off",
+    "modifiers": [
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": 16,
+      "label": "Side-Focus Scope"
+     }
+    ]
+   }
+  ],
   "tags": [
    "rk_scope",
    "reticle_slot",
@@ -273,7 +293,6 @@
    "parallax_dial"
   ],
   "deferred": [
-   "settings [{\"id\":\"tuned\",\"default\":true,\"modifiers\":[\"spread mul_pct -16\"]},{\"id\":\"off\",\"modifiers\":[\"spread mul_pct +16\"]}]",
    "the dial is tuned to the target range band",
    "a mis-set dial gives Acc -2 (the `off` setting)"
   ],
@@ -315,7 +334,7 @@
     "role": "piggy"
    }
   ],
-  "special": "Side focus: dial out parallax in 1 action. A mis-set dial gives Acc -2.",
+  "special": "Side focus: dial out parallax in 1 action. A mis-set dial gives accuracy -2.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -656,7 +675,7 @@
     "role": "piggy"
    }
   ],
-  "special": "Short-range match: +1 Rng when paired with FAM:pist.",
+  "special": "Short-range match: +1 range when paired with FAM:pist.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -684,6 +703,17 @@
     "inter"
    ]
   },
+  "settings": [
+   {
+    "id": "cam_inter",
+    "label": "Cam inter",
+    "default": true
+   },
+   {
+    "id": "cam_pistol",
+    "label": "Cam pistol"
+   }
+  ],
   "tags": [
    "rk_scope",
    "reticle_slot",
@@ -693,7 +723,6 @@
    "rings"
   ],
   "deferred": [
-   "settings [{\"id\":\"cam_inter\",\"default\":true},{\"id\":\"cam_pistol\"}]",
    "each setting is the active zero profile"
   ],
   "fits": {
@@ -816,7 +845,7 @@
     "role": "piggy"
    }
   ],
-  "special": "Big bell: reduced dusk penalties but a Sig +1 glint risk without a shade.",
+  "special": "Big bell: reduced dusk penalties but a glow +1 glint risk without a shade.",
   "category": "optic",
   "kind": "part",
   "requires": [],

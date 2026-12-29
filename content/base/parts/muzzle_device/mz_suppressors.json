@@ -36,7 +36,7 @@
     "scope": "fire_unit"
    }
   ],
-  "special": "Fits any pistol with no Hnd loss",
+  "special": "Fits any pistol with no handling loss",
   "category": "muzzle_device",
   "kind": "part",
   "forbids": [],
@@ -232,7 +232,7 @@
    "also_fits": []
   },
   "mass_kg": 0.5,
-  "requires": [
+  "requires_any": [
    {
     "tag": "fam:full",
     "scope": "fire_unit"
@@ -245,8 +245,8 @@
   "special": "None; the baseline",
   "category": "muzzle_device",
   "kind": "part",
+  "requires": [],
   "forbids": [],
-  "requires_any": [],
   "scope": "build",
   "offers": [],
   "price": 100,
@@ -323,14 +323,53 @@
   "desc": "Adjustable-length can",
   "impl": "S",
   "modifiers": [],
+  "settings": [
+   {
+    "id": "short",
+    "label": "Short",
+    "mass_kg": 0.22,
+    "modifiers": [
+     {
+      "stat": "noise",
+      "op": "add",
+      "value": -8,
+      "label": "Chameleon Modular"
+     }
+    ]
+   },
+   {
+    "id": "mid",
+    "label": "Mid",
+    "default": true,
+    "mass_kg": 0.32,
+    "modifiers": [
+     {
+      "stat": "noise",
+      "op": "add",
+      "value": -12,
+      "label": "Chameleon Modular"
+     }
+    ]
+   },
+   {
+    "id": "long",
+    "label": "Long",
+    "mass_kg": 0.44,
+    "modifiers": [
+     {
+      "stat": "noise",
+      "op": "add",
+      "value": -16,
+      "label": "Chameleon Modular"
+     }
+    ]
+   }
+  ],
   "handling": {
    "toggle_time_s": 3
   },
   "tags": [
    "suppressor"
-  ],
-  "deferred": [
-   "settings [{\"id\":\"short\",\"label\":\"Short\",\"modifiers\":[\"noise add -8\"],\"mass_kg\":0.22},{\"id\":\"mid\",\"label\":\"Mid\",\"default\":true,\"modifiers\":[\"noise add -12\"],\"mass_kg\":0.32},{\"id\":\"long\",\"label\":\"Long\",\"modifiers\":[\"noise add -16\"],\"mass_kg\":0.44}]"
   ],
   "fits": {
    "type": "muzzle",
@@ -338,7 +377,7 @@
    "also_fits": []
   },
   "mass_kg": 0.32,
-  "special": "Reconfigure takes 3s; Wgt follows length",
+  "special": "Reconfigure takes 3s; weight follows length",
   "category": "muzzle_device",
   "kind": "part",
   "requires": [],
@@ -595,7 +634,7 @@
     "scope": "fire_unit"
    }
   ],
-  "special": "No Dur loss at high heat",
+  "special": "No durability loss at high heat",
   "category": "muzzle_device",
   "kind": "part",
   "forbids": [],
@@ -641,21 +680,21 @@
    "also_fits": []
   },
   "mass_kg": 2.2,
-  "requires": [
+  "requires": [],
+  "special": "Heavy-load shots tolerated",
+  "category": "muzzle_device",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [
    {
     "tag": "fam:full",
     "scope": "fire_unit"
    },
    {
-    "tag": "heavy_bullet",
+    "tag": "fam:mag",
     "scope": "fire_unit"
    }
   ],
-  "special": "Heavy-load shots tolerated",
-  "category": "muzzle_device",
-  "kind": "part",
-  "forbids": [],
-  "requires_any": [],
   "scope": "build",
   "offers": [],
   "price": 100,
@@ -686,7 +725,6 @@
    }
   ],
   "tags": [
-   "tag",
    "suppressor"
   ],
   "deferred": [
@@ -702,7 +740,7 @@
    {
     "id": "rail_under",
     "type": "accessory",
-    "standard": "rail_a",
+    "standard": "rail_m",
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_rail_under",
@@ -869,7 +907,7 @@
    "also_fits": []
   },
   "mass_kg": 0.68,
-  "special": "Hot+1 from combined baffles",
+  "special": "Heat +1 from combined baffles",
   "category": "muzzle_device",
   "kind": "part",
   "requires": [],

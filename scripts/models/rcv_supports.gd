@@ -163,6 +163,7 @@ static func rcv_linked_pair(d: Draw) -> void:
 	_slots(d, {"hw": 18, "fu": 9, "hg": 18, "rear": -244, "top": 34.2, "mag": [-31, -100], "trg": [-86, -40], "saf": [-120, -38], "port": [-140, 2], "port_z": 38, "bolt": -40, "chg": [-232, 20], "aux": [-190, -43], "rear_x": -200, "cut_x": -110, "grip": [-117, -60]})
 	d.slot("fu_1", 9, 0, 21)
 	d.slot("fu_2", 9, 0, -21)
+	d.unit("feed_fu_1", -31, -100, 14).unit("feed_fu_2", -31, -100, -14)
 	d.slot("bolt", -56, 0, 21, 0, 0, 0, Vector3(0.85, 0.85, 0.85))
 	d.slot("module", -200, -8, -38, -90)
 

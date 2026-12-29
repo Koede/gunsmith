@@ -349,7 +349,7 @@
     "role": "opt_acc"
    }
   ],
-  "special": "Slide shock: the dot jumps after each shot, costing follow-up ADS.",
+  "special": "Slide shock: the dot jumps after each shot, costing follow-up aiming.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -529,6 +529,33 @@
    "ads_mult": 1.0,
    "eye_relief_tol_m": 0.03
   },
+  "settings": [
+   {
+    "id": "small",
+    "label": "Small",
+    "default": true,
+    "modifiers": [
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": -8,
+      "label": "Size-Switch Dot"
+     }
+    ]
+   },
+   {
+    "id": "large",
+    "label": "Large",
+    "modifiers": [
+     {
+      "stat": "handling",
+      "op": "add",
+      "value": 2,
+      "label": "Size-Switch Dot"
+     }
+    ]
+   }
+  ],
   "tags": [
    "optic_unity",
    "rk_dot",
@@ -536,7 +563,6 @@
    "switch"
   ],
   "deferred": [
-   "settings [{\"id\":\"small\",\"default\":true,\"modifiers\":[\"spread mul_pct -8\"]},{\"id\":\"large\",\"modifiers\":[\"handling add +2\"]}]",
    "switching takes 1 action"
   ],
   "fits": {
@@ -568,7 +594,7 @@
     "role": "opt_acc"
    }
   ],
-  "special": "Toggle: small dot Acc +1, large dot ADS +1.",
+  "special": "Toggle: small dot accuracy +1, large dot aiming +1.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -722,7 +748,7 @@
     "role": "opt_acc"
    }
   ],
-  "special": "Heat flicker: after 20 quick shots the dot flickers (Acc -2) until it cools.",
+  "special": "Heat flicker: after 20 quick shots the dot flickers (accuracy -2) until it cools.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -954,9 +980,8 @@
     "op": "mul_pct",
     "value": -8,
     "label": "Two-Tone Dot",
-    "when": {
-     "has": "varied_background",
-     "scope": "build"
+    "state": {
+     "varied_background": true
     }
    }
   ],
@@ -965,6 +990,17 @@
    "ads_mult": 1.0,
    "eye_relief_tol_m": 0.03
   },
+  "settings": [
+   {
+    "id": "red",
+    "label": "Red",
+    "default": true
+   },
+   {
+    "id": "green",
+    "label": "Green"
+   }
+  ],
   "tags": [
    "optic_unity",
    "rk_dot",
@@ -972,7 +1008,6 @@
    "color_toggle"
   ],
   "deferred": [
-   "settings [{\"id\":\"red\",\"default\":true},{\"id\":\"green\"}]",
    "the contrasting color adds +1 Acc against the target backdrop"
   ],
   "fits": {
@@ -1004,7 +1039,7 @@
     "role": "opt_acc"
    }
   ],
-  "special": "Background match: picking the contrasting color adds +1 Acc.",
+  "special": "Background match: picking the contrasting color adds +1 accuracy.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -1225,7 +1260,7 @@
     "role": "opt_acc"
    }
   ],
-  "special": "Transition bonus: switching between targets costs no ADS.",
+  "special": "Transition bonus: switching between targets costs no aiming.",
   "category": "optic",
   "kind": "part",
   "requires": [],

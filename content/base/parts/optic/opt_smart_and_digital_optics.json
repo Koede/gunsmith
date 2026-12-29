@@ -475,7 +475,7 @@
     "role": "opt_acc"
    }
   ],
-  "special": "Reticle lag: ADS -2 on fast turns.",
+  "special": "Reticle lag: aiming -2 on fast turns.",
   "category": "optic",
   "kind": "part",
   "requires": [],

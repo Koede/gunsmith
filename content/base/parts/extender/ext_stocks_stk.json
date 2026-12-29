@@ -63,12 +63,7 @@
   "rarity": 0,
   "price": 80,
   "complexity": 1,
-  "requires": [
-   {
-    "tag": "cat:stock",
-    "scope": "host"
-   }
-  ],
+  "requires": [],
   "special": "Adds one length step to the host stock; does not stack",
   "category": "extender",
   "forbids": [],

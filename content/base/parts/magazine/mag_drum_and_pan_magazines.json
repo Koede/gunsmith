@@ -43,12 +43,7 @@
    "also_fits": []
   },
   "mass_kg": 0.37,
-  "requires": [
-   {
-    "tag": "top_cover",
-    "scope": "host"
-   }
-  ],
+  "requires": [],
   "offers": [
    {
     "id": "follower",
@@ -189,7 +184,7 @@
     "role": "acc"
    }
   ],
-  "special": "Hnd penalty doubles while moving",
+  "special": "Handling penalty doubles while moving",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -396,7 +391,7 @@
     "role": "acc"
    }
   ],
-  "special": "Starts fully wound; loses the Rld bonus after 3 reloads until rewound",
+  "special": "Starts fully wound; loses the reload speed bonus after 3 reloads until rewound",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -604,7 +599,7 @@
     "role": "acc"
    }
   ],
-  "special": "Hnd ---- unless Mounted, then no penalty; Rec - when Mounted",
+  "special": "Much worse handling unless Mounted, then no penalty; less recoil when Mounted",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -720,7 +715,7 @@
     "role": "acc"
    }
   ],
-  "special": "Rel + for the first 10 rounds after loading, Rel - afterward",
+  "special": "Better reliability for the first 10 rounds after loading, worse reliability afterward",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -902,7 +897,7 @@
     "role": "acc"
    }
   ],
-  "special": "Con + while slung, none in hand",
+  "special": "Better concealment while slung, none in hand",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -972,12 +967,7 @@
    "also_fits": []
   },
   "mass_kg": 0.27,
-  "requires": [
-   {
-    "tag": "top_cover",
-    "scope": "host"
-   }
-  ],
+  "requires": [],
   "offers": [
    {
     "id": "follower",

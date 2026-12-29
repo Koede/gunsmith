@@ -134,7 +134,7 @@
     "role": "opt_acc"
    }
   ],
-  "special": "Heat smear: after 3 quick shots, barrel glow blooms (Acc -1) and the reticle lags.",
+  "special": "Heat smear: after 3 quick shots, barrel glow blooms (accuracy -1) and the reticle lags.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -428,7 +428,7 @@
     "role": "opt_acc"
    }
   ],
-  "special": "Fog cutter: ignores fog, but Vis -2 in rain.",
+  "special": "Fog cutter: ignores fog, but visibility -2 in rain.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -457,9 +457,8 @@
     "op": "mul_pct",
     "value": -8,
     "label": "Polarity Thermal",
-    "when": {
-     "has": "polarity_match",
-     "scope": "build"
+    "state": {
+     "polarity_match": true
     }
    }
   ],
@@ -468,6 +467,17 @@
    "ads_mult": 1.0,
    "eye_relief_tol_m": 0.03
   },
+  "settings": [
+   {
+    "id": "white_hot",
+    "label": "White hot",
+    "default": true
+   },
+   {
+    "id": "black_hot",
+    "label": "Black hot"
+   }
+  ],
   "tags": [
    "rk_thermal",
    "reticle_slot",
@@ -476,7 +486,6 @@
    "toggle"
   ],
   "deferred": [
-   "settings [{\"id\":\"white_hot\",\"default\":true},{\"id\":\"black_hot\"}]",
    "the right palette against the backdrop adds +1 Acc"
   ],
   "fits": {
@@ -508,7 +517,7 @@
     "role": "opt_acc"
    }
   ],
-  "special": "Polarity swap: choosing the right palette against the background gives +1 Acc.",
+  "special": "Polarity swap: choosing the right palette against the background gives +1 accuracy.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -582,7 +591,7 @@
     "role": "opt_acc"
    }
   ],
-  "special": "Slow refresh: ADS -2 on fast turns.",
+  "special": "Slow refresh: aiming -2 on fast turns.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -605,6 +614,17 @@
    "ads_mult": 1.04,
    "eye_relief_tol_m": 0.03
   },
+  "settings": [
+   {
+    "id": "day",
+    "label": "Day",
+    "default": true
+   },
+   {
+    "id": "heat",
+    "label": "Heat"
+   }
+  ],
   "tags": [
    "rk_thermal",
    "reticle_slot",
@@ -613,7 +633,6 @@
    "dual_mode"
   ],
   "deferred": [
-   "settings [{\"id\":\"day\",\"default\":true},{\"id\":\"heat\"}]",
    "switching takes 0.5 s (`toggle_time_s` 0.5)"
   ],
   "fits": {

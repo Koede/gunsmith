@@ -11,8 +11,14 @@ static func _bolt(d: Draw, x: float, r: float, knob: float, reach := 34.0, drop 
 	d.z(zone).move("bolt_handle", "slide", Vector3(-1, 0, 0), 62, Vector3.ZERO, PULL)
 	d.cx(x - 26, x + 78, r, 0, 0, 1.0)
 	d.wire([Vector3(x, 0, r - 2), Vector3(x, -3, r + 9), Vector3(x - 4, drop * 0.55, r + reach * 0.7), Vector3(x - 9, drop, r + reach)], 3.6, 5, 12)
-	d.ball(x - 10, drop - 3, r + reach + 2, knob)
-	d.still()
+	_knob(d, x - 9, drop, r + reach, -36)
+	d.ball(x - 10, drop - 3, r + reach + 2, knob).still()
+
+## Where a knob part screws onto the handle: local -Y points on along the handle. What is drawn next, up to still(), is the
+## receiver's own knob, which a knob part replaces.
+static func _knob(d: Draw, x: float, y: float, zz: float, rx: float) -> void:
+	d.still().slot("charging_handle", x, y, zz, rx)
+	d.move("own_charging_handle", "slide", Vector3(-1, 0, 0), 62, Vector3.ZERO, PULL)
 
 # Aluminium chassis sniper: long flat-top action, skeleton spine, tall upright grip.
 static func rcv_longwatch_sniper(d: Draw) -> void:
@@ -76,10 +82,12 @@ static func rcv_hollow_ridge_scout(d: Draw) -> void:
 # Anvil: a solid block with a horn at the nose and a stepped heel, slab grip, four-lug bolt with a T handle.
 static func rcv_titan_anvil(d: Draw) -> void:
 	d.z("metal").solid([-240, -16, 2, 0, -16, 2, 0, 28, 3, -84, 28, 3, -84, 22, 2, -178, 22, 2, -178, 30, 3, -240, 30, 3], -25, 25, 3.0, [], [[[-172, -7, 2, -90, -7, 2, -90, 24, 1, -172, 24, 1], 18.0, "hole"]], [[[-232, -8, 3, -8, -8, 3, -8, 14, 3, -232, 14, 3], 1.6, ""]], 1.6)
-	d.z("steel_bright").move("bolt_handle", "slide", Vector3(-1, 0, 0), 70, Vector3.ZERO, PULL).cx(-206, -96, 12, 4, 10, 1.4)
+	d.z("steel_bright").move("bolt_handle", "slide", Vector3(-1, 0, 0), 62, Vector3.ZERO, PULL).cx(-206, -96, 12, 4, 10, 1.4)
 	for a in 4:
 		d.at(0, 4, 10, a * 90 + 45).box(-112, -98, 10, 15, -4, 4, 1).home()
-	d.cz(-196, 4, 18, 58, 6, 1).at(-196, 4, 58).cy(0, 0, -20, 20, 7, 2).home().still()
+	d.cz(-196, 4, 18, 58, 6, 1)
+	_knob(d, -196, 4, 58, -90)
+	d.at(-196, 4, 58).cy(0, 0, -20, 20, 7, 2).home().still()
 	# horn
 	d.z("metal").loft([[-2, 0, 0, 24, 24, 3.4], [24, 1, 0, 22, 22, 2.6], [58, 5, 6, 15, 17, 2.2], [70, 6, 6, 12.4, 13, 2.0]], 1, 4)
 	d.z("hole").cx(69, 71, 10, 7, 0, 0)
@@ -125,7 +133,9 @@ static func rcv_obelisk_heavy_rifle(d: Draw) -> void:
 		d.solid([x, lerpf(-29, -23, g), 1, x + 14, lerpf(-29, -23, g), 1, x + 14, lerpf(33, 23, g), 1, x, lerpf(33, 23, g), 1], -26, 26, 1.6)
 	# capstone
 	d.z("brass").solid([-262, -20, 0.5, -262, 24, 0.5, -286, 6, 0.5, -286, -2, 0.5], -20, 20, 4.0)
-	d.z("steel_bright").move("bolt_handle", "slide", Vector3(-1, 0, 0), 66, Vector3.ZERO, PULL).cx(-204, -98, 11, 3, 9, 1.2).box(-196, -184, -2, 8, 18, 40, 1.4).z("brass").solid([-202, -10, 1, -178, -10, 1, -184, 14, 1, -196, 14, 1], 40, 54, 2.0).still()
+	d.z("steel_bright").move("bolt_handle", "slide", Vector3(-1, 0, 0), 62, Vector3.ZERO, PULL).cx(-204, -98, 11, 3, 9, 1.2).box(-196, -184, -2, 8, 18, 40, 1.4)
+	_knob(d, -190, 3, 40, -90)
+	d.z("brass").solid([-202, -10, 1, -178, -10, 1, -184, 14, 1, -196, 14, 1], 40, 54, 2.0).still()
 	d.z("metal").solid([-256, -25, 0, 26, -20, 0, 26, -44, 2, 2, -50, 2, 2, -82, 2, -68, -82, 2, -70, -50, 2, -128, -46, 3, -140, -34, 3, -256, -34, 2], -21, 21, 2.0)
 	d.solid([-76, -88, 1, 10, -88, 1, 10, -78, 1, -76, -78, 1], -25, 25, 1.6)
 	d.solid([-136, -30, 2, -186, -30, 2, -200, -128, 2, -158, -128, 2], -17, 17, 4.0)
@@ -137,7 +147,7 @@ static func rcv_obelisk_heavy_rifle(d: Draw) -> void:
 	d.z("metal").tube(30, 44, 20, 12)
 	d.z("steel_dark").tube(-300, -284, 17.4, 13)
 	_s(d, {"hw": 21, "fu": 30, "hg": 44, "rear": -300, "top": 33, "mag": [-33, -88], "trg": [-100, -36], "saf": [-206, -24], "port": [-134, 3], "port_z": 23, "aux": [14, -46], "rear_x": -210, "cut_x": -78})
-	d.slot("aux_2", -240, -34)
+	d.slot("aux_2", -240, -34).slot("module", -190, 2, -24.5, -90)
 	d.slot("optic_cut", -78, 33)
 
 # Two-piece: front and rear halves meet at a stepped joint, clamped by orange cam levers with captive pins on chains.
@@ -197,8 +207,10 @@ static func rcv_ledger_target(d: Draw) -> void:
 static func rcv_frontier_short_bolt(d: Draw) -> void:
 	d.z("metal")
 	_action(d, 15, -186, -140, -82, 6)
-	d.z("steel_bright").move("bolt_handle", "slide", Vector3(-1, 0, 0), 52, Vector3.ZERO, PULL).cx(-180, -84, 9, 0, 0, 1)
-	d.wire([Vector3(-164, 0, 8), Vector3(-164, -2, 24), Vector3(-166, -12, 34)], 3.6, 5).at(-167, -22, 36, 0, 0, 0)
+	d.z("steel_bright").move("bolt_handle", "slide", Vector3(-1, 0, 0), 62, Vector3.ZERO, PULL).cx(-180, -84, 9, 0, 0, 1)
+	d.wire([Vector3(-164, 0, 8), Vector3(-164, -2, 24), Vector3(-166, -12, 34)], 3.6, 5)
+	_knob(d, -166, -12, 34, -20)
+	d.at(-167, -22, 36, 0, 0, 0)
 	var ring := []
 	for i in 13:
 		var a := TAU * i / 12.0
@@ -230,7 +242,9 @@ static func rcv_hush_bolt(d: Draw) -> void:
 	d.z("rubber").turn([-220, 0, -220, 16, -212, 21, -170, 22.4, -168, 22.4, -168, 19, -96, 19, -96, 22.4, -6, 22.4, 8, 18, 12, 16, 12, 0], 0, 0, 36)
 	d.z("fabric").solid([-164, -3, 6, -100, -3, 6, -100, 13, 6, -164, 13, 6], 10, 21, 1.2, [[-158, 0.6, 4, -106, 0.6, 4, -106, 9.4, 4, -158, 9.4, 4]])
 	d.z("steel_dark").cx(-162, -102, 6, 5, 12, 0.6)
-	d.move("bolt_handle", "slide", Vector3(-1, 0, 0), 60, Vector3.ZERO, PULL).z("steel_dark").wire([Vector3(-196, 0, 18), Vector3(-196, -3, 28), Vector3(-200, -14, 40), Vector3(-204, -26, 46)], 3.8, 5, 12).z("rubber").ball(-206, -32, 48, 10).still()
+	d.move("bolt_handle", "slide", Vector3(-1, 0, 0), 62, Vector3.ZERO, PULL).z("steel_dark").wire([Vector3(-196, 0, 18), Vector3(-196, -3, 28), Vector3(-200, -14, 40), Vector3(-204, -26, 46)], 3.8, 5, 12)
+	_knob(d, -204, -26, 46, -36)
+	d.z("rubber").ball(-206, -32, 48, 10).still()
 	d.z("glow_green").turn([-222, 0, -222, 7, -220, 7], 0, 0, 20)
 	for s in [1.0, -1.0]:
 		for k in 5:

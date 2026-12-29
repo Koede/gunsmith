@@ -90,12 +90,66 @@
   "extra": {
    "tune": 2
   },
+  "settings": [
+   {
+    "id": "quiet",
+    "label": "Quiet",
+    "modifiers": [
+     {
+      "stat": "fire_rate",
+      "op": "mul_pct",
+      "value": -8,
+      "label": "Adjustable Valve"
+     },
+     {
+      "stat": "noise",
+      "op": "add",
+      "value": -4,
+      "label": "Adjustable Valve"
+     },
+     {
+      "stat": "reliability",
+      "op": "add",
+      "value": -4,
+      "label": "Adjustable Valve"
+     }
+    ]
+   },
+   {
+    "id": "normal",
+    "label": "Normal",
+    "default": true
+   },
+   {
+    "id": "adverse",
+    "label": "Adverse",
+    "modifiers": [
+     {
+      "stat": "fire_rate",
+      "op": "mul_pct",
+      "value": 8,
+      "label": "Adjustable Valve"
+     },
+     {
+      "stat": "noise",
+      "op": "add",
+      "value": 4,
+      "label": "Adjustable Valve"
+     },
+     {
+      "stat": "reliability",
+      "op": "add",
+      "value": 4,
+      "label": "Adjustable Valve"
+     }
+    ]
+   }
+  ],
   "handling": {
    "swap_s": 1.5
   },
   "tags": [],
   "deferred": [
-   "settings [{\"id\":\"quiet\",\"modifiers\":[\"fire_rate mul_pct -8\",\"noise add -4\",\"reliability add -4\"]},{\"id\":\"normal\",\"default\":true},{\"id\":\"adverse\",\"modifiers\":[\"fire_rate mul_pct +8\",\"noise add +4\",\"reliability add +4\"]}]",
    "Setting Dial: the three settings are the entries above, a tool-less dial"
   ],
   "fits": {
@@ -183,7 +237,7 @@
   "requires": [
    "muzzle_mount"
   ],
-  "special": "Suppressor Pair: Rec +1 is removed if a suppressor is fitted",
+  "special": "Suppressor Pair: recoil +1 is removed if a suppressor is fitted",
   "category": "gas_system",
   "kind": "part",
   "forbids": [],
@@ -198,7 +252,7 @@
  {
   "id": "gas_over_gassed_racer",
   "name": "Over-Gassed Racer",
-  "desc": "High ROF, heavy recoil",
+  "desc": "High fire rate, heavy recoil",
   "impl": "S",
   "modifiers": [
    {
@@ -262,7 +316,7 @@
   "requires": [
    "mode:auto"
   ],
-  "special": "Runaway: ROF climbs, gas cuts off after 3s",
+  "special": "Runaway: fire rate climbs, gas cuts off after 3s",
   "category": "gas_system",
   "kind": "part",
   "forbids": [],
@@ -277,7 +331,7 @@
  {
   "id": "gas_under_gassed_match",
   "name": "Under-Gassed Match",
-  "desc": "Low ROF, gentle",
+  "desc": "Low fire rate, gentle",
   "impl": "S",
   "modifiers": [
    {
@@ -329,15 +383,15 @@
   "rarity": 1,
   "price": 105,
   "complexity": 1,
-  "requires": [
+  "requires_any": [
    "class:dmr",
    "class:bolt"
   ],
   "special": "Soft Cycle: no muzzle rise on the first shot",
   "category": "gas_system",
   "kind": "part",
+  "requires": [],
   "forbids": [],
-  "requires_any": [],
   "scope": "build",
   "offers": [],
   "span": 1,
@@ -396,7 +450,7 @@
   "requires": [
    "cycle:gas"
   ],
-  "special": "Heat Soak: Rel drops as Heat rises",
+  "special": "Heat Soak: reliability drops as Heat rises",
   "category": "gas_system",
   "kind": "part",
   "forbids": [],

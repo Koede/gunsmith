@@ -164,6 +164,7 @@ static func rcv_split_fire_rig(d: Draw) -> void:
 	C.slots(d, {"hw": 16, "rear": -224, "top": 29, "mag": [-25, -90], "trg": [-64, -33], "saf": [-96, -33], "port": [-110, 5], "port_z": 38, "bolt": -14, "chg": [-196, 20], "aux": [-160, -38], "rear_x": -160, "cut_x": -86, "rel": [-60, -30]})
 	d.slot("fu_1", 5, 0, -18)
 	d.slot("fu_2", 5, 0, 20)
+	d.unit("feed_fu_1", -25, -90, -11).unit("feed_fu_2", -25, -90, 14)
 	d.slot("bolt", -14, 0, -16, 0, 0, 0, Vector3(0.9, 0.8, 0.8))
 	d.slot("module", -110, 0, -32, -90)
 

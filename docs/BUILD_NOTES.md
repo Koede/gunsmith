@@ -2,16 +2,14 @@
 
 Where the code differs from, or fills a gap in, `docs/design/HANDOFF.md`.
 
-- **Detailed and catalog parts.** Both stay separate parts, even where they describe the same thing. 45 catalog parts borrow
-  the detailed model of the same shape (`content/base/data/shared_models.json`). Barrels never borrow, because the model's
-  length would not match `length_mm`.
+- **Detailed and catalog parts.** Both stay separate parts, even where they describe the same thing. Every part has its own model.
 - **Detailed underside rails.** One old slot took a light or a foregrip. The catalog has separate slot types, so detailed guards
   now have two: `foregrip` and `rail_under`. The `heavy` preset has its vertical grip underneath instead of on the side rail.
 - **Suppressors** no longer need a `threaded` tag: `thr_m` already means a thread, and catalog barrels do not carry the tag.
 - **Bolts in the ammo chain.** The bolt sits on the receiver, and its calibers now narrow every fire unit.
 - **Autofill** prefers a part with a detailed model among equally common ones.
-- **Lights on catalog handguards.** Lights list the role `rail_side`, but catalog guards give their side slots the roles
-  `rail_side_l` and `rail_side_r`, so those lights are refused there. Detailed guards use `rail_side` and accept them.
+- **Side rails.** The catalog's `rail_side_l` and `rail_side_r` roles are read as one role, `rail_side`, so lights and lasers fit every
+  guard with a side rail.
 - **Placeholder axes.** Placeholder models use the workbench axes (+X toward the muzzle, +Y up), not the handoff's -Z.
   Convert when real art arrives.
 - **Optic mounting.** The importer gives every receiver an `optic_cut` slot (cut_s on pistols, revolvers, SMGs and exotics,
@@ -19,9 +17,28 @@ Where the code differs from, or fills a gap in, `docs/design/HANDOFF.md`.
 - **Pistol triggers.** The catalog has no `trg_p` trigger parts, so pistol and revolver trigger slots also accept `trg_a`.
 - **Baselines.** Damage and velocity per caliber family are placeholder numbers (`stats.json` `family_base`), to be tuned.
 - **Overlays.** Material, profile and rifling variant rows are saved in `content/base/data/overlays.json` but not applied yet.
-- **Known data gaps** (reported by `check.gd` as warnings): no `special` family barrel exists, so five special
-  receivers autofill without usable ammo; a few slots have nothing that fits them (`rail_a` from the can handguard,
-  `gas_l`, `stk_brace`, `stk_s`, `trg_p`, `pin_fixed`).
+- **Catalog repairs.** The tables in the handoff leave some rules in words. `tools/catalog_fixes.py` holds the hand decisions that
+  turn them into data, and `tools/import_catalog.py` applies them, so a rerun of the importer keeps them:
+  - *Wells.* A receiver has one feed slot (in its fire unit), and `wells` on the receiver says which magazine standards it takes. The old
+    extra `magwell` slot is gone.
+  - *Special receivers.* Solstice, Coilrail, Seeker, Tag Dart and Ember name the one or two special calibers they fire. Their barrels and
+    feeds are hand-made parts (`detailed_special_barrels.json`, `detailed_special_magazines.json`).
+  - *Frames.* Seven extenders (Stacked Pair and so on) are yokes with a `unit_a`, `unit_b`, ... slot per barrel. Fitting one moves the
+    barrel into its first unit; the old feed goes to the shelf, because a frame loads at its breeches (`unit_feed`).
+  - *Hammers.* The `pin` slot of the fire unit is the only hammer slot. Receivers drawn with their own hammer, grip panels, bolt knob or
+    pump hide that piece when a part takes its place (`own_<slot>` groups, see parts-format.md).
+  - *Pumps and knobs.* Pump guns have a `handguard` slot of standard `hg_p`, bolt guns a `charging_handle` slot of standard `chg_k` and a
+    `bolt_release` slot of standard `rel_b`.
+  - *Wording.* The tables' shorthand ("Acc+1", "Ctl") is spelled out in descriptions.
+- **Ammo.** A fire unit remembers the caliber and load chosen for it (`caliber`, `load`). Without a choice the first usable caliber counts.
+  The round's modifiers and the load's are applied after the gun's own (rule 8.4).
+- **Which modifiers count.** A modifier with `when` counts while its tag is on the gun (in the scope it names). One with `state` depends on
+  what the gun is doing and waits for the range. Parts the rules refuse keep their weight and count for nothing else. When two parts set the
+  same stat, the one nearest the receiver wins.
+- **Barrel length bands.** Shotgun tubes are short up to 450 mm and long from 640 mm; the handoff's 300/500 bands stay for rifles, 100/150
+  for sidearms.
+- **Checks.** `tools/check_fit.gd` builds real guns: every part must go on at least one, every receiver must fire after quick-fill, and
+  random swaps must lose nothing.
 - **Receiver swap.** `Build.swap_receiver` re-seats children by slot id or role and shelves the rest in `build.stash`.
 - **Part pictures.** Modelled parts and the example builds have baked renders in `content/base/previews/` (WebP atlas pages,
   stored as `.bin` so Godot packs it as is). Parts without a model get a drawing made from their record by

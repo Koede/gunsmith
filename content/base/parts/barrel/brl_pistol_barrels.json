@@ -173,7 +173,9 @@
     }
    }
   ],
-  "tags": [],
+  "tags": [
+   "heavy_barrel"
+  ],
   "ammo": {
    "accepts_families": [
     "pistol"
@@ -188,7 +190,7 @@
    "also_fits": []
   },
   "mass_kg": 0.09,
-  "special": "Acc bonus lost in rapid fire",
+  "special": "Accuracy bonus lost in rapid fire",
   "category": "barrel",
   "kind": "part",
   "requires": [],
@@ -269,7 +271,7 @@
    "also_fits": []
   },
   "mass_kg": 0.09,
-  "special": "Iron sights: Zm+1",
+  "special": "Iron sights: Zm +1",
   "category": "barrel",
   "kind": "part",
   "requires": [],
@@ -323,7 +325,8 @@
   ],
   "ammo": {
    "accepts_families": [
-    "pistol"
+    "pistol",
+    "smg"
    ],
    "length_mm": 115,
    "pressure_rating": "std",
@@ -343,7 +346,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_muzzle",
-    "role": "muzzle"
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
    },
    {
     "id": "sight_front",
@@ -355,7 +361,7 @@
     "role": "sight_front"
    }
   ],
-  "special": "Unlocks THR-S; Hnd-1 while a device is mounted",
+  "special": "Unlocks small-thread muzzle devices; handling -1 while a device is mounted",
   "category": "barrel",
   "kind": "part",
   "requires": [],
@@ -584,7 +590,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_muzzle",
-    "role": "muzzle"
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
    },
    {
     "id": "sight_front",
@@ -657,7 +666,7 @@
    "also_fits": []
   },
   "mass_kg": 0.09,
-  "special": "Acc+1 in bright light",
+  "special": "Accuracy +1 in bright light",
   "category": "barrel",
   "kind": "part",
   "requires": [],
@@ -719,7 +728,9 @@
     }
    }
   ],
-  "tags": [],
+  "tags": [
+   "heavy_barrel"
+  ],
   "ammo": {
    "accepts_families": [
     "pistol"
@@ -797,7 +808,9 @@
     "label": "Hand-Cannon Bore"
    }
   ],
-  "tags": [],
+  "tags": [
+   "heavy_barrel"
+  ],
   "deferred": [
    "ammo.accepts` is exactly `cal_mallet` and `cal_ironside"
   ],
@@ -816,7 +829,7 @@
    "also_fits": []
   },
   "mass_kg": 0.36,
-  "special": "Hand-Cannon rounds only (`cal_mallet`, `cal_ironside`)",
+  "special": "Hand-Cannon rounds only (Mallet Hand-Cannon, Ironside Hand-Cannon)",
   "category": "barrel",
   "kind": "part",
   "requires": [],
@@ -896,7 +909,8 @@
   ],
   "ammo": {
    "accepts_families": [
-    "pistol"
+    "pistol",
+    "smg"
    ],
    "length_mm": 400,
    "pressure_rating": "std",
@@ -916,7 +930,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_muzzle",
-    "role": "muzzle"
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
    },
    {
     "id": "sight_front",
@@ -928,7 +945,7 @@
     "role": "sight_front"
    }
   ],
-  "special": "Rcl-1 when shouldered",
+  "special": "Recoil -1 when shouldered",
   "category": "barrel",
   "kind": "part",
   "requires": [],

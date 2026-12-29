@@ -1,6 +1,6 @@
 extends RefCounted
 ## Fire units, magazine couplers and drop-in cassettes.
-## A unit's barrels start at x=0 and run to +X. A coupler sits at the mouth of the magwell with the first magazine at the origin.
+## A bundle's barrel starts at x=0 and runs to +X. A coupler sits at the mouth of the magwell with the first magazine at the origin.
 ## A cassette lies on the receiver's left face: local +Y points out of the gun.
 
 const B := preload("res://scripts/models/brl_common.gd")
@@ -43,67 +43,59 @@ static func ext_bundle_revolver(d: Draw) -> void:
 	d.z("paint_red").tube(-3, -0.4, 9, 6.6)
 	_unit(d)
 
-# ---------------------------------------------------------------- units with their own barrels
+# ---------------------------------------------------------------- multi-barrel frames
+# A frame is a yoke in front of the receiver with one bore per unit; the barrels are parts of their own and start in it.
+# The front clamps ride on whatever barrels are fitted. Every unit is fed from the breech, so the feeds share one place.
 
-## One plain barrel at (y, z): l long, r outside, bore b.
-static func _pipe(d: Draw, zone: String, l: float, r: float, b: float, y: float, zz: float) -> void:
-	d.z(zone).at(0, y, zz)
-	B.tube(d, [-34, r * 1.12, -4, r * 1.12, 2, r * 1.04, l - 2, r * 0.92, l, r * 0.82], b, 28)
-	d.home()
+const YOKE := 34.0
+
+## Yoke with bores at `at` [z, y, ...] and a unit slot in each; `r` is the wall round a bore.
+static func _yoke(d: Draw, zone: String, outline: Array, bores: Array, ch := 1.4) -> void:
+	var holes := []
+	for i in bores.size() / 2:
+		holes.append(d.circ(bores[i * 2], bores[i * 2 + 1], 9.6, 24))
+	d.z(zone).sec(outline, 4, YOKE, ch, holes)
+	for i in bores.size() / 2:
+		var c := Vector2(bores[i * 2], bores[i * 2 + 1])
+		d.z("steel_bright").tube(YOKE - 3, YOKE + 2, 12, 9.4, c.y, c.x, 0.5)
+		d.slot("unit_" + "abcd"[i], 22, c.y, c.x)
+	d.unit("feed", -66, -8)
 
 static func ext_stacked_pair(d: Draw) -> void:
-	_pipe(d, "metal", 430, 8.6, 6.2, 8.4, 0)
-	_pipe(d, "metal", 430, 8.6, 6.2, -8.4, 0)
-	d.z("steel_dark").box(4, 424, -1.4, 1.4, -5, 5, 0.3)
-	for x in [120, 260, 400]:
-		d.z("nickel").sec(Draw.oblong(0, 0, 36, 19.6, 90), x, x + 6, 0.8, [d.circ(0, 8.4, 7.8, 18), d.circ(0, -8.4, 7.8, 18)])
-	d.z("brass").ball(424, 18.4, 0, 2)
+	_yoke(d, "metal", [-14, -26, 10, 14, -26, 10, 14, 26, 10, -14, 26, 10], [0, 12.4, 0, -12.4])
+	d.z("nickel").side2([8, -4, 1, 30, -4, 1, 30, 4, 1, 8, 4, 1], 13.4, 15, 0.5).z("steel_dark").screw2(12, 0, 15, 2.4).screw2(26, 0, 15, 2.4)
+	d.z("brass").box(6, 32, 25, 28, -4, 4, 0.8)
 
 static func ext_parallel_pair(d: Draw) -> void:
-	for s in [1.0, -1.0]:
-		_pipe(d, "metal", 470, 9.4, 7, 0, 9.0 * s)
-	d.z("steel_bright").solid([0, 5, 1, 466, 5, 1, 466, 9, 0.6, 0, 11, 1], -4, 4, 0.6)
-	d.z("metal").solid([0, -5, 1, 460, -5, 1, 460, -8, 0.6, 60, -11, 2, 0, -11, 1], -3, 3, 0.6)
-	d.z("brass").ball(462, 10.4, 0, 2.4)
+	_yoke(d, "metal", [-26, -14, 11, 26, -14, 11, 26, 14, 11, -26, 14, 11], [12.4, 0, -12.4, 0])
+	d.z("steel_bright").solid([2, 13, 1, 36, 13, 1, 36, 17, 0.6, 2, 19, 1], -4, 4, 0.6)
+	d.z("brass").box(8, 14, -17, -13, -8, 8, 1).box(24, 30, -17, -13, -8, 8, 1)
 
 static func ext_triple_cluster(d: Draw) -> void:
-	for s in [1.0, -1.0]:
-		_pipe(d, "metal", 380, 8.4, 6.2, -5, 8.6 * s)
-	_pipe(d, "nickel", 420, 6.2, 3, 10, 0)
-	for x in [100, 220, 340]:
-		d.z("steel_dark").sec([-18, -11, 6, 18, -11, 6, 12, 8, 6, 6, 18, 4, -6, 18, 4, -12, 8, 6], x, x + 8, 1, [d.circ(-8.6, -5, 7.8, 18), d.circ(8.6, -5, 7.8, 18), d.circ(0, 10, 5.8, 16)])
+	_yoke(d, "metal", [-27, -20, 11, 27, -20, 11, 24, 4, 8, 11, 27, 9, -11, 27, 9, -24, 4, 8], [12.8, -8, -12.8, -8, 0, 14.4])
 	d.move("pick", "rotate", Vector3(1, 0, 0), 60, Vector3.ZERO, TURN)
-	d.z("paint_orange").box(-30, -24, 14, 19, -4, 4, 1).still()
+	d.z("paint_orange").box(-4, 12, 26, 32, -4, 4, 1).still()
+	d.z("mark_white").side2(d.circ(19, -8, 2.4, 10), 26.4, 27.4, 0.1)
 
 static func ext_hunter_break_pair(d: Draw) -> void:
-	_pipe(d, "nickel", 500, 6.8, 3, 9.6, 0)
-	_pipe(d, "metal", 500, 9.6, 7.2, -7, 0)
-	d.z("wood").shell([-14, -20, 6, 14, -20, 6, 15, -4, 6, 10, 2, 3, -10, 2, 3, -15, -4, 6], 30, 190, 3.4)
-	for x in [210, 340, 470]:
-		d.z("brass").sec(Draw.oblong(0, 0.6, 38, 21, 90), x, x + 5, 0.7, [d.circ(0, 9.6, 6.2, 16), d.circ(0, -7, 9, 18)])
+	_yoke(d, "nickel", [-13, -27, 9, 13, -27, 9, 13, 25, 9, -13, 25, 9], [0, 12.6, 0, -12.6])
+	d.z("wood").side2([6, -20, 6, 32, -20, 6, 32, -4, 6, 6, -4, 6], 12.4, 15, 1.2)
+	d.z("brass").cz(4, -24, -10, 10, 3.6, 0.6)
 
 static func ext_coach_pair(d: Draw) -> void:
+	_yoke(d, "steel_dark", [-26, -15, 8, 26, -15, 8, 26, 12, 12, 6, 12, 2, 0, 9, 2, -6, 12, 2, -26, 12, 12], [12.4, -1, -12.4, -1])
 	for s in [1.0, -1.0]:
-		_pipe(d, "metal", 230, 9.8, 7.4, 0, 9.4 * s)
-		d.z("brass").at(0, 0, 9.4 * s).tube(222, 232, 11, 7.6, 0, 0, 1).home()
-	d.z("wood").shell([-20, -14, 7, 20, -14, 7, 21, -2, 4, -21, -2, 4], 20, 130, 4)
-	d.z("steel_dark").box(0, 220, 6, 9, -3.4, 3.4, 0.6).z("brass").ball(224, 11.4, 0, 2.2)
+		d.z("brass").tube(28, 36, 13.4, 9.6, -1, 12.4 * s, 1)
+	d.z("wood").sec([-20, -22, 6, 20, -22, 6, 22, -13, 2, -22, -13, 2], 4, 34, 1.4)
 
 static func ext_pepperbox_cluster(d: Draw) -> void:
-	d.move("cluster", "rotate", Vector3(1, 0, 0), 90, Vector3.ZERO, [[0.0, 0.0], [0.1, 0.0], [0.45, 1.0], [1.0, 1.0]])
-	for i in 4:
-		var a := i * PI / 2 + PI / 4
-		_pipe(d, "metal", 150, 7.4, 4.8, sin(a) * 9.6, cos(a) * 9.6)
-	d.z("steel_bright").cx(-30, 156, 3, 0, 0, 0.6)
-	for x in [20, 90, 136]:
-		d.z("brass").tube(x, x + 6, 18.4, 15.4, 0, 0, 0.8)
-	d.z("steel_dark").knurl("x", 0, 0, 40, 74, 18.6, 30, 0.9, 0.8).still()
+	_yoke(d, "metal", Draw.gon(0, 0, 32, 8, 22.5, 8), [12.6, 12.6, -12.6, 12.6, -12.6, -12.6, 12.6, -12.6])
+	d.z("steel_dark").knurl("x", 0, 0, 10, 26, 32, 34, 1.2, 1.2).z("steel_bright").cx(0, 44, 3.4, 0, 0, 1)
 
 static func ext_rimfire_duet(d: Draw) -> void:
-	_pipe(d, "steel_bright", 260, 5.4, 2.4, 6, 0)
-	_pipe(d, "steel_bright", 220, 5.4, 2.4, -6, 0)
-	for i in 5:
-		d.z("paint_red" if i % 2 else "alu").sec(Draw.oblong(0, 0, 25, 12.6, 90), 20 + i * 42, 34 + i * 42, 1.2, [d.circ(0, 6, 5, 14), d.circ(0, -6, 5, 14)])
+	_yoke(d, "paint_red", [-12, -25, 10, 12, -25, 10, 12, 25, 10, -12, 25, 10], [0, 12.2, 0, -12.2])
+	d.z("alu").side2(Draw.oblong(19, 0, 26, 8), 11.6, 13, 0.4)
+	d.text("2", 19, -3, 13, 1, 6).text("2", 19, -3, 13, -1, 6)
 
 # ---------------------------------------------------------------- couplers
 

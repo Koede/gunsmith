@@ -220,7 +220,7 @@
     "role": "piggy"
    }
   ],
-  "special": "Eyebox shrink: at high zoom, Acc -2 unless braced.",
+  "special": "Eyebox shrink: at high zoom, accuracy -2 unless braced.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -388,7 +388,7 @@
     "role": "piggy"
    }
   ],
-  "special": "Bright illum: readable in full sun. A dead battery drops it to a thin reticle (Acc -1).",
+  "special": "Bright illum: readable in full sun. A dead battery drops it to a thin reticle (accuracy -1).",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -703,7 +703,7 @@
     "role": "piggy"
    }
   ],
-  "special": "Match stretch: Acc bonus applies at max zoom only. Prlx at close range.",
+  "special": "Match stretch: accuracy bonus applies at max zoom only. parallax at close range.",
   "category": "optic",
   "kind": "part",
   "requires": [],

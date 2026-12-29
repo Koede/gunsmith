@@ -1,5 +1,5 @@
 {
- "next_uid": 2317,
+ "next_uid": 2350,
  "ids": [
   {
    "id": "chb_series_p_carbine_fit",
@@ -7902,6 +7902,204 @@
    "kind": "part",
    "uid": 2316,
    "added_in": 2
+  },
+  {
+   "id": "brl_arc_lens",
+   "kind": "part",
+   "uid": 2317,
+   "added_in": 3
+  },
+  {
+   "id": "brl_arc_prong",
+   "kind": "part",
+   "uid": 2318,
+   "added_in": 3
+  },
+  {
+   "id": "brl_coil_ladder",
+   "kind": "part",
+   "uid": 2319,
+   "added_in": 3
+  },
+  {
+   "id": "brl_coil_shroud",
+   "kind": "part",
+   "uid": 2320,
+   "added_in": 3
+  },
+  {
+   "id": "brl_marker_smoothbore",
+   "kind": "part",
+   "uid": 2321,
+   "added_in": 3
+  },
+  {
+   "id": "brl_dart_sleeve",
+   "kind": "part",
+   "uid": 2322,
+   "added_in": 3
+  },
+  {
+   "id": "brl_flare_bell",
+   "kind": "part",
+   "uid": 2323,
+   "added_in": 3
+  },
+  {
+   "id": "brl_flare_signal",
+   "kind": "part",
+   "uid": 2324,
+   "added_in": 3
+  },
+  {
+   "id": "brl_perforated_jacket",
+   "kind": "part",
+   "uid": 2325,
+   "added_in": 3
+  },
+  {
+   "id": "brl_ring_stack",
+   "kind": "part",
+   "uid": 2326,
+   "added_in": 3
+  },
+  {
+   "id": "brl_cage_stub",
+   "kind": "part",
+   "uid": 2327,
+   "added_in": 3
+  },
+  {
+   "id": "brl_fluted_sub",
+   "kind": "part",
+   "uid": 2328,
+   "added_in": 3
+  },
+  {
+   "id": "mag_cell_canister",
+   "kind": "part",
+   "uid": 2329,
+   "added_in": 3
+  },
+  {
+   "id": "mag_cell_wafer",
+   "kind": "part",
+   "uid": 2330,
+   "added_in": 3
+  },
+  {
+   "id": "mag_coil_rack",
+   "kind": "part",
+   "uid": 2331,
+   "added_in": 3
+  },
+  {
+   "id": "mag_coil_wheel",
+   "kind": "part",
+   "uid": 2332,
+   "added_in": 3
+  },
+  {
+   "id": "mag_marker_hopper",
+   "kind": "part",
+   "uid": 2333,
+   "added_in": 3
+  },
+  {
+   "id": "mag_dart_box",
+   "kind": "part",
+   "uid": 2334,
+   "added_in": 3
+  },
+  {
+   "id": "mag_scatter_drum",
+   "kind": "part",
+   "uid": 2335,
+   "added_in": 3
+  },
+  {
+   "id": "mag_scatter_saddle",
+   "kind": "part",
+   "uid": 2336,
+   "added_in": 3
+  },
+  {
+   "id": "mag_scatter_stick",
+   "kind": "part",
+   "uid": 2337,
+   "added_in": 3
+  },
+  {
+   "id": "mag_rim_banana",
+   "kind": "part",
+   "uid": 2338,
+   "added_in": 3
+  },
+  {
+   "id": "mag_rim_rotary",
+   "kind": "part",
+   "uid": 2339,
+   "added_in": 3
+  },
+  {
+   "id": "mag_rim_drum",
+   "kind": "part",
+   "uid": 2340,
+   "added_in": 3
+  },
+  {
+   "id": "chg_teardrop_knob",
+   "kind": "part",
+   "uid": 2341,
+   "added_in": 3
+  },
+  {
+   "id": "chg_spoon_knob",
+   "kind": "part",
+   "uid": 2342,
+   "added_in": 3
+  },
+  {
+   "id": "chg_ring_knob",
+   "kind": "part",
+   "uid": 2343,
+   "added_in": 3
+  },
+  {
+   "id": "chg_acorn_knob",
+   "kind": "part",
+   "uid": 2344,
+   "added_in": 3
+  },
+  {
+   "id": "chg_cone_knob",
+   "kind": "part",
+   "uid": 2345,
+   "added_in": 3
+  },
+  {
+   "id": "hg_corncob_pump",
+   "kind": "part",
+   "uid": 2346,
+   "added_in": 3
+  },
+  {
+   "id": "hg_brick_pump",
+   "kind": "part",
+   "uid": 2347,
+   "added_in": 3
+  },
+  {
+   "id": "hg_half_shell_pump",
+   "kind": "part",
+   "uid": 2348,
+   "added_in": 3
+  },
+  {
+   "id": "hg_strap_pump",
+   "kind": "part",
+   "uid": 2349,
+   "added_in": 3
   }
  ]
 }

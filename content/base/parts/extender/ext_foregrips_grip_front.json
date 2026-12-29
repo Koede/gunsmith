@@ -51,12 +51,7 @@
   "rarity": 0,
   "price": 45,
   "complexity": 1,
-  "requires": [
-   {
-    "tag": "cat:foregrip",
-    "scope": "host"
-   }
-  ],
+  "requires": [],
   "special": "Reach Forward: adds one forward mount step to the host foregrip",
   "category": "extender",
   "forbids": [],

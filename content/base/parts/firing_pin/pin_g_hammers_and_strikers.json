@@ -39,14 +39,60 @@
   "desc": "Hammer with swappable weights",
   "impl": "S",
   "modifiers": [],
+  "settings": [
+   {
+    "id": "light",
+    "label": "Light",
+    "modifiers": [
+     {
+      "stat": "fire_rate",
+      "op": "mul_pct",
+      "value": 6,
+      "label": "Weighted Hammer"
+     },
+     {
+      "stat": "reliability",
+      "op": "add",
+      "value": -2,
+      "label": "Weighted Hammer"
+     }
+    ],
+    "deferred": [
+     "cycle.lock_time_pct -10"
+    ]
+   },
+   {
+    "id": "mid",
+    "label": "Mid",
+    "default": true
+   },
+   {
+    "id": "heavy",
+    "label": "Heavy",
+    "modifiers": [
+     {
+      "stat": "reliability",
+      "op": "add",
+      "value": 4,
+      "label": "Weighted Hammer"
+     },
+     {
+      "stat": "fire_rate",
+      "op": "mul_pct",
+      "value": -6,
+      "label": "Weighted Hammer"
+     }
+    ],
+    "deferred": [
+     "malf.misfire_mult 0.5"
+    ]
+   }
+  ],
   "handling": {
    "swap_s": 0.5
   },
   "tags": [
    "tuning_ui"
-  ],
-  "deferred": [
-   "settings [{\"id\":\"light\",\"modifiers\":[\"fire_rate mul_pct +6\",\"reliability add -2\",\"cycle.lock_time_pct -10\"]},{\"id\":\"mid\",\"default\":true},{\"id\":\"heavy\",\"modifiers\":[\"reliability add +4\",\"fire_rate mul_pct -6\",\"malf.misfire_mult 0.5\"]}]"
   ],
   "fits": {
    "type": "firing_pin",
@@ -173,7 +219,7 @@
   "requires": [
    "hammer_fired"
   ],
-  "special": "Cocked: first shot Stb+10 and Dmg +5% after cocking (0.4s)",
+  "special": "Cocked: first shot steadiness +10 and damage +5% after cocking (0.4s)",
   "category": "firing_pin",
   "kind": "part",
   "forbids": [],

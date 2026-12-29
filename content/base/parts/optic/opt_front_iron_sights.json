@@ -96,7 +96,7 @@
   "rarity": 0,
   "price": 20,
   "complexity": 1,
-  "special": "Foliage eye: +1 Acc when aiming through light cover.",
+  "special": "Foliage eye: +1 accuracy when aiming through light cover.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -148,7 +148,7 @@
   "rarity": 1,
   "price": 30,
   "complexity": 1,
-  "special": "Passive glow, no power. Sig +1 in darkness while lit.",
+  "special": "Passive glow, no power. glow +1 in darkness while lit.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -260,7 +260,7 @@
   "rarity": 1,
   "price": 30,
   "complexity": 1,
-  "special": "Full match: bonus only with an aperture rear. Alone it gives Acc +1.",
+  "special": "Full match: bonus only with an aperture rear. Alone it gives accuracy +1.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -378,7 +378,7 @@
   "rarity": 2,
   "price": 45,
   "complexity": 1,
-  "special": "Braced bonus: +1 Acc more while prone or braced.",
+  "special": "Braced bonus: +1 accuracy more while prone or braced.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -468,13 +468,54 @@
    "ads_mult": 1.04,
    "eye_relief_tol_m": 0.03
   },
+  "settings": [
+   {
+    "id": "precision",
+    "label": "Precision",
+    "default": true,
+    "modifiers": [
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": -8,
+      "label": "Insert Globe"
+     }
+    ]
+   },
+   {
+    "id": "bright",
+    "label": "Bright",
+    "modifiers": [
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": -4,
+      "label": "Insert Globe",
+      "state": {
+       "light_level": "dim"
+      }
+     }
+    ]
+   },
+   {
+    "id": "fast",
+    "label": "Fast",
+    "modifiers": [
+     {
+      "stat": "handling",
+      "op": "add",
+      "value": 4,
+      "label": "Insert Globe"
+     }
+    ]
+   }
+  ],
   "tags": [
    "iron_sight",
    "iron_front",
    "insert_slots_x3"
   ],
   "deferred": [
-   "settings [{\"id\":\"precision\",\"default\":true,\"modifiers\":[\"spread mul_pct -8\"]},{\"id\":\"bright\",\"modifiers\":[\"spread mul_pct -4 @light_level=dim\"]},{\"id\":\"fast\",\"modifiers\":[\"handling add +4\"]}]",
    "switching insert takes 1 action (`toggle_time_s` 1.0) and each insert is a stored option, not three parts"
   ],
   "fits": {
@@ -541,7 +582,7 @@
   "rarity": 0,
   "price": 20,
   "complexity": 1,
-  "special": "Notch pair: +1 Acc with a notch, wedge or buckhorn rear.",
+  "special": "Notch pair: +1 accuracy with a notch, wedge or buckhorn rear.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -600,7 +641,7 @@
   "rarity": 1,
   "price": 30,
   "complexity": 1,
-  "special": "Long base: +1 Rng on long-barrel setups, no effect on short ones.",
+  "special": "Long base: +1 range on long-barrel setups, no effect on short ones.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -654,7 +695,7 @@
   "rarity": 0,
   "price": 20,
   "complexity": 1,
-  "special": "Open field: leaves the view clear, but Vis -1 in dim light.",
+  "special": "Open field: leaves the view clear, but visibility -1 in dim light.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -679,13 +720,26 @@
    "eye_relief_tol_m": 0.03,
    "prof_mm": 10
   },
+  "settings": [
+   {
+    "id": "raised",
+    "label": "Raised",
+    "default": true
+   },
+   {
+    "id": "stowed",
+    "label": "Stowed",
+    "deferred": [
+     "optic.prof_mm -10"
+    ]
+   }
+  ],
   "tags": [
    "iron_sight",
    "iron_front",
    "co_witness_helper"
   ],
   "deferred": [
-   "settings [{\"id\":\"raised\",\"default\":true},{\"id\":\"stowed\",\"modifiers\":[\"optic.prof_mm -10\"]}]",
    "stowing under an optic takes 1 action"
   ],
   "fits": {

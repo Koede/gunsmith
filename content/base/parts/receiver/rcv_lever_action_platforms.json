@@ -34,6 +34,7 @@
    "cycle:lever",
    "fam:full",
    "feed:tube",
+   "hammer_fired",
    "layout:lever",
    "mode:manual",
    "muzzle_mount",
@@ -55,7 +56,7 @@
   "rarity": 0,
   "price": 420,
   "complexity": 4,
-  "special": "Steady Cycle: cycling does not break ADS",
+  "special": "Steady Cycle: cycling does not break aiming",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -218,6 +219,7 @@
    "cycle:lever",
    "fam:pistol",
    "feed:tube",
+   "hammer_fired",
    "layout:lever",
    "mode:manual",
    "muzzle_mount",
@@ -244,8 +246,17 @@
     "manual"
    ]
   },
-  "forbids": [],
-  "special": "Point-Blank Pop: Dmg +1 within near range",
+  "forbids": [
+   {
+    "tag": "mid_barrel",
+    "scope": "subtree"
+   },
+   {
+    "tag": "long_barrel",
+    "scope": "subtree"
+   }
+  ],
+  "special": "Point-Blank Pop: damage +1 within near range",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -400,6 +411,7 @@
    "cycle:lever",
    "fam:full",
    "feed:tube",
+   "hammer_fired",
    "layout:lever",
    "mode:manual",
    "muzzle_mount",
@@ -607,6 +619,7 @@
    "cycle:lever",
    "fam:mag",
    "feed:tube",
+   "hammer_fired",
    "layout:lever",
    "mode:manual",
    "muzzle_mount",
@@ -633,7 +646,7 @@
     "manual"
    ]
   },
-  "special": "Bruising Kick: Hnd -1 for 1s after each shot",
+  "special": "Bruising Kick: handling -1 for 1s after each shot",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -789,6 +802,7 @@
    "cycle:lever",
    "fam:pistol",
    "feed:tube",
+   "hammer_fired",
    "layout:lever",
    "mode:manual",
    "muzzle_mount",
@@ -817,7 +831,7 @@
     "manual"
    ]
   },
-  "special": "Flip-Cock Trick: a timed trick reload gives the next shot Dmg +1 (trick-reload minigame)",
+  "special": "Flip-Cock Trick: a timed trick reload gives the next shot damage +1",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -965,6 +979,7 @@
    "extender_host",
    "fam:full",
    "feed:tube",
+   "hammer_fired",
    "layout:lever",
    "mode:manual",
    "muzzle_mount",
@@ -1099,7 +1114,7 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_rail_side_l",
-    "role": "rail_side_l"
+    "role": "rail_side"
    },
    {
     "id": "rail_side_r",
@@ -1186,6 +1201,7 @@
    "cycle:lever",
    "fam:pistol",
    "feed:tube",
+   "hammer_fired",
    "layout:lever",
    "mode:manual",
    "muzzle_mount",
@@ -1369,11 +1385,27 @@
    "eye_relief_m": 0.06,
    "reticle_default": "ret_plain_crosshair"
   },
+  "settings": [
+   {
+    "id": "ladder_50",
+    "label": "Ladder 50"
+   },
+   {
+    "id": "ladder_100",
+    "label": "Ladder 100",
+    "default": true
+   },
+   {
+    "id": "ladder_200",
+    "label": "Ladder 200"
+   }
+  ],
   "tags": [
    "class:lever",
    "cycle:lever",
    "fam:full",
    "feed:tube",
+   "hammer_fired",
    "layout:lever",
    "mode:manual",
    "muzzle_mount",
@@ -1382,7 +1414,6 @@
    "tube_under"
   ],
   "deferred": [
-   "settings [{\"id\":\"ladder_50\"},{\"id\":\"ladder_100\",\"default\":true},{\"id\":\"ladder_200\"}]",
    "Ladder Set: `ladder_match` is true when the target range is within 20 m of the active setting",
    "no slot: `sight_rear`"
   ],
@@ -1403,8 +1434,13 @@
     "manual"
    ]
   },
-  "forbids": [],
-  "special": "Ladder Set: hold to set range, bonus Acc at that range",
+  "forbids": [
+   {
+    "tag": "optic_glass",
+    "scope": "subtree"
+   }
+  ],
+  "special": "Ladder Set: hold to set range, bonus accuracy at that range",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -1523,6 +1559,17 @@
     "label": "Twin-Tube Lever"
    }
   ],
+  "settings": [
+   {
+    "id": "tube_a",
+    "label": "Tube a",
+    "default": true
+   },
+   {
+    "id": "tube_b",
+    "label": "Tube b"
+   }
+  ],
   "handling": {
    "swap_s": 1.0
   },
@@ -1532,6 +1579,7 @@
    "dual_ammo",
    "fam:full",
    "feed:tube",
+   "hammer_fired",
    "layout:lever",
    "mode:manual",
    "muzzle_mount",
@@ -1540,7 +1588,6 @@
    "tube_under"
   ],
   "deferred": [
-   "settings [{\"id\":\"tube_a\",\"default\":true},{\"id\":\"tube_b\"}]",
    "Dual Tube: the setting picks which tube feeds the chamber",
    "the loads of the two tubes are stored separately in `ammo_state"
   ],

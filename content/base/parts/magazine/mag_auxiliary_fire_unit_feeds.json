@@ -67,14 +67,22 @@
     "label": "Over-Under Duo"
    }
   ],
+  "settings": [
+   {
+    "id": "tube_a",
+    "label": "Tube A",
+    "default": true
+   },
+   {
+    "id": "tube_b",
+    "label": "Tube B"
+   }
+  ],
   "handling": {
    "toggle_time_s": 0.5
   },
   "tags": [
    "dual_ammo"
-  ],
-  "deferred": [
-   "settings [{\"id\":\"tube_a\",\"label\":\"Tube A\",\"default\":true},{\"id\":\"tube_b\",\"label\":\"Tube B\"}]"
   ],
   "ammo": {
    "accepts_families": [
@@ -249,7 +257,7 @@
     "scope": "host"
    }
   ],
-  "special": "Hot-swap the pod in one beat",
+  "special": "Less heatswap the pod in one beat",
   "category": "magazine",
   "kind": "part",
   "forbids": [],
@@ -275,6 +283,12 @@
     "op": "add",
     "value": -2,
     "label": "Linked Secondary Feed"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 10,
+    "label": "Rounds held"
    }
   ],
   "tags": [],
@@ -294,7 +308,7 @@
     "scope": "host"
    }
   ],
-  "special": "Shares the main mag's Cap",
+  "special": "Shares the main mag's capacity",
   "category": "magazine",
   "kind": "part",
   "forbids": [],
@@ -358,7 +372,14 @@
   "name": "Unit Toggle Feed",
   "desc": "Switch between primary and secondary unit",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 6,
+    "label": "Rounds held"
+   }
+  ],
   "tags": [],
   "deferred": [
    "the toggle between primary and secondary unit costs 1 beat (`handling.toggle_time_s` 0.5)"

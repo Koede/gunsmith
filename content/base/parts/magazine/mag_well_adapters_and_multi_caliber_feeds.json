@@ -50,7 +50,7 @@
   ],
   "mass_kg": 0.06,
   "complexity": 1,
-  "special": "Cap -3 on the adapted mag",
+  "special": "Capacity -3 on the adapted mag",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -83,12 +83,22 @@
     "label": "Dual-Family Insert"
    }
   ],
+  "settings": [
+   {
+    "id": "inter",
+    "label": "Inter family",
+    "default": true
+   },
+   {
+    "id": "full",
+    "label": "Full family"
+   }
+  ],
   "handling": {
    "toggle_time_s": 0.5
   },
   "tags": [],
   "deferred": [
-   "settings [{\"id\":\"inter\",\"label\":\"Inter family\",\"default\":true},{\"id\":\"full\",\"label\":\"Full family\"}]",
    "ammo.multi` {\"switch_penalty\":{\"delay_s\":0.5,\"handling\":0}}"
   ],
   "ammo": {
@@ -115,7 +125,7 @@
   ],
   "mass_kg": 0.05,
   "complexity": 1,
-  "special": "Flip in one beat to switch between Fam Inter and Fam Full",
+  "special": "Flip in one beat to switch between the intermediate family and the full-power family",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -182,7 +192,7 @@
   ],
   "mass_kg": 0.07,
   "complexity": 1,
-  "special": "Fam Mag feeds in a rifle well; Hnd -",
+  "special": "The magnum family feeds in a rifle well; worse handling",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -263,9 +273,12 @@
    {
     "stat": "reliability",
     "op": "add",
-    "value": -4,
-    "label": "Universal Well Plate",
-    "when": "the"
+    "value": 4,
+    "label": "Magazine made for this gun",
+    "when": {
+     "has": "own_well",
+     "scope": "children"
+    }
    }
   ],
   "economy": {
@@ -278,7 +291,11 @@
   "fits": {
    "type": "magazine_well",
    "standard": "well_r",
-   "also_fits": []
+   "also_fits": [
+    "well_s",
+    "well_p",
+    "well_h"
+   ]
   },
   "offers": [
    {
@@ -288,12 +305,17 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_magazine_well",
-    "role": "mag"
+    "role": "mag",
+    "also_accepts": [
+     "well_s",
+     "well_p",
+     "well_h"
+    ]
    }
   ],
   "mass_kg": 0.05,
   "complexity": 1,
-  "special": "Any well size seats; Rel - on mismatched mags",
+  "special": "Any well size seats; worse reliability on mismatched mags",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -348,7 +370,7 @@
   ],
   "mass_kg": 0.05,
   "complexity": 1,
-  "special": "Rel + when mixing mag sizes",
+  "special": "Better reliability when mixing mag sizes",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -373,6 +395,12 @@
     "op": "add",
     "value": -1,
     "label": "Shell-Feed Throat"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 6,
+    "label": "Rounds held"
    }
   ],
   "tags": [],
@@ -399,7 +427,7 @@
     "scope": "host"
    }
   ],
-  "special": "Tube feeds both Fam Shot and Fam Full",
+  "special": "Tube feeds both shotgun shells and the full-power family",
   "category": "magazine",
   "kind": "part",
   "forbids": [],
@@ -459,7 +487,7 @@
   ],
   "mass_kg": 0.05,
   "complexity": 1,
-  "special": "Fam Rim seat reliably in non-rimmed wells",
+  "special": "Rimfire seat reliably in non-rimmed wells",
   "category": "magazine",
   "kind": "part",
   "requires": [],

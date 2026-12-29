@@ -81,7 +81,7 @@
     "role": "acc"
    }
   ],
-  "special": "Seats fully flush: no Hnd penalty from any base plate",
+  "special": "Seats fully flush: no handling penalty from any base plate",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -288,7 +288,7 @@
     "role": "acc"
    }
   ],
-  "special": "Dent-proof: ignores the Rel penalty from drops",
+  "special": "Dent-proof: ignores the reliability penalty from drops",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -398,7 +398,7 @@
     "role": "acc"
    }
   ],
-  "special": "Rec - only on Fam Mag guns; no effect otherwise",
+  "special": "Less recoil only on the magnum family guns; no effect otherwise",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -503,7 +503,7 @@
     "role": "acc"
    }
   ],
-  "special": "Protrudes below the grip: Con -- while holstered, no penalty while in hand",
+  "special": "Protrudes below the grip: much worse concealment while holstered, no penalty while in hand",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -544,6 +544,12 @@
     "state": {
      "first_after": "reload"
     }
+   },
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 8,
+    "label": "Match-Lip Single"
    }
   ],
   "economy": {
@@ -564,9 +570,7 @@
    "also_fits": []
   },
   "mass_kg": 0.16,
-  "requires": [
-   "precision"
-  ],
+  "requires": [],
   "offers": [
    {
     "id": "base",
@@ -614,7 +618,7 @@
     "role": "acc"
    }
   ],
-  "special": "First shot after each reload gets Acc +",
+  "special": "First shot after each reload gets better accuracy",
   "category": "magazine",
   "kind": "part",
   "forbids": [],
@@ -719,7 +723,7 @@
     "role": "acc"
    }
   ],
-  "special": "No Rld penalty on bolt-fed guns",
+  "special": "No reload speed penalty on bolt-fed guns",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -942,7 +946,7 @@
     "role": "acc"
    }
   ],
-  "special": "Immune to double-feeds with Fam Rim ammo; Rel -- with any other ammo",
+  "special": "Immune to double-feeds with rimfire ammo; much worse reliability with any other ammo",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -1161,7 +1165,7 @@
     "role": "acc"
    }
   ],
-  "special": "Noi + only while the wielder is moving",
+  "special": "More noise only while the wielder is moving",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -1185,6 +1189,12 @@
    {
     "stat": "reload_time",
     "op": "mul_pct",
+    "value": 20,
+    "label": "Sealed Trench Box"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "set",
     "value": 20,
     "label": "Sealed Trench Box"
    }
@@ -1259,7 +1269,7 @@
     "role": "acc"
    }
   ],
-  "special": "Immune to mud and dust Rel penalties",
+  "special": "Immune to mud and dust reliability penalties",
   "category": "magazine",
   "kind": "part",
   "requires": [],

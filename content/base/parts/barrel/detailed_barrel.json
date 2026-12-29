@@ -21,6 +21,12 @@
     "op": "add",
     "value": 2,
     "label": "Ridge 10 Short Barrel"
+   },
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": -28,
+    "label": "Ridge 10 Short Barrel"
    }
   ],
   "ammo": {
@@ -58,6 +64,9 @@
      1,
      0,
      0
+    ],
+    "also_accepts": [
+     "pin_fixed"
     ]
    }
   ],
@@ -83,7 +92,14 @@
   "id": "brl_ridge_16",
   "name": "Ridge 16 Line Barrel",
   "desc": "The default. Balanced profile with a front gas block.",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 12,
+    "label": "Ridge 16 Line Barrel"
+   }
+  ],
   "ammo": {
    "accepts": [
     "cal_ridge"
@@ -118,6 +134,9 @@
      1,
      0,
      0
+    ],
+    "also_accepts": [
+     "pin_fixed"
     ]
    }
   ],
@@ -167,6 +186,12 @@
     "op": "mul_pct",
     "value": -10,
     "label": "Strake 20 Match Barrel"
+   },
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 38,
+    "label": "Strake 20 Match Barrel"
    }
   ],
   "ammo": {
@@ -186,7 +211,8 @@
   "tags": [
    "barrel:long",
    "barrel:heavy",
-   "threaded"
+   "threaded",
+   "heavy_barrel"
   ],
   "requires": [],
   "requires_any": [],
@@ -205,6 +231,9 @@
      1,
      0,
      0
+    ],
+    "also_accepts": [
+     "pin_fixed"
     ]
    }
   ],
@@ -241,6 +270,12 @@
     "stat": "handling",
     "op": "add",
     "value": 3,
+    "label": "Helix 14 Spiral Barrel"
+   },
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": -1,
     "label": "Helix 14 Spiral Barrel"
    }
   ],
@@ -279,6 +314,9 @@
      1,
      0,
      0
+    ],
+    "also_accepts": [
+     "pin_fixed"
     ]
    }
   ],
@@ -315,6 +353,12 @@
     "stat": "range",
     "op": "mul_pct",
     "value": -12,
+    "label": "Vent 12 Jacketed Barrel"
+   },
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": -14,
     "label": "Vent 12 Jacketed Barrel"
    }
   ],
@@ -354,6 +398,9 @@
      1,
      0,
      0
+    ],
+    "also_accepts": [
+     "pin_fixed"
     ]
    }
   ],
@@ -397,6 +444,12 @@
     "op": "add",
     "value": -6,
     "label": "Anvil 18 Bull Barrel"
+   },
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 25,
+    "label": "Anvil 18 Bull Barrel"
    }
   ],
   "ammo": {
@@ -416,7 +469,8 @@
   "tags": [
    "barrel:long",
    "barrel:heavy",
-   "threaded"
+   "threaded",
+   "heavy_barrel"
   ],
   "requires": [],
   "requires_any": [],
@@ -435,6 +489,9 @@
      1,
      0,
      0
+    ],
+    "also_accepts": [
+     "pin_fixed"
     ]
    }
   ],
@@ -471,6 +528,12 @@
     "stat": "recoil_h",
     "op": "mul_pct",
     "value": -10,
+    "label": "Gill 11 Ported Barrel"
+   },
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": -21,
     "label": "Gill 11 Ported Barrel"
    }
   ],
@@ -513,6 +576,9 @@
      1,
      0,
      0
+    ],
+    "also_accepts": [
+     "pin_fixed"
     ]
    }
   ],
@@ -549,6 +615,12 @@
     "stat": "handling",
     "op": "add",
     "value": 2,
+    "label": "Dimple 15 Barrel"
+   },
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 5,
     "label": "Dimple 15 Barrel"
    }
   ],
@@ -587,6 +659,9 @@
      1,
      0,
      0
+    ],
+    "also_accepts": [
+     "pin_fixed"
     ]
    }
   ],
@@ -623,6 +698,12 @@
     "stat": "heat_gain",
     "op": "mul_pct",
     "value": 10,
+    "label": "Weave 16 Carbon-Wrapped Barrel"
+   },
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 12,
     "label": "Weave 16 Carbon-Wrapped Barrel"
    }
   ],
@@ -661,6 +742,9 @@
      1,
      0,
      0
+    ],
+    "also_accepts": [
+     "pin_fixed"
     ]
    }
   ],
@@ -697,6 +781,12 @@
     "stat": "range",
     "op": "mul_pct",
     "value": 8,
+    "label": "Ribbed Sporter 20"
+   },
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 38,
     "label": "Ribbed Sporter 20"
    }
   ],
@@ -736,6 +826,9 @@
      1,
      0,
      0
+    ],
+    "also_accepts": [
+     "pin_fixed"
     ]
    }
   ],
@@ -772,6 +865,12 @@
     "stat": "range",
     "op": "mul_pct",
     "value": -15,
+    "label": "Stub 8 Heat-Ring Barrel"
+   },
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": -41,
     "label": "Stub 8 Heat-Ring Barrel"
    }
   ],
@@ -813,6 +912,9 @@
      1,
      0,
      0
+    ],
+    "also_accepts": [
+     "pin_fixed"
     ]
    }
   ],
@@ -843,6 +945,12 @@
     "stat": "spread",
     "op": "mul_pct",
     "value": -4,
+    "label": "Octa 14 Octagonal Barrel"
+   },
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": -1,
     "label": "Octa 14 Octagonal Barrel"
    }
   ],
@@ -881,6 +989,9 @@
      1,
      0,
      0
+    ],
+    "also_accepts": [
+     "pin_fixed"
     ]
    }
   ],
@@ -924,6 +1035,12 @@
     "op": "mul_pct",
     "value": 4,
     "label": "Pencil 16 Stainless"
+   },
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 12,
+    "label": "Pencil 16 Stainless"
    }
   ],
   "ammo": {
@@ -961,6 +1078,9 @@
      1,
      0,
      0
+    ],
+    "also_accepts": [
+     "pin_fixed"
     ]
    }
   ],
@@ -997,6 +1117,12 @@
     "stat": "handling",
     "op": "add",
     "value": -3,
+    "label": "Bracket 18 Heat-Sink Barrel"
+   },
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 25,
     "label": "Bracket 18 Heat-Sink Barrel"
    }
   ],
@@ -1036,6 +1162,9 @@
      1,
      0,
      0
+    ],
+    "also_accepts": [
+     "pin_fixed"
     ]
    }
   ],
@@ -1066,6 +1195,12 @@
     "stat": "handling",
     "op": "add",
     "value": 3,
+    "label": "Tiger 13 Scalloped Barrel"
+   },
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": -8,
     "label": "Tiger 13 Scalloped Barrel"
    }
   ],
@@ -1104,6 +1239,9 @@
      1,
      0,
      0
+    ],
+    "also_accepts": [
+     "pin_fixed"
     ]
    }
   ],

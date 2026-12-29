@@ -111,7 +111,7 @@
    "also_fits": []
   },
   "mass_kg": 0.08,
-  "special": "After 3 shots in a burst, Rcl-1 more",
+  "special": "After 3 shots in a burst, recoil -1 more",
   "category": "muzzle_device",
   "kind": "part",
   "requires": [],
@@ -328,13 +328,43 @@
   "desc": "Open and closed settings",
   "impl": "S",
   "modifiers": [],
+  "settings": [
+   {
+    "id": "open",
+    "label": "Open",
+    "default": true,
+    "modifiers": [
+     {
+      "stat": "recoil_v",
+      "op": "mul_pct",
+      "value": -12,
+      "label": "Bleed-Valve Switchable"
+     },
+     {
+      "stat": "recoil_h",
+      "op": "mul_pct",
+      "value": -12,
+      "label": "Bleed-Valve Switchable"
+     }
+    ]
+   },
+   {
+    "id": "closed",
+    "label": "Closed",
+    "modifiers": [
+     {
+      "stat": "noise",
+      "op": "add",
+      "value": -4,
+      "label": "Bleed-Valve Switchable"
+     }
+    ]
+   }
+  ],
   "handling": {
    "toggle_time_s": 1
   },
   "tags": [],
-  "deferred": [
-   "settings [{\"id\":\"open\",\"label\":\"Open\",\"default\":true,\"modifiers\":[\"recoil_v mul_pct -12\",\"recoil_h mul_pct -12\"]},{\"id\":\"closed\",\"label\":\"Closed\",\"modifiers\":[\"noise add -4\"]}]"
-  ],
   "fits": {
    "type": "muzzle",
    "standard": "thr_m",
@@ -456,7 +486,7 @@
    "also_fits": []
   },
   "mass_kg": 0.08,
-  "special": "Acc bonus holds through bursts",
+  "special": "Accuracy bonus holds through bursts",
   "category": "muzzle_device",
   "kind": "part",
   "requires": [],
@@ -507,7 +537,7 @@
    "also_fits": []
   },
   "mass_kg": 0.12,
-  "special": "Can be used as a club: Mel+1",
+  "special": "Can be used as a club: Mel +1",
   "category": "muzzle_device",
   "kind": "part",
   "requires": [],

@@ -39,6 +39,7 @@
    "fam:mag",
    "feed:cylinder",
    "feed:internal",
+   "hammer_fired",
    "heavy_frame",
    "layout:revolver",
    "mode:semi",
@@ -213,6 +214,7 @@
    "fam:pistol",
    "feed:cylinder",
    "feed:internal",
+   "hammer_fired",
    "layout:revolver",
    "mode:semi",
    "muzzle_mount"
@@ -234,8 +236,17 @@
     "semi"
    ]
   },
-  "forbids": [],
-  "special": "Point-Blank Punch: Dmg +1 within near range",
+  "forbids": [
+   {
+    "tag": "mid_barrel",
+    "scope": "subtree"
+   },
+   {
+    "tag": "long_barrel",
+    "scope": "subtree"
+   }
+  ],
+  "special": "Point-Blank Punch: damage +1 within near range",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -385,6 +396,7 @@
    "fam:pistol",
    "feed:cylinder",
    "feed:internal",
+   "hammer_fired",
    "layout:revolver",
    "mode:semi",
    "muzzle_mount",
@@ -500,7 +512,7 @@
     "role": "rail_top"
    }
   ],
-  "special": "Steady Aim: Acc bonus applies only when standing still",
+  "special": "Steady Aim: accuracy bonus applies only when standing still",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -552,6 +564,31 @@
   "extra": {
    "style": 1
   },
+  "settings": [
+   {
+    "id": "aimed",
+    "label": "Aimed",
+    "default": true
+   },
+   {
+    "id": "fan",
+    "label": "Fan",
+    "modifiers": [
+     {
+      "stat": "fire_rate",
+      "op": "mul_pct",
+      "value": 100,
+      "label": "Fan-Hammer Duelist"
+     },
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": 50,
+      "label": "Fan-Hammer Duelist"
+     }
+    ]
+   }
+  ],
   "handling": {
    "swap_s": 0.3
   },
@@ -566,12 +603,12 @@
    "fam:pistol",
    "feed:cylinder",
    "feed:internal",
+   "hammer_fired",
    "layout:revolver",
    "mode:manual",
    "muzzle_mount"
   ],
   "deferred": [
-   "settings [{\"id\":\"aimed\",\"default\":true},{\"id\":\"fan\",\"modifiers\":[\"fire_rate mul_pct +100\",\"spread mul_pct +50\"]}]",
    "Fanning: in setting `fan`, holding fire empties the cylinder at the boosted rate with the wider spread"
   ],
   "ammo": {
@@ -725,6 +762,7 @@
    "fam:pistol",
    "feed:cylinder",
    "feed:internal",
+   "hammer_fired",
    "layout:revolver",
    "mode:semi",
    "muzzle_mount"
@@ -909,6 +947,7 @@
    "fam:mag",
    "feed:cylinder",
    "feed:internal",
+   "hammer_fired",
    "layout:revolver",
    "mode:manual",
    "muzzle_mount"
@@ -934,7 +973,7 @@
     "manual"
    ]
   },
-  "special": "Cock For Power: a cocked shot has full Dmg, an uncocked shot is only Dmg +1",
+  "special": "Cock For Power: a cocked shot has full damage, an uncocked shot is only damage +1",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -1074,6 +1113,7 @@
    "fam:pistol",
    "feed:cylinder",
    "feed:internal",
+   "hammer_fired",
    "layout:revolver",
    "mode:semi",
    "muzzle_mount"
@@ -1241,6 +1281,7 @@
    "fam:pistol",
    "feed:cylinder",
    "feed:internal",
+   "hammer_fired",
    "layout:revolver",
    "mode:semi",
    "muzzle_mount"
@@ -1261,7 +1302,7 @@
     "semi"
    ]
   },
-  "special": "Cylinder Swap: choose fam:pistol or fam:mag; the choice changes Dmg and Rec",
+  "special": "Cylinder Swap: choose pistol ammo or magnum ammo; the choice changes damage and recoil",
   "category": "receiver",
   "kind": "part",
   "requires": [],

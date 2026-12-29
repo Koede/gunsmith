@@ -131,15 +131,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_s",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "grip",
     "type": "grip",
     "standard": "grip_p",
@@ -198,7 +189,7 @@
     "role": "rail_under"
    }
   ],
-  "special": "Instant Draw: the first shot after drawing has no ADS delay",
+  "special": "Instant Draw: the first shot after drawing has no aiming delay",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -220,6 +211,9 @@
    "steadiness": 36,
    "reload_time": 1.9
   },
+  "wells": [
+   "well_s"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -267,6 +261,7 @@
    "cycle:recoil",
    "fam:mag",
    "feed:box",
+   "hammer_fired",
    "heavy_frame",
    "layout:conventional",
    "mode:semi",
@@ -352,15 +347,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_s",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "grip",
     "type": "grip",
     "standard": "grip_p",
@@ -441,6 +427,9 @@
    "steadiness": 36,
    "reload_time": 1.9
   },
+  "wells": [
+   "well_s"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -558,15 +547,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_s",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "grip",
     "type": "grip",
     "standard": "grip_p",
@@ -656,6 +636,9 @@
    "steadiness": 36,
    "reload_time": 1.9
   },
+  "wells": [
+   "well_s"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -826,15 +809,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_s",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "grip",
     "type": "grip",
     "standard": "grip_p",
@@ -893,7 +867,7 @@
     "role": "stock"
    }
   ],
-  "special": "Spool Meter: ROF ramps up while held, and a full meter triggers a short cooldown",
+  "special": "Spool Meter: fire rate ramps up while held, and a full meter triggers a short cooldown",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -915,6 +889,9 @@
    "steadiness": 36,
    "reload_time": 1.9
   },
+  "wells": [
+   "well_s"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -943,6 +920,7 @@
    "class:pistol",
    "cycle:manual",
    "fam:pistol",
+   "feed:break",
    "feed:internal",
    "layout:break_action",
    "mode:semi",
@@ -1039,15 +1017,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_s",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "grip",
     "type": "grip",
     "standard": "grip_p",
@@ -1055,33 +1024,6 @@
     "capacity": 1,
     "anchor": "slot_grip",
     "role": "grip"
-   },
-   {
-    "id": "bolt_release",
-    "type": "bolt_release",
-    "standard": "rel_a",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_bolt_release",
-    "role": "release"
-   },
-   {
-    "id": "bolt",
-    "type": "bolt",
-    "standard": "bolt_a",
-    "rule": "required",
-    "capacity": 1,
-    "anchor": "slot_bolt",
-    "role": "bolt"
-   },
-   {
-    "id": "ejection_port",
-    "type": "ejection_port",
-    "standard": "port_a",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_ejection_port",
-    "role": "port"
    },
    {
     "id": "optic_cut",
@@ -1246,15 +1188,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_s",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "grip",
     "type": "grip",
     "standard": "grip_p",
@@ -1313,7 +1246,7 @@
     "role": "rail_top"
    }
   ],
-  "special": "Long Slide: Acc bonus is lost if a short barrel is fitted",
+  "special": "Long Slide: accuracy bonus is lost if a short barrel is fitted",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -1335,6 +1268,9 @@
    "steadiness": 36,
    "reload_time": 1.9
   },
+  "wells": [
+   "well_s"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1356,6 +1292,19 @@
     "label": "Gale Dual-Barrel"
    }
   ],
+  "settings": [
+   {
+    "id": "both",
+    "label": "Both",
+    "default": true,
+    "link": "linked:fu_1"
+   },
+   {
+    "id": "single",
+    "label": "Single",
+    "link": "selector"
+   }
+  ],
   "handling": {
    "swap_s": 0.3
   },
@@ -1363,13 +1312,13 @@
    "class:pistol",
    "cycle:manual",
    "fam:pistol",
+   "feed:break",
    "feed:internal",
    "layout:break_action",
    "mode:manual",
    "muzzle_mount"
   ],
   "deferred": [
-   "settings [{\"id\":\"both\",\"default\":true,\"link\":\"linked:fu_1\"},{\"id\":\"single\",\"link\":\"selector\"}]",
    "Both-At-Once: setting `both` links the two units so one pull fires both for a double hit",
    "setting `single` lets the selector choose one unit",
    "no slot: `magwell`, `bolt_release`, `bolt`, `ejection_port`"
@@ -1459,15 +1408,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_s",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "grip",
     "type": "grip",
     "standard": "grip_p",
@@ -1475,33 +1415,6 @@
     "capacity": 1,
     "anchor": "slot_grip",
     "role": "grip"
-   },
-   {
-    "id": "bolt_release",
-    "type": "bolt_release",
-    "standard": "rel_a",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_bolt_release",
-    "role": "release"
-   },
-   {
-    "id": "bolt",
-    "type": "bolt",
-    "standard": "bolt_a",
-    "rule": "required",
-    "capacity": 1,
-    "anchor": "slot_bolt",
-    "role": "bolt"
-   },
-   {
-    "id": "ejection_port",
-    "type": "ejection_port",
-    "standard": "port_a",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_ejection_port",
-    "role": "port"
    },
    {
     "id": "optic_cut",
@@ -1559,6 +1472,12 @@
     "op": "mul_pct",
     "value": -24,
     "label": "Ember Signal Pistol"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 1,
+    "label": "Single shot"
    }
   ],
   "extra": {
@@ -1572,6 +1491,7 @@
    "class:pistol",
    "cycle:manual",
    "fam:special",
+   "feed:break",
    "feed:internal",
    "layout:break_action",
    "mode:semi",
@@ -1585,8 +1505,8 @@
    "no slot: `magwell`, `bolt_release`, `bolt`, `ejection_port`"
   ],
   "ammo": {
-   "accepts_families": [
-    "special"
+   "accepts": [
+    "cal_flarecart"
    ]
   },
   "class": "pistol",
@@ -1660,15 +1580,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_s",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "grip",
     "type": "grip",
     "standard": "grip_p",
@@ -1676,33 +1587,6 @@
     "capacity": 1,
     "anchor": "slot_grip",
     "role": "grip"
-   },
-   {
-    "id": "bolt_release",
-    "type": "bolt_release",
-    "standard": "rel_a",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_bolt_release",
-    "role": "release"
-   },
-   {
-    "id": "bolt",
-    "type": "bolt",
-    "standard": "bolt_a",
-    "rule": "required",
-    "capacity": 1,
-    "anchor": "slot_bolt",
-    "role": "bolt"
-   },
-   {
-    "id": "ejection_port",
-    "type": "ejection_port",
-    "standard": "port_a",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_ejection_port",
-    "role": "port"
    },
    {
     "id": "optic_cut",
@@ -1876,15 +1760,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_s",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "grip",
     "type": "grip",
     "standard": "grip_p",
@@ -1952,7 +1827,7 @@
     "role": "stock"
    }
   ],
-  "special": "Brace Mode: the Hnd penalty vanishes when a brace is fitted",
+  "special": "Brace Mode: the handling penalty vanishes when a brace is fitted",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -1974,6 +1849,9 @@
    "steadiness": 36,
    "reload_time": 1.9
   },
+  "wells": [
+   "well_s"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -2085,15 +1963,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_s",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "grip",
     "type": "grip",
     "standard": "grip_p",
@@ -2139,7 +2008,12 @@
     "role": "rail_under"
    }
   ],
-  "forbids": [],
+  "forbids": [
+   {
+    "tag": "optic_glass",
+    "scope": "subtree"
+   }
+  ],
   "special": "Auto-Zero: the dot is always zeroed, no optic slot used",
   "category": "receiver",
   "kind": "part",
@@ -2161,6 +2035,9 @@
    "steadiness": 36,
    "reload_time": 1.9
   },
+  "wells": [
+   "well_s"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },

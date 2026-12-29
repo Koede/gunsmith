@@ -265,7 +265,7 @@
   ],
   "mass_kg": 0.12,
   "complexity": 1,
-  "special": "No moving parts; Rel +",
+  "special": "No moving parts; better reliability",
   "category": "extender",
   "requires": [],
   "forbids": [],

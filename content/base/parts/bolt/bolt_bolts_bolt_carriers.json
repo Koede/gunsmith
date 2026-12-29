@@ -164,7 +164,7 @@
   "requires": [
    "cycle:gas"
   ],
-  "special": "Momentum: Rec improves further after 5 shots",
+  "special": "Momentum: recoil improves further after 5 shots",
   "category": "bolt",
   "kind": "part",
   "forbids": [],
@@ -313,7 +313,7 @@
   "requires": [
    "cycle:manual"
   ],
-  "special": "Locked Breech: hot loads cause no Rel penalty",
+  "special": "Locked Breech: hot loads cause no reliability penalty",
   "category": "bolt",
   "kind": "part",
   "forbids": [],
@@ -363,7 +363,7 @@
   "requires": [
    "class:bolt"
   ],
-  "special": "Fast Cycle: bolt-cycle cancels on ADS",
+  "special": "Fast Cycle: bolt-cycle cancels on aiming",
   "category": "bolt",
   "kind": "part",
   "forbids": [],
@@ -455,7 +455,7 @@
   "requires": [
    "cycle:gas"
   ],
-  "special": "Settled: first shot after 1s idle gets Acc +1 more",
+  "special": "Settled: first shot after 1s idle gets accuracy +1 more",
   "category": "bolt",
   "kind": "part",
   "forbids": [],
@@ -470,7 +470,7 @@
  {
   "id": "bolt_overclock_bolt",
   "name": "Overclock Bolt",
-  "desc": "Boosts ROF at a heat risk",
+  "desc": "Boosts fire rate at a heat risk",
   "impl": "S",
   "modifiers": [
    {
@@ -569,7 +569,7 @@
   "requires": [
    "mode:semi"
   ],
-  "special": "Picky Ammo: low-tier ammo costs extra Rel",
+  "special": "Picky Ammo: low-tier ammo costs extra reliability",
   "category": "bolt",
   "kind": "part",
   "forbids": [],
@@ -590,12 +590,44 @@
   "extra": {
    "tune": 1
   },
+  "settings": [
+   {
+    "id": "light",
+    "label": "Light",
+    "default": true,
+    "modifiers": [
+     {
+      "stat": "fire_rate",
+      "op": "mul_pct",
+      "value": 8,
+      "label": "Dual-Mass Carrier"
+     }
+    ]
+   },
+   {
+    "id": "heavy",
+    "label": "Heavy",
+    "modifiers": [
+     {
+      "stat": "recoil_v",
+      "op": "mul_pct",
+      "value": -6,
+      "label": "Dual-Mass Carrier"
+     },
+     {
+      "stat": "recoil_h",
+      "op": "mul_pct",
+      "value": -6,
+      "label": "Dual-Mass Carrier"
+     }
+    ]
+   }
+  ],
   "handling": {
    "swap_s": 1.0
   },
   "tags": [],
   "deferred": [
-   "settings [{\"id\":\"light\",\"default\":true,\"modifiers\":[\"fire_rate mul_pct +8\"]},{\"id\":\"heavy\",\"modifiers\":[\"recoil_v mul_pct -6\",\"recoil_h mul_pct -6\"]}]",
    "Mass Toggle: the setting changes at the workbench or at the range in 1.0 s"
   ],
   "fits": {
@@ -610,7 +642,7 @@
   "requires": [
    "cycle:gas"
   ],
-  "special": "Mass Toggle: Light (ROF +1) or Heavy (Rec -1)",
+  "special": "Mass Toggle: Light (fire rate +1) or Heavy (recoil -1)",
   "category": "bolt",
   "kind": "part",
   "forbids": [],
