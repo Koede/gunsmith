@@ -8,7 +8,7 @@ extends Node3D
 signal left
 
 const DISTANCES := [10, 25, 50, 100]
-const TARGETS := ["Paper", "Plates", "Runner"]
+const TARGETS := ["Paper", "Plates", "Runner", "Table"]
 const RINGS_CM := [2.5, 5.0, 7.5, 10.0, 12.5, 15.0, 17.5, 20.0, 22.5, 25.0]      # outer edge of the 10, 9, 8... ring
 const STRING_SHOTS := 10
 const EYE := Vector3(0, 1.6, 0)
@@ -68,6 +68,11 @@ var string_jams := 0
 var _pending: Array = []               # bullets in the air: {"t", "dir": Vector2 metres at the target, ...}
 var _targets: Array = []               # {"node", "r", "x", "y", "down", "swing"}
 var _holder: Node3D
+var junk: RangeJunk                    # the table of things to break, when that is the target
+var _junk_again := 0.0
+var links: Array = ["All"]             # which barrels a pull fires: all, in turn, or one of them
+var link := "All"
+var _turn := 0
 var _holes: Node3D
 var _cases: Array = []
 var _flash: MeshInstance3D
@@ -168,6 +173,12 @@ func _load_gun() -> void:
 		var path: Array = u["path"]
 		var feed: Node3D = bench._part_nodes.get("|".join(path + ["feed"]))
 		unit_info.append({"feed": feed, "feed_rest": feed.transform if feed != null else Transform3D.IDENTITY, "muzzle": _muzzle_of(path), "port": _port()})
+	links = ["All"]
+	if units.size() > 1:
+		links.append("In turn")
+		for i in units.size():
+			links.append("Barrel %d" % (i + 1))
+	link = "All"
 	modes = GunCycle.modes_of(build)
 	mode = modes[-1] if modes.size() == 1 else modes[0]
 	sight = _find_sight()
@@ -435,6 +446,8 @@ func set_target(kind: String) -> void:
 	_holder.add_child(_holes)
 	_targets.clear()
 	_pending.clear()
+	junk = null
+	_junk_again = 0.0
 	_runner_t = 0.0
 	match kind:
 		"Paper":
@@ -466,6 +479,10 @@ func set_target(kind: String) -> void:
 			_bar(Vector3(3.2, 0.05, 0.05), Vector3(0, 1.12, -0.03))
 			for px in [-1.55, 1.55]:
 				_bar(Vector3(0.05, 1.12, 0.05), Vector3(px, 0.56, -0.03))
+		"Table":
+			junk = RangeJunk.new()
+			junk.broke.connect(func(n: String, db: float): sfx.play(n, db - distance * 0.06, randf_range(0.92, 1.08)))
+			_holder.add_child(junk)
 		"Runner":
 			_targets.append(_plate(0.2, 0.0, TARGET_Y))
 			_bar(Vector3(LANE_HALF * 2, 0.04, 0.04), Vector3(0, TARGET_Y - 0.26, -0.03))
@@ -608,7 +625,8 @@ func _try_fire() -> bool:
 	_tapped = 0.0
 	var fired := []
 	var stop := ""
-	for i in units.size():
+	var turn := _pulled()
+	for i in turn:
 		var u: GunCycle = units[i]
 		if u.jammed():
 			stop = u.state["stop"]
@@ -631,6 +649,9 @@ func _try_fire() -> bool:
 	if not fired.is_empty():
 		_touched()
 		var every := _slowest_interval()
+		if link == "In turn":                          # the others get ready while one fires
+			_turn = turn[0] + 1
+			every /= units.size()
 		_cool += every
 		_cycle_t = 0.0
 		var hand: bool = mode == "manual" and not units[0].layout in ["revolver", "break_action"]
@@ -638,6 +659,8 @@ func _try_fire() -> bool:
 		if hand and stop == "" and units[0].rounds() > 0:
 			sfx.play("rack", -12.0, 0.9)
 	elif stop == "":
+		if link == "In turn":
+			_turn = turn[0] + 1
 		sfx.play("click", -4.0)
 		_burst_left = 0
 		_wants_release = true
@@ -648,6 +671,22 @@ func _try_fire() -> bool:
 func _touched() -> void:
 	_save_in = 1.0
 	bench._bench_dirty = 1.0
+
+## The barrels this pull is for. In turn: the next one that can fire.
+func _pulled() -> Array:
+	if link == "In turn":
+		for k in units.size():
+			var i := (_turn + k) % units.size()
+			if not units[i].jammed() and int(units[i].state["chamber"]) > 0:
+				return [i]
+		return [_turn % units.size()]
+	if link != "All":
+		return [clampi(int(link.get_slice(" ", 1)) - 1, 0, units.size() - 1)]
+	return range(units.size())
+
+func next_link() -> void:
+	link = links[(links.find(link) + 1) % links.size()]
+	sfx.play("click", -10.0, 1.2)
 
 func _slowest_interval() -> float:
 	var t := 0.0
@@ -690,6 +729,8 @@ func _shot(i: int, u: GunCycle, last: bool) -> void:
 		Input.vibrate_handheld(18)
 
 func _getting_up() -> bool:
+	if junk != null:
+		return _junk_again > 0.0
 	return target_kind == "Plates" and _targets.any(func(t): return t["back"] > 0.0)
 
 func _throw_case(port: Vector3, u: GunCycle) -> void:
@@ -745,6 +786,9 @@ func _land(b: Dictionary) -> void:
 	var hit := false
 	var score := 0
 	var at := Vector2(p.x, p.y - TARGET_Y) * 100.0
+	if junk != null:
+		var on := Vector3(p.x, p.y, -d)
+		hit = junk.hit(EYE, EYE + (on - EYE) * 1.25, b["dmg"] / maxf(b["n"], 1.0))
 	for t in _targets:
 		if t["down"] > 0.0:
 			continue
@@ -786,7 +830,7 @@ func _land(b: Dictionary) -> void:
 			_close_string()
 			for t in _targets:
 				t["back"] = 2.0
-	elif b["shot"] >= STRING_SHOTS and string_shot >= STRING_SHOTS:
+	elif junk == null and b["shot"] >= STRING_SHOTS and string_shot >= STRING_SHOTS:
 		_close_string()
 
 func _hole(p: Vector2) -> void:
@@ -956,6 +1000,14 @@ func _fly(delta: float) -> void:
 		_land(b)
 
 func _move_targets(delta: float) -> void:
+	if junk != null:
+		if _junk_again > 0.0:
+			_junk_again -= delta
+			if _junk_again <= 0.0:
+				set_target("Table")
+		elif junk.left_over() == 0 and not shots.is_empty():
+			_close_string()
+			_junk_again = 3.5
 	if target_kind == "Runner" and not _targets.is_empty():
 		_runner_t += delta
 		var t: Dictionary = _targets[0]
@@ -1125,6 +1177,7 @@ func _press(id: String) -> void:
 		"aim": ads_on = not ads_on and action.is_empty()
 		"reload": press_reload()
 		"mode": next_mode()
+		"link": next_link()
 		"clean": press_clean()
 		"distance": next_distance()
 		"target": next_target()
@@ -1169,6 +1222,7 @@ func _input(ev: InputEvent) -> void:
 			match ev.keycode:
 				KEY_R: _press("reload")
 				KEY_V: _press("mode")
+				KEY_X: _press("link")
 				KEY_C: _press("clean")
 				KEY_T: _press("target")
 				KEY_D: _press("distance")

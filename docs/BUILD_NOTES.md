@@ -85,4 +85,9 @@ bench; the model is lent, not copied.
 - **Hands** (`hands.gd`, handoff feature 11 first cut): no authored poses. The grip and the front end are cut with planes, the
   cuts give their size, and fingers of capsules are laid round them, so any grip on any gun is held. They follow the named
   moving parts of the models (`own_handguard`, `lever`, `handle`, `slide`, the feed) for pumping, reloading and clearing.
+- **Several barrels**: a pull fires all of them, one of them, or the next that can (`link` in range.gd). Each keeps its own rounds,
+  heat, dirt and stoppages. In turn, the rate is shared out over the barrels. No extra part is needed to choose; the handoff's
+  linking modules (feature 05) are not asked for.
+- **Table** (`junk.gd`): cans, bottles, melons, a crate and a keg as rigid bodies, frozen until the first hit. Broken pieces are
+  only drawn, not simulated, to keep phones fast.
 - Not there yet: wear, wind and drop, moving about, drills.

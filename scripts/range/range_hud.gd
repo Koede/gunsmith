@@ -6,7 +6,7 @@ extends Control
 
 const INK := Color(0.93, 0.95, 0.98)
 const DIM := Color(0.68, 0.73, 0.80)
-const PANEL := Color(0.05, 0.06, 0.08, 0.72)
+const PANEL := Color(0.05, 0.06, 0.08, 0.82)
 const CYAN := Color(0.25, 0.85, 1.0)
 const AMBER := Color(1.0, 0.78, 0.28)
 const RED := Color(0.96, 0.42, 0.38)
@@ -92,6 +92,8 @@ func _draw() -> void:
 		if g.modes.size() > 1:
 			_round_button("mode", Vector2(size.x - 152, low - 122), 28, g.mode.capitalize())
 	_gun_state(Vector2(10, low - 74.0), touch)
+	if g.links.size() > 1:
+		_pill("link", Vector2(10, low - 120.0), {"All": "All barrels", "In turn": "Barrels in turn"}.get(g.link, g.link + " only"))
 	_middle(mid, low, bad, touch)
 
 func _gun_state(at: Vector2, touch: bool) -> void:
@@ -162,7 +164,7 @@ func _middle(mid: Vector2, low: float, bad: GunCycle, touch: bool) -> void:
 		for i in lines.size():
 			_text(lines[i], Vector2(0, y - 2 + i * 20), 15, AMBER, HORIZONTAL_ALIGNMENT_CENTER, size.x)
 	elif g.string_shot == 0 and g._clock < 6.0:
-		var say_: String = "Drag to aim, FIRE to shoot" if touch else "Mouse to aim, left to fire, right for the sights, R reload, V mode, C clean, B back"
+		var say_: String = "Drag to aim, FIRE to shoot" if touch else "Mouse to aim, left to fire, right for the sights, R reload, V mode, X barrels, C clean, B back" if g.links.size() > 1 else "Mouse to aim, left to fire, right for the sights, R reload, V mode, C clean, B back"
 		var w := _wide(say_, 14) + 24.0
 		var top := size.y - 40.0 if not touch else low - 236.0
 		_box(Rect2(mid.x - w * 0.5, top, w, 28))
@@ -187,6 +189,11 @@ func _card(mid: Vector2, y: float) -> void:
 		"Plates":
 			head = "%.1f seconds" % c["time"]
 			lines.append("Five plates with %d shots at %d m" % [c["shots"], c["distance"]])
+			if not before.is_empty():
+				lines.append("%+.1f s against last time" % (c["time"] - before["time"]))
+		"Table":
+			head = "%.1f seconds" % c["time"]
+			lines.append("The whole table with %d shots at %d m" % [c["shots"], c["distance"]])
 			if not before.is_empty():
 				lines.append("%+.1f s against last time" % (c["time"] - before["time"]))
 		"Runner":
@@ -219,6 +226,12 @@ func _target_view(at: Vector2, s: float) -> void:
 			if p.length() < 40.0 and g.shots[i]["hit"]:
 				var q := c + Vector2(p.x, -p.y).limit_length(27.5) * k
 				draw_circle(q, 2.8, CYAN if i == g.shots.size() - 1 else AMBER, true, -1.0, true)
+	elif g.junk != null:
+		var k := (s - 14.0) / 3.2
+		for p in g.junk.props:
+			if not p["done"]:
+				draw_circle(c + Vector2(p["home"].x * k, 18.0 - (p["home"].y - RangeJunk.TABLE_Y) * k), maxf(2.5, p["r"] * k * 0.8), p["tint"].lightened(0.25), true, -1.0, true)
+		draw_line(at + Vector2(7, s * 0.5 + 20), at + Vector2(s - 7, s * 0.5 + 20), DIM, 2.0)
 	else:
 		var n: int = g._targets.size()
 		for i in n:
@@ -228,6 +241,9 @@ func _target_view(at: Vector2, s: float) -> void:
 	var score := 0
 	for h in g.shots:
 		score += h["score"]
+	if g.junk != null:
+		_text("%d left" % g.junk.left_over(), at + Vector2(0, s + 13), 12, DIM, HORIZONTAL_ALIGNMENT_CENTER, s)
+		return
 	_text("%d / %d  ·  %d" % [mini(g.shots.size(), 99), FiringRange.STRING_SHOTS, score] if g.target_kind != "Plates" else "%d of 5 down" % g._targets.filter(func(t): return t["down"] > 0.0).size(), at + Vector2(0, s + 13), 12, DIM, HORIZONTAL_ALIGNMENT_CENTER, s)
 
 func _scope(mid: Vector2) -> void:
