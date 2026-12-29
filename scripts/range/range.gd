@@ -478,6 +478,8 @@ func _read_parts() -> void:
 		for d in Build.setting_of(n).get("deferred", []):
 			if String(d).begins_with("cycle.burst_count "):
 				_burst = clampi(int(String(d).get_slice(" ", 1)), 2, 6)
+			elif String(d).begins_with("handling.ads_mult "):
+				_ads_mult *= float(String(d).get_slice(" ", 1))
 	_ads_mult = clampf(_ads_mult, 0.6, 2.0)
 
 func _burst_now() -> int:

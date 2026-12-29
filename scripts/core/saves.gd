@@ -7,6 +7,7 @@ const VERSION := 1
 const CODE_HEAD := "GS1-"
 const MAX_PARTS := 300
 const MAX_DEPTH := 80
+const NAME_MAX := 32
 
 static var dir := "user://builds/"          # tests point this elsewhere
 static var trouble := ""                 # what the last read had to leave out, in words
@@ -112,6 +113,15 @@ static func save(build: Build, name: String, id := "") -> String:
 	if not _write(dir + id + ".json", pack(build, name)):
 		return ""
 	return id
+
+## Give a saved build another name. Returns the name it got, or "" when nothing changed.
+static func rename(id: String, name: String) -> String:
+	var d = _read(dir + id + ".json")
+	name = name.replace("\n", " ").replace("[", "(").replace("]", ")").strip_edges().left(NAME_MAX).strip_edges()
+	if not d is Dictionary or name == "" or name == d.get("name", ""):
+		return ""
+	d["name"] = fresh_name(name)
+	return d["name"] if _write(dir + id + ".json", d) else ""
 
 static func save_photo(id: String, img: Image) -> void:
 	if FileAccess.file_exists(dir + id + ".json"):            # the build may have been deleted meanwhile

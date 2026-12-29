@@ -49,6 +49,9 @@ FIXES = {
     "ext_hunter_break_pair": frame(["shot", "inter"], ["inter"], ["shot"], guard=True),
     "ext_pepperbox_cluster": frame(["pistol"], *[["pistol"]] * 4, feed="feed:cluster", guard=True),
     "ext_rimfire_duet": frame(["rim"], ["rim"], ["rim"], guard=True),
+    "fgp_flip_grip": {"settings": [         # angled was only worse on the bench: it is the quicker of the two
+        {"id": "vertical", "label": "Vertical", "default": True, "modifiers": [mod("recoil_v", "mul_pct", -12, label="Flip Grip"), mod("recoil_h", "mul_pct", -12, label="Flip Grip")]},
+        {"id": "angled", "label": "Angled", "modifiers": [mod("handling", "add", 4, label="Flip Grip")], "deferred": ["handling.ads_mult 0.94"]}]},
     "ext_rapid_swap_shuttle": {
         "offers+": [
             {"id": "muzzle_a", "type": "muzzle", "standard": "thr_m", "rule": "optional", "capacity": 1, "anchor": "slot_muzzle_a", "role": "muzzle"},
