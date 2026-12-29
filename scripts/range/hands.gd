@@ -6,7 +6,7 @@ extends Node3D
 
 const FINGER := 0.0088                 # radius
 const GAP := 0.0205                    # between fingers
-const GLOVE := Color(0.05, 0.052, 0.055)
+const GLOVE := Color(0.062, 0.064, 0.068)
 const PAD := Color(0.17, 0.15, 0.12)
 const SLEEVE := Color(0.10, 0.12, 0.085)
 
@@ -305,14 +305,13 @@ func _best_front() -> Dictionary:
 func _hand(rings: Array, axis: Vector3, f: Vector3, r: Vector3, bend: Array, palm: float, thumb: Array, arm: Vector3, to_trigger: Vector3) -> Node3D:
 	var on := func(ring: Dictionary, deg: float, out: float) -> Vector3:
 		return ring["c"] + f * (cos(deg_to_rad(deg)) * (ring["a"] + out)) + r * (sin(deg_to_rad(deg)) * (ring["b"] + out))
-	var glove := {}                         # kind of piece -> [corners, normals]
-	var pads := {}
-	var sleeve := {}
+	var glove := _skin()
+	var pads := _skin()
+	var sleeve := _skin()
 	var back: Vector3 = on.call(rings[1], palm, 0.016)
 	var wrist: Vector3 = back.lerp(on.call(rings[2], palm, 0.016), 0.5) + arm * 0.062
 	var across := (axis - arm * axis.dot(arm)).normalized()
-	var knuckles := []
-	var heels := []
+	var rows := [[], [], [], []]                               # the hand from its knuckles over its back to the wrist, four across
 	for i in 4:
 		var ring: Dictionary = rings[i]
 		var thick: float = FINGER * [1.0, 1.03, 1.0, 0.9][i]
@@ -322,97 +321,174 @@ func _hand(rings: Array, axis: Vector3, f: Vector3, r: Vector3, bend: Array, pal
 		if i == 0 and to_trigger != Vector3.INF:              # this one lies along the frame and on the trigger
 			var side := r * (thick + 0.006)
 			j = [j[0], j[0].lerp(to_trigger, 0.5) + side, to_trigger + side * 1.1 - f * 0.002, to_trigger - r * 0.004 + f * 0.007]
-		for k in 3:
-			_rod(glove, j[k], j[k + 1], thick * [1.08, 1.0, 0.94][k])
-		_ball(pads, j[0], thick * 1.28)
-		_ball(glove, j[1], thick * 1.08)
-		knuckles.append(j[0])
-		heels.append(on.call(ring, lerpf(bend[0], palm, 0.55), thick * 0.9))
-	for k in 16:                                               # the back of the hand and its heel, closed from finger to finger
-		var u := k / 5.0
-		var i0 := mini(int(u), 2)
-		var to := across * (u - 1.5) * 0.0125
-		_rod(glove, knuckles[i0].lerp(knuckles[i0 + 1], u - i0), wrist + to, FINGER * 1.22)
-		_rod(glove, heels[i0].lerp(heels[i0 + 1], u - i0), wrist + to * 0.8, FINGER * 1.25)
+		var heel: Vector3 = on.call(ring, lerpf(bend[0], palm, 0.55), thick * 0.95)
+		var at_wrist := wrist + across * (i - 1.5) * 0.0074 + arm * 0.012
+		rows[0].append(j[0])
+		rows[1].append(heel)
+		rows[2].append(heel.lerp(at_wrist, 0.55) + (heel - ring["c"]).normalized() * 0.003)
+		rows[3].append(at_wrist)
+		_finger(glove, [j[0].lerp(heel, 0.45), j[0], j[1], j[2], j[3]], [thick * 0.95, thick * 1.14, thick * 1.06, thick * 1.0, thick * 0.88])
+		var up: Vector3 = (j[0] - ring["c"]).normalized()     # a pad on each knuckle and on the first joint
+		_finger(pads, [j[0].lerp(heel, 0.42) + up * 0.0030, j[0] + up * 0.0036, j[0].lerp(j[1], 0.32) + up * 0.0022], [thick * 0.70, thick * 0.92, thick * 0.66])
+	_back_of_hand(glove, rows)
 	var t0: Vector3 = on.call(rings[0], thumb[0], FINGER * 1.1) - axis * 0.004
-	var t1: Vector3 = on.call(rings[0], thumb[1], FINGER * 1.05) - axis * 0.012 
+	var t1: Vector3 = on.call(rings[0], thumb[1], FINGER * 1.05) - axis * 0.012
 	var t2: Vector3 = on.call(rings[0], thumb[2], FINGER) - axis * 0.012 + (f if absf(axis.y) > 0.5 else -axis) * 0.016
-	_rod(glove, wrist, t0, 0.0135)
-	_rod(glove, t0, t1, 0.0108)
-	_rod(glove, t1, t2, 0.0098)
-	_rod(pads, wrist - arm * 0.004, wrist + arm * 0.022, 0.0265)                                    # strap
-	_cone(sleeve, wrist + arm * 0.018, wrist + arm * 0.50)
+	_finger(glove, [rows[2][1], rows[2][0].lerp(t0, 0.5), t0, t1, t2], [0.0120, 0.0142, 0.0124, 0.0108, 0.0092])
+	_arm(glove, pads, sleeve, wrist, arm, across)
 	var n := Node3D.new()
-	for s in [[glove, GLOVE, 0.62], [pads, PAD, 0.8], [sleeve, SLEEVE, 0.95]]:
-		var mi := MeshInstance3D.new()
-		mi.mesh = ArrayMesh.new()
-		for kind in s[0]:
-			var arr := []
-			arr.resize(Mesh.ARRAY_MAX)
-			arr[Mesh.ARRAY_VERTEX] = s[0][kind][0]
-			arr[Mesh.ARRAY_NORMAL] = s[0][kind][1]
-			arr[Mesh.ARRAY_INDEX] = _corners(kind, s[0][kind][0].size())
-			mi.mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-		var m := StandardMaterial3D.new()
-		m.albedo_color = s[1]
-		m.roughness = s[2]
-		m.metallic_specular = 0.25
-		mi.material_override = m
-		n.add_child(mi)
+	for s in [[glove, GLOVE, 0.78, 190.0], [pads, PAD, 0.8, 260.0], [sleeve, SLEEVE, 0.95, 120.0]]:
+		n.add_child(_cover(s[0], s[1], s[2], s[3]))
 	n.set_meta("rings", rings)
 	n.set_meta("axis", axis)
 	n.set_meta("fwd", f)
 	return n
 
-static func _frame(a: Vector3, b: Vector3) -> Transform3D:
-	var y := (b - a).normalized()
-	if y.length() < 0.5:
-		y = Vector3.UP
-	var x := y.cross(Vector3.RIGHT if absf(y.x) < 0.8 else Vector3.UP).normalized()
-	return Transform3D(Basis(x, y, x.cross(y)), (a + b) * 0.5)
+# A hand is a few skins, each drawn as rows of corners: a skin is {corners, their order}.
 
-## A hand is a pile of balls and tubes. One of each is worked out once; the copies are moved into place whole.
-static var _ones := {}                  # kind -> [corners, normals, order of the corners for as many as were needed]
+static func _skin() -> Dictionary:
+	return {"v": PackedVector3Array(), "i": PackedInt32Array()}
 
-static func _one(kind: String) -> Array:
-	if not _ones.has(kind):
-		var m: PrimitiveMesh = SphereMesh.new() if kind == "ball" else CylinderMesh.new()
-		var v: Dictionary = {"ball": {"radius": 1.0, "height": 2.0, "radial_segments": 12, "rings": 6},
-			"rod": {"top_radius": 1.0, "bottom_radius": 1.0, "height": 1.0, "radial_segments": 12, "rings": 1, "cap_top": false, "cap_bottom": false},
-			"cone": {"top_radius": 0.060, "bottom_radius": 0.031, "height": 1.0, "radial_segments": 20, "rings": 1}}[kind]
-		for k in v:
-			m.set(k, v[k])
-		var arr := m.get_mesh_arrays()
-		_ones[kind] = [arr[Mesh.ARRAY_VERTEX], arr[Mesh.ARRAY_NORMAL], arr[Mesh.ARRAY_INDEX], arr[Mesh.ARRAY_INDEX].size()]
-	return _ones[kind]
+## Sew closed rows of equally many corners together, one after the other.
+static func _sew(skin: Dictionary, rows: Array) -> void:
+	var from: int = skin["v"].size()
+	var n: int = rows[0].size()
+	var order := PackedInt32Array()
+	for k in rows.size():
+		skin["v"].append_array(rows[k])
+		if k == 0:
+			continue
+		var a := from + (k - 1) * n
+		for i in n:
+			var i2 := (i + 1) % n
+			order.append_array([a + i, a + n + i, a + i2, a + i2, a + n + i, a + n + i2])
+	var v: PackedVector3Array = skin["v"]                      # which way round it was sewn: outside must be outside
+	var c: Vector3 = v[from]
+	var volume := 0.0
+	for k in range(0, order.size(), 3):
+		volume += (v[order[k]] - c).dot((v[order[k + 1]] - c).cross(v[order[k + 2]] - c))
+	if volume > 0.0:
+		order.reverse()
+	skin["i"].append_array(order)
 
-static func _corners(kind: String, corners: int) -> PackedInt32Array:
-	var one := _one(kind)
-	var n: int = corners / one[0].size()
-	while one[2].size() < n * one[3]:
-		var from: int = one[2].size() / one[3] * one[0].size()
-		for i in one[3]:
-			one[2].append(one[2][i] + from)
-	return one[2].slice(0, n * one[3])
+static func _curve(p: Array, u: float):                # through all the points, evenly in u from 0 to 1; points or numbers
+	var x := clampf(u, 0.0, 1.0) * (p.size() - 1)
+	var k := mini(int(x), p.size() - 2)
+	return cubic_interpolate(p[k], p[k + 1], p[maxi(k - 1, 0)], p[mini(k + 2, p.size() - 1)], x - k) if p[0] is float else \
+		(p[k] as Vector3).cubic_interpolate(p[k + 1], p[maxi(k - 1, 0)], p[mini(k + 2, p.size() - 1)], x - k)
 
-func _put(pile: Dictionary, kind: String, at: Transform3D, turn: Basis) -> void:
-	if not pile.has(kind):
-		pile[kind] = [PackedVector3Array(), PackedVector3Array()]
-	pile[kind][0].append_array(at * (_one(kind)[0] as PackedVector3Array))
-	pile[kind][1].append_array(Transform3D(turn, Vector3.ZERO) * (_one(kind)[1] as PackedVector3Array))
+## A bent tube with round ends through `at`, as thick as `thick` says at each point.
+static func _finger(skin: Dictionary, at: Array, thick: Array) -> void:
+	const AROUND := 14
+	var steps := (at.size() - 1) * 5
+	var rows := []
+	var side := Vector3.ZERO
+	for k in range(-3, steps + 4):
+		var u := clampf(float(k) / steps, 0.0, 1.0)
+		var c: Vector3 = _curve(at, u)
+		var d: Vector3 = (_curve(at, minf(u + 0.02, 1.0)) - _curve(at, maxf(u - 0.02, 0.0))).normalized()
+		var r: float = _curve(thick, u)
+		var past: float = maxf(0.0, maxf(-k, k - steps)) / 3.0        # the round end
+		if past > 0.0:
+			c += d * (signf(k) * sin(past * PI * 0.5) * r)
+			r *= maxf(cos(past * PI * 0.5), 0.02)
+		if side == Vector3.ZERO:
+			side = d.cross(Vector3.RIGHT if absf(d.x) < 0.8 else Vector3.UP).normalized()
+		side = (side - d * side.dot(d)).normalized()
+		var other := d.cross(side)
+		var row := PackedVector3Array()
+		for i in AROUND:
+			var a := TAU * i / AROUND
+			row.append(c + (side * cos(a) + other * sin(a)) * r)
+		rows.append(row)
+	_sew(skin, rows)
 
-func _rod(pile: Dictionary, a: Vector3, b: Vector3, r: float) -> void:
-	var at := _frame(a, b)
-	_put(pile, "rod", Transform3D(at.basis * Basis.from_scale(Vector3(r, a.distance_to(b), r)), at.origin), at.basis)
-	_ball(pile, a, r)
-	_ball(pile, b, r)
+## One smooth slab from the four knuckles over the back of the hand into the wrist.
+static func _back_of_hand(skin: Dictionary, rows: Array) -> void:
+	const ACROSS := 9
+	const ALONG := 14
+	var out := []
+	for k in ALONG + 1:
+		var u := float(k) / ALONG
+		var pts := []
+		var ahead := []
+		for i in 4:
+			var line := [rows[0][i], rows[1][i], rows[2][i], rows[3][i]]
+			pts.append(_curve(line, u))
+			ahead.append(_curve(line, minf(u + 0.03, 1.0)) - _curve(line, maxf(u - 0.03, 0.0)))
+		var thick: float = _curve([FINGER * 1.16, FINGER * 1.42, 0.0148, 0.0172], u) * (0.55 if k == 0 else 1.0)
+		var top := PackedVector3Array()
+		var low := PackedVector3Array()
+		var ends := []
+		for i in ACROSS:
+			var v := float(i) / (ACROSS - 1)
+			var c: Vector3 = _curve(pts, v)
+			var along: Vector3 = _curve(pts, minf(v + 0.05, 1.0)) - _curve(pts, maxf(v - 0.05, 0.0))
+			var up: Vector3 = (_curve(ahead, v) as Vector3).cross(along).normalized()
+			top.append(c + up * thick)
+			low.append(c - up * thick)
+			if i == 0 or i == ACROSS - 1:
+				ends.append([c, up, along.normalized() * (-1.0 if i == 0 else 1.0)])
+		var row := top.duplicate()
+		for i in [1, 2, 3, 4]:
+			var a: float = PI * i / 5.0
+			row.append(ends[1][0] + (ends[1][1] * cos(a) + ends[1][2] * sin(a)) * thick)
+		low.reverse()
+		row.append_array(low)
+		for i in [1, 2, 3, 4]:
+			var a: float = PI * i / 5.0
+			row.append(ends[0][0] + (-ends[0][1] * cos(a) + ends[0][2] * sin(a)) * thick)
+		out.append(row)
+	_sew(skin, out)
 
-func _ball(pile: Dictionary, at: Vector3, r: float) -> void:
-	_put(pile, "ball", Transform3D(Basis.from_scale(Vector3.ONE * r), at), Basis.IDENTITY)
+## The cuff of the glove with its strap, and a sleeve that lies in folds.
+static func _arm(glove: Dictionary, pads: Dictionary, sleeve: Dictionary, wrist: Vector3, arm: Vector3, across: Vector3) -> void:
+	var up := arm.cross(across).normalized()
+	var tube := func(skin: Dictionary, prof: Array, folds: float) -> void:        # [how far up the arm, half width]
+		var rows := []
+		for k in prof.size():
+			var row := PackedVector3Array()
+			for i in 24:
+				var a := TAU * i / 24.0
+				var w: float = prof[k][1] * (1.0 + folds * (sin(k * 1.9 + sin(a + k * 0.7) * 1.6) + 0.6 * sin(a * 3.0 + k * 2.3)))
+				row.append(wrist + arm * prof[k][0] + across * cos(a) * w * 1.08 + up * sin(a) * w * 0.86)
+			rows.append(row)
+		_sew(skin, rows)
+	tube.call(glove, [[-0.012, 0.020], [-0.004, 0.0262], [0.010, 0.0275], [0.024, 0.0295], [0.036, 0.0322], [0.040, 0.0318], [0.040, 0.026]], 0.0)
+	tube.call(pads, [[0.002, 0.024], [0.002, 0.0288], [0.004, 0.0296], [0.018, 0.0308], [0.020, 0.0304], [0.020, 0.025]], 0.0)
+	var prof := [[0.030, 0.020], [0.030, 0.0350], [0.033, 0.0372], [0.040, 0.0374], [0.043, 0.0352]]
+	for k in 22:
+		prof.append([0.046 + k * 0.021, 0.0352 + k * 0.0013])
+	tube.call(sleeve, prof, 0.022)
 
-func _cone(pile: Dictionary, a: Vector3, b: Vector3) -> void:
-	var at := _frame(a, b)
-	_put(pile, "cone", Transform3D(at.basis * Basis.from_scale(Vector3(1.0, a.distance_to(b), 1.0)), at.origin), at.basis)
+static func _cover(skin: Dictionary, c: Color, rough: float, weave: float) -> MeshInstance3D:
+	var v: PackedVector3Array = skin["v"]
+	var order: PackedInt32Array = skin["i"]
+	var normals := PackedVector3Array()
+	normals.resize(v.size())
+	for k in range(0, order.size(), 3):
+		var face := (v[order[k + 2]] - v[order[k]]).cross(v[order[k + 1]] - v[order[k]])
+		normals[order[k]] += face
+		normals[order[k + 1]] += face
+		normals[order[k + 2]] += face
+	for k in normals.size():
+		normals[k] = normals[k].normalized()
+	var arr := []
+	arr.resize(Mesh.ARRAY_MAX)
+	arr[Mesh.ARRAY_VERTEX] = v
+	arr[Mesh.ARRAY_NORMAL] = normals
+	arr[Mesh.ARRAY_INDEX] = order
+	var mi := MeshInstance3D.new()
+	mi.mesh = ArrayMesh.new()
+	mi.mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	var m := StandardMaterial3D.new()
+	m.albedo_color = c
+	m.roughness = rough
+	m.metallic_specular = 0.25
+	Mats._grain(m, "fine", 1.6, weave)
+	m.roughness_texture = null
+	mi.material_override = m
+	return mi
 
 # ---------------------------------------------------------------- moving them
 
