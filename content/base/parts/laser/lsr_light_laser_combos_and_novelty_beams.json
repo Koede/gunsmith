@@ -88,7 +88,7 @@
   "rarity": 0,
   "price": 90,
   "complexity": 1,
-  "special": "Disco Beam: draws attention (Distract +1)",
+  "special": "Disco Beam: draws attention",
   "category": "laser",
   "kind": "part",
   "requires": [],

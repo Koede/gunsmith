@@ -351,7 +351,7 @@
    "also_fits": []
   },
   "mass_kg": 0.12,
-  "special": "First shot Rcl-2; recharges in 4s",
+  "special": "First shot recoil -2; recharges in 4s",
   "category": "muzzle_device",
   "kind": "part",
   "requires": [],
@@ -373,13 +373,44 @@
   "desc": "Rotating cap with two devices",
   "impl": "S",
   "modifiers": [],
+  "settings": [
+   {
+    "id": "brake",
+    "label": "Brake",
+    "default": true,
+    "modifiers": [
+     {
+      "stat": "recoil_v",
+      "op": "mul_pct",
+      "value": -12,
+      "label": "Switch-Cap Device"
+     },
+     {
+      "stat": "recoil_h",
+      "op": "mul_pct",
+      "value": -12,
+      "label": "Switch-Cap Device"
+     },
+     {
+      "stat": "noise",
+      "op": "add",
+      "value": 8,
+      "label": "Switch-Cap Device"
+     }
+    ]
+   },
+   {
+    "id": "hider",
+    "label": "Hider",
+    "deferred": [
+     "physics.flash_scale x0.62"
+    ]
+   }
+  ],
   "handling": {
    "toggle_time_s": 1
   },
   "tags": [],
-  "deferred": [
-   "settings [{\"id\":\"brake\",\"label\":\"Brake\",\"default\":true,\"modifiers\":[\"recoil_v mul_pct -12\",\"recoil_h mul_pct -12\",\"noise add +8\"]},{\"id\":\"hider\",\"label\":\"Hider\",\"modifiers\":[\"physics.flash_scale x0.62\"]}]"
-  ],
   "fits": {
    "type": "muzzle",
    "standard": "thr_m",

@@ -397,7 +397,7 @@
     "role": "piggy"
    }
   ],
-  "special": "Braced bonus: +1 Acc when braced, with Prlx noise when unbraced.",
+  "special": "Braced bonus: +1 accuracy when braced, with parallax noise when unbraced.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -486,7 +486,7 @@
     "role": "piggy"
    }
   ],
-  "special": "Ranging read: 1 s hold gives the range, so the next shot gets +2 Acc.",
+  "special": "Ranging read: 1 s hold gives the range, so the next shot gets +2 accuracy.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -565,7 +565,7 @@
     "role": "piggy"
    }
   ],
-  "special": "Quick eye: extra ADS during the first 2 s.",
+  "special": "Quick eye: extra aiming during the first 2 s.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -754,7 +754,7 @@
     "role": "piggy"
    }
   ],
-  "special": "Worn in: gains +1 Acc after 30 shots on the same weapon.",
+  "special": "Worn in: gains +1 accuracy after 30 shots on the same weapon.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -837,7 +837,7 @@
     "role": "piggy"
    }
   ],
-  "special": "Tunnel sight: Acc bonus is lost while moving.",
+  "special": "Tunnel sight: accuracy bonus is lost while moving.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -1041,6 +1041,21 @@
     "full"
    ]
   },
+  "settings": [
+   {
+    "id": "cam_a",
+    "label": "Cam a",
+    "default": true
+   },
+   {
+    "id": "cam_b",
+    "label": "Cam b"
+   },
+   {
+    "id": "cam_c",
+    "label": "Cam c"
+   }
+  ],
   "tags": [
    "rk_scope",
    "reticle_slot",
@@ -1049,7 +1064,6 @@
    "rings"
   ],
   "deferred": [
-   "settings [{\"id\":\"cam_a\",\"default\":true},{\"id\":\"cam_b\"},{\"id\":\"cam_c\"}]",
    "each setting maps to one caliber family (`zero_profiles` order)",
    "cam_family_match` is true when the selected setting's family equals the active unit family, and that is when the Stats Rng +2 applies only while it is true"
   ],
@@ -1091,7 +1105,7 @@
     "role": "piggy"
    }
   ],
-  "special": "Multi-caliber: swap the active cam in 1 action. A matching family gets Rng +2.",
+  "special": "Multi-caliber: swap the active cam in 1 action. A matching family gets range +2.",
   "category": "optic",
   "kind": "part",
   "requires": [],

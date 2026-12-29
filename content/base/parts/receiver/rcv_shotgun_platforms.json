@@ -38,6 +38,7 @@
    "mode:manual",
    "muzzle_mount",
    "stock_mount",
+   "tube_stock",
    "tube_under"
   ],
   "deferred": [
@@ -56,7 +57,7 @@
   "rarity": 0,
   "price": 380,
   "complexity": 4,
-  "special": "Pump Rhythm: a well-timed pump gives ROF +1",
+  "special": "Pump Rhythm: a well-timed pump gives fire rate +1",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -160,6 +161,15 @@
      "cut_m",
      "dovetail"
     ]
+   },
+   {
+    "id": "handguard",
+    "type": "handguard",
+    "standard": "hg_p",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_handguard",
+    "role": "handguard"
    }
   ],
   "span": 1,
@@ -218,6 +228,7 @@
    "cycle:gas",
    "fam:shot",
    "feed:tube",
+   "hammer_fired",
    "layout:conventional",
    "mode:semi",
    "muzzle_mount",
@@ -244,7 +255,7 @@
     "semi"
    ]
   },
-  "special": "Load Picky: weak loads cause Rel -1, heavy loads cycle fine",
+  "special": "Load Picky: weak loads cause reliability -1, heavy loads cycle fine",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -407,10 +418,24 @@
     }
    }
   ],
+  "settings": [
+   {
+    "id": "both",
+    "label": "Both",
+    "default": true,
+    "link": "linked:fu_1"
+   },
+   {
+    "id": "single",
+    "label": "Single",
+    "link": "selector"
+   }
+  ],
   "tags": [
    "class:shotgun",
    "cycle:manual",
    "fam:shot",
+   "feed:break",
    "feed:internal",
    "layout:break_action",
    "mode:manual",
@@ -418,7 +443,6 @@
    "stock_mount"
   ],
   "deferred": [
-   "settings [{\"id\":\"both\",\"default\":true,\"link\":\"linked:fu_1\"},{\"id\":\"single\",\"link\":\"selector\"}]",
    "Double Blast: setting `both` fires both units on one pull at the wider spread",
    "linked_fire` is true during that pull",
    "no slot: `bolt`, `ejection_port`"
@@ -515,24 +539,6 @@
     "also_accepts": [
      "stk_a"
     ]
-   },
-   {
-    "id": "bolt",
-    "type": "bolt",
-    "standard": "bolt_a",
-    "rule": "required",
-    "capacity": 1,
-    "anchor": "slot_bolt",
-    "role": "bolt"
-   },
-   {
-    "id": "ejection_port",
-    "type": "ejection_port",
-    "standard": "port_a",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_ejection_port",
-    "role": "port"
    },
    {
     "id": "optic_cut",
@@ -736,15 +742,6 @@
      "cut_m",
      "dovetail"
     ]
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_h",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    }
   ],
   "special": "Spin-Up Spray: spread tightens after 3 shots",
@@ -769,6 +766,9 @@
    "steadiness": 44,
    "reload_time": 3.0
   },
+  "wells": [
+   "well_h"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -840,8 +840,17 @@
     "manual"
    ]
   },
-  "forbids": [],
-  "special": "Point-Blank Bonus: Dmg +2 within near range, extreme falloff beyond",
+  "forbids": [
+   {
+    "tag": "mid_barrel",
+    "scope": "subtree"
+   },
+   {
+    "tag": "long_barrel",
+    "scope": "subtree"
+   }
+  ],
+  "special": "Point-Blank Bonus: damage +2 within near range, extreme falloff beyond",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -944,6 +953,15 @@
      "cut_m",
      "dovetail"
     ]
+   },
+   {
+    "id": "handguard",
+    "type": "handguard",
+    "standard": "hg_p",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_handguard",
+    "role": "handguard"
    }
   ],
   "span": 1,
@@ -1132,6 +1150,15 @@
     "capacity": 3,
     "anchor": "slot_rail_top",
     "role": "rail_top"
+   },
+   {
+    "id": "handguard",
+    "type": "handguard",
+    "standard": "hg_p",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_handguard",
+    "role": "handguard"
    }
   ],
   "special": "Breach Round: +3 damage versus barriers and doors",
@@ -1324,6 +1351,15 @@
     "capacity": 3,
     "anchor": "slot_rail_top",
     "role": "rail_top"
+   },
+   {
+    "id": "handguard",
+    "type": "handguard",
+    "standard": "hg_p",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_handguard",
+    "role": "handguard"
    }
   ],
   "special": "Slug Lock: only slugs, with a precise pattern",
@@ -1391,6 +1427,7 @@
    "class:shotgun",
    "cycle:manual",
    "fam:shot",
+   "feed:cylinder",
    "feed:internal",
    "layout:revolver",
    "mixed_chambers",
@@ -1563,6 +1600,7 @@
    "cycle:lever",
    "fam:shot",
    "feed:tube",
+   "hammer_fired",
    "layout:lever",
    "mode:manual",
    "muzzle_mount",
@@ -1591,7 +1629,7 @@
     "manual"
    ]
   },
-  "special": "Flip-Cock: a perfect spin-reload sets the next shell to Dmg +1",
+  "special": "Flip-Cock: a perfect spin-reload sets the next shell to damage +1",
   "category": "receiver",
   "kind": "part",
   "requires": [],

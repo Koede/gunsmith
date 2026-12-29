@@ -371,9 +371,20 @@
   "desc": "Folds away",
   "impl": "S",
   "modifiers": [],
+  "settings": [
+   {
+    "id": "deployed",
+    "label": "Deployed",
+    "default": true
+   },
+   {
+    "id": "folded",
+    "label": "Folded",
+    "span": 0
+   }
+  ],
   "tags": [],
   "deferred": [
-   "settings [{\"id\":\"deployed\",\"default\":true},{\"id\":\"folded\",\"span\":0}]",
    "Flat: while `folded` the part has `span` 0 and holds no position"
   ],
   "kind": "extender",

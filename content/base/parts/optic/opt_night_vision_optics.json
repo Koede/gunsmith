@@ -281,7 +281,7 @@
     "role": "opt_acc"
    }
   ],
-  "special": "Grain noise: random flickers cost Acc -1 for 1 s.",
+  "special": "Grain noise: random flickers cost accuracy -1 for 1 s.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -415,7 +415,7 @@
     "role": "opt_acc"
    }
   ],
-  "special": "Eye strain: after 2 minutes, ADS -1 until a rest.",
+  "special": "Eye strain: after 2 minutes, aiming -1 until a rest.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -575,13 +575,34 @@
    "ads_mult": 1.0,
    "eye_relief_tol_m": 0.03
   },
+  "settings": [
+   {
+    "id": "budget",
+    "label": "Budget",
+    "default": true
+   },
+   {
+    "id": "prime",
+    "label": "Prime",
+    "modifiers": [
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": -8,
+      "label": "Tube Swap NV",
+      "state": {
+       "light_level": "dim"
+      }
+     }
+    ]
+   }
+  ],
   "tags": [
    "electronic",
    "night_vision",
    "tube_slot"
   ],
   "deferred": [
-   "settings [{\"id\":\"budget\",\"default\":true},{\"id\":\"prime\",\"modifiers\":[\"spread mul_pct -8 @light_level=dim\"]}]",
    "the tube is chosen at the workbench"
   ],
   "fits": {
@@ -671,7 +692,7 @@
     "role": "opt_acc"
    }
   ],
-  "special": "Eye seal: no glow leaks, but ER -1.",
+  "special": "Eye seal: no glow leaks, but eye relief -1.",
   "category": "optic",
   "kind": "part",
   "requires": [],

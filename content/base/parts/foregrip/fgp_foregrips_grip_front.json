@@ -98,7 +98,7 @@
   "requires": [
    "rail_under"
   ],
-  "special": "Fast Aim: ADS time -8%",
+  "special": "Fast Aim: aiming time -8%",
   "category": "foregrip",
   "kind": "part",
   "forbids": [],
@@ -172,6 +172,20 @@
     "label": "Fold-Away Pistol"
    }
   ],
+  "settings": [
+   {
+    "id": "deployed",
+    "label": "Deployed",
+    "default": true
+   },
+   {
+    "id": "folded",
+    "label": "Folded",
+    "deferred": [
+     "handling.profile_pct -100"
+    ]
+   }
+  ],
   "handling": {
    "swap_s": 0.3
   },
@@ -179,7 +193,6 @@
    "compact_state"
   ],
   "deferred": [
-   "settings [{\"id\":\"deployed\",\"default\":true},{\"id\":\"folded\",\"modifiers\":[\"handling.profile_pct -100\"]}]",
    "while folded the part adds tag `compact_state` (setting `tags_add`)"
   ],
   "fits": {
@@ -287,8 +300,7 @@
   "price": 45,
   "complexity": 1,
   "requires": [
-   "rail_under",
-   "heavy_barrel"
+   "rail_under"
   ],
   "special": "Heavy Hold: bonus applies only on Heavy-barrel builds",
   "category": "foregrip",
@@ -308,13 +320,47 @@
   "desc": "Grip slides along its own rail",
   "impl": "S",
   "modifiers": [],
+  "settings": [
+   {
+    "id": "back",
+    "label": "Back",
+    "modifiers": [
+     {
+      "stat": "handling",
+      "op": "add",
+      "value": 3.75,
+      "label": "Slideway Grip"
+     }
+    ]
+   },
+   {
+    "id": "mid",
+    "label": "Mid",
+    "default": true
+   },
+   {
+    "id": "front",
+    "label": "Front",
+    "modifiers": [
+     {
+      "stat": "recoil_v",
+      "op": "mul_pct",
+      "value": -12,
+      "label": "Slideway Grip"
+     },
+     {
+      "stat": "recoil_h",
+      "op": "mul_pct",
+      "value": -12,
+      "label": "Slideway Grip"
+     }
+    ]
+   }
+  ],
   "handling": {
    "swap_s": 0.3
   },
   "tags": [],
-  "deferred": [
-   "settings [{\"id\":\"back\",\"modifiers\":[\"handling add +3.75\"]},{\"id\":\"mid\",\"default\":true},{\"id\":\"front\",\"modifiers\":[\"recoil_v mul_pct -12\",\"recoil_h mul_pct -12\"]}]"
-  ],
   "fits": {
    "type": "foregrip",
    "standard": "rail_a",
@@ -327,7 +373,7 @@
   "requires": [
    "rail_under"
   ],
-  "special": "Position: back (Hnd+5), middle (neutral), front (Ctl+8); shift 0.3s",
+  "special": "Position: back (handling +5), middle (neutral), front (control +8); shift 0.3s",
   "category": "foregrip",
   "kind": "part",
   "forbids": [],
@@ -391,7 +437,7 @@
   "requires": [
    "rail_under"
   ],
-  "special": "Roll-Free: no wrist-roll penalty when strafing, but Stb-4 when still",
+  "special": "Roll-Free: no wrist-roll penalty when strafing, but steadiness -4 when still",
   "category": "foregrip",
   "kind": "part",
   "forbids": [],
@@ -438,7 +484,7 @@
   "requires": [
    "rail_under"
   ],
-  "special": "Looped: Stb+8 while kneeling or crouched",
+  "special": "Looped: steadiness +8 while kneeling or crouched",
   "category": "foregrip",
   "kind": "part",
   "forbids": [],
@@ -543,7 +589,7 @@
   "requires": [
    "rail_under"
   ],
-  "special": "Cold Hands: no Stb loss in cold weather",
+  "special": "Cold Hands: no steadiness loss in cold weather",
   "category": "foregrip",
   "kind": "part",
   "forbids": [],
@@ -603,7 +649,7 @@
   "requires": [
    "rail_under"
   ],
-  "special": "Inertia: mass resists flick, so ADS time +5% but turn sway -10%",
+  "special": "Inertia: mass resists flick, so aiming time +5% but turn sway -10%",
   "category": "foregrip",
   "kind": "part",
   "forbids": [],
@@ -621,14 +667,39 @@
   "desc": "Flips between vertical and angled",
   "impl": "S",
   "modifiers": [],
+  "settings": [
+   {
+    "id": "vertical",
+    "label": "Vertical",
+    "default": true,
+    "modifiers": [
+     {
+      "stat": "recoil_v",
+      "op": "mul_pct",
+      "value": -12,
+      "label": "Flip Grip"
+     },
+     {
+      "stat": "recoil_h",
+      "op": "mul_pct",
+      "value": -12,
+      "label": "Flip Grip"
+     }
+    ]
+   },
+   {
+    "id": "angled",
+    "label": "Angled",
+    "deferred": [
+     "handling.ads_mult 0.94"
+    ]
+   }
+  ],
   "handling": {
    "swap_s": 0.4
   },
   "tags": [
    "support_vertical"
-  ],
-  "deferred": [
-   "settings [{\"id\":\"vertical\",\"default\":true,\"modifiers\":[\"recoil_v mul_pct -12\",\"recoil_h mul_pct -12\"]},{\"id\":\"angled\",\"modifiers\":[\"handling.ads_mult 0.94\"]}]"
   ],
   "fits": {
    "type": "foregrip",
@@ -642,7 +713,7 @@
   "requires": [
    "rail_under"
   ],
-  "special": "Tilt-Out: toggle in 0.4s; vertical Ctl+8, angled ADS-time -6%",
+  "special": "Tilt-Out: toggle in 0.4s; vertical control +8, angled worse aimingtime -6%",
   "category": "foregrip",
   "kind": "part",
   "forbids": [],
@@ -689,7 +760,7 @@
   "requires": [
    "rail_under"
   ],
-  "special": "Prone Seat: Prone Stb+8, no effect standing",
+  "special": "Prone Seat: Prone steadiness +8, no effect standing",
   "category": "foregrip",
   "kind": "part",
   "forbids": [],

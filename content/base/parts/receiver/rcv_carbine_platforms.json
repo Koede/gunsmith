@@ -107,15 +107,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -235,6 +226,9 @@
    "steadiness": 46,
    "reload_time": 2.3
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -362,15 +356,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_s",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -490,6 +475,9 @@
    "steadiness": 46,
    "reload_time": 2.3
   },
+  "wells": [
+   "well_s"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -517,6 +505,8 @@
    "cycle:gas",
    "fam:inter",
    "feed:box",
+   "feed:enbloc",
+   "hammer_fired",
    "layout:conventional",
    "mode:semi",
    "muzzle_mount",
@@ -597,15 +587,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -727,6 +708,9 @@
    "steadiness": 46,
    "reload_time": 2.3
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -779,7 +763,6 @@
    "carry": 1
   },
   "tags": [
-   "buf_tube",
    "class:carbine",
    "cycle:gas",
    "fam:inter",
@@ -868,15 +851,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_fold",
@@ -943,15 +917,6 @@
     "role": "port"
    },
    {
-    "id": "buffer",
-    "type": "buffer",
-    "standard": "buf_a",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_buffer",
-    "role": "buffer"
-   },
-   {
     "id": "optic_cut",
     "type": "optic",
     "standard": "cut_l",
@@ -965,7 +930,7 @@
     ]
    }
   ],
-  "special": "Stock Fold: Hnd +1 more when folded, but Rec +1 while folded",
+  "special": "Stock Fold: handling +1 more when folded, but recoil +1 while folded",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -987,6 +952,9 @@
    "steadiness": 46,
    "reload_time": 2.3
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1100,15 +1068,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -1230,6 +1189,9 @@
    "steadiness": 46,
    "reload_time": 2.3
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1422,15 +1384,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_p",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -1519,7 +1472,7 @@
     ]
    }
   ],
-  "special": "Sustained Fire: Rec worsens by 1 every 10 shots held",
+  "special": "Sustained Fire: recoil worsens by 1 every 10 shots held",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -1541,6 +1494,9 @@
    "steadiness": 46,
    "reload_time": 2.3
   },
+  "wells": [
+   "well_p"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1568,6 +1524,7 @@
    "cycle:gas",
    "fam:inter",
    "feed:box",
+   "hammer_fired",
    "layout:conventional",
    "mode:semi",
    "muzzle_mount",
@@ -1649,15 +1606,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -1779,6 +1727,9 @@
    "steadiness": 46,
    "reload_time": 2.3
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1883,15 +1834,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -2040,6 +1982,9 @@
    "steadiness": 46,
    "reload_time": 2.3
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },

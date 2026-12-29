@@ -116,15 +116,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_h",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -214,7 +205,7 @@
     "role": "aux_point"
    }
   ],
-  "special": "Suppression: nearby targets get Acc reduced while it fires",
+  "special": "Suppression: nearby targets get accuracy reduced while it fires",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -363,15 +354,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_h",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -467,6 +449,10 @@
    "steadiness": 56,
    "reload_time": 6.5
   },
+  "wells": [
+   "well_h",
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -616,15 +602,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_h",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -714,7 +691,7 @@
     "role": "module"
    }
   ],
-  "special": "Spin-Up: ROF climbs over 1.5s, cooldown on release",
+  "special": "Spin-Up: fire rate climbs over 1.5s, cooldown on release",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -782,6 +759,7 @@
    "feed:belt",
    "layout:conventional",
    "mode:auto",
+   "mounted",
    "muzzle_mount",
    "stock_mount"
   ],
@@ -855,15 +833,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_h",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -1095,15 +1064,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_h",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -1215,6 +1175,10 @@
    "steadiness": 56,
    "reload_time": 6.5
   },
+  "wells": [
+   "well_h",
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std",
    "fu_2": "ext_bundle_std"
@@ -1336,15 +1300,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_h",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -1561,15 +1516,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_h",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -1665,6 +1611,10 @@
    "steadiness": 56,
    "reload_time": 6.5
   },
+  "wells": [
+   "well_h",
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1787,15 +1737,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_h",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -1948,7 +1889,7 @@
     "auto"
    ]
   },
-  "special": "Walk-Fire: no ADS penalty while walking",
+  "special": "Walk-Fire: no aiming penalty while walking",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -2009,15 +1950,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_h",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -2115,6 +2047,10 @@
    "steadiness": 56,
    "reload_time": 6.5
   },
+  "wells": [
+   "well_h",
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },

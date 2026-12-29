@@ -18,6 +18,9 @@
       },
       "feed": {
        "id": "mag_kestrel_30"
+      },
+      "pin": {
+       "id": "pin_ridge_hammer"
       }
      }
     },
@@ -43,9 +46,6 @@
     },
     "trigger_group": {
      "id": "trg_ridge_curve"
-    },
-    "hammer": {
-     "id": "pin_ridge_hammer"
     },
     "selector": {
      "id": "saf_ridge_selector"
@@ -78,6 +78,9 @@
       },
       "feed": {
        "id": "mag_kestrel_20"
+      },
+      "pin": {
+       "id": "pin_ridge_hammer"
       }
      }
     },
@@ -107,9 +110,6 @@
     "trigger_group": {
      "id": "trg_ridge_flat"
     },
-    "hammer": {
-     "id": "pin_ridge_hammer"
-    },
     "selector": {
      "id": "saf_ridge_selector"
     },
@@ -138,6 +138,9 @@
       },
       "feed": {
        "id": "mag_kestrel_20"
+      },
+      "pin": {
+       "id": "pin_ridge_hammer"
       }
      }
     },
@@ -163,9 +166,6 @@
     },
     "trigger_group": {
      "id": "trg_ridge_curve"
-    },
-    "hammer": {
-     "id": "pin_ridge_hammer"
     },
     "selector": {
      "id": "saf_ridge_selector"
@@ -198,6 +198,9 @@
       },
       "feed": {
        "id": "mag_hopper_60"
+      },
+      "pin": {
+       "id": "pin_ridge_hammer"
       }
      }
     },
@@ -232,9 +235,6 @@
     },
     "trigger_group": {
      "id": "trg_ridge_flat"
-    },
-    "hammer": {
-     "id": "pin_ridge_hammer"
     },
     "selector": {
      "id": "saf_ridge_selector"
@@ -280,6 +280,9 @@
       },
       "feed": {
        "id": "mag_kestrel_20"
+      },
+      "pin": {
+       "id": "pin_ridge_hammer"
       }
      }
     },
@@ -305,9 +308,6 @@
     },
     "trigger_group": {
      "id": "trg_ridge_curve"
-    },
-    "hammer": {
-     "id": "pin_ridge_hammer"
     },
     "selector": {
      "id": "saf_ridge_selector"
@@ -340,6 +340,9 @@
       },
       "feed": {
        "id": "mag_kestrel_clear30"
+      },
+      "pin": {
+       "id": "pin_ridge_hammer"
       }
      }
     },
@@ -365,9 +368,6 @@
     },
     "trigger_group": {
      "id": "trg_ridge_curve"
-    },
-    "hammer": {
-     "id": "pin_ridge_hammer"
     },
     "selector": {
      "id": "saf_ridge_selector"

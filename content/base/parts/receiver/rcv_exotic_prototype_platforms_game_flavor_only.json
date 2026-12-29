@@ -50,8 +50,8 @@
    "the heat gauge shows the meter"
   ],
   "ammo": {
-   "accepts_families": [
-    "special"
+   "accepts": [
+    "cal_cell"
    ]
   },
   "class": "exotic",
@@ -124,15 +124,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_s",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -215,6 +206,9 @@
    "steadiness": 50,
    "reload_time": 2.5
   },
+  "wells": [
+   "well_s"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -266,8 +260,8 @@
    "releasing before 0.5 s fires an uncharged shot"
   ],
   "ammo": {
-   "accepts_families": [
-    "special"
+   "accepts": [
+    "cal_coil"
    ]
   },
   "class": "exotic",
@@ -340,15 +334,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_s",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -431,6 +416,9 @@
    "steadiness": 50,
    "reload_time": 2.5
   },
+  "wells": [
+   "well_s"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -542,15 +530,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_s",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -649,6 +628,9 @@
    "steadiness": 50,
    "reload_time": 2.5
   },
+  "wells": [
+   "well_s"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -688,8 +670,9 @@
    "deferred: Homing Lock needs a mark from a Marker Pellet (a deferred effect), so `target_marked` stays false"
   ],
   "ammo": {
-   "accepts_families": [
-    "special"
+   "accepts": [
+    "cal_marker",
+    "cal_dartcap"
    ]
   },
   "class": "exotic",
@@ -758,15 +741,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_s",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -867,6 +841,9 @@
    "steadiness": 50,
    "reload_time": 2.5
   },
+  "wells": [
+   "well_s"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -893,6 +870,21 @@
     "inter"
    ]
   },
+  "settings": [
+   {
+    "id": "pistol_form",
+    "label": "Pistol form",
+    "default": true,
+    "class": "pistol",
+    "family": "pistol"
+   },
+   {
+    "id": "rifle_form",
+    "label": "Rifle form",
+    "class": "rifle",
+    "family": "inter"
+   }
+  ],
   "handling": {
    "swap_s": 2.0
   },
@@ -908,7 +900,6 @@
    "stock_mount"
   ],
   "deferred": [
-   "settings [{\"id\":\"pistol_form\",\"default\":true,\"class\":\"pistol\",\"family\":\"pistol\"},{\"id\":\"rifle_form\",\"class\":\"rifle\",\"family\":\"inter\"}]",
    "Shift: each form sets the class (`weight_ref`, `base_stats`) and the active family of the unit"
   ],
   "class": "exotic",
@@ -984,15 +975,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_s",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -1077,6 +1059,10 @@
    "steadiness": 50,
    "reload_time": 2.5
   },
+  "wells": [
+   "well_s",
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1118,6 +1104,19 @@
     "shot"
    ]
   },
+  "settings": [
+   {
+    "id": "unit_1",
+    "label": "Unit 1",
+    "link": "selector:a",
+    "default": true
+   },
+   {
+    "id": "unit_2",
+    "label": "Unit 2",
+    "link": "selector:b"
+   }
+  ],
   "tags": [
    "class:exotic",
    "cycle:manual",
@@ -1131,7 +1130,6 @@
    "stock_mount"
   ],
   "deferred": [
-   "settings [{\"id\":\"unit_1\",\"link\":\"selector:a\"},{\"id\":\"unit_2\",\"link\":\"selector:b\"}]",
    "Dual Fire: `fu_1` accepts the `pistol` family only and `fu_2` the `shot` family only",
    "the setting picks which unit the trigger fires"
   ],
@@ -1155,7 +1153,10 @@
     "rule": "required",
     "capacity": 1,
     "anchor": "slot_fu_1",
-    "role": "fu_1"
+    "role": "fu_1",
+    "families": [
+     "pistol"
+    ]
    },
    {
     "id": "fu_2",
@@ -1164,7 +1165,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_fu_2",
-    "role": "unit"
+    "role": "unit",
+    "families": [
+     "shot"
+    ]
    },
    {
     "id": "trigger_group",
@@ -1210,15 +1214,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_s",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -1297,7 +1292,7 @@
     "role": "module"
    }
   ],
-  "special": "Dual Fire: left unit fam:pistol, right unit fam:shot, toggle",
+  "special": "Dual Fire: left unit pistol ammo, right unit shotgun ammo, toggle",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -1319,6 +1314,10 @@
    "steadiness": 50,
    "reload_time": 2.5
   },
+  "wells": [
+   "well_s",
+   "well_h"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std",
    "fu_2": "ext_bundle_std"
@@ -1438,15 +1437,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_s",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -1525,7 +1515,7 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_rail_side_l",
-    "role": "rail_side_l"
+    "role": "rail_side"
    },
    {
     "id": "rail_side_r",
@@ -1607,6 +1597,12 @@
    "steadiness": 50,
    "reload_time": 2.5
   },
+  "wells": [
+   "well_s",
+   "well_p",
+   "well_r",
+   "well_h"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1642,8 +1638,9 @@
    "the levels are stored"
   ],
   "ammo": {
-   "accepts_families": [
-    "special"
+   "accepts": [
+    "cal_dartcap",
+    "cal_marker"
    ]
   },
   "class": "exotic",
@@ -1712,15 +1709,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_s",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -1821,6 +1809,9 @@
    "steadiness": 50,
    "reload_time": 2.5
   },
+  "wells": [
+   "well_s"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1944,15 +1935,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_s",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -2051,6 +2033,9 @@
    "steadiness": 50,
    "reload_time": 2.5
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },

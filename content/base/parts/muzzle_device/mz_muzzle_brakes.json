@@ -264,7 +264,7 @@
    "also_fits": []
   },
   "mass_kg": 0.12,
-  "special": "Acc bonus on rapid shots",
+  "special": "Accuracy bonus on rapid shots",
   "category": "muzzle_device",
   "kind": "part",
   "requires": [],
@@ -338,7 +338,7 @@
    "also_fits": []
   },
   "mass_kg": 0.18,
-  "special": "Rcl-4 when still, only Rcl-2 while moving",
+  "special": "Recoil -4 when still, only recoil -2 while moving",
   "category": "muzzle_device",
   "kind": "part",
   "requires": [],
@@ -623,21 +623,21 @@
    "also_fits": []
   },
   "mass_kg": 0.21,
-  "requires": [
+  "requires": [],
+  "special": "Anti-materiel loads only",
+  "category": "muzzle_device",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [
    {
     "tag": "fam:full",
     "scope": "fire_unit"
    },
    {
-    "tag": "heavy_bullet",
+    "tag": "fam:mag",
     "scope": "fire_unit"
    }
   ],
-  "special": "Anti-materiel loads only",
-  "category": "muzzle_device",
-  "kind": "part",
-  "forbids": [],
-  "requires_any": [],
   "scope": "build",
   "offers": [],
   "price": 100,

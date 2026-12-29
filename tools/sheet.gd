@@ -7,7 +7,7 @@ extends SceneTree
 ## --cols N  --cell WxH  --view yaw,pitch  --finish id  --xray  --anim 0..1  --explode 0..1  --lod 0..2
 
 var opt := {"cols": "4", "cell": "480x300", "view": "-32,16", "finish": "storm_grey", "anim": "0", "lod": "0"}
-var tiles := []
+var sights := []
 
 func _init() -> void:
 	var a := OS.get_cmdline_user_args()
@@ -65,7 +65,9 @@ func _run() -> void:
 			for w in late:                     # its slot belongs to a part that quick-fill chose
 				if not _try(build, build.root, w, true):
 					print("could not fit ", w)
+			sights.clear()
 			_place(build, build.root, holder, Transform3D.IDENTITY)
+			PartDB.hitch_to_slide(holder.get_child(0), sights)
 		else:
 			holder.add_child(PartDB.make_node(pid, opt["finish"]))
 		var bb := _finish_up(holder)
@@ -112,7 +114,7 @@ func _try(build: Build, node: Dictionary, pid: String, swap := false) -> bool:
 			return true
 	return false
 
-func _place(build: Build, node: Dictionary, parent: Node3D, xf: Transform3D, parent_part: Node3D = null) -> void:
+func _place(build: Build, node: Dictionary, parent: Node3D, xf: Transform3D, parent_part: Node3D = null, key := "") -> void:
 	var inst := PartDB.make_node(node["id"], opt["finish"])
 	inst.transform = xf * PartDB.anchor_transform(inst, "mount").affine_inverse()
 	parent.add_child(inst)
@@ -120,12 +122,17 @@ func _place(build: Build, node: Dictionary, parent: Node3D, xf: Transform3D, par
 	inst.set_meta("shell", shell)
 	for s in build.slots_of_node(node):
 		if node["children"].has(s["key"]):
-			var sx := PartDB.slot_transform(inst, s, parent_part, inst.transform)
+			var sx := PartDB.slot_transform(inst, s, parent_part, inst.transform, key)
 			var ex := float(opt.get("explode", "0"))
 			if ex > 0.0 and s["offer"]["type"] != "fire_unit":
 				var o := sx.origin.normalized() if sx.origin.length() > 0.01 else Vector3.UP
 				sx.origin += o * ex * 0.075
-			_place(build, node["children"][s["key"]], inst, sx, inst)
+			_place(build, node["children"][s["key"]], inst, sx, inst, s["key"])
+			PartDB.cover_own_part(parent if s["id"] == "pin" else inst, s["id"])
+			if s["id"] == "feed" and parent_part != null:
+				PartDB.share_feed(inst.get_child(-1), parent, parent_part, key)
+			if s["id"] in PartDB.ON_SLIDE:
+				sights.append(inst.get_child(-1))
 
 func _finish_up(n: Node) -> AABB:
 	var want := "lod" + String(opt["lod"])

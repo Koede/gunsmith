@@ -1,0 +1,170 @@
+[
+ {
+  "id": "hg_corncob_pump",
+  "name": "Corncob Pump",
+  "desc": "Pale turned pump cut into rows of kernels",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 4,
+    "label": "Corncob Pump"
+   }
+  ],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_p",
+   "also_fits": []
+  },
+  "tags": [],
+  "offers": [],
+  "mass_kg": 0.3,
+  "price": 80,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "handguard",
+  "kind": "part",
+  "part_family": "pump_forend",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2346,
+  "since": 3
+ },
+ {
+  "id": "hg_brick_pump",
+  "name": "Brick Pump",
+  "desc": "Square block with finger steps and a rail under its nose",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 5,
+    "label": "Brick Pump"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -2,
+    "label": "Brick Pump"
+   }
+  ],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_p",
+   "also_fits": []
+  },
+  "tags": [],
+  "offers": [
+   {
+    "id": "rail_under",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_under",
+    "role": "rail_under"
+   }
+  ],
+  "mass_kg": 0.42,
+  "price": 95,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "handguard",
+  "kind": "part",
+  "part_family": "pump_forend",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2347,
+  "since": 3
+ },
+ {
+  "id": "hg_half_shell_pump",
+  "name": "Half-Shell Pump",
+  "desc": "Alloy rods on three hoops, open to the air",
+  "modifiers": [
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Half-Shell Pump"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Half-Shell Pump"
+   }
+  ],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_p",
+   "also_fits": []
+  },
+  "tags": [],
+  "offers": [],
+  "mass_kg": 0.24,
+  "price": 100,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "handguard",
+  "kind": "part",
+  "part_family": "pump_forend",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2348,
+  "since": 3
+ },
+ {
+  "id": "hg_strap_pump",
+  "name": "Strap Pump",
+  "desc": "Short soft pump with a webbing strap over the hand",
+  "modifiers": [
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Strap Pump"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 5,
+    "label": "Strap Pump"
+   }
+  ],
+  "fits": {
+   "type": "handguard",
+   "standard": "hg_p",
+   "also_fits": []
+  },
+  "tags": [],
+  "offers": [],
+  "mass_kg": 0.33,
+  "price": 90,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "handguard",
+  "kind": "part",
+  "part_family": "pump_forend",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2349,
+  "since": 3
+ }
+]

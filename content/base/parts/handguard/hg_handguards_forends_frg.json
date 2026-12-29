@@ -65,6 +65,7 @@
   "requires_any": [],
   "scope": "build",
   "span": 1,
+  "length_mm": 232,
   "uid": 1639,
   "since": 1,
   "part_family": "hg_handguards_forends_frg"
@@ -82,7 +83,9 @@
     "label": "Slim Round Guard"
    }
   ],
-  "tags": [],
+  "tags": [
+   "rail_under"
+  ],
   "deferred": [
    "deferred: wide view while aiming (no FOV model for the gun body)"
   ],
@@ -106,6 +109,15 @@
     "role": "foregrip"
    },
    {
+    "id": "rail_under",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_under",
+    "role": "rail_under"
+   },
+   {
     "id": "rail_cover",
     "type": "rail_cover",
     "standard": "rail_a",
@@ -123,6 +135,7 @@
   "requires_any": [],
   "scope": "build",
   "span": 1,
+  "length_mm": 182,
   "uid": 1640,
   "since": 1,
   "part_family": "hg_handguards_forends_frg"
@@ -198,6 +211,7 @@
   "requires_any": [],
   "scope": "build",
   "span": 1,
+  "length_mm": 308,
   "uid": 1641,
   "since": 1,
   "part_family": "hg_handguards_forends_frg"
@@ -259,7 +273,9 @@
     }
    }
   ],
-  "tags": [],
+  "tags": [
+   "rail_under"
+  ],
   "fits": {
    "type": "handguard",
    "standard": "hg_a",
@@ -286,7 +302,7 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_rail_side_l",
-    "role": "rail_side_l"
+    "role": "rail_side"
    },
    {
     "id": "rail_side_r",
@@ -295,7 +311,7 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_rail_side_r",
-    "role": "rail_side_r"
+    "role": "rail_side"
    },
    {
     "id": "foregrip",
@@ -307,6 +323,15 @@
     "role": "foregrip"
    },
    {
+    "id": "rail_under",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_under",
+    "role": "rail_under"
+   },
+   {
     "id": "rail_cover",
     "type": "rail_cover",
     "standard": "rail_a",
@@ -316,7 +341,7 @@
     "role": "rail_cover"
    }
   ],
-  "special": "Overloaded: each attachment past the 4th adds Hnd-1",
+  "special": "Overloaded: each attachment past the 4th adds handling -1",
   "category": "handguard",
   "kind": "part",
   "requires": [],
@@ -324,6 +349,7 @@
   "requires_any": [],
   "scope": "build",
   "span": 1,
+  "length_mm": 236,
   "uid": 1642,
   "since": 1,
   "part_family": "hg_handguards_forends_frg"
@@ -377,6 +403,7 @@
   "requires_any": [],
   "scope": "build",
   "span": 1,
+  "length_mm": 296,
   "uid": 1643,
   "since": 1,
   "part_family": "hg_handguards_forends_frg"
@@ -426,7 +453,7 @@
     "role": "rail_cover"
    }
   ],
-  "special": "Chimney: Hat recovery +25% while stationary",
+  "special": "Chimney: heat recovery +25% while stationary",
   "category": "handguard",
   "kind": "part",
   "requires": [],
@@ -434,6 +461,7 @@
   "requires_any": [],
   "scope": "build",
   "span": 1,
+  "length_mm": 216,
   "uid": 1644,
   "since": 1,
   "part_family": "hg_handguards_forends_frg"
@@ -466,7 +494,9 @@
     }
    }
   ],
-  "tags": [],
+  "tags": [
+   "rail_under"
+  ],
   "fits": {
    "type": "handguard",
    "standard": "hg_b",
@@ -487,6 +517,15 @@
     "role": "foregrip"
    },
    {
+    "id": "rail_under",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_under",
+    "role": "rail_under"
+   },
+   {
     "id": "rail_cover",
     "type": "rail_cover",
     "standard": "rail_a",
@@ -496,7 +535,7 @@
     "role": "rail_cover"
    }
   ],
-  "special": "Corner-Cut: Hnd bonus doubled indoors",
+  "special": "Corner-Cut: handling bonus doubled indoors",
   "category": "handguard",
   "kind": "part",
   "requires": [],
@@ -504,6 +543,7 @@
   "requires_any": [],
   "scope": "build",
   "span": 1,
+  "length_mm": 154,
   "uid": 1645,
   "since": 1,
   "part_family": "hg_handguards_forends_frg"
@@ -572,7 +612,7 @@
     "role": "rail_cover"
    }
   ],
-  "special": "Long Lever: Stb bonus doubled while prone",
+  "special": "Long Lever: steadiness bonus doubled while prone",
   "category": "handguard",
   "kind": "part",
   "requires": [],
@@ -580,6 +620,7 @@
   "requires_any": [],
   "scope": "build",
   "span": 1,
+  "length_mm": 378,
   "uid": 1646,
   "since": 1,
   "part_family": "hg_handguards_forends_frg"
@@ -629,6 +670,7 @@
   "requires_any": [],
   "scope": "build",
   "span": 1,
+  "length_mm": 229,
   "uid": 1647,
   "since": 1,
   "part_family": "hg_handguards_forends_frg"
@@ -673,6 +715,7 @@
   "requires_any": [],
   "scope": "build",
   "span": 1,
+  "length_mm": 208,
   "uid": 1648,
   "since": 1,
   "part_family": "hg_handguards_forends_frg"
@@ -720,7 +763,7 @@
     "role": "rail_cover"
    }
   ],
-  "special": "Open Air: Hat recovery +30% when cooling, but heats faster",
+  "special": "Open Air: heat recovery +30% when cooling, but heats faster",
   "category": "handguard",
   "kind": "part",
   "requires": [],
@@ -728,6 +771,7 @@
   "requires_any": [],
   "scope": "build",
   "span": 1,
+  "length_mm": 222,
   "uid": 1649,
   "since": 1,
   "part_family": "hg_handguards_forends_frg"
@@ -738,9 +782,30 @@
   "desc": "Rail sections swap between slim and full",
   "impl": "S",
   "modifiers": [],
+  "settings": [
+   {
+    "id": "slim",
+    "label": "Slim",
+    "default": true,
+    "deferred": [
+     "mass_kg -0.1"
+    ]
+   },
+   {
+    "id": "full",
+    "label": "Full",
+    "modifiers": [
+     {
+      "stat": "handling",
+      "op": "add",
+      "value": -2.25,
+      "label": "Rail-Cam Transformer"
+     }
+    ]
+   }
+  ],
   "tags": [],
   "deferred": [
-   "settings [{\"id\":\"slim\",\"default\":true,\"modifiers\":[\"mass_kg -0.1\"]},{\"id\":\"full\",\"modifiers\":[\"handling add -2.25\"]}]",
    "toggling takes 1 s (`handling.swap_s` 1.0)"
   ],
   "fits": {
@@ -772,7 +837,7 @@
     "role": "rail_lattice"
    }
   ],
-  "special": "Toggle 1s: slim (Wt-0.1) or full (slots 4, Hnd-3)",
+  "special": "Toggle 1s: slim (weight -0.1) or full (slots 4, handling -3)",
   "category": "handguard",
   "kind": "part",
   "requires": [],
@@ -780,6 +845,7 @@
   "requires_any": [],
   "scope": "build",
   "span": 1,
+  "length_mm": 238,
   "uid": 1650,
   "since": 1,
   "part_family": "hg_handguards_forends_frg"
@@ -809,16 +875,14 @@
   "tags": [],
   "fits": {
    "type": "handguard",
-   "standard": "hg_a",
+   "standard": "hg_p",
    "also_fits": []
   },
   "mass_kg": 0.45,
   "rarity": 0,
   "price": 90,
   "complexity": 1,
-  "requires": [
-   "pump_class"
-  ],
+  "requires": [],
   "offers": [
    {
     "id": "rail_cover",
@@ -881,6 +945,7 @@
   "requires_any": [],
   "scope": "build",
   "span": 1,
+  "length_mm": 218,
   "uid": 1653,
   "since": 1,
   "part_family": "hg_handguards_forends_frg"
@@ -926,7 +991,7 @@
     "role": "rail_cover"
    }
   ],
-  "special": "Weather Seal: rain, mud and dust Rel penalties ignored",
+  "special": "Weather Seal: rain, mud and dust reliability penalties ignored",
   "category": "handguard",
   "kind": "part",
   "requires": [],
@@ -934,6 +999,7 @@
   "requires_any": [],
   "scope": "build",
   "span": 1,
+  "length_mm": 225,
   "uid": 1654,
   "since": 1,
   "part_family": "hg_handguards_forends_frg"
@@ -1009,6 +1075,7 @@
   "requires_any": [],
   "scope": "build",
   "span": 1,
+  "length_mm": 240,
   "uid": 1655,
   "since": 1,
   "part_family": "hg_handguards_forends_frg"

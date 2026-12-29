@@ -252,17 +252,16 @@ static func ext_ratchet_dial_mount(d: Draw) -> void:
 
 static func ext_rapid_swap_shuttle(d: Draw) -> void:
 	_collar(d, "metal", 12, 8)
-	d.z("metal").sec(Draw.oblong(0, 14, 60, 28, 90), 6, 16, 1.4, [d.circ(0, 0, 4.6, 16)])
-	d.z("steel_dark").cz(11, 14, -15, 15, 3.4, 0.6)
-	# two short devices ride on the plate
-	B.tube(d.z("nickel"), [16, 11, 40, 11, 42, 10], 4.6, 30)
-	for i in 4:
-		d.z("hole").at(28, 0, 0, i * 45.0 + 22).cy(0, 0, 10, 11.2, 2.4, 0).home()
-	d.at(0, 28, 0)
-	d.z("metal").tube(16, 46, 11, 5, 0, 0, 1)
-	for i in 3:
-		d.z("copper").tube(22 + i * 7, 25 + i * 7, 11.6, 10)
-	d.home()
+	d.z("metal").sec(Draw.oblong(0, 22, 74, 28, 90), 6, 16, 1.4, [d.circ(0, 0, 4.6, 16)])
+	d.z("steel_dark").cz(11, 22, -15, 15, 3.4, 0.6)
+	# a threaded stub at each end of the plate; the devices are parts of their own
+	for y in [0.0, 44.0]:
+		d.z("nickel").tube(16, 20, 9.4, 4.6, y, 0, 0.8)
+		d.z("steel_bright").tube(20, 32, 6.4, 4.6, y, 0, 0.6)
+		for i in 4:
+			d.tube(21.6 + i * 2.6, 22.6 + i * 2.6, 6.9, 6.0, y, 0, 0.2)
+	d.z("paint_orange").side2(d.circ(11, 34, 2.6, 12), 14.8, 16, 0.2)
+	d.slot("muzzle_a", 20, 0).slot("muzzle_b", 20, 44)
 
 static func ext_shim_alignment_ring(d: Draw) -> void:
 	for i in 5:

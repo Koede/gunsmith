@@ -41,6 +41,8 @@
    "cycle:gas",
    "fam:full",
    "feed:box",
+   "feed:enbloc",
+   "hammer_fired",
    "layout:conventional",
    "mode:semi",
    "muzzle_mount",
@@ -122,15 +124,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -231,7 +224,7 @@
     "role": "rail_top"
    }
   ],
-  "special": "Mark And Hold: Acc +1 versus a target you have held for 2s",
+  "special": "Mark And Hold: accuracy +1 versus a target you have held for 2s",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -253,6 +246,9 @@
    "steadiness": 58,
    "reload_time": 2.6
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -323,6 +319,7 @@
    "cycle:gas",
    "fam:full",
    "feed:box",
+   "hammer_fired",
    "layout:conventional",
    "mode:semi",
    "muzzle_mount",
@@ -402,15 +399,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -533,6 +521,9 @@
    "steadiness": 58,
    "reload_time": 2.6
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -669,15 +660,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -776,7 +758,7 @@
     "role": "rail_top"
    }
   ],
-  "special": "Quick Settle: ADS speed bonus right after moving",
+  "special": "Quick Settle: aiming speed bonus right after moving",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -798,6 +780,9 @@
    "steadiness": 58,
    "reload_time": 2.6
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -922,15 +907,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -1035,6 +1011,9 @@
    "steadiness": 58,
    "reload_time": 2.6
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1165,15 +1144,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -1272,7 +1242,7 @@
     "role": "rail_top"
    }
   ],
-  "special": "Needs Cleaning: Acc bonus fades if not cleaned after 20 shots",
+  "special": "Needs Cleaning: accuracy bonus fades if not cleaned after 20 shots",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -1294,6 +1264,9 @@
    "steadiness": 58,
    "reload_time": 2.6
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1340,9 +1313,12 @@
    "bayo_lug",
    "buf_tube",
    "class:dmr",
+   "clip_bridge",
    "cycle:gas",
    "fam:full",
    "feed:box",
+   "feed:enbloc",
+   "hammer_fired",
    "layout:conventional",
    "mode:semi",
    "muzzle_mount",
@@ -1423,15 +1399,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -1541,7 +1508,7 @@
     "role": "rail_top"
    }
   ],
-  "special": "Hard Hitter: bonus Dmg versus a target with armor",
+  "special": "Hard Hitter: bonus damage versus a target with armor",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -1563,6 +1530,9 @@
    "steadiness": 58,
    "reload_time": 2.6
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1667,15 +1637,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -1798,6 +1759,9 @@
    "steadiness": 58,
    "reload_time": 2.6
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1819,6 +1783,45 @@
     "label": "Toggle Marksman"
    }
   ],
+  "settings": [
+   {
+    "id": "precision",
+    "label": "Precision",
+    "default": true,
+    "modifiers": [
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": -8,
+      "label": "Toggle Marksman"
+     },
+     {
+      "stat": "fire_rate",
+      "op": "mul_pct",
+      "value": -16,
+      "label": "Toggle Marksman"
+     }
+    ]
+   },
+   {
+    "id": "rapid",
+    "label": "Rapid",
+    "modifiers": [
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": 16,
+      "label": "Toggle Marksman"
+     },
+     {
+      "stat": "fire_rate",
+      "op": "mul_pct",
+      "value": 8,
+      "label": "Toggle Marksman"
+     }
+    ]
+   }
+  ],
   "handling": {
    "swap_s": 0.3
   },
@@ -1835,7 +1838,6 @@
    "stock_mount"
   ],
   "deferred": [
-   "settings [{\"id\":\"precision\",\"default\":true,\"modifiers\":[\"spread mul_pct -8\",\"fire_rate mul_pct -16\"]},{\"id\":\"rapid\",\"modifiers\":[\"spread mul_pct +16\",\"fire_rate mul_pct +8\"]}]",
    "Mode Toggle: the entries are deltas from the Stats column (Precision is Acc +2 and ROF -2 in total, Rapid is Acc -1 and ROF +1)"
   ],
   "ammo": {
@@ -1909,15 +1911,6 @@
     "capacity": 1,
     "anchor": "slot_aux_1",
     "role": "aux_point"
-   },
-   {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
    },
    {
     "id": "stock",
@@ -2018,7 +2011,7 @@
     "role": "rail_top"
    }
   ],
-  "special": "Mode Toggle: Precision mode (Acc +2, ROF -2) or Rapid mode (Acc -1, ROF +1)",
+  "special": "Mode Toggle: Precision mode (accuracy +2, fire rate -2) or Rapid mode (accuracy -1, fire rate +1)",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -2040,6 +2033,9 @@
    "steadiness": 58,
    "reload_time": 2.6
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },

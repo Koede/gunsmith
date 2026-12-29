@@ -172,11 +172,65 @@
   "desc": "Add or remove weights; the one tunable buffer",
   "impl": "S",
   "modifiers": [],
+  "settings": [
+   {
+    "id": "heavy",
+    "label": "Heavy",
+    "modifiers": [
+     {
+      "stat": "recoil_v",
+      "op": "mul_pct",
+      "value": -12,
+      "label": "Weight Stack Buffer"
+     },
+     {
+      "stat": "recoil_h",
+      "op": "mul_pct",
+      "value": -12,
+      "label": "Weight Stack Buffer"
+     },
+     {
+      "stat": "fire_rate",
+      "op": "mul_pct",
+      "value": -12,
+      "label": "Weight Stack Buffer"
+     }
+    ]
+   },
+   {
+    "id": "mid",
+    "label": "Mid",
+    "default": true
+   },
+   {
+    "id": "light",
+    "label": "Light",
+    "modifiers": [
+     {
+      "stat": "recoil_v",
+      "op": "mul_pct",
+      "value": 9,
+      "label": "Weight Stack Buffer"
+     },
+     {
+      "stat": "recoil_h",
+      "op": "mul_pct",
+      "value": 9,
+      "label": "Weight Stack Buffer"
+     },
+     {
+      "stat": "fire_rate",
+      "op": "mul_pct",
+      "value": 12,
+      "label": "Weight Stack Buffer"
+     }
+    ]
+   }
+  ],
   "tags": [
    "tuning_ui"
   ],
   "deferred": [
-   "settings [{\"id\":\"heavy\",\"modifiers\":[\"recoil_v mul_pct -12\",\"recoil_h mul_pct -12\",\"fire_rate mul_pct -12\"]},{\"id\":\"mid\",\"default\":true},{\"id\":\"light\",\"modifiers\":[\"recoil_v mul_pct +9\",\"recoil_h mul_pct +9\",\"fire_rate mul_pct +12\"]}]",
    "stage weights are set in the tuning UI at the workbench"
   ],
   "fits": {
@@ -188,7 +242,7 @@
   "rarity": 0,
   "price": 45,
   "complexity": 1,
-  "special": "Dial: three weight steps (heavy, mid, light) trading Ctl for Rate, set at the bench",
+  "special": "Dial: three weight steps (heavy, mid, light) trading control for Rate, set at the bench",
   "category": "buffer",
   "kind": "part",
   "requires": [],
@@ -239,7 +293,7 @@
   "rarity": 1,
   "price": 105,
   "complexity": 1,
-  "special": "Fluid Cushion: Ctl bonus holds in the cold",
+  "special": "Fluid Cushion: control bonus holds in the cold",
   "category": "buffer",
   "kind": "part",
   "requires": [],
@@ -292,7 +346,7 @@
   "rarity": 2,
   "price": 247,
   "complexity": 1,
-  "special": "Dense Core: the biggest Ctl bonus, with a sluggish rate",
+  "special": "Dense Core: the biggest control bonus, with a sluggish rate",
   "category": "buffer",
   "kind": "part",
   "requires": [],
@@ -362,7 +416,7 @@
   "rarity": 0,
   "price": 45,
   "complexity": 1,
-  "special": "Two Hits: first shot Ctl+4 more",
+  "special": "Two Hits: first shot control +4 more",
   "category": "buffer",
   "kind": "part",
   "requires": [],
@@ -453,7 +507,7 @@
   "rarity": 0,
   "price": 45,
   "complexity": 1,
-  "special": "Self-Clean: dirt Rel penalties halved",
+  "special": "Self-Clean: dirt reliability penalties halved",
   "category": "buffer",
   "kind": "part",
   "requires": [],
@@ -707,7 +761,7 @@
   "rarity": 0,
   "price": 45,
   "complexity": 1,
-  "special": "Stacking: Ctl+1 per shot up to +8, resets after 2s of rest",
+  "special": "Stacking: control +1 per shot up to +8, resets after 2s of rest",
   "category": "buffer",
   "kind": "part",
   "requires": [],
@@ -767,7 +821,7 @@
   "rarity": 0,
   "price": 45,
   "complexity": 1,
-  "special": "Burst Smoothing: Ctl+8 on the first 3 shots of each burst",
+  "special": "Burst Smoothing: control +8 on the first 3 shots of each burst",
   "category": "buffer",
   "kind": "part",
   "requires": [],

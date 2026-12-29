@@ -14,6 +14,7 @@ func _init() -> void:
 	var id_re := RegEx.create_from_string("^[a-z][a-z0-9_]{2,47}$")
 	var slot_keys := {}
 	var fit_keys := {}
+	var alt_ok := {}
 	for id in PartDB.parts:
 		var rec: Dictionary = PartDB.parts[id]
 		if id_re.search(id) == null:
@@ -31,6 +32,8 @@ func _init() -> void:
 				print("ERROR offer without type or standard: ", id, " ", o["id"])
 				errors += 1
 			slot_keys["%s|%s" % [o["type"], o["standard"]]] = id
+			if o.get("also_accepts", []).any(func(a): return PartDB.by_fit.has("%s|%s" % [o["type"], a])):
+				alt_ok["%s|%s" % [o["type"], o["standard"]]] = true     # nothing of its own standard yet, but others fit
 			for a in o.get("also_accepts", []):
 				slot_keys["%s|%s" % [o["type"], a]] = id
 		if rec.has("fits"):
@@ -40,7 +43,7 @@ func _init() -> void:
 				print("ERROR unknown caliber ", c, " on ", id)
 				errors += 1
 	for k in slot_keys:
-		if not PartDB.by_fit.has(k):
+		if not PartDB.by_fit.has(k) and not alt_ok.has(k):
 			print("WARN dead-end slot (nothing fits) ", k, " offered by ", slot_keys[k])
 			warns += 1
 	for k in fit_keys:

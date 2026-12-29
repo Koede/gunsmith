@@ -42,7 +42,7 @@ static func brl_riot_cylinder(d: Draw) -> void:
 			ws.append(d.win(76 + i * 26, a, 16, 7, 3))
 	d.z("steel_dark").shell([-15.6, -2, 0, 15.6, -2, 0, 15.6, 6, 5, 11, 15.6, 5, -11, 15.6, 5, -15.6, 6, 5], 52, 312, 1.5, ws)
 	d.box2(60, 72, -8, 2, 14.0, 16.4, 0.8).box2(290, 302, -8, 2, 14.0, 16.4, 0.8)
-	_hanger(d, 330)
+	_hanger(d, 250)
 	_bead(d, 410, 18, 11.6)
 	d.slot("choke", 450, 0)
 

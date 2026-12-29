@@ -240,7 +240,8 @@
    "fire_blocked_unless_deployed": true
   },
   "tags": [
-   "bipod"
+   "bipod",
+   "mounted"
   ],
   "deferred": [
    "Locked Down: the trigger is disabled until `deployed` is true",

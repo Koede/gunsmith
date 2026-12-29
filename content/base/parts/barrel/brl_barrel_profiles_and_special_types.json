@@ -86,9 +86,7 @@
     "label": "Handguard-Integrated Barrel"
    }
   ],
-  "tags": [
-   "tag"
-  ],
+  "tags": [],
   "deferred": [
    "the host receiver's `handguard` slot becomes optional-hidden (the picker hides it, the slot stays valid empty)"
   ],
@@ -110,7 +108,7 @@
    {
     "id": "rail_under",
     "type": "accessory",
-    "standard": "rail_a",
+    "standard": "rail_m",
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_rail_under",

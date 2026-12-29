@@ -252,7 +252,7 @@
     "role": "piggy"
    }
   ],
-  "special": "Needs support: Acc -4 when not braced or prone.",
+  "special": "Needs support: accuracy -4 when not braced or prone.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -281,11 +281,8 @@
     "op": "add",
     "value": -10,
     "label": "Walk-Light Long",
-    "when": {
-     "none": [
-      "support_rest"
-     ],
-     "scope": "build"
+    "state": {
+     "braced": false
     }
    }
   ],
@@ -345,7 +342,7 @@
     "role": "piggy"
    }
   ],
-  "special": "No support needed: lower Rng cap, but never penalized for being unbraced.",
+  "special": "No support needed: lower range cap, but never penalized for being unbraced.",
   "category": "optic",
   "kind": "part",
   "requires": [],

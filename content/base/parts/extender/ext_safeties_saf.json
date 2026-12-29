@@ -33,12 +33,7 @@
   "rarity": 0,
   "price": 30,
   "complexity": 1,
-  "requires": [
-   {
-    "tag": "cat:safety",
-    "scope": "host"
-   }
-  ],
+  "requires": [],
   "special": "Glove Tab: easy to use with gloves; snag risk +10%; does not stack",
   "category": "extender",
   "forbids": [],

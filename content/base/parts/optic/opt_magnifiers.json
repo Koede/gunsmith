@@ -10,12 +10,22 @@
    "ads_mult": 1.15,
    "eye_relief_tol_m": 0.03
   },
+  "settings": [
+   {
+    "id": "in",
+    "label": "In",
+    "default": true
+   },
+   {
+    "id": "out",
+    "label": "Out"
+   }
+  ],
   "tags": [
    "magnifier",
    "swing_away"
   ],
   "deferred": [
-   "settings [{\"id\":\"in\",\"default\":true},{\"id\":\"out\"}]",
    "toggle in 0.3 s (`toggle_time_s` 0.3)",
    "while `out` the magnifier has no optic effect"
   ],
@@ -103,7 +113,7 @@
     "role": "opt_acc"
    }
   ],
-  "special": "Locked: highest Rel, but it cannot be removed in the field.",
+  "special": "Locked: highest reliability, but it cannot be removed in the field.",
   "category": "optic",
   "kind": "part",
   "forbids": [],
@@ -204,7 +214,7 @@
     "role": "opt_acc"
    }
   ],
-  "special": "Short body: ER +1, fits where others do not.",
+  "special": "Short body: eye relief +1, fits where others do not.",
   "category": "optic",
   "kind": "part",
   "forbids": [],
@@ -274,7 +284,7 @@
     "role": "opt_acc"
    }
   ],
-  "special": "Narrow window: Rng bonus only against targets beyond mid range.",
+  "special": "Narrow window: range bonus only against targets beyond mid range.",
   "category": "optic",
   "kind": "part",
   "forbids": [],

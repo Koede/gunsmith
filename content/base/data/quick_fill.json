@@ -1,5 +1,5 @@
 {
- "about": "What quick-fill reaches for first. styles: receiver -> look (default modern). picks: look -> slot id or slot type -> parts; each gun starts at a different place in the list, so guns differ. Parts that do not fit the slot are skipped. skip: receiver -> slots quick-fill leaves empty.",
+ "about": "What quick-fill reaches for first. styles: receiver -> look (default modern). picks: look -> slot id or slot type -> parts; each gun starts at a different place in the list, so guns differ. Parts that do not fit the slot are skipped. common.small_optic: sights for pistols and revolvers. skip: receiver -> slots quick-fill leaves empty (pistols and revolvers also keep their own grip and a bare muzzle).",
  "styles": {
   "rcv_riverbend_trapper": "wood",
   "rcv_cedar_hunter": "wood",
@@ -93,6 +93,13 @@
    "bolt_ridge_std",
    "bolt_standard_carrier",
    "bolt_skeleton_carrier"
+  ],
+  "small_optic": [
+   "opt_nibble_micro_dot",
+   "opt_pistol_slip_dot",
+   "opt_pocket_peek_dot",
+   "opt_hot_swap_tray_holo",
+   "opt_ember_dot"
   ]
  },
  "picks": {
@@ -577,6 +584,62 @@
   ],
   "rcv_seeker_pistol": [
    "stock"
+  ],
+  "rcv_longwatch_sniper": [
+   "charging_handle",
+   "bolt_release"
+  ],
+  "rcv_hollow_ridge_scout": [
+   "charging_handle",
+   "bolt_release"
+  ],
+  "rcv_titan_anvil": [
+   "charging_handle",
+   "bolt_release"
+  ],
+  "rcv_willow_hunter": [
+   "charging_handle",
+   "bolt_release"
+  ],
+  "rcv_obelisk_heavy_rifle": [
+   "charging_handle",
+   "bolt_release"
+  ],
+  "rcv_split_frame_packer": [
+   "charging_handle",
+   "bolt_release"
+  ],
+  "rcv_ledger_target": [
+   "charging_handle",
+   "bolt_release"
+  ],
+  "rcv_frontier_short_bolt": [
+   "charging_handle",
+   "bolt_release"
+  ],
+  "rcv_hush_bolt": [
+   "charging_handle",
+   "bolt_release"
+  ],
+  "rcv_heirloom_bolt": [
+   "charging_handle",
+   "bolt_release"
+  ],
+  "rcv_twin_barrel_bolt": [
+   "charging_handle",
+   "bolt_release"
+  ],
+  "rcv_barrow_pump": [
+   "handguard"
+  ],
+  "rcv_close_quarters_blaster": [
+   "handguard"
+  ],
+  "rcv_breacher_pump": [
+   "handguard"
+  ],
+  "rcv_basalt_slug": [
+   "handguard"
   ]
  }
 }

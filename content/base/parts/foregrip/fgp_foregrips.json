@@ -87,7 +87,7 @@
     "scope": "host"
    }
   ],
-  "special": "Angle Draw: faster ADS",
+  "special": "Angle Draw: faster aiming",
   "category": "foregrip",
   "kind": "part",
   "forbids": [],
@@ -196,6 +196,18 @@
   "desc": "Stows",
   "impl": "S",
   "modifiers": [],
+  "settings": [
+   {
+    "id": "deployed",
+    "label": "Deployed",
+    "default": true
+   },
+   {
+    "id": "folded",
+    "label": "Folded",
+    "span": 0
+   }
+  ],
   "handling": {
    "swap_s": 0.4
   },
@@ -203,7 +215,6 @@
    "fold_flag"
   ],
   "deferred": [
-   "settings [{\"id\":\"deployed\",\"default\":true},{\"id\":\"folded\",\"span\":0}]",
    "Fold Flat: while the setting `folded` is active the part has `span` 0 and holds no position"
   ],
   "fits": {
@@ -282,12 +293,44 @@
   "desc": "Switches style",
   "impl": "S",
   "modifiers": [],
+  "settings": [
+   {
+    "id": "vertical",
+    "label": "Vertical",
+    "default": true,
+    "modifiers": [
+     {
+      "stat": "recoil_v",
+      "op": "mul_pct",
+      "value": -6,
+      "label": "Pivot Grip"
+     },
+     {
+      "stat": "recoil_h",
+      "op": "mul_pct",
+      "value": -6,
+      "label": "Pivot Grip"
+     }
+    ]
+   },
+   {
+    "id": "angled",
+    "label": "Angled",
+    "modifiers": [
+     {
+      "stat": "handling",
+      "op": "add",
+      "value": 2,
+      "label": "Pivot Grip"
+     }
+    ]
+   }
+  ],
   "handling": {
    "swap_s": 0.5
   },
   "tags": [],
   "deferred": [
-   "settings [{\"id\":\"vertical\",\"default\":true,\"modifiers\":[\"recoil_v mul_pct -6\",\"recoil_h mul_pct -6\"],\"tags\":[\"support_vertical\"]},{\"id\":\"angled\",\"modifiers\":[\"handling add +2\"],\"tags\":[\"support_angled\"]}]",
    "Pivot: the setting changes in 0.5 s",
    "each setting provides its own hand tag"
   ],

@@ -103,9 +103,29 @@
     "label": "Ratchet Comb"
    }
   ],
+  "settings": [
+   {
+    "id": "low",
+    "label": "Low",
+    "deferred": [
+     "handling.cheek_gap_cm 1.0"
+    ]
+   },
+   {
+    "id": "mid",
+    "label": "Mid",
+    "default": true
+   },
+   {
+    "id": "high",
+    "label": "High",
+    "deferred": [
+     "handling.cheek_gap_cm -1.0"
+    ]
+   }
+  ],
   "tags": [],
   "deferred": [
-   "settings [{\"id\":\"low\",\"modifiers\":[\"handling.cheek_gap_cm 1.0\"]},{\"id\":\"mid\",\"default\":true},{\"id\":\"high\",\"modifiers\":[\"handling.cheek_gap_cm -1.0\"]}]",
    "the build file stores the active setting per optic id"
   ],
   "fits": {
@@ -172,7 +192,7 @@
   "requires": [
    "cheek_slot"
   ],
-  "special": "Slip-Free: no Stb loss in rain or sweat",
+  "special": "Slip-Free: no steadiness loss in rain or sweat",
   "category": "cheek_rest",
   "kind": "part",
   "forbids": [],
@@ -224,7 +244,7 @@
   "requires": [
    "cheek_slot"
   ],
-  "special": "Face-Slap Guard: no face-slap penalty with `fam:mag` loads",
+  "special": "Face-Slap Guard: no face-slap penalty with magnum ammo loads",
   "category": "cheek_rest",
   "kind": "part",
   "forbids": [],
@@ -295,13 +315,21 @@
     "label": "Swing Cheek Arc"
    }
   ],
+  "settings": [
+   {
+    "id": "right",
+    "label": "Right",
+    "default": true
+   },
+   {
+    "id": "left",
+    "label": "Left"
+   }
+  ],
   "handling": {
    "swap_s": 0.5
   },
   "tags": [],
-  "deferred": [
-   "settings [{\"id\":\"right\",\"default\":true},{\"id\":\"left\"}]"
-  ],
   "fits": {
    "type": "cheek_rest",
    "standard": "chk_a",
@@ -463,7 +491,7 @@
   "requires": [
    "cheek_slot"
   ],
-  "special": "Prone Seat: Prone Stb+6, and no effect while standing",
+  "special": "Prone Seat: Prone steadiness +6, and no effect while standing",
   "category": "cheek_rest",
   "kind": "part",
   "forbids": [],

@@ -163,13 +163,21 @@
     "stat": "recoil_v",
     "op": "mul_pct",
     "value": -6,
-    "label": "Piston-Lock Booster Mount"
+    "label": "Piston-Lock Booster Mount",
+    "when": {
+     "has": "suppressor",
+     "scope": "children"
+    }
    },
    {
     "stat": "recoil_h",
     "op": "mul_pct",
     "value": -6,
-    "label": "Piston-Lock Booster Mount"
+    "label": "Piston-Lock Booster Mount",
+    "when": {
+     "has": "suppressor",
+     "scope": "children"
+    }
    }
   ],
   "tags": [],
@@ -268,14 +276,27 @@
   "desc": "Holds two muzzle devices",
   "impl": "S",
   "modifiers": [],
+  "settings": [
+   {
+    "id": "slot_a",
+    "label": "Device A",
+    "default": true,
+    "active_slot": "muzzle_a"
+   },
+   {
+    "id": "slot_b",
+    "label": "Device B",
+    "active_slot": "muzzle_b"
+   }
+  ],
   "handling": {
    "toggle_time_s": 1
   },
   "tags": [
-   "qd"
+   "qd",
+   "shuttle"
   ],
   "deferred": [
-   "settings [{\"id\":\"slot_a\",\"label\":\"Device A\",\"default\":true},{\"id\":\"slot_b\",\"label\":\"Device B\"}]",
    "offers two `muzzle` child slots (`muzzle_a`, `muzzle_b`) of which exactly one is active",
    "swapping the setting swaps which device's modifiers count"
   ],
@@ -286,13 +307,37 @@
    "standard": "thr_m",
    "also_fits": []
   },
-  "offers": [],
+  "offers": [
+   {
+    "id": "muzzle_a",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle_a",
+    "role": "muzzle"
+   },
+   {
+    "id": "muzzle_b",
+    "type": "muzzle",
+    "standard": "thr_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle_b",
+    "role": "muzzle_spare"
+   }
+  ],
   "mass_kg": 0.06,
   "complexity": 1,
   "special": "Swap between two devices in 1s",
   "category": "extender",
   "requires": [],
-  "forbids": [],
+  "forbids": [
+   {
+    "tag": "shuttle",
+    "scope": "ancestors"
+   }
+  ],
   "requires_any": [],
   "scope": "build",
   "price": 100,

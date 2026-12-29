@@ -1,0 +1,189 @@
+[
+ {
+  "id": "chg_teardrop_knob",
+  "name": "Teardrop Knob",
+  "desc": "Long polished drop with a thin neck",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2,
+    "label": "Teardrop Knob"
+   }
+  ],
+  "fits": {
+   "type": "charging_handle",
+   "standard": "chg_k",
+   "also_fits": []
+  },
+  "tags": [],
+  "offers": [],
+  "mass_kg": 0.07,
+  "price": 60,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "charging_handle",
+  "kind": "part",
+  "part_family": "bolt_knob",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2341,
+  "since": 3
+ },
+ {
+  "id": "chg_spoon_knob",
+  "name": "Spoon Handle",
+  "desc": "Flat dished paddle for a whole palm",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 6,
+    "label": "Spoon Handle"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1,
+    "label": "Spoon Handle"
+   }
+  ],
+  "fits": {
+   "type": "charging_handle",
+   "standard": "chg_k",
+   "also_fits": []
+  },
+  "tags": [],
+  "offers": [],
+  "mass_kg": 0.11,
+  "price": 75,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "charging_handle",
+  "kind": "part",
+  "part_family": "bolt_knob",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2342,
+  "since": 3
+ },
+ {
+  "id": "chg_ring_knob",
+  "name": "Ring Pull",
+  "desc": "Big ring for a gloved finger",
+  "modifiers": [
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Ring Pull"
+   }
+  ],
+  "fits": {
+   "type": "charging_handle",
+   "standard": "chg_k",
+   "also_fits": []
+  },
+  "tags": [],
+  "offers": [],
+  "mass_kg": 0.06,
+  "price": 60,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "charging_handle",
+  "kind": "part",
+  "part_family": "bolt_knob",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2343,
+  "since": 3
+ },
+ {
+  "id": "chg_acorn_knob",
+  "name": "Acorn Knob",
+  "desc": "Walnut acorn under a checkered brass cap",
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 3,
+    "label": "Acorn Knob"
+   }
+  ],
+  "fits": {
+   "type": "charging_handle",
+   "standard": "chg_k",
+   "also_fits": []
+  },
+  "tags": [],
+  "offers": [],
+  "mass_kg": 0.05,
+  "price": 70,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "charging_handle",
+  "kind": "part",
+  "part_family": "bolt_knob",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2344,
+  "since": 3
+ },
+ {
+  "id": "chg_cone_knob",
+  "name": "Slap Cone",
+  "desc": "Fluted cone you can slap open",
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 9,
+    "label": "Slap Cone"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": 2,
+    "label": "Slap Cone"
+   }
+  ],
+  "fits": {
+   "type": "charging_handle",
+   "standard": "chg_k",
+   "also_fits": []
+  },
+  "tags": [],
+  "offers": [],
+  "mass_kg": 0.09,
+  "price": 85,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "charging_handle",
+  "kind": "part",
+  "part_family": "bolt_knob",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2345,
+  "since": 3
+ }
+]

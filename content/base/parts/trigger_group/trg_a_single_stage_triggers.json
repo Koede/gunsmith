@@ -69,7 +69,7 @@
   "rarity": 0,
   "price": 70,
   "complexity": 1,
-  "special": "Clean First: first shot after a pause Stb+4",
+  "special": "Clean First: first shot after a pause steadiness +4",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -253,7 +253,7 @@
   "rarity": 0,
   "price": 70,
   "complexity": 1,
-  "special": "Mud-Proof: weather Rel penalties ignored",
+  "special": "Mud-Proof: weather reliability penalties ignored",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -285,7 +285,9 @@
     "label": "Hair-Pull Competition"
    }
   ],
-  "tags": [],
+  "tags": [
+   "match_trigger"
+  ],
   "deferred": [
    "deferred: thick gloves do not exist in v1"
   ],
@@ -298,7 +300,7 @@
   "rarity": 0,
   "price": 70,
   "complexity": 1,
-  "special": "Hair Pull: Stb-6 more with thick gloves",
+  "special": "Hair Pull: steadiness -6 more with thick gloves",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -444,7 +446,7 @@
   "rarity": 0,
   "price": 70,
   "complexity": 1,
-  "special": "Warm-Up: Rate+1 per shot up to +6, resets after 2s of rest",
+  "special": "Warm-Up: fire rate +1 per shot up to +6, resets after 2s of rest",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -530,7 +532,7 @@
   "rarity": 0,
   "price": 70,
   "complexity": 1,
-  "special": "Cue Click: second shot Stb+3 after a tactile reset",
+  "special": "Cue Click: second shot steadiness +3 after a tactile reset",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],

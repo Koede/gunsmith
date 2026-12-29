@@ -1089,13 +1089,55 @@
   "desc": "Swappable twist sleeve",
   "impl": "S",
   "modifiers": [],
+  "settings": [
+   {
+    "id": "fast",
+    "label": "Fast-Twist",
+    "default": true,
+    "modifiers": [
+     {
+      "stat": "damage",
+      "op": "mul_pct",
+      "value": 8,
+      "label": "Dual-Twist Sleeve"
+     },
+     {
+      "stat": "range",
+      "op": "add",
+      "value": 5,
+      "label": "Dual-Twist Sleeve"
+     },
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": 8,
+      "label": "Dual-Twist Sleeve"
+     }
+    ]
+   },
+   {
+    "id": "slow",
+    "label": "Slow-Twist",
+    "modifiers": [
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": -8,
+      "label": "Dual-Twist Sleeve"
+     },
+     {
+      "stat": "range",
+      "op": "add",
+      "value": -5,
+      "label": "Dual-Twist Sleeve"
+     }
+    ]
+   }
+  ],
   "handling": {
    "toggle_time_s": 2
   },
   "tags": [],
-  "deferred": [
-   "settings [{\"id\":\"fast\",\"label\":\"Fast-Twist\",\"default\":true,\"modifiers\":[\"damage mul_pct +8\",\"range add +5\",\"spread mul_pct +8\"]},{\"id\":\"slow\",\"label\":\"Slow-Twist\",\"modifiers\":[\"spread mul_pct -8\",\"range add -5\"]}]"
-  ],
   "overlay_notes": [
    "overlay: `variant_axes.rifling` = `dual_twist_sleeve`",
    "id = `<base part id>_rif_dual_twist_sleeve`",

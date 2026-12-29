@@ -67,14 +67,22 @@
     "label": "Over-Under Duo"
    }
   ],
+  "settings": [
+   {
+    "id": "tube_a",
+    "label": "Tube A",
+    "default": true
+   },
+   {
+    "id": "tube_b",
+    "label": "Tube B"
+   }
+  ],
   "handling": {
    "toggle_time_s": 0.5
   },
   "tags": [
    "dual_ammo"
-  ],
-  "deferred": [
-   "settings [{\"id\":\"tube_a\",\"label\":\"Tube A\",\"default\":true},{\"id\":\"tube_b\",\"label\":\"Tube B\"}]"
   ],
   "ammo": {
    "accepts_families": [
@@ -249,7 +257,7 @@
     "scope": "host"
    }
   ],
-  "special": "Hot-swap the pod in one beat",
+  "special": "Less heatswap the pod in one beat",
   "category": "magazine",
   "kind": "part",
   "forbids": [],

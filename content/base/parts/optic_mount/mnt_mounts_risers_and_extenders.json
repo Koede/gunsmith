@@ -147,7 +147,7 @@
     "role": "optic"
    }
   ],
-  "special": "Pushes the optic forward: ER +1.",
+  "special": "Pushes the optic forward: eye relief +1.",
   "category": "optic_mount",
   "kind": "part",
   "requires": [],
@@ -253,7 +253,7 @@
     "role": "optic"
    }
   ],
-  "special": "Raised line: clears irons, but ADS -1 on low stocks.",
+  "special": "Raised line: clears irons, but aiming -1 on low stocks.",
   "category": "optic_mount",
   "kind": "part",
   "requires": [],
@@ -308,7 +308,7 @@
     "role": "optic"
    }
   ],
-  "special": "Light: Rel -1 on heavy optics.",
+  "special": "Light: reliability -1 on heavy optics.",
   "category": "optic_mount",
   "kind": "part",
   "requires": [],
@@ -423,7 +423,7 @@
     "role": "optic"
    }
   ],
-  "special": "Elevation wedge: shifts zero for long range, with close range Acc -1.",
+  "special": "Elevation wedge: shifts zero for long range, with close range accuracy -1.",
   "category": "optic_mount",
   "kind": "part",
   "requires": [],
@@ -661,7 +661,7 @@
     "role": "optic"
    }
   ],
-  "special": "Isolator: Rel +2 for electronic optics.",
+  "special": "Isolator: reliability +2 for electronic optics.",
   "category": "optic_mount",
   "kind": "part",
   "requires": [],

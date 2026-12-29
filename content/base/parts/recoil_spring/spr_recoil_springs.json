@@ -40,12 +40,66 @@
   "extra": {
    "tune": 2
   },
+  "settings": [
+   {
+    "id": "neutral",
+    "label": "Neutral",
+    "default": true
+   },
+   {
+    "id": "firm",
+    "label": "Firm",
+    "modifiers": [
+     {
+      "stat": "recoil_v",
+      "op": "mul_pct",
+      "value": -6,
+      "label": "Tunable Coil"
+     },
+     {
+      "stat": "recoil_h",
+      "op": "mul_pct",
+      "value": -6,
+      "label": "Tunable Coil"
+     },
+     {
+      "stat": "fire_rate",
+      "op": "mul_pct",
+      "value": -8,
+      "label": "Tunable Coil"
+     }
+    ]
+   },
+   {
+    "id": "snappy",
+    "label": "Snappy",
+    "modifiers": [
+     {
+      "stat": "fire_rate",
+      "op": "mul_pct",
+      "value": 8,
+      "label": "Tunable Coil"
+     },
+     {
+      "stat": "recoil_v",
+      "op": "mul_pct",
+      "value": 6,
+      "label": "Tunable Coil"
+     },
+     {
+      "stat": "recoil_h",
+      "op": "mul_pct",
+      "value": 6,
+      "label": "Tunable Coil"
+     }
+    ]
+   }
+  ],
   "handling": {
    "swap_s": 1.0
   },
   "tags": [],
   "deferred": [
-   "settings [{\"id\":\"neutral\",\"default\":true},{\"id\":\"firm\",\"modifiers\":[\"recoil_v mul_pct -6\",\"recoil_h mul_pct -6\",\"fire_rate mul_pct -8\"]},{\"id\":\"snappy\",\"modifiers\":[\"fire_rate mul_pct +8\",\"recoil_v mul_pct +6\",\"recoil_h mul_pct +6\"]}]",
    "Return Dial: one spring with three settings that replace the former separate heavy and light coils",
    "the setting changes in 1.0 s"
   ],
@@ -58,7 +112,7 @@
   "rarity": 1,
   "price": 45,
   "complexity": 1,
-  "special": "Return Dial: Firm (Rec -1, ROF -1), Neutral (no change) or Snappy (ROF +1, Rec +1); changed at the workbench or at the range",
+  "special": "Return Dial: Firm (recoil -1, fire rate -1), Neutral (no change) or Snappy (fire rate +1, recoil +1); changed at the workbench or at the range",
   "category": "recoil_spring",
   "kind": "part",
   "requires": [],

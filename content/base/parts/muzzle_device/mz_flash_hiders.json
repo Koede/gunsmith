@@ -30,7 +30,7 @@
    "also_fits": []
   },
   "mass_kg": 0.06,
-  "special": "Sheds mud; Hnd-1 in dense foliage",
+  "special": "Sheds mud; handling -1 in dense foliage",
   "category": "muzzle_device",
   "kind": "part",
   "requires": [],
@@ -165,7 +165,7 @@
    "also_fits": []
   },
   "mass_kg": 0.06,
-  "special": "Hot+1 from trapped gas",
+  "special": "Heat +1 from trapped gas",
   "category": "muzzle_device",
   "kind": "part",
   "requires": [],
@@ -297,7 +297,7 @@
    "also_fits": []
   },
   "mass_kg": 0.06,
-  "special": "Dazzle of nearby targets (deferred, no allies in v1)",
+  "special": "Dazzle of nearby targets",
   "category": "muzzle_device",
   "kind": "part",
   "requires": [],

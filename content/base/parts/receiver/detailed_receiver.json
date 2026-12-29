@@ -2,7 +2,7 @@
  {
   "id": "rcv_ridge_r1",
   "name": "Ridge R1 Receiver",
-  "desc": "",
+  "desc": "Full-size rifle receiver, the starting point of the Ridge line.",
   "modifiers": [],
   "ammo": {
    "accepts": [
@@ -80,20 +80,6 @@
      0.2,
      -1,
      0.3
-    ]
-   },
-   {
-    "id": "hammer",
-    "type": "firing_pin",
-    "standard": "pin_a",
-    "rule": "required",
-    "capacity": 1,
-    "anchor": "slot_hammer",
-    "role": "pin",
-    "explode": [
-     -0.6,
-     -0.9,
-     0.2
     ]
    },
    {
@@ -255,7 +241,6 @@
    "anchors": {
     "slot_fu_1": "slot:barrel",
     "slot_trigger_group": "slot:trigger",
-    "slot_hammer": "slot:hammer",
     "slot_selector": "slot:selector",
     "slot_bolt": "slot:bolt",
     "slot_charging_handle": "slot:charging_handle",
@@ -283,16 +268,20 @@
     ]
    },
    "unit_anchors": {
-    "feed": "slot:magazine"
+    "feed": "slot:magazine",
+    "pin": "slot:hammer"
    }
   },
   "uid": 2205,
-  "since": 2
+  "since": 2,
+  "wells": [
+   "well_r"
+  ]
  },
  {
   "id": "rcv_ridge_r1s",
   "name": "Ridge R1-S Slim Receiver",
-  "desc": "",
+  "desc": "Lightened Ridge receiver with cut-out flanks.",
   "modifiers": [
    {
     "stat": "handling",
@@ -379,20 +368,6 @@
      0.2,
      -1,
      0.3
-    ]
-   },
-   {
-    "id": "hammer",
-    "type": "firing_pin",
-    "standard": "pin_a",
-    "rule": "required",
-    "capacity": 1,
-    "anchor": "slot_hammer",
-    "role": "pin",
-    "explode": [
-     -0.6,
-     -0.9,
-     0.2
     ]
    },
    {
@@ -554,7 +529,6 @@
    "anchors": {
     "slot_fu_1": "slot:barrel",
     "slot_trigger_group": "slot:trigger",
-    "slot_hammer": "slot:hammer",
     "slot_selector": "slot:selector",
     "slot_bolt": "slot:bolt",
     "slot_charging_handle": "slot:charging_handle",
@@ -582,10 +556,14 @@
     ]
    },
    "unit_anchors": {
-    "feed": "slot:magazine"
+    "feed": "slot:magazine",
+    "pin": "slot:hammer"
    }
   },
   "uid": 2206,
-  "since": 2
+  "since": 2,
+  "wells": [
+   "well_r"
+  ]
  }
 ]

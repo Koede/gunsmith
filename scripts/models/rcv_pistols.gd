@@ -69,6 +69,7 @@ static func rcv_hammerhand(d: Draw) -> void:
 	d.z("steel_bright").cx(-43, 7, 8.6, 6.8, 5.4, 0.6)
 	d.z("hole").turn([128.05, 9.4, 128.15, 9.4, 128.15, 0], 0, 0, 24)
 	d.text("HAMMERHAND", 60, -3, 15.5, -1, 5.0).text("HEAVY", 60, -3, 15.5, 1, 5.0).still()
+	d.unit("pin", -94, -8, 0, 0, Vector3.ONE * 1.15)
 	d.z("steel_bright").move("hammer", "rotate", Vector3(0, 0, 1), 42, Vector3(-94, -8, 0), SLIDE)
 	d.body([-90, -12, 2, -90, 2, 3, -96, 12, 3, -106, 13, 3, -108, 8, 2, -100, 4, 3, -99, -12, 2], 8, 1.4, [], 1, "", [d.circ(-100.5, 8.6, 1.9)]).still()
 	d.screw2(-12, -21, 14.5, 2.6, "hex", 0.6).screw2(-50, -22, 14.5, 2.6, "hex", 0.6)
@@ -124,8 +125,10 @@ static func rcv_spool_sidearm(d: Draw) -> void:
 # Palm-sized: two stacked barrels in a tip-up block, birdshead pearl grip, sheath trigger with no guard bow.
 static func rcv_pocket_twin(d: Draw) -> void:
 	d.z("nickel").body([0, -34, 5, 0, 8, 2, -22, 12, 4, -34, 8, 4, -40, -8, 6, -56, -18, 10, -74, -44, 14, -76, -62, 9, -60, -70, 8, -46, -60, 10, -34, -38, 12, -22, -34, 3], 17, 2.6)
+	d.own("grip")
 	d.z("ivory").side2([-36, -14, 6, -54, -22, 10, -71, -45, 13, -73, -61, 8, -60, -67, 7, -49, -59, 9, -36, -36, 8], 8, 12.5, 3.6)
 	d.z("brass").screw2(-54, -40, 12.4, 3.0, "slot", 0.5, "brass")
+	d.still()
 	# barrel block sleeve and hinge
 	d.z("metal").move("tip_up", "rotate", Vector3(0, 0, 1), 1.5, Vector3(2, 13, 0), SLIDE)
 	d.sec([-10.5, -27, 5, 10.5, -27, 5, 10.5, -4, 4, 8, 10.5, 4, -8, 10.5, 4, -10.5, -4, 4], 0.6, 30, 1.2)
@@ -133,6 +136,7 @@ static func rcv_pocket_twin(d: Draw) -> void:
 		d.box2(4 + i * 5, 5.6 + i * 5, -20, 2, 10.2, 11.4, 0.3)
 	d.still().z("steel_dark").cz(1, 13, -10, 10, 3.4, 0.6).cz(-8, -12, -12, -8, 6.0, 1.0).knurl("z", -8, -12, -14, -11, 6.0, 14, 0.6)
 	d.strap([-13, -33, -14, -41, -20, -46, -27, -44], 5.5, 2.6, 4)
+	d.unit("pin", -32, 2, 0, 0, Vector3.ONE * 1.15)
 	d.z("steel_bright").move("hammer", "rotate", Vector3(0, 0, 1), -35, Vector3(-32, 2, 0), SLIDE)
 	d.body([-28, 0, 2, -27, 14, 2, -36, 20, 2, -46, 18, 1, -45, 15, 1, -36, 13, 3, -36, 0, 2], 5, 1.0).still()
 	d.text("TWIN", -20, 1, 8.5, -1, 4.0)
@@ -178,9 +182,11 @@ static func rcv_gale_dual_barrel(d: Draw) -> void:
 		for k in 22:
 			scroll.append(Vector3(-30 + cos(k * 0.62) * (1.5 + k * 0.5), -11 + sin(k * 0.62) * (1.5 + k * 0.5), 12.2 * s))
 		d.wire(scroll, 0.7, 2, 6)
+	d.own("grip")
 	d.z("wood").loft([[-60, -26, -105, 14, 12, 2.6], [-66, -48, -108, 17, 14.5, 2.4], [-76, -78, -110, 17, 15, 2.4], [-88, -108, -112, 21, 15, 2.8]], 4, 4)
 	d.skin_checker(0.2, 0.8, 42, 2.6)
 	d.z("brass").solid([-72, -108, 2, -108, -102, 3, -110, -108, 3, -74, -115, 3], -12, 12, 2.0)
+	d.still()
 	d.z("metal").tube(-1, 12, 13.6, 9.5).tube(-1, 12, 13.6, 9.5, -22).box(0, 11, -20, -3, -9, 9, 1)
 	d.move("top_lever", "rotate", Vector3(0, 1, 0), 24, Vector3(-28, 13, 0), SLIDE)
 	d.plan([-34, -4, 3, -22, -5, 4, -22, 5, 4, -34, 4, 3, -58, 3, 3, -58, -3, 3], 12.8, 16.2, 0.8).still()
@@ -204,6 +210,7 @@ static func rcv_ember_signal_pistol(d: Draw) -> void:
 	for i in 3:
 		d.turn([6 + i * 9, 19.0, 7 + i * 9, 21.2, 10 + i * 9, 21.2, 11 + i * 9, 19.0], 0, 0, 30)
 	d.box(-4, 24, -28, -18, -8, 8, 2).cz(2, -25, -15, 15, 5.0, 1.0)
+	d.unit("pin", -46, 0, 0, 0, Vector3.ONE * 1.15)
 	d.z("steel_bright").move("hammer", "rotate", Vector3(0, 0, 1), -34, Vector3(-46, 0, 0), SLIDE)
 	d.body([-42, -4, 2, -41, 14, 3, -44, 24, 6, -58, 28, 7, -62, 17, 6, -50, 10, 3, -50, -4, 2], 7, 1.2, [], 1, "", [d.circ(-53, 19.6, 3.6, 12)]).still()
 	_guard(d.z("polymer"), -6, -42, -28, -66, 16, 5.0, true)

@@ -81,7 +81,7 @@
     "scope": "host"
    }
   ],
-  "special": "Thick-thin: Vis +1 in low light.",
+  "special": "Thick-thin: visibility +1 in low light.",
   "category": "reticle",
   "kind": "part",
   "forbids": [],
@@ -146,7 +146,7 @@
     "scope": "host"
    }
   ],
-  "special": "Holdover marks: valid only for the matching caliber family, otherwise Acc -1.",
+  "special": "Holdover marks: valid only for the matching caliber family, otherwise accuracy -1.",
   "category": "reticle",
   "kind": "part",
   "forbids": [],
@@ -259,7 +259,7 @@
     "scope": "host"
    }
   ],
-  "special": "Dense grid: Vis -1 at Low zoom or below.",
+  "special": "Dense grid: visibility -1 at Low zoom or below.",
   "category": "reticle",
   "kind": "part",
   "forbids": [],
@@ -399,7 +399,7 @@
     "scope": "host"
    }
   ],
-  "special": "Close only: Acc -2 beyond mid range.",
+  "special": "Close only: accuracy -2 beyond mid range.",
   "category": "reticle",
   "kind": "part",
   "forbids": [],
@@ -451,7 +451,7 @@
     "scope": "host"
    }
   ],
-  "special": "Lead marks: +1 Acc more against moving targets.",
+  "special": "Lead marks: +1 accuracy more against moving targets.",
   "category": "reticle",
   "kind": "part",
   "forbids": [],
@@ -827,12 +827,26 @@
   "economy": {
    "cost_step": 1
   },
+  "settings": [
+   {
+    "id": "insert_a",
+    "label": "Insert a",
+    "default": true
+   },
+   {
+    "id": "insert_b",
+    "label": "Insert b"
+   },
+   {
+    "id": "insert_c",
+    "label": "Insert c"
+   }
+  ],
   "tags": [
    "reticle",
    "reticle_kit"
   ],
   "deferred": [
-   "settings [{\"id\":\"insert_a\",\"default\":true},{\"id\":\"insert_b\"},{\"id\":\"insert_c\"}]",
    "swapping takes 1 action"
   ],
   "fits": {

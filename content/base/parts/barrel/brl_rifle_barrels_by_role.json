@@ -72,7 +72,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_muzzle",
-    "role": "muzzle"
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
    },
    {
     "id": "gas",
@@ -180,7 +183,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_muzzle",
-    "role": "muzzle"
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
    },
    {
     "id": "gas",
@@ -273,7 +279,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_muzzle",
-    "role": "muzzle"
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
    },
    {
     "id": "gas",
@@ -300,7 +309,7 @@
     "role": "sight_front"
    }
   ],
-  "special": "Adaptive: +1 to whichever of Hnd or Rng is lower on the host",
+  "special": "Adaptive: +1 to whichever of handling or range is lower on the host",
   "category": "barrel",
   "kind": "part",
   "requires": [],
@@ -372,7 +381,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_muzzle",
-    "role": "muzzle"
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
    },
    {
     "id": "gas",
@@ -479,7 +491,10 @@
       "cycle:gas"
      ],
      "scope": "fire_unit"
-    }
+    },
+    "also_accepts": [
+     "gas_m"
+    ]
    },
    {
     "id": "sight_front",
@@ -556,7 +571,8 @@
    }
   ],
   "tags": [
-   "free_float"
+   "free_float",
+   "heavy_barrel"
   ],
   "ammo": {
    "accepts_families": [
@@ -580,7 +596,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_muzzle",
-    "role": "muzzle"
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
    },
    {
     "id": "sight_front",
@@ -592,7 +611,7 @@
     "role": "sight_front"
    }
   ],
-  "special": "Braced or prone: Acc+1 more",
+  "special": "Braced or prone: accuracy +1 more",
   "category": "barrel",
   "kind": "part",
   "requires": [],
@@ -662,7 +681,9 @@
     }
    }
   ],
-  "tags": [],
+  "tags": [
+   "heavy_barrel"
+  ],
   "ammo": {
    "accepts_families": [
     "full",
@@ -686,7 +707,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_muzzle",
-    "role": "muzzle"
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
    },
    {
     "id": "sight_front",
@@ -698,7 +722,7 @@
     "role": "sight_front"
    }
   ],
-  "special": "Full Rng only when braced; Hnd-2 more in tight spaces",
+  "special": "Full range only when braced; handling -2 more in tight spaces",
   "category": "barrel",
   "kind": "part",
   "requires": [],
@@ -771,7 +795,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_muzzle",
-    "role": "muzzle"
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
    },
    {
     "id": "sight_front",
@@ -880,7 +907,7 @@
     "role": "sight_front"
    }
   ],
-  "special": "Ignores Rel penalties from mud, sand and fouling",
+  "special": "Ignores reliability penalties from mud, sand and fouling",
   "category": "barrel",
   "kind": "part",
   "requires": [],
@@ -898,7 +925,7 @@
  {
   "id": "brl_scorcher_overbore",
   "name": "Scorcher Overbore",
-  "desc": "Hot-load barrel with flat flight and a short life",
+  "desc": "Less heatload barrel with flat flight and a short life",
   "impl": "S",
   "modifiers": [
    {
@@ -965,7 +992,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_muzzle",
-    "role": "muzzle"
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
    },
    {
     "id": "sight_front",
@@ -977,7 +1007,7 @@
     "role": "sight_front"
    }
   ],
-  "special": "Burnout counter: after 300 shots Acc-2 until replaced",
+  "special": "Burnout counter: after 300 shots accuracy -2 until replaced",
   "category": "barrel",
   "kind": "part",
   "requires": [],
@@ -1059,7 +1089,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_muzzle",
-    "role": "muzzle"
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
    },
    {
     "id": "sight_front",
@@ -1071,7 +1104,7 @@
     "role": "sight_front"
    }
   ],
-  "special": "With a suppressor fitted: Nse-2 more",
+  "special": "With a suppressor fitted: noise -2 more",
   "category": "barrel",
   "kind": "part",
   "requires": [],
@@ -1139,7 +1172,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_muzzle",
-    "role": "muzzle"
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
    },
    {
     "id": "sight_front",
@@ -1227,7 +1263,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_muzzle",
-    "role": "muzzle"
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
    },
    {
     "id": "sight_front",
@@ -1239,7 +1278,7 @@
     "role": "sight_front"
    }
   ],
-  "special": "Settle: Acc bonus applies to the first shot of each trigger string only",
+  "special": "Settle: accuracy bonus applies to the first shot of each trigger string only",
   "category": "barrel",
   "kind": "part",
   "requires": [],
@@ -1267,13 +1306,49 @@
     "label": "Tunable Gas Tube"
    }
   ],
+  "settings": [
+   {
+    "id": "mode_a",
+    "label": "Mode A",
+    "default": true,
+    "modifiers": [
+     {
+      "stat": "reliability",
+      "op": "add",
+      "value": 4,
+      "label": "Tunable Gas Tube"
+     }
+    ]
+   },
+   {
+    "id": "mode_b",
+    "label": "Mode B",
+    "modifiers": [
+     {
+      "stat": "recoil_v",
+      "op": "mul_pct",
+      "value": -6,
+      "label": "Tunable Gas Tube"
+     },
+     {
+      "stat": "recoil_h",
+      "op": "mul_pct",
+      "value": -6,
+      "label": "Tunable Gas Tube"
+     },
+     {
+      "stat": "reliability",
+      "op": "add",
+      "value": -4,
+      "label": "Tunable Gas Tube"
+     }
+    ]
+   }
+  ],
   "handling": {
    "toggle_time_s": 1
   },
   "tags": [],
-  "deferred": [
-   "settings [{\"id\":\"mode_a\",\"label\":\"Mode A\",\"default\":true,\"modifiers\":[\"reliability add +4\"]},{\"id\":\"mode_b\",\"label\":\"Mode B\",\"modifiers\":[\"recoil_v mul_pct -6\",\"recoil_h mul_pct -6\",\"reliability add -4\"]}]"
-  ],
   "ammo": {
    "accepts_families": [
     "inter",
@@ -1358,9 +1433,7 @@
   "extra": {
    "mel": 1
   },
-  "tags": [
-   "tag"
-  ],
+  "tags": [],
   "ammo": {
    "accepts_families": [
     "inter",
@@ -1399,7 +1472,10 @@
       "cycle:gas"
      ],
      "scope": "fire_unit"
-    }
+    },
+    "also_accepts": [
+     "gas_m"
+    ]
    },
    {
     "id": "sight_front",

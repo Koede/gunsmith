@@ -31,19 +31,20 @@ number of parts, inspects them, and takes them to a firing range.
 - Each part type has many distinct, hand-picked alternatives. Do not generate "variants" that only differ in size.
 - Parts are data. They live in `content/base/parts/<category>/*.json`; see `docs/parts-format.md`. The catalog is
   generated from HANDOFF Part 5 by `tools/import_catalog.py` (ids are kept stable in `content/base/data/ids.lock.json`).
-  Rerunning the importer overwrites the generated files, so extend the importer instead of editing them. Hand-made parts
+  Rerunning the importer overwrites the generated files, so extend the importer or `tools/catalog_fixes.py` instead of editing them. Hand-made parts
   with a model go in `detailed_<category>.json` next to them; the importer leaves those alone.
 
 ## How to work here
 
 - Engine: the project declares Godot 4.4. It also runs on 4.7.2. It needs a Vulkan GPU (Forward+).
 - Run: `godot --path .`
-- Run all three checks before calling work done:
+- Run all four checks before calling work done (the last takes about a minute; `-- --guns` and `-- --parts` are its two halves):
 
 ```
 godot --headless --path . -s tools/check.gd -- --models
 godot --headless --path . -s tools/test_build.gd
 godot --headless --path . -s tools/test_ui.gd
+godot --headless --path . -s tools/check_fit.gd
 ```
 
 - Never rebuild a `Tree` from inside its own selection signal; defer it (`call_deferred`).

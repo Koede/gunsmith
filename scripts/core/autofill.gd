@@ -4,7 +4,7 @@ extends RefCounted
 ## Candidate order: no caliber warning, a feed of the kind the receiver takes and a barrel of a length usual for its class, the parts
 ## data/quick_fill.json lists for the receiver's look, lowest rarity, parts with a detailed model, lowest price, then name. Used by presets and the "Quick build" button.
 
-const COMMON := ["handguard", "stock", "grip", "rail_top", "sight_front", "sight_rear", "muzzle", "selector", "charging_handle", "bolt_release"]
+const COMMON := ["handguard", "stock", "grip", "rail_top", "sight_front", "sight_rear", "muzzle", "selector", "charging_handle", "bolt_release", "pin"]
 
 const BARREL_MM := {"pistol": 110, "revolver": 130, "smg": 260, "carbine": 330, "rifle": 400, "dmr": 500, "bolt": 600,
 	"lever": 500, "shotgun": 480, "support": 500, "exotic": 300}
@@ -17,7 +17,7 @@ static func _misfit(build: Build, offer: Dictionary, rec: Dictionary) -> int:
 		"barrel":
 			# a barrel with a threaded nose leaves more to build on
 			var plain := 0 if "muzzle" in gives or "choke" in gives else 1
-			return plain + int(absf(float(rec.get("ammo", {}).get("length_mm", 0)) - float(BARREL_MM.get(host.get("class", ""), 400))) / 120.0)
+			return plain + int(absf(float(rec.get("ammo", {}).get("length_mm", 0)) - float(BARREL_MM.get(host.get("class", ""), 400))) / (float(BARREL_MM.get(host.get("class", ""), 400)) * 0.3))
 		"feed", "magazine_well":
 			var want: Array = host.get("tags", []).filter(func(t): return t.begins_with("feed:"))
 			var has: Array = rec.get("tags", []) + rec.get("requires", []).map(func(e): return e if e is String else e["tag"])
@@ -28,11 +28,22 @@ static func _misfit(build: Build, offer: Dictionary, rec: Dictionary) -> int:
 			for t in has:
 				if String(t).begins_with("cycle:"):
 					miss -= 1                      # made for this very action (it could not be installed otherwise)
-			for o in host.get("offers", []):       # a sidearm's magazine for a sidearm's grip
-				if o["type"] == "magazine_well" and o["standard"] != rec.get("fits", {}).get("standard", ""):
-					miss += 1
+			var wells: Array = host.get("wells", [])   # the well the receiver was made for comes first in its list
+			miss += maxi(0, wells.find(rec.get("fits", {}).get("standard", "")))
 			return miss + (4 if "magazine_well" in gives else 0)   # adapters only when chosen by hand
+		"handguard":
+			# a guard that reaches past the muzzle would swallow whatever is screwed on there
+			var over := float(rec.get("length_mm", 0)) + 30.0 - _barrel_mm(build)
+			return 0 if over <= 0.0 else 1 + int(over / 20.0)
 	return 0
+
+## Length of the first barrel on the gun, or a long one when there is none.
+static func _barrel_mm(build: Build) -> float:
+	for u in build.fire_units():
+		var b: Dictionary = u["node"].get("children", {}).get("barrel", {})
+		if not b.is_empty():
+			return float(PartDB.get_part(b["id"]).get("ammo", {}).get("length_mm", 1000))
+	return 1000.0
 
 static var _likes := {}
 
@@ -47,7 +58,13 @@ static func _taste(build: Build, slot: Dictionary, pid: String) -> int:
 	var look: Dictionary = _likes["picks"][_likes["styles"].get(rid, "modern")]
 	var offer: Dictionary = slot["offer"]
 	var list: Array = look.get(slot["id"], look.get(offer["type"], _likes["common"].get(offer["type"], [])))
+	if slot["id"] in ["rail_top", "optic_cut"] and PartDB.get_part(rid).get("class", "") in ["pistol", "revolver"]:
+		list = _likes["common"]["small_optic"]
 	var at := list.find(pid)
+	if slot["id"] == "sight_rear" and at >= 0:     # the lists pair front and rear sights by place
+		var front: int = look.get("sight_front", []).find(_front_sight(build.root))
+		if front >= 0:
+			return absi(at - front)
 	return 99 if at < 0 else posmod(at - absi(rid.hash()) % list.size(), list.size())
 
 static func pick(build: Build, parent: Dictionary, slot: Dictionary) -> String:
@@ -78,18 +95,26 @@ static func fill(build: Build, optional_ids: Array = COMMON, depth := 0) -> void
 		return
 	_load_likes()
 	_fill_node(build, build.root, optional_ids, 0)
+	if "rail_top" in optional_ids and not _has_sight(build.root):
+		_fill_node(build, build.root, ["optic_cut"], 0)   # no iron sights and no rail: the sight goes in the slide's own cut
 
 static func _fill_node(build: Build, node: Dictionary, optional_ids: Array, depth: int) -> void:
 	if depth > 7:
 		return
+	var handgun: bool = PartDB.get_part(build.root["id"]).get("class", "") in ["pistol", "revolver"]
 	for slot in build.slots_of_node(node):
-		if slot["pos"] != 1:
+		# a rail with room for several devices takes the sight in its middle, clear of the rear iron sight and the ejection side
+		if slot["pos"] != (2 if slot["id"] == "rail_top" and int(slot["offer"].get("capacity", 1)) >= 3 else 1):
 			continue
 		var want: bool = slot["offer"].get("rule", "optional") == "required" or (slot["id"] in optional_ids)
 		if slot["id"] == "sight_front" and _has_front_sight(build.root):
 			want = false                           # the guard and the barrel both have a place for one
 		if slot["id"] == "rail_top" and node != build.root:
 			want = false                           # the sight goes on the receiver, not far out on the guard
+		if slot["id"] in ["grip", "muzzle"] and handgun:
+			want = false                           # a sidearm looks finished with its own grip and a bare muzzle
+		if slot["id"] == "pin" and not PartDB.get_part(build.root["id"]).get("asset", {}).get("unit_anchors", {}).has("pin"):
+			want = false                           # the other receivers are drawn with a hammer or striker of their own
 		if slot["id"] in _likes["skip"].get(build.root["id"], []) and node == build.root:
 			want = false
 		if want and not node["children"].has(slot["key"]):
@@ -98,6 +123,24 @@ static func _fill_node(build: Build, node: Dictionary, optional_ids: Array, dept
 				build.install(node, slot["key"], pid)
 		if node["children"].has(slot["key"]):
 			_fill_node(build, node["children"][slot["key"]], optional_ids, depth + 1)
+
+static func _front_sight(node: Dictionary) -> String:
+	for key in node["children"]:
+		var c: Dictionary = node["children"][key]
+		var got := String(c["id"]) if String(key).begins_with("sight_front") else _front_sight(c)
+		if got != "":
+			return got
+	return ""
+
+## Anything to aim with: an optic, or an iron sight at the back.
+static func _has_sight(node: Dictionary) -> bool:
+	for key in node["children"]:
+		var c: Dictionary = node["children"][key]
+		if PartDB.get_part(c["id"]).get("category", "") == "optic" and not String(key).begins_with("sight_front"):
+			return true
+		if _has_sight(c):
+			return true
+	return false
 
 static func _has_front_sight(node: Dictionary) -> bool:
 	for key in node["children"]:

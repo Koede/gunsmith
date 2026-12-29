@@ -42,12 +42,7 @@
   "rarity": 0,
   "price": 40,
   "complexity": 1,
-  "requires": [
-   {
-    "tag": "cat:charging_handle",
-    "scope": "host"
-   }
-  ],
+  "requires": [],
   "special": "Long Lever: jam-clear time -25%; does not stack",
   "category": "extender",
   "forbids": [],

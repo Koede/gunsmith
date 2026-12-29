@@ -231,16 +231,6 @@ static func chg_mirror_lever(d: Draw) -> void:
 	d.z("nickel").plan([-10, -4, 1, 2, -4, 1, 6, -16, 6, -6, -34, 4, -18, -34, 4, -8, -18, 6], 0, 6, 1.2)
 	d.z("wood").at(-12, 3, -31).turn([-9, 0, -9, 4, -6, 6, 6, 6, 9, 4, 9, 0], 0, 0, 24).home().still()
 
-static func chg_pump_cycle_handle(d: Draw) -> void:
-	_bar(d, "steel_bright", 68, -14)
-	d.z("wood").turn([-31, 0, -31, 8, -29, 10, -25, 8.6, -21, 10, -17, 8.6, -13, 10, -10, 8, -10, 0], 3, 0, 28)
-	d.z("steel_dark").tube(-11, -8, 9, 4, 3, 0, 0.6).still()
-
-static func chg_bolt_knob_match(d: Draw) -> void:
-	_bar(d, "nickel", 58, 0)
-	d.z("nickel").wire([Vector3(4, 3, 4), Vector3(0, 3, 14), Vector3(-6, 0, 24), Vector3(-10, -8, 32)], 3, 5, 12)
-	d.z("carbon").ball(-11, -12, 35, 8.4).z("brass").at(-11, -12, 35).tube(-1, 1, 8.8, 7).home().still()
-
 static func chg_ratchet_handle(d: Draw) -> void:
 	_bar(d, "metal", 68, -8)
 	d.z("steel_dark")

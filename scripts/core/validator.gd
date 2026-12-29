@@ -29,11 +29,13 @@ static func _parent_map(build: Build) -> Dictionary:
 	return pm
 
 static func _unit_root(build: Build, pm: Dictionary, node: Dictionary) -> Dictionary:
-	# the child of the receiver that contains `node` (a fire-unit bundle or any top-level part)
+	# the fire unit that contains `node`, or {} for a part that all units share (a rail, a riser, the stock)
 	var cur := node
-	while pm.has(cur["uid"]) and pm[cur["uid"]]["uid"] != build.root["uid"]:
+	while pm.has(cur["uid"]):
+		if PartDB.is_unit(PartDB.get_part(cur["id"])):
+			return cur
 		cur = pm[cur["uid"]]
-	return cur if pm.has(cur["uid"]) else {}
+	return {}
 
 static func _subtree_tags(node: Dictionary, skip_uid: int, into: Dictionary) -> void:
 	if node["uid"] == skip_uid:
@@ -69,15 +71,94 @@ static func _scope_tags(build: Build, pm: Dictionary, parent: Dictionary, scope:
 					break
 				cur = pm[cur["uid"]]
 		"fire_unit":
-			var ur := _unit_root(build, pm, parent) if parent["uid"] != build.root["uid"] else {}
+			var ur := _unit_root(build, pm, parent)
 			if ur.is_empty():
-				return build.tags_without(_find(build, old_uid))
+				t = build.tags_without(_find(build, old_uid))
+				for u in build.fire_units():
+					for x in ammo_tags(build, u["node"]):
+						t[x] = true
+				return t
 			_subtree_tags(ur, old_uid, t)
+			for x in ammo_tags(build, ur):
+				t[x] = true
 		"children", "subtree":
 			pass
 		_:
 			return build.tags_without(_find(build, old_uid))
 	return t
+
+## Tags of the round a unit fires right now (glossary 6.5: caliber and load tags count in `fire_unit` scope, D-233).
+static func ammo_tags(build: Build, unit: Dictionary) -> Array:
+	var out: Array = []
+	var cal := active_caliber(build, unit)
+	out.append_array(PartDB.calibers.get(cal, {}).get("tags", []))
+	out.append_array(PartDB.loads.get(active_load(build, unit), {}).get("tags", []))
+	return out
+
+## The round the player chose for this unit if the chain takes it, else the first one that works.
+static func active_caliber(build: Build, unit: Dictionary) -> String:
+	var ch := unit_chain(build, unit)
+	var u: Array = ch["usable"]
+	if unit.get("caliber", "") in u:
+		return unit["caliber"]
+	return u[0] if not u.is_empty() else ""
+
+const CENTERFIRE := ["pistol", "smg", "inter", "full", "mag"]
+
+static func load_suits(load_id: String, fam: String) -> bool:
+	var fams: Array = PartDB.loads.get(load_id, {}).get("requires_families", [])
+	return fam in fams or "centerfire" in fams and fam in CENTERFIRE
+
+## The load the player chose, as long as it still suits the round.
+static func active_load(build: Build, unit: Dictionary) -> String:
+	var l: String = unit.get("load", "")
+	if l == "":
+		return ""
+	return l if load_suits(l, PartDB.calibers.get(active_caliber(build, unit), {}).get("caliber_family", "")) else ""
+
+## Loads that suit a round: made for its family, and with what they ask for in the barrel (feature 03).
+static func loads_for(build: Build, unit: Dictionary) -> Array:
+	var cal: Dictionary = PartDB.calibers.get(active_caliber(build, unit), {})
+	var fam: String = cal.get("caliber_family", "")
+	var out: Array = []
+	var tags := {}
+	_subtree_tags(unit, -1, tags)
+	for x in cal.get("tags", []):
+		tags[x] = true
+	for id in PartDB.loads:
+		var l: Dictionary = PartDB.loads[id]
+		if not load_suits(id, fam):
+			continue
+		var need := String(l.get("needs_text", "")).get_slice("`", 1)
+		if need != "" and not tags.has(need):
+			continue
+		out.append(id)
+	return out
+
+## Tags a condition of a seated part may look at (`when` of a modifier, feature 06 rule 9).
+static func tags_in_scope(build: Build, pm: Dictionary, node: Dictionary, scope: String, whole: Dictionary) -> Dictionary:
+	var t := {}
+	match scope:
+		"self":
+			return PartDB.tags_of(node["id"])
+		"host", "ancestors":
+			return _scope_tags(build, pm, pm[node["uid"]], scope, -1, {}) if pm.has(node["uid"]) else {}
+		"children":
+			for c in node["children"].values():
+				for x in PartDB.tags_of(c["id"]):
+					t[x] = true
+			return t
+		"subtree":
+			_subtree_tags(node, -1, t)
+			return t
+		"fire_unit":
+			var ur := _unit_root(build, pm, node)
+			if not ur.is_empty():
+				_subtree_tags(ur, -1, t)
+				for x in ammo_tags(build, ur):
+					t[x] = true
+				return t
+	return whole
 
 static func _find(build: Build, uid: int) -> Dictionary:
 	if uid < 0:
@@ -181,7 +262,8 @@ static func can_install(build: Build, parent_node: Dictionary, slot: Dictionary,
 				"subtree":
 					applies = ancestors.has(n["uid"])
 				"fire_unit":
-					applies = _unit_root(build, pm, parent_node).get("uid", -1) == _unit_root(build, pm, n).get("uid", -2) or n["uid"] == build.root["uid"]
+					var mine: int = _unit_root(build, pm, parent_node).get("uid", -1)
+					applies = mine < 0 or mine == _unit_root(build, pm, n).get("uid", mine)
 			if applies:
 				_issue(res, "FORBIDDEN_TAG", "forbidden_tag", {"tag": r["tag"], "by_part": nrec["name"]}, true)
 	# 5. caliber chain (soft: warn, never block; the barrel stays the final gate at fire time)
@@ -195,10 +277,10 @@ static func _chain_warning(build: Build, parent: Dictionary, slot: Dictionary, p
 	# build a scratch copy of the unit chain with the candidate seated
 	var uid_parent: int = parent["uid"]
 	var pm := _parent_map(build)
-	var unit := _unit_root(build, pm, parent) if parent["uid"] != build.root["uid"] else {}
+	var unit := _unit_root(build, pm, parent)
 	if unit.is_empty():
 		# a bolt on the receiver feeds every unit
-		if PartDB.get_part(part_id)["category"] == "bolt":
+		if PartDB.get_part(part_id)["category"] == "bolt" and parent["uid"] == build.root["uid"]:
 			for u in build.fire_units():
 				var ch := unit_chain(build, u["node"], old, part_id)
 				if ch["state"] == "empty" and not ch["barrel"].is_empty():
@@ -229,6 +311,8 @@ static func unit_chain(build: Build, unit: Dictionary, replacing = null, extra_i
 		if skip.has(n["uid"]):
 			continue
 		var rec := PartDB.get_part(n["id"])
+		if rec.is_empty():
+			continue
 		if rec["category"] == "barrel":
 			barrel = PartDB.accepted_calibers(rec)
 			have_barrel = true
@@ -243,10 +327,24 @@ static func unit_chain(build: Build, unit: Dictionary, replacing = null, extra_i
 		elif PartDB.has_ammo_gate(extra_rec):
 			parts.append({"id": extra_id, "accepts": PartDB.accepted_calibers(extra_rec)})
 	var rroot := PartDB.get_part(build.root["id"])
-	if PartDB.has_ammo_gate(rroot):
+	var slot_families: Array = []
+	var framed := false
+	for u in build.fire_units():
+		if u["node"]["uid"] == unit["uid"]:
+			slot_families = u["families"]
+			framed = not u["frames"].is_empty()
+	var mode := Build.setting_of(build.root)
+	if mode.has("family"):                         # the receiver is in one of its forms: only that family is chambered
+		slot_families = [mode["family"]]
+	if not slot_families.is_empty():
+		var cals: Array = []
+		for f in slot_families:
+			cals.append_array(PartDB.families.get(f, []))
+		parts.append({"id": build.root["id"], "accepts": cals})
+	if not framed and PartDB.has_ammo_gate(rroot):  # a multi-barrel frame brings its own breeches
 		parts.append({"id": build.root["id"], "accepts": PartDB.accepted_calibers(rroot)})
 	for c in build.root["children"].values():
-		if not skip.has(c["uid"]) and PartDB.get_part(c["id"])["category"] == "bolt" and PartDB.has_ammo_gate(PartDB.get_part(c["id"])):
+		if not framed and not skip.has(c["uid"]) and PartDB.get_part(c["id"]).get("category", "") == "bolt" and PartDB.has_ammo_gate(PartDB.get_part(c["id"])):
 			parts.append({"id": c["id"], "accepts": PartDB.accepted_calibers(PartDB.get_part(c["id"]))})
 	var usable: Array = barrel.duplicate()
 	var narrowed_by := ""
@@ -312,16 +410,16 @@ static func audit(build: Build) -> Array:
 	# fire units
 	var units := build.fire_units()
 	var rrec := PartDB.get_part(build.root["id"])
-	if units.size() > int(rrec.get("fire_unit_slots", 1)):
+	if units.size() > unit_limit(build):
 		issues.append(_row("warn", "FIREUNIT_OVER", build.root, [], reason("fireunit_over")))
 	for u in units:
 		var ch := unit_chain(build, u["node"])
 		if ch["state"] == "empty":
-			issues.append(_row("warn", "CALIBER_EMPTY", u["node"], [u["key"]], "%s: %s" % [u["id"], reason("caliber_empty")]))
+			issues.append(_row("warn", "CALIBER_EMPTY", u["node"], u["path"], reason("caliber_empty")))
 		elif ch["state"] == "narrowed":
-			issues.append(_row("info", "CALIBER_NARROWED", u["node"], [u["key"]], "%s: %s (%s)" % [u["id"], reason("caliber_narrowed"), PartDB.get_part(ch["narrowed_by"]).get("name", "")]))
+			issues.append(_row("info", "CALIBER_NARROWED", u["node"], u["path"], "%s (%s)" % [reason("caliber_narrowed"), PartDB.get_part(ch["narrowed_by"]).get("name", "")]))
 		elif ch["state"] == "no_barrel":
-			issues.append(_row("info", "UNIT_EMPTY", u["node"], [u["key"]], "%s: %s" % [u["id"], reason("no_barrel")]))
+			issues.append(_row("info", "UNIT_EMPTY", u["node"], u["path"], reason("no_barrel")))
 	var cpx := Stats.total(build, "complexity")
 	var budget: int = int(rrec.get("complexity_budget", 100))
 	if cpx > budget:
@@ -332,6 +430,30 @@ static func audit(build: Build) -> Array:
 			return order[a["severity"]] < order[b["severity"]]
 		return a["text"] < b["text"])
 	return issues
+
+## Units a gun carries without penalty: the receiver's own, plus what each multi-barrel frame adds.
+static func unit_limit(build: Build) -> int:
+	var n := int(PartDB.get_part(build.root["id"]).get("fire_unit_slots", 1))
+	for x in build.all_nodes():
+		var rec := PartDB.get_part(x["id"])
+		if PartDB.is_frame(rec):
+			n += rec["offers"].filter(func(o): return o["type"] == "fire_unit").size() - 1
+	return n
+
+## Seated parts that do not count (feature 06 rule 15): refused ones and everything on them. uid -> true.
+static func not_counted(build: Build) -> Dictionary:
+	var out := {}
+	build.walk(func(n, _path):
+		if PartDB.get_part(n["id"]).is_empty():
+			out[n["uid"]] = true
+		var by_key := {}
+		for s in build.slots_of_node(n):
+			by_key[s["key"]] = s
+		for k in n["children"]:
+			var c: Dictionary = n["children"][k]
+			if out.has(n["uid"]) or not by_key.has(k) or not can_install(build, n, by_key[k], c["id"], true)["ok"]:
+				out[c["uid"]] = true)
+	return out
 
 static func _row(sev: String, code: String, node: Dictionary, path: Array, text: String) -> Dictionary:
 	return {"severity": sev, "code": code, "part": node.get("id", ""), "path": path, "text": text}

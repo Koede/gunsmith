@@ -72,11 +72,12 @@ static func rcv_riverbend_trapper(d: Draw) -> void:
 	C.guard(d.z("steel_dark"), -45, -58, -98, -55, -84, 8, 2.6)
 	d.z("brass").screw2(-20, -34, 16.5, 3.4, "slot", 0.8).screw2(-160, -28, 16.5, 3.4, "slot", 0.8)
 	d.at(-104, -30, -16.4).cz(0, 0, -0.8, 0.8, 8, 0.4).home().text("RB", -104, -32.6, 17.2, -1, 5.0, "steel_dark")
-	d.z("alu").box(-150, -40, 19, 22, -7, 7, 1).rail(-150, -40, 21.6, 17, 5.0)
+	d.z("alu").box(-150, -40, 19, 22, -7, 7, 1).rail(-150, -40, 21.6, 17, 5.0).box(-173, -155, 14, 26.8, -6, 6, 1.4)
 	d.z("steel_bright").move("side_bolt", "slide", Vector3(-1, 0, 0), 48, Vector3.ZERO, C.PORT_DOOR).at(-84, 8, 0, 90).cy(0, 0, 12, 24, 2.6, 0.5).ball(0, 26, 0, 4.4).home().still()
 	d.z("steel_dark").tube(2, 15.5, 15, 11)
 	C.tail(d, -190, 16)
 	C.slots(d, {"hw": 15.5, "rear": -190, "top": 26.8, "mag": [-27, -96], "trg": [-65, -30], "saf": [-92, -30], "port": [-101, 7], "port_z": 15, "chg": [-178, 16], "aux": [-156, -36], "rear_x": -164, "cut_x": -30, "grip": [-97, -55], "rel": [-56, -18]})
+	d.slot("optic_cut", -28, 20)
 	C.rail3(d, -140, -52, 26.8)
 
 # Folding-stock gun: swallowtail pennant panel, slab hinge lugs, stubby tail and a waisted middle.
@@ -167,7 +168,7 @@ static func rcv_cedar_hunter(d: Draw) -> void:
 	d.screw2(-176, -10, 18.2, 2.0, "slot").screw2(-176, -24, 18.2, 2.0, "slot")
 	# engraved tree on the left
 	d.z("steel_dark").solid([-76, -34, 0, -74, -34, 0, -74, -30, 0, -66, -30, 0, -71, -24, 0, -68, -24, 0, -72, -18, 0, -70, -18, 0, -75, -10, 0, -80, -18, 0, -78, -18, 0, -82, -24, 0, -79, -24, 0, -84, -30, 0, -76, -30, 0], -19.0, -17, 0)
-	d.z("steel_dark").rail(-140, -56, 25.6, 16, 5.0).box(-142, -54, 21, 26, -6, 6, 1)
+	d.z("steel_dark").rail(-140, -56, 25.6, 16, 5.0).box(-142, -54, 21, 26, -6, 6, 1).box(-175, -157, 14, 30.8, -5.4, 5.4, 1.4)
 	d.z("steel_bright").move("slide_handle", "slide", Vector3(-1, 0, 0), 48, Vector3.ZERO, C.PORT_DOOR).box(-86, -76, 8, 14, 12, 24, 1.4).cz(-81, 11, 22, 32, 4.4, 1.4).still()
 	d.z("metal").tube(2, 15.5, 14.5, 11)
 	C.tail(d, -204, 17)

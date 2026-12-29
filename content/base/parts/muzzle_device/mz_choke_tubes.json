@@ -36,7 +36,7 @@
    "also_fits": []
   },
   "mass_kg": 0.06,
-  "special": "Dmg+1 inside 3m",
+  "special": "Damage +1 inside 3m",
   "category": "muzzle_device",
   "kind": "part",
   "requires": [],
@@ -93,7 +93,7 @@
    "also_fits": []
   },
   "mass_kg": 0.06,
-  "special": "Acc-1 against moving targets",
+  "special": "Accuracy -1 against moving targets",
   "category": "muzzle_device",
   "kind": "part",
   "requires": [],
@@ -115,13 +115,89 @@
   "desc": "Rotates through seven constrictions",
   "impl": "S",
   "modifiers": [],
+  "settings": [
+   {
+    "id": "open",
+    "label": "Open",
+    "modifiers": [
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": 24,
+      "label": "Adjustable Dial Choke"
+     }
+    ]
+   },
+   {
+    "id": "wide",
+    "label": "Wide",
+    "modifiers": [
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": 16,
+      "label": "Adjustable Dial Choke"
+     }
+    ]
+   },
+   {
+    "id": "loose",
+    "label": "Loose",
+    "modifiers": [
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": 8,
+      "label": "Adjustable Dial Choke"
+     }
+    ]
+   },
+   {
+    "id": "modified",
+    "label": "Modified",
+    "default": true
+   },
+   {
+    "id": "improved",
+    "label": "Improved",
+    "modifiers": [
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": -8,
+      "label": "Adjustable Dial Choke"
+     }
+    ]
+   },
+   {
+    "id": "tight",
+    "label": "Tight",
+    "modifiers": [
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": -16,
+      "label": "Adjustable Dial Choke"
+     }
+    ]
+   },
+   {
+    "id": "full",
+    "label": "Full",
+    "modifiers": [
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": -24,
+      "label": "Adjustable Dial Choke"
+     }
+    ]
+   }
+  ],
   "handling": {
    "toggle_time_s": 1
   },
   "tags": [],
-  "deferred": [
-   "settings [{\"id\":\"open\",\"label\":\"Open\",\"modifiers\":[\"spread mul_pct +24\"]},{\"id\":\"wide\",\"label\":\"Wide\",\"modifiers\":[\"spread mul_pct +16\"]},{\"id\":\"loose\",\"label\":\"Loose\",\"modifiers\":[\"spread mul_pct +8\"]},{\"id\":\"modified\",\"label\":\"Modified\",\"default\":true,\"modifiers\":[]},{\"id\":\"improved\",\"label\":\"Improved\",\"modifiers\":[\"spread mul_pct -8\"]},{\"id\":\"tight\",\"label\":\"Tight\",\"modifiers\":[\"spread mul_pct -16\"]},{\"id\":\"full\",\"label\":\"Full\",\"modifiers\":[\"spread mul_pct -24\"]}]"
-  ],
   "fits": {
    "type": "choke",
    "standard": "choke_thread",
@@ -468,7 +544,7 @@
    "also_fits": []
   },
   "mass_kg": 0.06,
-  "special": "Acc+1 in low light",
+  "special": "Accuracy +1 in low light",
   "category": "muzzle_device",
   "kind": "part",
   "requires": [],

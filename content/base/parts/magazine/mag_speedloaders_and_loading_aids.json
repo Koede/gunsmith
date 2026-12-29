@@ -167,7 +167,7 @@
   "requires": [
    {
     "tag": "tube_under",
-    "scope": "host"
+    "scope": "ancestors"
    }
   ],
   "special": "Loads a tube with a single flick",
@@ -217,7 +217,7 @@
   "requires": [
    {
     "tag": "tube_under",
-    "scope": "host"
+    "scope": "ancestors"
    }
   ],
   "special": "Reload from the sleeve without drawing from a pouch",
@@ -396,7 +396,7 @@
   "requires": [
    {
     "tag": "feed:cylinder",
-    "scope": "host"
+    "scope": "ancestors"
    }
   ],
   "special": "Feeds rounds in sequence",

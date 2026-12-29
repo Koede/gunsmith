@@ -175,9 +175,7 @@
   "rarity": 0,
   "price": 40,
   "complexity": 1,
-  "requires": [
-   "side_charge_receiver"
-  ],
+  "requires": [],
   "special": "Clear Top: no optic obstruction when charging",
   "category": "charging_handle",
   "kind": "part",
@@ -429,7 +427,7 @@
   "rarity": 0,
   "price": 40,
   "complexity": 1,
-  "special": "Left Edge: left-handed Hnd+3",
+  "special": "Left Edge: left-handed handling +3",
   "category": "charging_handle",
   "kind": "part",
   "requires": [],
@@ -468,18 +466,16 @@
   ],
   "tags": [],
   "fits": {
-   "type": "charging_handle",
-   "standard": "chg_a",
+   "type": "handguard",
+   "standard": "hg_p",
    "also_fits": []
   },
   "mass_kg": 0.06,
   "rarity": 0,
   "price": 40,
   "complexity": 1,
-  "requires": [
-   "pump_class"
-  ],
-  "special": "Slide Rhythm: back-to-back racks Rate+3",
+  "requires": [],
+  "special": "Slide Rhythm: back-to-back racks fire rate +3",
   "category": "charging_handle",
   "kind": "part",
   "forbids": [],
@@ -510,16 +506,14 @@
   "tags": [],
   "fits": {
    "type": "charging_handle",
-   "standard": "chg_a",
+   "standard": "chg_k",
    "also_fits": []
   },
   "mass_kg": 0.06,
   "rarity": 0,
   "price": 40,
   "complexity": 1,
-  "requires": [
-   "bolt_class"
-  ],
+  "requires": [],
   "special": "Smooth Cycle: cycle time -8%",
   "category": "charging_handle",
   "kind": "part",

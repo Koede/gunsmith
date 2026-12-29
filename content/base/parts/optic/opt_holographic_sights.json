@@ -513,6 +513,33 @@
    "ads_mult": 0.96,
    "eye_relief_tol_m": 0.03
   },
+  "settings": [
+   {
+    "id": "close",
+    "label": "Close",
+    "default": true,
+    "modifiers": [
+     {
+      "stat": "handling",
+      "op": "add",
+      "value": 2,
+      "label": "Dual Reticle Holo"
+     }
+    ]
+   },
+   {
+    "id": "long",
+    "label": "Long",
+    "modifiers": [
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": -8,
+      "label": "Dual Reticle Holo"
+     }
+    ]
+   }
+  ],
   "tags": [
    "optic_unity",
    "rk_dot",
@@ -521,7 +548,6 @@
    "reticle_toggle"
   ],
   "deferred": [
-   "settings [{\"id\":\"close\",\"default\":true,\"modifiers\":[\"handling add +2\"]},{\"id\":\"long\",\"modifiers\":[\"spread mul_pct -8\"]}]",
    "switching takes 1 action"
   ],
   "fits": {
@@ -793,7 +819,7 @@
     "role": "opt_acc"
    }
   ],
-  "special": "Warm-up: Acc -1 for the first 10 s, then Acc +1 for the rest.",
+  "special": "Warm-up: accuracy -1 for the first 10 s, then accuracy +1 for the rest.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -826,6 +852,31 @@
   "power": {
    "draw": "high"
   },
+  "settings": [
+   {
+    "id": "normal",
+    "label": "Normal",
+    "default": true
+   },
+   {
+    "id": "overdrive",
+    "label": "Overdrive",
+    "modifiers": [
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": -8,
+      "label": "Overdrive Holo",
+      "state": {
+       "light_level": "dim"
+      }
+     }
+    ],
+    "deferred": [
+     "power.draw_delta 2"
+    ]
+   }
+  ],
   "tags": [
    "optic_unity",
    "rk_dot",
@@ -833,7 +884,6 @@
    "holographic"
   ],
   "deferred": [
-   "settings [{\"id\":\"normal\",\"default\":true},{\"id\":\"overdrive\",\"modifiers\":[\"spread mul_pct -8 @light_level=dim\",\"power.draw_delta 2\"]}]",
    "deferred: overdrive lasts 10 s, then a cooldown of 10 s at doubled draw"
   ],
   "fits": {

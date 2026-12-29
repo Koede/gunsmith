@@ -34,7 +34,8 @@
    }
   ],
   "tags": [
-   "premium"
+   "premium",
+   "match_trigger"
   ],
   "deferred": [
    "deferred: durability -10 on a `drop_hard` wear event"
@@ -48,7 +49,7 @@
   "rarity": 2,
   "price": 360,
   "complexity": 1,
-  "special": "Fragile: Dur-10 whenever the weapon is dropped",
+  "special": "Fragile: durability -10 whenever the weapon is dropped",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -80,7 +81,9 @@
     "label": "Feather Match"
    }
   ],
-  "tags": [],
+  "tags": [
+   "match_trigger"
+  ],
   "deferred": [
    "deferred: thick gloves do not exist in v1"
   ],
@@ -93,7 +96,7 @@
   "rarity": 0,
   "price": 160,
   "complexity": 1,
-  "special": "Bare-Hand: Stb-8 with thick gloves",
+  "special": "Bare-Hand: steadiness -8 with thick gloves",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -125,7 +128,9 @@
     "label": "Zero-Creep Match"
    }
   ],
-  "tags": [],
+  "tags": [
+   "match_trigger"
+  ],
   "deferred": [
    "deferred: fatigue is not simulated in v1"
   ],
@@ -138,7 +143,7 @@
   "rarity": 0,
   "price": 160,
   "complexity": 1,
-  "special": "Fatigue-Proof: fatigue does not reduce the Stb bonus",
+  "special": "Fatigue-Proof: fatigue does not reduce the steadiness bonus",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -170,7 +175,9 @@
     "label": "Roller Match"
    }
   ],
-  "tags": [],
+  "tags": [
+   "match_trigger"
+  ],
   "deferred": [
    "deferred: no rapid-fire bonus decay exists in v1"
   ],
@@ -183,7 +190,7 @@
   "rarity": 0,
   "price": 160,
   "complexity": 1,
-  "special": "Roll Through: rapid semi shots lose no Stb bonus",
+  "special": "Roll Through: rapid semi shots lose no steadiness bonus",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -227,7 +234,9 @@
     }
    }
   ],
-  "tags": [],
+  "tags": [
+   "match_trigger"
+  ],
   "deferred": [
    "Stb+18 and Rng+8 only when braced or prone",
    "otherwise Stb+4 (baseline 18, minus 14 unbraced)",
@@ -245,7 +254,7 @@
   "requires": [
    "bolt_class"
   ],
-  "special": "Bench-Only: Stb+18 and Rng+8 only when prone or rested, otherwise Stb+4",
+  "special": "Bench-Only: steadiness +18 and range +8 only when prone or rested, otherwise steadiness +4",
   "category": "trigger_group",
   "kind": "part",
   "forbids": [],
@@ -281,7 +290,9 @@
     "weather"
    ]
   },
-  "tags": [],
+  "tags": [
+   "match_trigger"
+  ],
   "fits": {
    "type": "trigger_group",
    "standard": "trg_a",
@@ -323,7 +334,9 @@
     "label": "Cadence Match"
    }
   ],
-  "tags": [],
+  "tags": [
+   "match_trigger"
+  ],
   "deferred": [
    "deferred: the Stb bonus holds at sustained semi rate (no rapid-fire decay exists in v1)"
   ],
@@ -336,7 +349,7 @@
   "rarity": 1,
   "price": 375,
   "complexity": 1,
-  "special": "Steady Cadence: Stb bonus held at sustained semi-auto rate",
+  "special": "Steady Cadence: steadiness bonus held at sustained semi-auto rate",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -384,7 +397,7 @@
   "rarity": 3,
   "price": 1328,
   "complexity": 1,
-  "special": "Tuned: Stb bonus scales 12-18 with crafting skill",
+  "special": "Tuned: steadiness bonus scales 12-18 with crafting skill",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],

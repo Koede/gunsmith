@@ -1,0 +1,1155 @@
+[
+ {
+  "id": "mag_cell_canister",
+  "name": "Glow Canister",
+  "desc": "A glass flask of charge in a wire guard",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 24,
+    "label": "Glow Canister"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -2,
+    "label": "Glow Canister"
+   }
+  ],
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_s",
+   "also_fits": []
+  },
+  "tags": [
+   "feed:box",
+   "well_s"
+  ],
+  "ammo": {
+   "accepts": [
+    "cal_cell"
+   ]
+  },
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "mass_kg": 0.34,
+  "price": 130,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "special": "The light inside sinks as it empties",
+  "category": "magazine",
+  "kind": "part",
+  "part_family": "special_magazine",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2329,
+  "since": 3
+ },
+ {
+  "id": "mag_cell_wafer",
+  "name": "Wafer Rack",
+  "desc": "Seven thin plates in an open frame. Fast to swap",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 14,
+    "label": "Wafer Rack"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Wafer Rack"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Wafer Rack"
+   }
+  ],
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_s",
+   "also_fits": []
+  },
+  "tags": [
+   "feed:box",
+   "well_s"
+  ],
+  "ammo": {
+   "accepts": [
+    "cal_cell"
+   ]
+  },
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "mass_kg": 0.26,
+  "price": 120,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "magazine",
+  "kind": "part",
+  "part_family": "special_magazine",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2330,
+  "since": 3
+ },
+ {
+  "id": "mag_coil_rack",
+  "name": "Slug Rack",
+  "desc": "Six heavy slugs between two copper bars",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 6,
+    "label": "Slug Rack"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Slug Rack"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 5,
+    "label": "Slug Rack"
+   }
+  ],
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_s",
+   "also_fits": []
+  },
+  "tags": [
+   "feed:box",
+   "well_s"
+  ],
+  "ammo": {
+   "accepts": [
+    "cal_coil"
+   ]
+  },
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "mass_kg": 0.42,
+  "price": 120,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "magazine",
+  "kind": "part",
+  "part_family": "special_magazine",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2331,
+  "since": 3
+ },
+ {
+  "id": "mag_coil_wheel",
+  "name": "Capacitor Wheel",
+  "desc": "A wheel of slugs round a glowing hub",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 16,
+    "label": "Capacitor Wheel"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -5,
+    "label": "Capacitor Wheel"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Capacitor Wheel"
+   }
+  ],
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_s",
+   "also_fits": []
+  },
+  "tags": [
+   "feed:drum",
+   "well_s"
+  ],
+  "ammo": {
+   "accepts": [
+    "cal_coil"
+   ]
+  },
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "mass_kg": 0.92,
+  "price": 170,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "magazine",
+  "kind": "part",
+  "part_family": "special_magazine",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2332,
+  "since": 3
+ },
+ {
+  "id": "mag_marker_hopper",
+  "name": "Paint Hopper",
+  "desc": "See-through bin with two colors mixed in",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 60,
+    "label": "Paint Hopper"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Paint Hopper"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -3,
+    "label": "Paint Hopper"
+   }
+  ],
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_s",
+   "also_fits": []
+  },
+  "tags": [
+   "feed:box",
+   "well_s"
+  ],
+  "ammo": {
+   "accepts": [
+    "cal_marker"
+   ]
+  },
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "mass_kg": 0.38,
+  "price": 70,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "magazine",
+  "kind": "part",
+  "part_family": "special_magazine",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2333,
+  "since": 3
+ },
+ {
+  "id": "mag_dart_box",
+  "name": "Dart Tray",
+  "desc": "Six fletched darts in an open tray",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 6,
+    "label": "Dart Tray"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Dart Tray"
+   }
+  ],
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_s",
+   "also_fits": []
+  },
+  "tags": [
+   "feed:box",
+   "well_s"
+  ],
+  "ammo": {
+   "accepts": [
+    "cal_dartcap",
+    "cal_marker"
+   ]
+  },
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "mass_kg": 0.16,
+  "price": 60,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "magazine",
+  "kind": "part",
+  "part_family": "special_magazine",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2334,
+  "since": 3
+ },
+ {
+  "id": "mag_scatter_drum",
+  "name": "Scatter Drum",
+  "desc": "Big round tin that shows its shells in a spiral",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 20,
+    "label": "Scatter Drum"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -10,
+    "label": "Scatter Drum"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 25,
+    "label": "Scatter Drum"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -4,
+    "label": "Scatter Drum"
+   }
+  ],
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_h",
+   "also_fits": []
+  },
+  "tags": [
+   "feed:drum",
+   "well_h"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "shot"
+   ]
+  },
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "mass_kg": 1.9,
+  "price": 180,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "magazine",
+  "kind": "part",
+  "part_family": "special_magazine",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2335,
+  "since": 3
+ },
+ {
+  "id": "mag_scatter_saddle",
+  "name": "Scatter Saddle",
+  "desc": "Two cans slung either side of a short neck",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 14,
+    "label": "Scatter Saddle"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -6,
+    "label": "Scatter Saddle"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 15,
+    "label": "Scatter Saddle"
+   }
+  ],
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_h",
+   "also_fits": []
+  },
+  "tags": [
+   "feed:drum",
+   "well_h"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "shot"
+   ]
+  },
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "mass_kg": 1.4,
+  "price": 160,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "magazine",
+  "kind": "part",
+  "part_family": "special_magazine",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2336,
+  "since": 3
+ },
+ {
+  "id": "mag_scatter_stick",
+  "name": "Scatter Stick",
+  "desc": "Plain ribbed box with the hulls on show",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 8,
+    "label": "Scatter Stick"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -2,
+    "label": "Scatter Stick"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Scatter Stick"
+   }
+  ],
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_h",
+   "also_fits": []
+  },
+  "tags": [
+   "feed:box",
+   "well_h"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "shot"
+   ]
+  },
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "mass_kg": 0.7,
+  "price": 100,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "magazine",
+  "kind": "part",
+  "part_family": "special_magazine",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2337,
+  "since": 3
+ },
+ {
+  "id": "mag_rim_banana",
+  "name": "Rim Banana",
+  "desc": "A deep curve of clear plastic full of tiny rounds",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 25,
+    "label": "Rim Banana"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1,
+    "label": "Rim Banana"
+   }
+  ],
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "tags": [
+   "feed:box",
+   "well_r"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "rim"
+   ]
+  },
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "mass_kg": 0.18,
+  "price": 60,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "magazine",
+  "kind": "part",
+  "part_family": "special_magazine",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2338,
+  "since": 3
+ },
+ {
+  "id": "mag_rim_rotary",
+  "name": "Rim Rotary",
+  "desc": "Squat box with a star wheel behind a window",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 10,
+    "label": "Rim Rotary"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 8,
+    "label": "Rim Rotary"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2,
+    "label": "Rim Rotary"
+   }
+  ],
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "tags": [
+   "feed:box",
+   "well_r"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "rim"
+   ]
+  },
+  "offers": [
+   {
+    "id": "base",
+    "type": "magazine_base",
+    "standard": "mag_base_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_base",
+    "role": "base"
+   },
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "mass_kg": 0.16,
+  "price": 70,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "magazine",
+  "kind": "part",
+  "part_family": "special_magazine",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2339,
+  "since": 3
+ },
+ {
+  "id": "mag_rim_drum",
+  "name": "Rim Drum",
+  "desc": "Bright flat drum with a counting window round the edge",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 50,
+    "label": "Rim Drum"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -4,
+    "label": "Rim Drum"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Rim Drum"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": -3,
+    "label": "Rim Drum"
+   }
+  ],
+  "fits": {
+   "type": "magazine_well",
+   "standard": "well_r",
+   "also_fits": []
+  },
+  "tags": [
+   "feed:drum",
+   "well_r"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "rim"
+   ]
+  },
+  "offers": [
+   {
+    "id": "follower",
+    "type": "mag_follower",
+    "standard": "mag_fol_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_follower",
+    "role": "follower"
+   },
+   {
+    "id": "spring",
+    "type": "mag_spring",
+    "standard": "mag_spg_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "catch",
+    "type": "mag_catch",
+    "standard": "mag_catch_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_catch",
+    "role": "catch"
+   },
+   {
+    "id": "acc",
+    "type": "accessory",
+    "standard": "mag_acc",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_acc",
+    "role": "acc"
+   }
+  ],
+  "mass_kg": 0.48,
+  "price": 95,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "magazine",
+  "kind": "part",
+  "part_family": "special_magazine",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2340,
+  "since": 3
+ }
+]

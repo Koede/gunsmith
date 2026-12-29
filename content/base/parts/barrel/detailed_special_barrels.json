@@ -1,0 +1,832 @@
+[
+ {
+  "id": "brl_arc_lens",
+  "name": "Arc Lens Column",
+  "desc": "Three glass lenses pull the bolt tight before it leaves",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
+    "label": "Arc Lens Column"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -16,
+    "label": "Arc Lens Column"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Arc Lens Column"
+   }
+  ],
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "tags": [],
+  "ammo": {
+   "length_mm": 266,
+   "pressure_rating": "std",
+   "bore": "smooth",
+   "accepts": [
+    "cal_cell"
+   ]
+  },
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "mass_kg": 0.52,
+  "price": 180,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "special": "The charge can be seen walking up the lenses",
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "special_barrel",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2317,
+  "since": 3
+ },
+ {
+  "id": "brl_arc_prong",
+  "name": "Arc Prong Emitter",
+  "desc": "Two bare prongs and a copper winding. Quick, wide and bright",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Arc Prong Emitter"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 5,
+    "label": "Arc Prong Emitter"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -10,
+    "label": "Arc Prong Emitter"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Arc Prong Emitter"
+   }
+  ],
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "tags": [],
+  "ammo": {
+   "length_mm": 240,
+   "pressure_rating": "std",
+   "bore": "smooth",
+   "accepts": [
+    "cal_cell"
+   ]
+  },
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "mass_kg": 0.38,
+  "price": 160,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "special": "An arc climbs the prongs while you hold the gun ready",
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "special_barrel",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2318,
+  "since": 3
+ },
+ {
+  "id": "brl_coil_ladder",
+  "name": "Coil Ladder",
+  "desc": "Six open coils on two rails, each lit when it is charged",
+  "modifiers": [
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Coil Ladder"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Coil Ladder"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -2,
+    "label": "Coil Ladder"
+   }
+  ],
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "tags": [],
+  "ammo": {
+   "length_mm": 306,
+   "pressure_rating": "std",
+   "bore": "smooth",
+   "accepts": [
+    "cal_coil"
+   ]
+  },
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "mass_kg": 0.88,
+  "price": 190,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "special_barrel",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2319,
+  "since": 3
+ },
+ {
+  "id": "brl_coil_shroud",
+  "name": "Shrouded Accelerator",
+  "desc": "Coils tucked under a finned sleeve. Heavier and steadier",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Shrouded Accelerator"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Shrouded Accelerator"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -4,
+    "label": "Shrouded Accelerator"
+   }
+  ],
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "tags": [
+   "heavy_barrel"
+  ],
+  "ammo": {
+   "length_mm": 236,
+   "pressure_rating": "std",
+   "bore": "smooth",
+   "accepts": [
+    "cal_coil"
+   ]
+  },
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "mass_kg": 1.02,
+  "price": 200,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "special_barrel",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2320,
+  "since": 3
+ },
+ {
+  "id": "brl_marker_smoothbore",
+  "name": "Splash Smoothbore",
+  "desc": "Fat ported tube for paint pellets and foam darts",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Splash Smoothbore"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -4,
+    "label": "Splash Smoothbore"
+   }
+  ],
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "tags": [],
+  "ammo": {
+   "length_mm": 210,
+   "pressure_rating": "std",
+   "bore": "smooth",
+   "accepts": [
+    "cal_marker",
+    "cal_dartcap"
+   ]
+  },
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "mass_kg": 0.22,
+  "price": 70,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "special": "The three bands are for matching pellet size",
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "special_barrel",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2321,
+  "since": 3
+ },
+ {
+  "id": "brl_dart_sleeve",
+  "name": "Laced Dart Sleeve",
+  "desc": "Thin dart tube in a laced foam jacket",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 8,
+    "label": "Laced Dart Sleeve"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -8,
+    "label": "Laced Dart Sleeve"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2,
+    "label": "Laced Dart Sleeve"
+   }
+  ],
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "tags": [],
+  "ammo": {
+   "length_mm": 270,
+   "pressure_rating": "std",
+   "bore": "smooth",
+   "accepts": [
+    "cal_dartcap",
+    "cal_marker"
+   ]
+  },
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "mass_kg": 0.18,
+  "price": 75,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "special_barrel",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2322,
+  "since": 3
+ },
+ {
+  "id": "brl_flare_bell",
+  "name": "Flare Bell",
+  "desc": "Short brass tube with a wide mouth, for signals at arm's length",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 6,
+    "label": "Flare Bell"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Flare Bell"
+   }
+  ],
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "tags": [],
+  "ammo": {
+   "length_mm": 118,
+   "pressure_rating": "std",
+   "bore": "smooth",
+   "accepts": [
+    "cal_flarecart"
+   ]
+  },
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "mass_kg": 0.3,
+  "price": 80,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "special_barrel",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2323,
+  "since": 3
+ },
+ {
+  "id": "brl_flare_signal",
+  "name": "Long Signal Tube",
+  "desc": "Striped tube that lofts a flare much higher",
+  "modifiers": [
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 15,
+    "label": "Long Signal Tube"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Long Signal Tube"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Long Signal Tube"
+   }
+  ],
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "tags": [],
+  "ammo": {
+   "length_mm": 224,
+   "pressure_rating": "std",
+   "bore": "smooth",
+   "accepts": [
+    "cal_flarecart"
+   ]
+  },
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "mass_kg": 0.46,
+  "price": 95,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "special_barrel",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2324,
+  "since": 3
+ },
+ {
+  "id": "brl_perforated_jacket",
+  "name": "Perforated Jacket",
+  "desc": "Loose steel sleeve full of round holes over a plain tube",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 50,
+    "label": "Perforated Jacket"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -20,
+    "label": "Perforated Jacket"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -1,
+    "label": "Perforated Jacket"
+   }
+  ],
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "tags": [],
+  "ammo": {
+   "length_mm": 205,
+   "pressure_rating": "std",
+   "bore": "rifled",
+   "accepts_families": [
+    "pistol",
+    "smg"
+   ]
+  },
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "mass_kg": 0.42,
+  "price": 110,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "smg_barrel",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2325,
+  "since": 3
+ },
+ {
+  "id": "brl_ring_stack",
+  "name": "Ring Stack",
+  "desc": "Turned cooling rings from collar to nose",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 65,
+    "label": "Ring Stack"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -15,
+    "label": "Ring Stack"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -6,
+    "label": "Ring Stack"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Ring Stack"
+   }
+  ],
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "tags": [
+   "threaded"
+  ],
+  "ammo": {
+   "length_mm": 230,
+   "pressure_rating": "std",
+   "bore": "rifled",
+   "accepts_families": [
+    "pistol",
+    "smg"
+   ]
+  },
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   },
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
+   }
+  ],
+  "mass_kg": 0.55,
+  "price": 120,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "smg_barrel",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2326,
+  "since": 3
+ },
+ {
+  "id": "brl_cage_stub",
+  "name": "Cage Stub",
+  "desc": "Very short, with a five-bar cage welded on the end",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 18,
+    "label": "Cage Stub"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 7,
+    "label": "Cage Stub"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 10,
+    "label": "Cage Stub"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -10,
+    "label": "Cage Stub"
+   }
+  ],
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "tags": [
+   "barrel:short"
+  ],
+  "ammo": {
+   "length_mm": 134,
+   "pressure_rating": "std",
+   "bore": "rifled",
+   "accepts_families": [
+    "pistol",
+    "smg"
+   ]
+  },
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "mass_kg": 0.26,
+  "price": 90,
+  "rarity": 0,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "smg_barrel",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2327,
+  "since": 3
+ },
+ {
+  "id": "brl_fluted_sub",
+  "name": "Fluted Long Sub",
+  "desc": "Long slim tube with straight flutes, for reaching out",
+  "modifiers": [
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 85,
+    "label": "Fluted Long Sub"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 8,
+    "label": "Fluted Long Sub"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Fluted Long Sub"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -4,
+    "label": "Fluted Long Sub"
+   }
+  ],
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "tags": [
+   "threaded"
+  ],
+  "ammo": {
+   "length_mm": 260,
+   "pressure_rating": "std",
+   "bore": "rifled",
+   "accepts_families": [
+    "pistol",
+    "smg"
+   ]
+  },
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   },
+   {
+    "id": "muzzle",
+    "type": "muzzle",
+    "standard": "thr_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_muzzle",
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
+   }
+  ],
+  "mass_kg": 0.5,
+  "price": 130,
+  "rarity": 1,
+  "complexity": 1,
+  "span": 1,
+  "special": "",
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "smg_barrel",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2328,
+  "since": 3
+ }
+]

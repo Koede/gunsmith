@@ -17,6 +17,17 @@
    "ads_mult": 1.0,
    "eye_relief_tol_m": 0.03
   },
+  "settings": [
+   {
+    "id": "stowed",
+    "label": "Stowed",
+    "default": true
+   },
+   {
+    "id": "deployed",
+    "label": "Deployed"
+   }
+  ],
   "tags": [
    "iron_sight",
    "backup_sight",
@@ -24,7 +35,6 @@
    "stows_flat"
   ],
   "deferred": [
-   "settings [{\"id\":\"stowed\",\"default\":true},{\"id\":\"deployed\"}]",
    "deploys on button press in 0.2 s (`toggle_time_s` 0.2)"
   ],
   "fits": {
@@ -89,7 +99,7 @@
   "price": 60,
   "complexity": 1,
   "span": 2,
-  "special": "Passive glow: works in total darkness, Sig +1 while lit.",
+  "special": "Passive glow: works in total darkness, glow +1 while lit.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -258,13 +268,29 @@
     5
    ]
   },
+  "settings": [
+   {
+    "id": "low",
+    "label": "Low",
+    "default": true,
+    "deferred": [
+     "optic.prof_mm -5"
+    ]
+   },
+   {
+    "id": "high",
+    "label": "High",
+    "deferred": [
+     "optic.prof_mm 5"
+    ]
+   }
+  ],
   "tags": [
    "iron_sight",
    "backup_sight",
    "riser_compatible"
   ],
   "deferred": [
-   "settings [{\"id\":\"low\",\"default\":true,\"modifiers\":[\"optic.prof_mm -5\"]},{\"id\":\"high\",\"modifiers\":[\"optic.prof_mm 5\"]}]",
    "the height is picked at the workbench",
    "changing it in the field is not allowed (the build is locked while firing)"
   ],

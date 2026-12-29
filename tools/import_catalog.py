@@ -12,6 +12,9 @@ and hand-written part files (content/base/parts/<category>/detailed_*.json) are 
 """
 import json, os, re, sys, collections
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from catalog_fixes import FIXES, STATE_TAGS, WORDS
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "docs/design/HANDOFF.md")
 OUT = os.path.join(ROOT, "content/base")
@@ -83,6 +86,102 @@ def jload(s):
         return None
 
 
+# ---------------------------------------------------------------- wording and settings
+LESS_MORE = {"recoil", "noise", "weight", "muzzle flash", "heat", "spread", "glow"}
+
+
+def plain(text):
+    """Player-facing text without the design tables' shorthand: `Acc +1` -> `accuracy +1`, `Rec -` -> `less recoil`."""
+    if not text:
+        return text
+    t = re.sub(r"\s*\((?:deferred|D|stored as|needs)[^)]*\)|\s*\(trick-reload minigame\)", "", text)
+    t = re.sub(r"`(cal_[a-z]+)`", lambda m: CAL_NAMES.get(m.group(1), m.group(1)), t)
+    t = re.sub(r"`fam:([a-z]+)`|\bfam:([a-z]+)", lambda m: FAM_NAMES.get(m.group(1) or m.group(2), "") + " ammo", t)
+    t = t.replace("`", "")
+    for k in sorted(WORDS, key=len, reverse=True):
+        w = WORDS[k]
+
+        def run(m, w=w):
+            many = len(m.group(1)) > 1
+            up = m.group(1)[0] == "+"
+            if w in LESS_MORE:
+                return ("much " if many else "") + ("more " if up else "less ") + w
+            return ("much " if many else "") + ("better " if up else "worse ") + w
+        t = re.sub(r"\b" + k + r" ?(\++|-+)(?![\d+-])", run, t)
+        t = re.sub(r"\b" + k + r" ?([+-]\d)", w + r" \1", t)
+        if k not in ("Cap", "Con", "Hot", "Sig", "Vis", "Pen", "Rate", "ER", "Dur"):
+            t = re.sub(r"\b" + k + r"\b", w, t)
+    return t[:1].upper() + t[1:]
+
+
+CAL_NAMES = {}
+FAM_NAMES = {"rim": "rimfire", "pistol": "pistol", "smg": "submachine gun", "inter": "intermediate", "full": "full-power", "mag": "magnum",
+             "shot": "shotgun", "special": "special"}
+
+
+def parse_settings(text, label, rid):
+    """`settings [...]` of a row: each setting's modifiers become records; `@key=value` is a live state."""
+    raw = jload(text)
+    if not isinstance(raw, list):
+        warn(rid, "settings cell cannot be read")
+        return None
+    out = []
+    for s in raw:
+        r = {"id": s["id"], "label": s.get("label") or s["id"].replace("_", " ").capitalize()}
+        if s.get("default"):
+            r["default"] = True
+        for k in ("class", "family", "link", "span", "length_add_mm", "mass_kg"):
+            if k in s:
+                r[k] = s[k]
+        mods, notes = [], []
+        for m in s.get("modifiers", []):
+            m2 = re.match(r"^([a-z_]+) (add|mul_pct|set) ([+-]?[\d.]+)(?: @([a-z_]+)=([a-z_:]+))?$", m)
+            if m2 and m2.group(1) in STATS:
+                rec = {"stat": m2.group(1), "op": m2.group(2), "value": num(m2.group(3)), "label": label}
+                if m2.group(4):
+                    v = m2.group(5)
+                    rec["state"] = {m2.group(4): {"ne": v[3:]} if v.startswith("ne:") else v}
+                mods.append(rec)
+            else:
+                notes.append(m)
+        if mods:
+            r["modifiers"] = mods
+        if notes:
+            r["deferred"] = notes
+        out.append(r)
+    if not any(s.get("default") for s in out):
+        out[0]["default"] = True
+    return out
+
+
+def apply_fix(rec):
+    f = FIXES.get(rec["id"])
+    if not f:
+        return
+    used_fixes.add(rec["id"])
+    for k in ("requires", "requires_any", "forbids", "fits", "ammo", "desc", "special", "modifiers", "settings", "wells"):
+        if k in f:
+            rec[k] = json.loads(json.dumps(f[k]))
+    rec.setdefault("tags", [])
+    rec["tags"] = [t for t in rec["tags"] if t != "tag"]
+    rec["tags"] += [t for t in f.get("tags+", []) if t not in rec["tags"]]
+    rec["tags"] = [t for t in rec["tags"] if t not in f.get("tags-", [])]
+    if "modifiers+" in f:
+        rec["modifiers"] = rec.get("modifiers", []) + json.loads(json.dumps(f["modifiers+"]))
+    for k, key in (("ammo_accepts+", "accepts"), ("ammo_families+", "accepts_families")):
+        if k in f:
+            rec["ammo"][key] = rec["ammo"].get(key, []) + f[k]
+    if "offers+" in f or "offers-" in f:
+        offs = {o["id"]: o for o in rec.get("offers", [])}
+        for o in f.get("offers+", []):
+            offs[o["id"]] = {**offs.get(o["id"], {}), **json.loads(json.dumps(o))}
+        rec["offers"] = [o for o in offs.values() if o["id"] not in f.get("offers-", [])]
+    rec.update(json.loads(json.dumps(f.get("set", {}))))
+
+
+used_fixes = set()
+
+
 # ---------------------------------------------------------------- table scan
 def scan_tables(lines, start):
     """Yield (heading_stack, header_cols, [row cells]) for every markdown table after `start`."""
@@ -131,6 +230,23 @@ def split_cells(line):
 
 
 # ---------------------------------------------------------------- modifiers cell
+def clean_when(rec):
+    """Conditions on things only the range knows become live states; a scope is one word."""
+    w = rec.get("when")
+    if not w:
+        return
+    if "scope" in w:
+        w["scope"] = w["scope"].split()[0]
+    for k in ("has", "none"):
+        v = w.get(k)
+        tag = v if isinstance(v, str) else (v[0] if isinstance(v, list) and len(v) == 1 else None)
+        if tag in STATE_TAGS:
+            name, val = STATE_TAGS[tag]
+            rec["state"] = {name: val if k == "has" else not val}
+            del rec["when"]
+            return
+
+
 def parse_modifiers(cell, label, rid):
     mods, blocks, tags, deferred, cond = [], {}, [], [], []
     for tok in split_top(cell):
@@ -145,9 +261,17 @@ def parse_modifiers(cell, label, rid):
                 mm = re.search(key + r"\s+(\{.*\}|[a-z_:]+)", rest)
                 if mm:
                     v = jload(mm.group(1)) if mm.group(1).startswith("{") else mm.group(1)
+                    if key in ("when", "state") and not isinstance(v, dict):
+                        continue                          # prose ("... when the ..."), not a condition
                     if v is not None:
                         rec[key] = v
+            clean_when(rec)
             mods.append(rec)
+            continue
+        if t.startswith("settings ") and t.rstrip("`").endswith("]"):
+            blocks["settings"] = parse_settings(t[9:].rstrip("`"), label, rid)
+            if blocks["settings"] is None:
+                del blocks["settings"]
             continue
         m = re.match(r"^(physics|handling|cycle|light|power|extra|economy|malf|fx|optic|settings|novelty|ammo)\.?([a-z_.]*)\s*(.*)$", t)
         if m and (m.group(2) or m.group(3)):
@@ -202,6 +326,7 @@ def parse_modifiers(cell, label, rid):
 def parse_entry_list(s):
     """Parse a list of slot entries: `id`/`std` (type `t`, capacity N, ...) separated by top-level commas."""
     out = []
+    s = re.sub(r"\)(?: x\d+)? and (?=`)", "), ", s)
     for ent in split_top(s, ","):
         ent = ent.strip()
         if not ent:
@@ -346,7 +471,11 @@ def parse_fit(cell, rec, rid):
             if sc2:
                 scope = scope or sc2.group(1)
                 rest = re.sub(r"\(scope `?[a-z_]+`?\)", "", rest)
+            if key == "requires" and re.match(r"^\s*:?\s*any of\b", rest):
+                key, rest = "requires_any", re.sub(r"^\s*:?\s*any of", "", rest)
             tags = re.findall(r"`([a-z0-9_:]+)`", rest)
+            if not tags and re.fullmatch(r"\s*[a-z0-9_:]+(\s*,\s*[a-z0-9_:]+)*\s*", rest):      # receivers write them bare
+                tags = re.findall(r"[a-z0-9_:]+", rest)
             entries = [{"tag": x, "scope": scope} if scope and scope != "build" else x for x in tags]
             rec.setdefault(key, []).extend(entries)
             continue
@@ -356,7 +485,7 @@ def parse_fit(cell, rec, rid):
                 continue
             rec.setdefault("tags", [])
             for x in re.findall(r"`([a-z0-9_:]+)`", m.group(1)):
-                if x not in rec["tags"]:
+                if x not in rec["tags"] and x != "tag":          # "tag" is the word, not a tag
                     rec["tags"].append(x)
             continue
         m = re.match(r"^offers(?: beyond the class set)?:? (.*)$", t)
@@ -422,11 +551,14 @@ def default_type(i):
     return i
 
 
+ROLE = {"rail_side_l": "rail_side", "rail_side_r": "rail_side", "rail_under2": "rail_under"}      # the roles parts ask for
+
+
 def normalize_offer(o, owner_id):
     t = o.get("type") or default_type(o["id"])
     std = o.get("standard") or ("rail_m" if o["id"].startswith("rail_") else "")
     out = {"id": o["id"], "type": t, "standard": std, "rule": "optional", "capacity": o.get("capacity", 1),
-           "anchor": "slot_" + o["id"], "role": o.get("role") or o["id"]}
+           "anchor": "slot_" + o["id"], "role": ROLE.get(o.get("role") or o["id"], o.get("role") or o["id"])}
     for k in ("positions", "also_accepts", "condition"):
         if k in o:
             out[k] = o[k]
@@ -489,8 +621,14 @@ def finish_record(rec, section, heads, state):
         offs.append({"id": "sight_front", "type": "optic", "standard": "iron_f", "rule": "optional", "capacity": 1,
                      "anchor": "slot_sight_front", "role": "sight_front"})
     rec["offers"] = offs
-    if cat == "extender" and "subtype" not in rec and rid.startswith("ext_bundle"):
-        pass
+    if cat == "barrel":                                    # a pinned device takes the muzzle for good (barrels catalog 0.4)
+        for o in offs:
+            if o["type"] == "muzzle" and o["standard"].startswith("thr_"):
+                o["also_accepts"] = o.get("also_accepts", []) + ["pin_fixed"]
+    if cat == "extender":                                  # a clip-on extender sits in the slot of the part it extends
+        same = {o["type"] for o in offs}
+        if rec.get("fits", {}).get("type") in same:
+            rec["requires"] = [e for e in rec["requires"] if not (isinstance(e, dict) and e["scope"] == "host" and e["tag"].startswith("cat:"))]
     if "mass_kg" not in rec:
         rec["mass_kg"] = 0.1
         report["no_mass"] += 1
@@ -498,6 +636,11 @@ def finish_record(rec, section, heads, state):
     rec.setdefault("rarity", 0)
     rec.setdefault("complexity", 1)
     rec.setdefault("span", 1)
+    for k in ("desc", "special"):
+        if k in rec:
+            rec[k] = plain(rec[k])
+    if cat != "receiver":
+        apply_fix(rec)
     return rec
 
 
@@ -624,7 +767,27 @@ def build_receiver(rec):
             merged[sid]["also_accepts"] = also
     if rec.get("fits"):
         rec.pop("fits")
+    for d in rec.get("deferred", []):                      # "no slot: `bolt`, `ejection_port`"
+        if d.startswith("no slot"):
+            for sid in re.findall(r"`([a-z_]+)`", d) or re.findall(r"[a-z_]{4,}", d.split(":", 1)[1]):
+                merged.pop(sid, None)
+                if sid == "buffer":
+                    tags.discard("buf_tube")
+    # The magazine sits in the fire unit's feed slot; the receiver only says which wells that slot takes (glossary 7.4).
+    well = merged.pop("magwell", None)
+    if well and "wells" not in rec:
+        rec["wells"] = [well["standard"]] + well.get("also_accepts", [])
     rec["offers"] = list(merged.values())
+    for u, fams in rec.get("ammo", {}).get("unit_families", {}).items():
+        for o in rec["offers"]:
+            if o["id"] == u:
+                o["families"] = fams
+    if cls == "smg" and "pistol" in rec.get("ammo", {}).get("accepts_families", []):
+        rec["ammo"]["accepts_families"] = rec["ammo"]["accepts_families"] + ["smg"]
+        tags.add("fam:smg")
+    for e in rec["forbids"]:                               # a built-in sight rules out glass, not a plain front post
+        if isinstance(e, dict) and e["tag"] == "cat:optic":
+            e["tag"] = "optic_glass"
     rec["tags"] = sorted(tags | {f"class:{cls}"})
     if cls == "revolver":
         bundle_id = "ext_bundle_revolver"
@@ -640,6 +803,8 @@ def build_receiver(rec):
     rec["complexity_budget"] = 100
     mass_ref = cb[15]
     rec.setdefault("mass_kg", mass_ref)
+    apply_fix(rec)
+    rec["tags"].sort()
     return rec
 
 
@@ -721,6 +886,7 @@ def main():
                 elif rid.startswith("pp_"):
                     patterns.append(rec)
         report["tables"] += 1
+    CAL_NAMES.update({c["id"]: c["name"] for c in calibers})
     # --- overlays: apply as variants on the base barrels/magazines of the same file (kept as shared tables)
     write_all(parts, overlays, calibers, loads, effects, extenders, patterns)
 
@@ -839,6 +1005,8 @@ def write_all(parts, overlays, calibers, loads, effects, extenders, patterns):
     json.dump(lock, open(lock_path, "w"), indent=1)
     print(f"parts {sum(cat_counts.values())} in {nfiles} files; calibers {len(calibers)} loads {len(loads)} effects {len(effects)} "
           f"extenders {len(extenders)} patterns {len(patterns)} overlays {len(overlays)}")
+    for rid in sorted(set(FIXES) - used_fixes - authored):
+        warn(rid, "catalog_fixes.py names a part that is not in the catalog")
     print(dict(cat_counts))
     print(dict(report))
     if warnings:
@@ -859,7 +1027,7 @@ def bundle(sub):
         "offers": [
             {"id": "barrel", "type": "barrel", "standard": "shank_l", "also_accepts": ["shank_m", "shank_s"], "rule": "required", "capacity": 1, "anchor": "slot_barrel", "role": "barrel"},
             {"id": "chamber", "type": "chamber", "standard": "fu_a", "rule": "optional", "capacity": 1, "anchor": "slot_chamber", "role": "chamber"},
-            {"id": "pin", "type": "firing_pin", "standard": "fu_a", "rule": "optional", "capacity": 1, "anchor": "slot_pin", "role": "pin"},
+            {"id": "pin", "type": "firing_pin", "standard": "pin_a", "rule": "optional", "capacity": 1, "anchor": "slot_pin", "role": "pin"},
             {"id": "feed", "type": feed[0], "standard": feed[1], "also_accepts": ["well_s", "well_p", "well_h"] if sub == "std" else [],
              "rule": "required", "capacity": 1, "anchor": "slot_feed", "role": "feed"},
         ],

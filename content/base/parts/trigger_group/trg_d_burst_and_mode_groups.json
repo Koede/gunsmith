@@ -125,7 +125,7 @@
   "rarity": 0,
   "price": 120,
   "complexity": 2,
-  "special": "Slowing Rhythm: shot 1 Rate+4, shot 3 Rate-4",
+  "special": "Slowing Rhythm: shot 1 fire rate +4, shot 3 fire rate -4",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -204,6 +204,30 @@
   "desc": "Choose 2, 3 or 4 rounds",
   "impl": "S",
   "modifiers": [],
+  "settings": [
+   {
+    "id": "b2",
+    "label": "B2",
+    "deferred": [
+     "cycle.burst_count 2"
+    ]
+   },
+   {
+    "id": "b3",
+    "label": "B3",
+    "default": true,
+    "deferred": [
+     "cycle.burst_count 3"
+    ]
+   },
+   {
+    "id": "b4",
+    "label": "B4",
+    "deferred": [
+     "cycle.burst_count 4"
+    ]
+   }
+  ],
   "cycle": {
    "modes_add": [
     "semi",
@@ -212,9 +236,6 @@
   },
   "tags": [
    "mode_switch"
-  ],
-  "deferred": [
-   "settings [{\"id\":\"b2\",\"modifiers\":[\"cycle.burst_count 2\"]},{\"id\":\"b3\",\"default\":true,\"modifiers\":[\"cycle.burst_count 3\"]},{\"id\":\"b4\",\"modifiers\":[\"cycle.burst_count 4\"]}]"
   ],
   "fits": {
    "type": "trigger_group",
@@ -385,7 +406,7 @@
   "rarity": 0,
   "price": 120,
   "complexity": 2,
-  "special": "Auto-Throttle: bursts shorten as Hat nears the limit",
+  "special": "Auto-Throttle: bursts shorten as heat nears the limit",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -525,7 +546,7 @@
   "rarity": 0,
   "price": 120,
   "complexity": 2,
-  "special": "Crescendo: each burst within 2s adds Dmg +4% up to +12%",
+  "special": "Crescendo: each burst within 2s adds damage +4% up to +12%",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],

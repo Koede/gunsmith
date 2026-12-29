@@ -48,7 +48,9 @@
   "fits": {
    "type": "bolt_release",
    "standard": "rel_a",
-   "also_fits": []
+   "also_fits": [
+    "rel_b"
+   ]
   },
   "mass_kg": 0.05,
   "rarity": 0,
@@ -211,7 +213,9 @@
   "fits": {
    "type": "bolt_release",
    "standard": "rel_a",
-   "also_fits": []
+   "also_fits": [
+    "rel_b"
+   ]
   },
   "mass_kg": 0.005,
   "rarity": 0,
@@ -362,17 +366,15 @@
   "tags": [],
   "fits": {
    "type": "bolt_release",
-   "standard": "rel_a",
+   "standard": "rel_b",
    "also_fits": []
   },
   "mass_kg": 0.02,
   "rarity": 0,
   "price": 25,
   "complexity": 1,
-  "requires": [
-   "bolt_class"
-  ],
-  "special": "Cycle Stop: cycle Rel+2",
+  "requires": [],
+  "special": "Cycle Stop: cycle reliability +2",
   "category": "bolt_release",
   "kind": "part",
   "forbids": [],
@@ -413,7 +415,9 @@
   "fits": {
    "type": "bolt_release",
    "standard": "rel_a",
-   "also_fits": []
+   "also_fits": [
+    "rel_b"
+   ]
   },
   "mass_kg": 0.02,
   "rarity": 0,
@@ -445,11 +449,21 @@
     "label": "Two-Stage Release"
    }
   ],
+  "settings": [
+   {
+    "id": "release",
+    "label": "Release",
+    "default": true
+   },
+   {
+    "id": "lock_open",
+    "label": "Lock open"
+   }
+  ],
   "tags": [
    "hold_open"
   ],
   "deferred": [
-   "settings [{\"id\":\"release\",\"default\":true},{\"id\":\"lock_open\"}]",
    "tap releases, hold locks open"
   ],
   "fits": {

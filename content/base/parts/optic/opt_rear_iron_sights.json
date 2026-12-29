@@ -88,7 +88,7 @@
   "rarity": 1,
   "price": 30,
   "complexity": 1,
-  "special": "Tunnel focus: the Acc bonus is lost in low light.",
+  "special": "Tunnel focus: the accuracy bonus is lost in low light.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -132,7 +132,8 @@
   },
   "tags": [
    "iron_sight",
-   "iron_rear"
+   "iron_rear",
+   "aperture_rear"
   ],
   "fits": {
    "type": "optic",
@@ -143,7 +144,7 @@
   "rarity": 1,
   "price": 30,
   "complexity": 1,
-  "special": "Ring pair: +1 ADS more with a ring front.",
+  "special": "Ring pair: +1 aiming more with a ring front.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -198,7 +199,7 @@
   "rarity": 0,
   "price": 20,
   "complexity": 1,
-  "special": "Frames the target: +1 Acc against large targets.",
+  "special": "Frames the target: +1 accuracy against large targets.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -222,13 +223,120 @@
    "ads_mult": 1.04,
    "eye_relief_tol_m": 0.03
   },
+  "settings": [
+   {
+    "id": "close",
+    "label": "Close",
+    "default": true,
+    "modifiers": [
+     {
+      "stat": "range",
+      "op": "add",
+      "value": 5,
+      "label": "Express Leaf",
+      "state": {
+       "range_band": "close"
+      }
+     },
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": -8,
+      "label": "Express Leaf",
+      "state": {
+       "range_band": "close"
+      }
+     },
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": 8,
+      "label": "Express Leaf",
+      "state": {
+       "range_band": {
+        "ne": "close"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "mid",
+    "label": "Mid",
+    "modifiers": [
+     {
+      "stat": "range",
+      "op": "add",
+      "value": 5,
+      "label": "Express Leaf",
+      "state": {
+       "range_band": "mid"
+      }
+     },
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": -8,
+      "label": "Express Leaf",
+      "state": {
+       "range_band": "mid"
+      }
+     },
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": 8,
+      "label": "Express Leaf",
+      "state": {
+       "range_band": {
+        "ne": "mid"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "long",
+    "label": "Long",
+    "modifiers": [
+     {
+      "stat": "range",
+      "op": "add",
+      "value": 5,
+      "label": "Express Leaf",
+      "state": {
+       "range_band": "long"
+      }
+     },
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": -8,
+      "label": "Express Leaf",
+      "state": {
+       "range_band": "long"
+      }
+     },
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": 8,
+      "label": "Express Leaf",
+      "state": {
+       "range_band": {
+        "ne": "long"
+       }
+      }
+     }
+    ]
+   }
+  ],
   "tags": [
    "iron_sight",
    "iron_rear",
    "range_steps_x3"
   ],
   "deferred": [
-   "settings [{\"id\":\"close\",\"default\":true,\"modifiers\":[\"range add +5 @range_band=close\",\"spread mul_pct -8 @range_band=close\",\"spread mul_pct +8 @range_band=ne:close\"]},{\"id\":\"mid\",\"modifiers\":[\"range add +5 @range_band=mid\",\"spread mul_pct -8 @range_band=mid\",\"spread mul_pct +8 @range_band=ne:mid\"]},{\"id\":\"long\",\"modifiers\":[\"range add +5 @range_band=long\",\"spread mul_pct -8 @range_band=long\",\"spread mul_pct +8 @range_band=ne:long\"]}]",
    "switching the step takes 1 action"
   ],
   "fits": {
@@ -240,7 +348,7 @@
   "rarity": 1,
   "price": 30,
   "complexity": 1,
-  "special": "Stepped range: pick a step. The right step gives Rng +1 and Acc +1, the wrong one Acc -1.",
+  "special": "Stepped range: pick a step. The right step gives range +1 and accuracy +1, the wrong one accuracy -1.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -303,7 +411,7 @@
   "rarity": 2,
   "price": 45,
   "complexity": 1,
-  "special": "Raised ladder: the Rng bonus works only when braced, and it blocks hip fire.",
+  "special": "Raised ladder: the range bonus works only when braced, and it blocks hip fire.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -364,7 +472,7 @@
   "rarity": 1,
   "price": 30,
   "complexity": 1,
-  "special": "Three-dot align: +1 Acc more with a Glowvial Dot Post front. Sig +1 in darkness.",
+  "special": "Three-dot align: +1 accuracy more with a Glowvial Dot Post front. glow +1 in darkness.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -488,7 +596,7 @@
   "rarity": 0,
   "price": 20,
   "complexity": 1,
-  "special": "Snap pickup: the first shot after raising the weapon gets extra ADS. Acc falls off at long range.",
+  "special": "Snap pickup: the first shot after raising the weapon gets extra aiming. accuracy falls off at long range.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -568,13 +676,39 @@
    "ads_mult": 1.0,
    "eye_relief_tol_m": 0.03
   },
+  "settings": [
+   {
+    "id": "large",
+    "label": "Large",
+    "default": true,
+    "modifiers": [
+     {
+      "stat": "handling",
+      "op": "add",
+      "value": 4,
+      "label": "Dual-Aperture Flip"
+     }
+    ]
+   },
+   {
+    "id": "small",
+    "label": "Small",
+    "modifiers": [
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": -24,
+      "label": "Dual-Aperture Flip"
+     }
+    ]
+   }
+  ],
   "tags": [
    "iron_sight",
    "iron_rear",
    "toggle"
   ],
   "deferred": [
-   "settings [{\"id\":\"large\",\"default\":true,\"modifiers\":[\"handling add +4\"]},{\"id\":\"small\",\"modifiers\":[\"spread mul_pct -24\"]}]",
    "switching takes 1 action"
   ],
   "fits": {
@@ -586,7 +720,7 @@
   "rarity": 2,
   "price": 45,
   "complexity": 1,
-  "special": "Toggle: large gives ADS +2, small gives Acc +3. Switching takes 1 action.",
+  "special": "Toggle: large gives aiming +2, small gives accuracy +3. Switching takes 1 action.",
   "category": "optic",
   "kind": "part",
   "requires": [],
@@ -640,7 +774,7 @@
   "rarity": 1,
   "price": 30,
   "complexity": 1,
-  "special": "Hunter's line: +1 Acc when the stock has a low cheek weld. Otherwise no bonus.",
+  "special": "Hunter's line: +1 accuracy when the stock has a low cheek weld. Otherwise no bonus.",
   "category": "optic",
   "kind": "part",
   "requires": [],

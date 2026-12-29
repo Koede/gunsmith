@@ -62,7 +62,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_muzzle",
-    "role": "muzzle"
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
    },
    {
     "id": "sight_front",
@@ -74,7 +77,7 @@
     "role": "sight_front"
    }
   ],
-  "special": "`cal_sparrow` rounds are cheap and quiet",
+  "special": "Sparrow Plinker rounds are cheap and quiet",
   "category": "barrel",
   "kind": "part",
   "requires": [],
@@ -118,7 +121,9 @@
     }
    }
   ],
-  "tags": [],
+  "tags": [
+   "heavy_barrel"
+  ],
   "ammo": {
    "accepts_families": [
     "rim"
@@ -141,7 +146,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_muzzle",
-    "role": "muzzle"
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
    },
    {
     "id": "sight_front",
@@ -153,7 +161,7 @@
     "role": "sight_front"
    }
   ],
-  "special": "Acc+1 more with match-lot rimfire",
+  "special": "Accuracy +1 more with match-lot rimfire",
   "category": "barrel",
   "kind": "part",
   "requires": [],
@@ -205,7 +213,9 @@
     "label": "Thickwall Magnum"
    }
   ],
-  "tags": [],
+  "tags": [
+   "heavy_barrel"
+  ],
   "deferred": [
    "hot loads add no wear: `load_hot` wear multiplier 0"
   ],
@@ -231,7 +241,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_muzzle",
-    "role": "muzzle"
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
    },
    {
     "id": "sight_front",
@@ -302,10 +315,12 @@
   "ammo": {
    "accepts": [
     "cal_rampart",
-    "cal_titan"
+    "cal_titan",
+    "cal_tusk",
+    "cal_riven"
    ],
    "length_mm": 740,
-   "pressure_rating": "plus_p",
+   "pressure_rating": "heavy",
    "bore": "rifled"
   },
   "fits": {
@@ -322,7 +337,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_muzzle",
-    "role": "muzzle"
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
    },
    {
     "id": "sight_front",
@@ -334,7 +352,7 @@
     "role": "sight_front"
    }
   ],
-  "special": "Hnd-2 more when fired unbraced",
+  "special": "Handling -2 more when fired unbraced",
   "category": "barrel",
   "kind": "part",
   "requires": [],
@@ -375,7 +393,7 @@
    }
   ],
   "tags": [
-   "tag"
+   "heavy_barrel"
   ],
   "ammo": {
    "accepts_families": [
@@ -405,7 +423,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_muzzle",
-    "role": "muzzle"
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
    },
    {
     "id": "sight_front",
@@ -477,7 +498,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_muzzle",
-    "role": "muzzle"
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
    },
    {
     "id": "sight_front",
@@ -489,7 +513,7 @@
     "role": "sight_front"
    }
   ],
-  "special": "Each reload rolls Dmg+2 or Dmg-1 from the unit RNG",
+  "special": "Each reload rolls damage +2 or damage -1 from the unit RNG",
   "category": "barrel",
   "kind": "part",
   "requires": [],
@@ -507,7 +531,7 @@
  {
   "id": "brl_needlefire_fine_bore",
   "name": "Needlefire Fine-Bore",
-  "desc": "Ridge Standard (`cal_ridge`) at very high velocity",
+  "desc": "Ridge Standard (Ridge Standard) at very high velocity",
   "impl": "S",
   "modifiers": [
    {
@@ -567,7 +591,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_muzzle",
-    "role": "muzzle"
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
    },
    {
     "id": "sight_front",
@@ -648,7 +675,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_muzzle",
-    "role": "muzzle"
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
    },
    {
     "id": "sight_front",
@@ -721,7 +751,10 @@
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_muzzle",
-    "role": "muzzle"
+    "role": "muzzle",
+    "also_accepts": [
+     "pin_fixed"
+    ]
    },
    {
     "id": "sight_front",

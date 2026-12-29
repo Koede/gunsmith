@@ -118,15 +118,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -195,6 +186,24 @@
     "capacity": 3,
     "anchor": "slot_rail_top",
     "role": "rail_top"
+   },
+   {
+    "id": "charging_handle",
+    "type": "charging_handle",
+    "standard": "chg_k",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_charging_handle",
+    "role": "charging"
+   },
+   {
+    "id": "bolt_release",
+    "type": "bolt_release",
+    "standard": "rel_b",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_bolt_release",
+    "role": "release"
    }
   ],
   "special": "Held Breath: a brief steadying hold removes sway",
@@ -219,6 +228,9 @@
    "steadiness": 62,
    "reload_time": 3.2
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -257,6 +269,7 @@
   ],
   "tags": [
    "class:bolt",
+   "clip_bridge",
    "cycle:manual",
    "fam:full",
    "feed:box",
@@ -342,15 +355,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -410,9 +414,27 @@
     "capacity": 3,
     "anchor": "slot_rail_top",
     "role": "rail_top"
+   },
+   {
+    "id": "charging_handle",
+    "type": "charging_handle",
+    "standard": "chg_k",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_charging_handle",
+    "role": "charging"
+   },
+   {
+    "id": "bolt_release",
+    "type": "bolt_release",
+    "standard": "rel_b",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_bolt_release",
+    "role": "release"
    }
   ],
-  "special": "Run And Gun: no ADS penalty right after sprinting",
+  "special": "Run And Gun: no aiming penalty right after sprinting",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -434,6 +456,9 @@
    "steadiness": 62,
    "reload_time": 3.2
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -479,7 +504,7 @@
     "label": "Titan Anvil",
     "when": {
      "has": "cat:muzzle_device",
-     "scope": "subtree synergy"
+     "scope": "subtree"
     }
    },
    {
@@ -489,7 +514,7 @@
     "label": "Titan Anvil",
     "when": {
      "has": "cat:muzzle_device",
-     "scope": "subtree synergy"
+     "scope": "subtree"
     }
    }
   ],
@@ -592,15 +617,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -651,6 +667,24 @@
      "cut_m",
      "dovetail"
     ]
+   },
+   {
+    "id": "charging_handle",
+    "type": "charging_handle",
+    "standard": "chg_k",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_charging_handle",
+    "role": "charging"
+   },
+   {
+    "id": "bolt_release",
+    "type": "bolt_release",
+    "standard": "rel_b",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_bolt_release",
+    "role": "release"
    }
   ],
   "span": 1,
@@ -668,6 +702,10 @@
    "steadiness": 62,
    "reload_time": 3.2
   },
+  "wells": [
+   "well_h",
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -703,6 +741,7 @@
   },
   "tags": [
    "class:bolt",
+   "clip_bridge",
    "cycle:manual",
    "fam:inter",
    "feed:box",
@@ -788,15 +827,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -856,6 +886,24 @@
     "capacity": 1,
     "anchor": "slot_rail_top",
     "role": "rail_top"
+   },
+   {
+    "id": "charging_handle",
+    "type": "charging_handle",
+    "standard": "chg_k",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_charging_handle",
+    "role": "charging"
+   },
+   {
+    "id": "bolt_release",
+    "type": "bolt_release",
+    "standard": "rel_b",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_bolt_release",
+    "role": "release"
    }
   ],
   "special": "Hip Steady: hip-fire spread -2",
@@ -880,6 +928,9 @@
    "steadiness": 62,
    "reload_time": 3.2
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -928,6 +979,7 @@
    "cycle:manual",
    "fam:mag",
    "feed:box",
+   "fu_bay",
    "layout:conventional",
    "mode:manual",
    "muzzle_mount",
@@ -1010,15 +1062,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -1078,6 +1121,33 @@
     "capacity": 1,
     "anchor": "slot_aux_2",
     "role": "aux_point"
+   },
+   {
+    "id": "charging_handle",
+    "type": "charging_handle",
+    "standard": "chg_k",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_charging_handle",
+    "role": "charging"
+   },
+   {
+    "id": "bolt_release",
+    "type": "bolt_release",
+    "standard": "rel_b",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_bolt_release",
+    "role": "release"
+   },
+   {
+    "id": "module",
+    "type": "behavior_module",
+    "standard": "bm_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_module",
+    "role": "module"
    }
   ],
   "special": "Structure Breaker: bonus damage versus cover (barriers)",
@@ -1102,6 +1172,10 @@
    "steadiness": 62,
    "reload_time": 3.2
   },
+  "wells": [
+   "well_h",
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1215,15 +1289,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -1283,6 +1348,24 @@
     "capacity": 3,
     "anchor": "slot_rail_top",
     "role": "rail_top"
+   },
+   {
+    "id": "charging_handle",
+    "type": "charging_handle",
+    "standard": "chg_k",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_charging_handle",
+    "role": "charging"
+   },
+   {
+    "id": "bolt_release",
+    "type": "bolt_release",
+    "standard": "rel_b",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_bolt_release",
+    "role": "release"
    }
   ],
   "special": "Assemble: takes 4s to put together, packs into one slot",
@@ -1307,6 +1390,9 @@
    "steadiness": 62,
    "reload_time": 3.2
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1433,15 +1519,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -1510,9 +1587,27 @@
     "capacity": 3,
     "anchor": "slot_rail_top",
     "role": "rail_top"
+   },
+   {
+    "id": "charging_handle",
+    "type": "charging_handle",
+    "standard": "chg_k",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_charging_handle",
+    "role": "charging"
+   },
+   {
+    "id": "bolt_release",
+    "type": "bolt_release",
+    "standard": "rel_b",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_bolt_release",
+    "role": "release"
    }
   ],
-  "special": "Cheek Weld: Acc +1 more with a cheekrest fitted",
+  "special": "Cheek Weld: accuracy +1 more with a cheekrest fitted",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -1534,6 +1629,9 @@
    "steadiness": 62,
    "reload_time": 3.2
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1575,6 +1673,7 @@
   "tags": [
    "bayo_lug",
    "class:bolt",
+   "clip_bridge",
    "cycle:manual",
    "fam:inter",
    "feed:box",
@@ -1654,15 +1753,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -1722,6 +1812,24 @@
     "capacity": 1,
     "anchor": "slot_bayonet",
     "role": "bayonet"
+   },
+   {
+    "id": "charging_handle",
+    "type": "charging_handle",
+    "standard": "chg_k",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_charging_handle",
+    "role": "charging"
+   },
+   {
+    "id": "bolt_release",
+    "type": "bolt_release",
+    "standard": "rel_b",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_bolt_release",
+    "role": "release"
    }
   ],
   "special": "Quick Bolt: sprinting cancels the bolt-cycle animation",
@@ -1746,6 +1854,9 @@
    "steadiness": 62,
    "reload_time": 3.2
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1815,7 +1926,12 @@
     "manual"
    ]
   },
-  "forbids": [],
+  "forbids": [
+   {
+    "tag": "cat:muzzle_device",
+    "scope": "subtree"
+   }
+  ],
   "special": "Silent First Shot: the first shot of a string adds no noise, later shots do",
   "category": "receiver",
   "kind": "part",
@@ -1878,15 +1994,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -1937,6 +2044,24 @@
      "cut_m",
      "dovetail"
     ]
+   },
+   {
+    "id": "charging_handle",
+    "type": "charging_handle",
+    "standard": "chg_k",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_charging_handle",
+    "role": "charging"
+   },
+   {
+    "id": "bolt_release",
+    "type": "bolt_release",
+    "standard": "rel_b",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_bolt_release",
+    "role": "release"
    }
   ],
   "span": 1,
@@ -1954,6 +2079,9 @@
    "steadiness": 62,
    "reload_time": 3.2
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -1982,6 +2110,7 @@
    "antique",
    "bayo_lug",
    "class:bolt",
+   "clip_bridge",
    "cycle:manual",
    "fam:full",
    "feed:box",
@@ -2068,15 +2197,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -2136,6 +2256,24 @@
     "capacity": 1,
     "anchor": "slot_bayonet",
     "role": "bayonet"
+   },
+   {
+    "id": "charging_handle",
+    "type": "charging_handle",
+    "standard": "chg_k",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_charging_handle",
+    "role": "charging"
+   },
+   {
+    "id": "bolt_release",
+    "type": "bolt_release",
+    "standard": "rel_b",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_bolt_release",
+    "role": "release"
    }
   ],
   "special": "Antique Charm: bonus Style, accepts no rail attachments",
@@ -2160,6 +2298,9 @@
    "steadiness": 62,
    "reload_time": 3.2
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },
@@ -2278,15 +2419,6 @@
     "role": "aux_point"
    },
    {
-    "id": "magwell",
-    "type": "magazine_well",
-    "standard": "well_r",
-    "rule": "optional",
-    "capacity": 1,
-    "anchor": "slot_magwell",
-    "role": "magwell"
-   },
-   {
     "id": "stock",
     "type": "stock",
     "standard": "stk_a",
@@ -2346,9 +2478,27 @@
     "capacity": 3,
     "anchor": "slot_rail_top",
     "role": "rail_top"
+   },
+   {
+    "id": "charging_handle",
+    "type": "charging_handle",
+    "standard": "chg_k",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_charging_handle",
+    "role": "charging"
+   },
+   {
+    "id": "bolt_release",
+    "type": "bolt_release",
+    "standard": "rel_b",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_bolt_release",
+    "role": "release"
    }
   ],
-  "special": "Barrel Swap: choose fam:inter or fam:full, locked until swapped",
+  "special": "Barrel Swap: choose intermediate ammo or full-power ammo, locked until swapped",
   "category": "receiver",
   "kind": "part",
   "requires": [],
@@ -2370,6 +2520,9 @@
    "steadiness": 62,
    "reload_time": 3.2
   },
+  "wells": [
+   "well_r"
+  ],
   "defaults": {
    "fu_1": "ext_bundle_std"
   },

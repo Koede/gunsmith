@@ -735,6 +735,7 @@ func _rebuild(full: bool = true) -> void:
 		_update_status()
 		return
 	_place(build.root, model_root, [], Transform3D.IDENTITY)
+	PartDB.hitch_to_slide(_part_nodes[""], _part_nodes.keys().filter(func(k): return String(k).get_slice("|", String(k).get_slice_count("|") - 1).get_slice("#", 0) in PartDB.ON_SLIDE).map(func(k): return _part_nodes[k]))
 	_apply_xray()
 	_refresh_tree()
 	_refresh_candidates()
@@ -756,7 +757,7 @@ func _place(node: Dictionary, parent: Node3D, path: Array, local_xf: Transform3D
 		if c.has_meta("anim") and not (c.get_meta("anim") as Dictionary).is_empty():
 			_animated.append(c)
 	for s in build.slots_of_node(node):
-		var axf := PartDB.slot_transform(tpl, s, parent_tpl, inst.transform)
+		var axf := PartDB.slot_transform(tpl, s, parent_tpl, inst.transform, path[-1] if not path.is_empty() else "")
 		var child_path := path + [s["key"]]
 		var ex := Vector3.ZERO
 		if explode > 0.0 and s["offer"]["type"] != "fire_unit":      # a unit bundle has no body: its parts spread, it stays
@@ -768,6 +769,9 @@ func _place(node: Dictionary, parent: Node3D, path: Array, local_xf: Transform3D
 		var slot_xf := Transform3D(axf.basis, axf.origin + ex)
 		if node["children"].has(s["key"]):
 			_place(node["children"][s["key"]], inst, child_path, slot_xf, tpl)
+			PartDB.cover_own_part(parent if s["id"] == "pin" else inst, s["id"])
+			if s["id"] == "feed" and parent_tpl != null:
+				PartDB.share_feed(_part_nodes["|".join(child_path)], parent, parent_tpl, path[-1])
 		else:
 			_add_gizmo(inst, slot_xf, child_path, s["offer"])
 	_apply_selection_highlight(inst, path)

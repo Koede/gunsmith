@@ -38,7 +38,7 @@ static func hg_slim_round_guard(d: Draw) -> void:
 	_ring(d, "metal", 0, 6, 23)
 	_ring(d, "metal", 172, 182, 22.6)
 	d.z("metal").at(0, 0, 0, 180).box(112, 168, 19, 23, -9, 9, 1).rail(112, 168, 22.6).home()
-	d.slot("foregrip", 140, -28.2, 0, 180)
+	d.slot("foregrip", 126, -28.2, 0, 180).slot("rail_under", 156, -28.2, 0, 180)
 	_covers(d, 52, 132, 22.4)
 
 # Long round alloy tube, knurled grip section, one flat rail on top.
@@ -71,7 +71,7 @@ static func hg_quad_rail_block(d: Draw) -> void:
 		d.box(32 + i * 40, 33 + i * 40, 28.6, 29.3, -4, 4, 0)
 	_tops(d, 50, 196)
 	d.slot("rail_side_l", 200, 0, -29, -90).slot("rail_side_r", 200, 0, 29, 90)
-	d.slot("foregrip", 150, -29, 0, 180)
+	d.slot("foregrip", 100, -29, 0, 180).slot("rail_under", 186, -29, 0, 180)
 	_covers(d, 60, 130, 29)
 
 # Six-sided tube cut into an open diamond lattice.
@@ -114,7 +114,7 @@ static func hg_carbine_short_guard(d: Draw) -> void:
 	for i in 4:
 		d.z("hole").at(0, 0, 0, i * 36.0 - 54).plan(Draw.oblong(143, 0, 9, 5), 27.4, 27.8, 0).home()
 	d.z("metal").at(0, 0, 0, 180).box(56, 118, 21, 24, -9, 9, 1).rail(56, 118, 23.4).home()
-	d.slot("foregrip", 87, -29, 0, 180)
+	d.slot("foregrip", 72, -29, 0, 180).slot("rail_under", 106, -29, 0, 180)
 	_covers(d, 42, 112, 26.2)
 
 # Long tapering guard with a full rail and stepped slots.
@@ -192,20 +192,6 @@ static func hg_rail_cam_transformer(d: Draw) -> void:
 	d.z("paint_orange").at(0, 0, 0, 90).knurl("x", 0, 0, 12, 20, 24, 30, 1.2, 0.8).home()
 	d.slot("rail_lattice_1", 118, 0, 31, 90).slot("rail_lattice_2", 118, 0, -31, -90)
 	_covers(d, 50, 186, 26.6)
-
-# Fat ribbed wooden slide on twin action bars.
-static func hg_pump_slide_forend(d: Draw) -> void:
-	_ring(d, "metal", 0, 12, 24.6)
-	d.z("metal").tube(4, 244, 18.4, 16.6)
-	_ring(d, "metal", 238, 248, 21)
-	d.z("steel_bright").box2(6, 230, -4, 4, 18.6, 20.4, 0.4)
-	d.move("pump", "slide", Vector3(-1, 0, 0), 56, Vector3.ZERO, RACK)
-	d.z("wood")
-	B.tube(d, [74, 21, 78, 25, 86, 27.4, 206, 27.4, 214, 25, 218, 21], 19, 44)
-	for i in 13:
-		B.tube(d, [90 + i * 9, 26.8, 91.4 + i * 9, 29, 94.6 + i * 9, 29, 96 + i * 9, 26.8], 24, 44)
-	d.z("steel_dark").tube(70, 75, 23, 19).tube(217, 222, 23, 19).still()
-	_covers(d, 114, 180, 28.6)
 
 # Two halves held by a big latch, with a dovetailed collar behind.
 static func hg_tool_less_swap_guard(d: Draw) -> void:

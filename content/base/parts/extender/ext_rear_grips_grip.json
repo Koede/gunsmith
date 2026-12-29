@@ -45,12 +45,7 @@
   "rarity": 0,
   "price": 40,
   "complexity": 1,
-  "requires": [
-   {
-    "tag": "cat:grip",
-    "scope": "host"
-   }
-  ],
+  "requires": [],
   "special": "Extra Purchase: adds a finger rest; does not stack",
   "category": "extender",
   "forbids": [],
