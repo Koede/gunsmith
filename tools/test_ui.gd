@@ -368,6 +368,19 @@ func _saves(bench: Node) -> void:
 
 ## Every part has a picture, and parts offered in the same slot do not share a drawing.
 ## To the range and back: fire a string, run dry, reload, jam, clear, change the target, go home.
+## Trying another receiver keeps what fits, brings shelved parts back, and always leaves a gun that fires.
+func _receivers(bench: Node) -> void:
+	bench._apply_preset("carbine")
+	var had: int = bench.build.all_nodes().size()
+	var dead := []
+	for id in ["rcv_fleet_sidearm", "rcv_snub_wheel", "rcv_harrow_standard", "rcv_longwatch_sniper", "rcv_ember_signal_pistol", "rcv_ridge_r1s"]:
+		bench.selected_path = []
+		bench.install_part(id)
+		if not bench._can_fire():
+			dead.append(id)
+	_check(dead.is_empty(), "every new receiver leaves a gun that fires (%s)" % [dead])
+	_check(bench.build.all_nodes().size() >= had - 2, "the parts come back when a receiver takes them again (%d of %d)" % [bench.build.all_nodes().size(), had])
+
 func _range(bench: Node) -> void:
 	bench._apply_preset("carbine")
 	bench._rebuild()
@@ -375,6 +388,9 @@ func _range(bench: Node) -> void:
 	bench.open_range()
 	await _frames(2)
 	var r: FiringRange = bench.range_scene
+	bench._rebuild()                        # one that was asked for just before leaving
+	_check(r.is_ancestor_of(bench.model_root) and not bench._part_nodes.is_empty(), "a late rebuild leaves the gun in the hands")
+	_check(r.look.y < 0.0, "you start looking at the target")
 	_check(r != null and r.units.size() == 1 and not bench.get_node("UI").visible, "the range opens with the gun and without the bench")
 	_check(bench.model_root.is_ancestor_of(bench._part_nodes["stock"]) and r.is_ancestor_of(bench.model_root), "the gun is in the hands")
 	var u: GunCycle = r.units[0]
@@ -636,6 +652,7 @@ func _run() -> void:
 	_check(bench.install_part("stk_rampart_plate"), "a catalog stock installs on the detailed receiver")
 	await _frames(2)
 	_check(bench.build.root["children"]["stock"]["id"] == "stk_rampart_plate", "and is on the gun")
+	_receivers(bench)
 	await _desktop_cards(bench)
 	_saves(bench)
 	await _range(bench)

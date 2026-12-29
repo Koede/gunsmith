@@ -29,6 +29,7 @@ var capacity := 1
 var power := 1.0
 var pellets := 1
 var suppressed := false
+var flash := 1.0                        # size of the muzzle flash, by what is on the end of the barrel
 var rng := RandomNumberGenerator.new()
 
 static func for_unit(build: Build, info: Dictionary) -> GunCycle:
@@ -50,6 +51,8 @@ static func for_unit(build: Build, info: Dictionary) -> GunCycle:
 	var inside := {}
 	Validator._subtree_tags(c.unit, -1, inside)
 	c.suppressed = inside.has("suppressor")
+	build.walk(func(n, _p): c.flash *= float(PartDB.get_part(n["id"]).get("physics", {}).get("flash_scale", 1.0)), c.unit)
+	c.flash = clampf(c.flash, 0.1, 2.0)
 	var s = c.unit.get("state")
 	c.state = s if s is Dictionary else {}
 	var fresh := {"chamber": 1, "mag": c.capacity - 1, "heat": 0.0, "foul": 0.0, "shots": 0, "stop": "", "causes": []}
