@@ -11,8 +11,8 @@ var dormant := {}                       # path text -> true (kept flagged parts)
 static var _uid := 0
 
 ## Optional fields of a node besides its part: `setting` (which mode a switchable part is in) and, on a fire unit,
-## `caliber` and `load` (what is fed to it).
-const EXTRA := ["setting", "caliber", "load"]
+## `caliber` and `load` (what is fed to it) and `state` (rounds, heat, dirt and stoppages, kept by GunCycle).
+const EXTRA := ["setting", "caliber", "load", "state"]
 
 ## The active setting of a switchable part, or {} for a plain one.
 static func setting_of(node: Dictionary) -> Dictionary:

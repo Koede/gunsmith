@@ -299,3 +299,61 @@ func _test_ammo_and_units() -> void:
 	chain.install(tube, "muzzle", "mz_comp_can_mount")
 	var mount: Dictionary = tube["children"]["muzzle"]
 	check(not Validator.can_install(chain, mount, chain.slots_of_node(mount)[0], "mz_comp_can_mount")["ok"] and Validator.can_install(chain, mount, chain.slots_of_node(mount)[0], "mz_wasp_can")["ok"], "an adapter does not chain into itself, but still carries a can")
+	_test_cycle()
+
+## What the range fires with: rounds are never made or lost, jams come as often as forecast, and the state is kept.
+func _test_cycle() -> void:
+	var b := _filled("rcv_harrow_standard")
+	var u := GunCycle.for_unit(b, Stats.compute(b)["units"][0])
+	var cap := u.capacity
+	check(u.rounds() == cap and cap > 10, "a gun comes to the range loaded (%d)" % cap)
+	var fired := 0
+	while u.rounds() > 0 and fired < 500:
+		if u.pull()["shot"]:
+			fired += 1
+		if u.jammed():
+			break
+	check(fired == cap and not u.jammed(), "a clean gun empties its magazine without a stoppage (%d of %d)" % [fired, cap])
+	check(u.pull()["dry"], "and then it is empty")
+	u.reload()
+	check(u.rounds() == cap and u.can_reload(), "an empty gun gets a magazine, and one goes in the chamber")
+	u.reload()
+	check(u.rounds() == cap + 1 and not u.can_reload(), "a loaded gun gets one more")
+	check(b.root["children"]["fu_1"]["state"]["mag"] == cap, "the state is in the build")
+	# as dirty and hot as it gets, the forecast is what happens
+	var stops := 0
+	var said := 0.0
+	var causes := {}
+	for i in 4000:
+		u.state.merge({"foul": 80.0, "heat": 80.0, "mag": 10, "chamber": 1, "stop": ""}, true)
+		said += u.forecast() / 4000.0
+		if u.pull()["stop"] != "":
+			stops += 1
+			causes[u.state["causes"][0][0]] = true
+			check(GunCycle.STOPPAGES.has(u.state["stop"]), "a known stoppage") if stops == 1 else null
+			u.clear()
+	check(absf(stops / 4000.0 - said) < 0.03 and said > 0.05, "jams come as often as the forecast says (%.3f, %.3f)" % [stops / 4000.0, said])
+	check(causes.has("dirt in the action"), "and dirt is named as the cause: %s" % [causes.keys()])
+	u.clean()
+	check(u.forecast() == 0.0, "cleaning takes the risk away")
+	# every way a stoppage ends leaves a gun that fires or is empty
+	for id in GunCycle.STOPPAGES:
+		u.state.merge({"mag": 3, "chamber": 0 if id != "no_fire" else 1, "stop": id}, true)
+		u.clear()
+		check(not u.jammed() and int(u.state["chamber"]) == 1 and int(u.state["mag"]) == 2, "%s is cleared" % id)
+	# tubes fill one by one, cylinders have no round on top
+	var tube := _filled("rcv_barrow_pump")
+	var t := GunCycle.for_unit(tube, Stats.compute(tube)["units"][0])
+	t.pull(); t.pull()
+	var n := t.rounds()
+	t.load_one()
+	check(t.loose() and t.rounds() == n + 1, "a tube takes one round at a time")
+	var wheel := _filled("rcv_snub_wheel")
+	var w := GunCycle.for_unit(wheel, Stats.compute(wheel)["units"][0])
+	w.reload()
+	check(w.rounds() == w.capacity, "a cylinder holds what it holds (%d)" % w.rounds())
+	check(GunCycle.modes_of(tube) == ["manual"] and "auto" in GunCycle.modes_of(_preset("carbine")), "a pump is worked by hand, a carbine has automatic")
+	# saved with the build, left out of a code
+	u.state["shots"] = 77
+	var again := Saves.from_code(Saves.to_code(b))
+	check(not again.root["children"]["fu_1"].has("state"), "a shared gun arrives clean")

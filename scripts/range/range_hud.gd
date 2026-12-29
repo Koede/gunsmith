@@ -1,0 +1,240 @@
+class_name RangeHud
+extends Control
+## Everything drawn over the range: buttons for thumbs, ammunition, heat, the state of the gun, the target seen from close
+## by, the scope picture and the result of a string. Buttons are plain zones, because two thumbs press them at once and
+## the engine's own buttons follow only the first finger.
+
+const INK := Color(0.93, 0.95, 0.98)
+const DIM := Color(0.68, 0.73, 0.80)
+const PANEL := Color(0.05, 0.06, 0.08, 0.72)
+const CYAN := Color(0.25, 0.85, 1.0)
+const AMBER := Color(1.0, 0.78, 0.28)
+const RED := Color(0.96, 0.42, 0.38)
+const GREEN := Color(0.5, 0.9, 0.55)
+
+var range_node: FiringRange
+var _zones: Array = []                 # [id, centre, radius] or [id, Rect2]
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fit()
+	get_viewport().size_changed.connect(_fit)
+
+func _fit() -> void:
+	size = range_node.bench._logical_size()
+
+func touch_screen() -> bool:
+	return DisplayServer.is_touchscreen_available() or size.x < 900.0
+
+func zone_at(p: Vector2) -> String:
+	for z in _zones:
+		if z[1] is Rect2:
+			if z[1].grow(4.0).has_point(p):
+				return z[0]
+		elif p.distance_to(z[1]) < z[2] + 6.0:
+			return z[0]
+	return ""
+
+func _text(t: String, at: Vector2, px: int, col := INK, align := HORIZONTAL_ALIGNMENT_LEFT, width := -1.0) -> void:
+	draw_string(ThemeDB.fallback_font, at, t, align, width, px, col)
+
+func _wide(t: String, px: int) -> float:
+	return ThemeDB.fallback_font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+
+func _box(r: Rect2, col := PANEL, radius := 10) -> void:
+	draw_style_box(PartCards._box(col, Color.TRANSPARENT, 0, radius), r)
+
+func _round_button(id: String, c: Vector2, r: float, label: String, on := false, col := PANEL) -> void:
+	_zones.append([id, c, r])
+	draw_circle(c, r, Color(0.16, 0.44, 0.55, 0.85) if on else col, true, -1.0, true)
+	draw_arc(c, r, 0, TAU, 40, Color(1, 1, 1, 0.35), 1.5, true)
+	_text(label, c + Vector2(-r, 5), 14, INK, HORIZONTAL_ALIGNMENT_CENTER, r * 2.0)
+
+func _pill(id: String, at: Vector2, label: String, w := 0.0) -> float:
+	var wide := maxf(w, _wide(label, 14) + 24.0)
+	var r := Rect2(at, Vector2(wide, 38))
+	_zones.append([id, r])
+	_box(r)
+	_text(label, at + Vector2(0, 24), 14, INK, HORIZONTAL_ALIGNMENT_CENTER, wide)
+	return at.x + wide + 6.0
+
+func _draw() -> void:
+	_zones.clear()
+	var g := range_node
+	var mid := size * 0.5
+	if g.scoped() and g.ads > 0.93:
+		_scope(mid)
+	elif g.ads > 0.9 and g.sight.get("dot", false):
+		if g.sight.get("shut", false):
+			var tube := minf(size.x, size.y) * 0.25
+			draw_circle(mid, tube, g.sight["tint"])
+			draw_arc(mid, tube, 0, TAU, 80, Color(0.03, 0.03, 0.035), tube * 0.16, true)
+			draw_arc(mid, tube * 0.93, 0, TAU, 80, Color(0.35, 0.37, 0.4, 0.5), 1.5, true)
+		draw_circle(mid, 2.6, Color(1.0, 0.15, 0.1), true, -1.0, true)
+	elif g.ads < 0.5 and g.action.is_empty():
+		var gap := 7.0 + float(g.units[0].stats.get("spread", 5.0)) * 1.4 if not g.units.is_empty() else 10.0
+		for d in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+			draw_line(mid + d * gap, mid + d * (gap + 8.0), Color(1, 1, 1, 0.8), 2.0)
+	var touch := touch_screen()
+	# along the top: where to
+	var x := _pill("bench", Vector2(8, 8), "Bench")
+	x = _pill("target", Vector2(x, 8), g.target_kind)
+	x = _pill("distance", Vector2(x, 8), "%d m" % g.distance)
+	x = _pill("clean", Vector2(x, 8), "Clean")
+	_target_view(Vector2(size.x - 118.0, 54.0) if size.x < size.y else Vector2(size.x - 124.0, 8.0), 110.0)
+	# thumbs
+	var low := size.y - (40.0 if size.y > size.x else 16.0)
+	var bad := g.jammed_unit()
+	if touch:
+		_round_button("fire", Vector2(size.x - 62, low - 58), 48, "FIRE", g.fire_held, Color(0.50, 0.16, 0.13, 0.82))
+		_round_button("aim", Vector2(size.x - 62, low - 160), 36, "Aim", g.ads_on)
+		_round_button("reload", Vector2(size.x - 160, low - 40), 36, "Clear" if bad != null else "Reload", false, Color(0.62, 0.42, 0.08, 0.9) if bad != null else PANEL)
+		if g.modes.size() > 1:
+			_round_button("mode", Vector2(size.x - 152, low - 122), 28, g.mode.capitalize())
+	_gun_state(Vector2(10, low - 74.0), touch)
+	_middle(mid, bad, touch)
+
+func _gun_state(at: Vector2, touch: bool) -> void:
+	var g := range_node
+	var w := 176.0 if size.x > 380.0 else 150.0
+	_box(Rect2(at, Vector2(w, 74)))
+	if g.units.is_empty():
+		_text("Cannot fire", at + Vector2(10, 30), 16, RED)
+		return
+	var x := at.x + 10
+	var list: Array = g.units
+	if list.size() > 2:                    # many barrels: say the emptiest once, and how many there are
+		_text("%d ×" % list.size(), Vector2(x, at.y + 30), 16, DIM)
+		x += 30
+		list = [list.reduce(func(a, b): return a if a.rounds() <= b.rounds() else b)]
+	for u: GunCycle in list:
+		var t := "%d" % u.state["mag"]
+		_text(t, Vector2(x, at.y + 30), 24, INK if int(u.state["mag"]) > 0 else AMBER)
+		x += _wide(t, 24) + 3
+		_text("+%d" % u.state["chamber"], Vector2(x, at.y + 30), 14, DIM if int(u.state["chamber"]) > 0 else RED)
+		x += 28
+	if g.units.size() == 1:
+		_text(g.mode.capitalize() if g.mode != "manual" else "By hand", Vector2(at.x, at.y + 28), 12, DIM, HORIZONTAL_ALIGNMENT_RIGHT, w - 10)
+	var heat := 0.0
+	var foul := 0.0
+	var risk := 0.0
+	for u: GunCycle in g.units:
+		heat = maxf(heat, u.state["heat"])
+		foul = maxf(foul, u.state["foul"])
+		risk = maxf(risk, u.forecast())
+	for row in [["Heat", heat, 42.0, [GunCycle.HOT, GunCycle.CRITICAL]], ["Dirt", foul, 54.0, [45.0, 65.0]]]:
+		var y: float = at.y + row[2]
+		_text(row[0], Vector2(at.x + 10, y + 4), 11, DIM)
+		var bar := Rect2(at.x + 42, y - 4, w - 52, 6)
+		draw_rect(bar, Color(1, 1, 1, 0.13))
+		draw_rect(Rect2(bar.position, Vector2(bar.size.x * row[1] / 100.0, 6)), RED if row[1] >= row[3][1] else AMBER if row[1] >= row[3][0] else Color(0.45, 0.72, 0.85))
+	_text("Jam chance %s" % ("none" if risk < 0.005 else "%d%% a shot" % ceili(risk * 100.0)), Vector2(at.x + 10, at.y + 69), 11, DIM if risk < 0.005 else AMBER if risk < 0.15 else RED)
+
+## What needs saying in the middle: a stoppage and its cause, what the hands are doing, the result of a string.
+func _middle(mid: Vector2, bad: GunCycle, touch: bool) -> void:
+	var g := range_node
+	var y := size.y * 0.60
+	if not g.action.is_empty():
+		var label: String = {"reload": "Reloading", "load": "Loading one by one, fire to stop", "clear": "Clearing", "clean": "Cleaning"}[g.action["name"]]
+		if bad != null:
+			label = GunCycle.STOPPAGES[bad.state["stop"]]["clear"]
+		_text(label, Vector2(0, y), 15, INK, HORIZONTAL_ALIGNMENT_CENTER, size.x)
+		draw_rect(Rect2(mid.x - 60, y + 8, 120, 5), Color(1, 1, 1, 0.2))
+		draw_rect(Rect2(mid.x - 60, y + 8, 120.0 * clampf(g.action["t"] / g.action["time"], 0, 1), 5), CYAN)
+		return
+	if bad != null:
+		var s: Dictionary = GunCycle.STOPPAGES[bad.state["stop"]]
+		var w := minf(size.x - 20.0, 360.0)
+		var r := Rect2(mid.x - w * 0.5, y - 26, w, 84)
+		_box(r, Color(0.20, 0.09, 0.05, 0.88))
+		_text(s["name"], Vector2(r.position.x, y - 4), 18, AMBER, HORIZONTAL_ALIGNMENT_CENTER, w)
+		_text(s["says"], Vector2(r.position.x, y + 14), 13, INK, HORIZONTAL_ALIGNMENT_CENTER, w)
+		var why: Array = bad.state["causes"].map(func(c): return "%s %d%%" % [c[0], c[1]])
+		_text("Because of " + why[0] if not why.is_empty() else "", Vector2(r.position.x, y + 31), 12, DIM, HORIZONTAL_ALIGNMENT_CENTER, w)
+		_text((", ".join(why.slice(1)) if why.size() > 1 else ("Tap Clear" if touch else "Press R to clear it")), Vector2(r.position.x, y + 47), 12, DIM, HORIZONTAL_ALIGNMENT_CENTER, w)
+		return
+	if g.card_age < 6.0 and not g.card.is_empty():
+		_card(mid, y)
+	elif g.message_age < 2.5:
+		_text(g.message, Vector2(0, y), 15, AMBER, HORIZONTAL_ALIGNMENT_CENTER, size.x)
+	elif g.string_shot == 0 and g._clock < 6.0:
+		_text("Drag to aim, tap to fire" if touch else "Mouse to aim, left to fire, right for the sights, R reload, V mode, C clean, B back", Vector2(0, 74.0 if size.y > size.x else size.y - 20.0), 14, INK, HORIZONTAL_ALIGNMENT_CENTER, size.x if size.y <= size.x else size.x - 120.0)
+
+func _card(mid: Vector2, y: float) -> void:
+	var c := range_node.card
+	var before: Dictionary = c["before"]
+	var lines := []
+	var head := ""
+	match c["kind"]:
+		"Paper":
+			head = "%d of %d" % [c["score"], c["shots"] * 10]
+			if c["group"] > 0.0:
+				lines.append("Group %.1f cm at %d m" % [c["group"], c["distance"]])
+				lines.append("The gun alone: %.1f cm. Your aim alone: %.1f cm" % [c["by_gun"], c["by_hand"]])
+				lines.append("Middle %.1f cm %s, %.1f cm %s" % [absf(c["at"].x), "right" if c["at"].x >= 0 else "left", absf(c["at"].y), "high" if c["at"].y >= 0 else "low"])
+			else:
+				lines.append("Three hits on the paper make a group")
+			if before.get("group", 0.0) > 0.0 and c["group"] > 0.0:
+				lines.append("%+.1f cm and %+d points against last time" % [c["group"] - before["group"], c["score"] - before["score"]])
+		"Plates":
+			head = "%.1f seconds" % c["time"]
+			lines.append("Five plates with %d shots at %d m" % [c["shots"], c["distance"]])
+			if not before.is_empty():
+				lines.append("%+.1f s against last time" % (c["time"] - before["time"]))
+		"Runner":
+			head = "%d of %d hits" % [c["hits"], c["shots"]]
+			lines.append("Moving plate at %d m" % c["distance"])
+			if not before.is_empty():
+				lines.append("%+d hits against last time" % (c["hits"] - before["hits"]))
+	if c["jams"] > 0:
+		lines.append("%d stoppage%s" % [c["jams"], "" if c["jams"] == 1 else "s"])
+	var w := minf(size.x - 20.0, 320.0)
+	var h := 42.0 + lines.size() * 18.0
+	_box(Rect2(mid.x - w * 0.5, y - 26, w, h), Color(0.05, 0.09, 0.12, 0.88))
+	_text(head, Vector2(mid.x - w * 0.5, y), 20, CYAN, HORIZONTAL_ALIGNMENT_CENTER, w)
+	for i in lines.size():
+		_text(lines[i], Vector2(mid.x - w * 0.5, y + 20 + i * 18.0), 13, INK, HORIZONTAL_ALIGNMENT_CENTER, w)
+
+## The target from close by, with this string's hits: at 100 m nobody sees a hole.
+func _target_view(at: Vector2, s: float) -> void:
+	var g := range_node
+	_box(Rect2(at, Vector2(s, s + 20)))
+	var c := at + Vector2(s, s) * 0.5
+	if g.target_kind == "Paper":
+		var k := (s * 0.5 - 6.0) / 27.0
+		draw_circle(c, 25.0 * k, Color(0.90, 0.87, 0.79), true, -1.0, true)
+		draw_circle(c, 10.0 * k, Color(0.12, 0.12, 0.13), true, -1.0, true)
+		for r in FiringRange.RINGS_CM:
+			draw_arc(c, r * k, 0, TAU, 40, Color(0.5, 0.5, 0.5, 0.6), 0.8, true)
+		for i in g.shots.size():
+			var p: Vector2 = g.shots[i]["at"]
+			if p.length() < 40.0 and g.shots[i]["hit"]:
+				var q := c + Vector2(p.x, -p.y).limit_length(27.5) * k
+				draw_circle(q, 2.8, CYAN if i == g.shots.size() - 1 else AMBER, true, -1.0, true)
+	else:
+		var n: int = g._targets.size()
+		for i in n:
+			var t: Dictionary = g._targets[i]
+			var q := c + Vector2(t["x"] / FiringRange.LANE_HALF * (s * 0.5 - 8.0), 0)
+			draw_circle(q, maxf(4.0, t["r"] * 60.0), Color(0.35, 0.37, 0.4) if t["down"] > 0.0 else GREEN if t["swing"] > 0.0 else INK, true, -1.0, true)
+	var score := 0
+	for h in g.shots:
+		score += h["score"]
+	_text("%d / %d  ·  %d" % [mini(g.shots.size(), 99), FiringRange.STRING_SHOTS, score] if g.target_kind != "Plates" else "%d of 5 down" % g._targets.filter(func(t): return t["down"] > 0.0).size(), at + Vector2(0, s + 13), 12, DIM, HORIZONTAL_ALIGNMENT_CENTER, s)
+
+func _scope(mid: Vector2) -> void:
+	var r := minf(size.x, size.y) * 0.46
+	var far := size.length()
+	draw_circle(mid, r, range_node.sight["tint"])
+	draw_arc(mid, r + far * 0.5, 0, TAU, 96, Color(0.01, 0.01, 0.012), far)
+	draw_arc(mid, r, 0, TAU, 96, Color(0, 0, 0, 0.55), 7.0, true)
+	var ink := Color(0, 0, 0, 0.9)
+	for d in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+		draw_line(mid + d * r, mid + d * r * 0.42, ink, 3.0, true)
+		draw_line(mid + d * r * 0.42, mid + d * 3.0, ink, 1.0, true)
+	for i in range(1, 5):
+		for d in [Vector2.LEFT, Vector2.RIGHT, Vector2.DOWN]:
+			var p: Vector2 = mid + d * r * 0.085 * i
+			draw_line(p - d.orthogonal() * 4.0, p + d.orthogonal() * 4.0, ink, 1.0)
+	draw_circle(mid, 1.6, Color(0.9, 0.1, 0.05), true, -1.0, true)
+	_text("%sx" % Words.number(snappedf(range_node.zoom_now(), 0.1)), mid + Vector2(r * 0.5, r * 0.74), 12, Color(0, 0, 0, 0.7))

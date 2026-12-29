@@ -1,0 +1,238 @@
+class_name GunCycle
+extends RefCounted
+## One fire unit while it is being fired (handoff features 08 and 09, first cut): what is in the chamber and the magazine,
+## heat, fouling, and stoppages. A stoppage never comes from a bare roll: every step of the cycle has a margin that the gun's
+## reliability sets and that dirt, heat and a weak load eat into; when it runs out the step fails, and `causes` says why.
+## Pure rules, no scene access. The state lives in the build (node["state"]), so it is still there after a trip to the bench.
+
+const MAX_HEAT := 100.0
+const HOT := 70.0
+const CRITICAL := 90.0
+## Points a step starts with on a clean gun of ordinary reliability (78). Numbers are ours, see docs/BUILD_NOTES.md "Range".
+const MARGIN := {"pin": 62.0, "eject": 40.0, "feed": 44.0, "gas": 46.0}
+const PASS := 10.0
+const JITTER := 14.0
+const STOPPAGES := {
+	"no_fire": {"name": "Light strike", "clear": "Tap and rack", "time": 1.2, "says": "The round did not go off"},
+	"fail_to_feed": {"name": "Failure to feed", "clear": "Tap and rack", "time": 1.2, "says": "The next round is stuck on its way in"},
+	"stovepipe": {"name": "Stovepipe", "clear": "Sweep and rack", "time": 1.6, "says": "An empty case is caught in the port"},
+	"double_feed": {"name": "Double feed", "clear": "Strip, rack, reseat", "time": 3.6, "says": "Two rounds are fighting for the chamber"},
+	"short_stroke": {"name": "Short stroke", "clear": "Rack", "time": 1.2, "says": "The action did not travel all the way"},
+}
+
+var unit: Dictionary                    # the fire unit's node in the build
+var stats: Dictionary
+var state: Dictionary                   # chamber, mag, heat, foul, shots, stop, causes
+var cycle := "gas"                      # gas, blowback, recoil, manual, pump, lever
+var layout := "conventional"
+var capacity := 1
+var power := 1.0
+var pellets := 1
+var suppressed := false
+var rng := RandomNumberGenerator.new()
+
+static func for_unit(build: Build, info: Dictionary) -> GunCycle:
+	var c := GunCycle.new()
+	c.unit = build.node_at(info["path"])
+	c.stats = info["stats"]
+	var tags := PartDB.tags_of(build.root["id"])
+	for t in tags:
+		if String(t).begins_with("cycle:"):
+			var v := String(t).get_slice(":", 1)
+			if v != "manual" or c.cycle == "gas":
+				c.cycle = v
+		elif String(t).begins_with("layout:"):
+			c.layout = String(t).get_slice(":", 1)
+	c.capacity = maxi(1, int(c.stats.get("magazine_size", 1)))
+	var load: Dictionary = PartDB.loads.get(info["load"], {})
+	c.power = {"hush": 0.8, "hot": 1.2}.get(load.get("power", "std"), 1.0)
+	c.pellets = pellets_of(info["caliber"], info["load"])
+	var inside := {}
+	Validator._subtree_tags(c.unit, -1, inside)
+	c.suppressed = inside.has("suppressor")
+	var s = c.unit.get("state")
+	c.state = s if s is Dictionary else {}
+	var fresh := {"chamber": 1, "mag": c.capacity - 1, "heat": 0.0, "foul": 0.0, "shots": 0, "stop": "", "causes": []}
+	for k in fresh:
+		if not c.state.has(k):
+			c.state[k] = fresh[k]
+	c.state["mag"] = clampi(int(c.state["mag"]), 0, c.full_mag())
+	if not STOPPAGES.has(c.state["stop"]):
+		c.state["stop"] = ""
+	c.unit["state"] = c.state
+	c.rng.seed = hash(build.root["id"]) + int(c.state["shots"]) * 7919
+	return c
+
+## Shot loads send a cloud; everything else one bullet.
+static func pellets_of(cal: String, load: String) -> int:
+	if PartDB.calibers.get(cal, {}).get("caliber_family", "") != "shot":
+		return 8 if load in ["load_snake", "load_capsule", "load_mouse"] else 1
+	if load in ["load_slug", "load_sleeve", "load_beanbag", "load_doorbreak", "load_net", "load_gas"]:
+		return 1
+	return {"load_bird": 20, "load_magbird": 20, "load_hbuck": 5, "load_flech": 14, "load_sting": 18, "load_tamed": 10}.get(load, 9)
+
+func self_loading() -> bool:
+	return cycle in ["gas", "blowback", "recoil"]
+
+func jammed() -> bool:
+	return state["stop"] != ""
+
+func rounds() -> int:
+	return int(state["mag"]) + int(state["chamber"])
+
+## Seconds between two shots at the earliest.
+func interval() -> float:
+	return 60.0 / maxf(float(stats.get("fire_rate", 600.0)), 10.0)
+
+## Margin of a step right now, and what takes points off it: [margin, [[why, points], ...]] biggest first.
+func margin(step: String) -> Array:
+	var foul := maxf(0.0, float(state["foul"]) - 15.0) / 85.0
+	var heat: float = state["heat"]
+	var off := []
+	off.append(["an unreliable build", (78.0 - float(stats.get("reliability", 78.0))) * 0.5])
+	off.append(["dirt in the action", foul * (30.0 if step != "pin" else 18.0)])
+	if step == "eject":
+		off.append(["a hot chamber", 14.0 if heat >= CRITICAL else 7.0 if heat >= HOT else 0.0])
+	elif step == "feed":
+		off.append(["a magazine filled to the brim", 5.0 if int(state["mag"]) >= capacity - 2 and capacity > 20 else 0.0])
+	elif step == "gas":
+		off.append(["a weak load", (1.0 - power) * 110.0])
+		off.append(["back pressure from the suppressor", -8.0 if suppressed else 0.0])
+	var m: float = MARGIN[step]
+	for o in off:
+		m -= o[1]
+	off = off.filter(func(o): return o[1] > 0.5)
+	off.sort_custom(func(a, b): return a[1] > b[1])
+	return [clampf(m, 0.0, 100.0), off]
+
+## Steps this action has. The player works a bolt, pump or lever by hand, so gas has no part in it; a revolver only strikes.
+func steps() -> Array:
+	if layout == "revolver" or layout == "break_action":
+		return ["pin"]
+	return ["pin", "eject", "feed", "gas"] if cycle == "gas" else ["pin", "eject", "feed"]
+
+func step_risk(step: String) -> float:
+	return clampf((PASS + JITTER - float(margin(step)[0])) / (2.0 * JITTER), 0.0, 1.0)
+
+## The chance that the next shot ends in a stoppage: exactly the odds `pull` plays with.
+func forecast() -> float:
+	var ok := 1.0
+	for s in steps():
+		ok *= 1.0 - step_risk(s)
+	return 1.0 - ok
+
+func _fails(step: String) -> bool:
+	return float(margin(step)[0]) + rng.randf_range(-JITTER, JITTER) < PASS
+
+## Pull the trigger once. Returns {"shot": bool, "stop": id or "", "dry": bool, "empty": no more rounds afterwards}.
+func pull() -> Dictionary:
+	var out := {"shot": false, "stop": "", "dry": false, "empty": false}
+	if jammed():
+		out["stop"] = state["stop"]
+		return out
+	if int(state["chamber"]) == 0:
+		out["dry"] = true
+		out["empty"] = int(state["mag"]) == 0
+		return out
+	if _fails("pin"):
+		out["stop"] = _stop("no_fire", "pin")
+		return out
+	out["shot"] = true
+	state["shots"] = int(state["shots"]) + 1
+	state["chamber"] = 0
+	state["heat"] = minf(MAX_HEAT, float(state["heat"]) + float(stats.get("heat_gain", 30.0)) * 0.06 * power)
+	state["foul"] = float(state["foul"]) + 0.45 * (1.3 if suppressed else 1.0) * (1.0 - float(state["foul"]) / 100.0)
+	var st := steps()
+	if "gas" in st and _fails("gas"):
+		out["stop"] = _stop("short_stroke", "gas")
+	elif "eject" in st and _fails("eject"):
+		out["stop"] = _stop("double_feed" if int(state["mag"]) > 0 and rng.randf() < 0.25 else "stovepipe", "eject")
+	elif int(state["mag"]) > 0:
+		state["mag"] = int(state["mag"]) - 1
+		if "feed" in st and _fails("feed"):
+			state["mag"] = int(state["mag"]) + 1
+			out["stop"] = _stop("fail_to_feed", "feed")
+		else:
+			state["chamber"] = 1
+	out["empty"] = rounds() == 0
+	return out
+
+func _stop(id: String, step: String) -> String:
+	state["stop"] = id
+	var why: Array = margin(step)[1]
+	var total := 0.0
+	for w in why:
+		total += w[1]
+	state["causes"] = why.slice(0, 3).map(func(w): return [w[0], int(round(w[1] / total * 100.0))]) if total > 0.0 else [["a stiff new magazine", 100]]
+	return id
+
+func clear_time() -> float:
+	return float(STOPPAGES.get(state["stop"], {}).get("time", 0.0)) * handling_scale()
+
+## The stoppage is worked out of the gun: the stuck round is lost, the next one goes in.
+func clear() -> void:
+	if not jammed():
+		return
+	if state["stop"] in ["no_fire", "double_feed"]:
+		state["chamber"] = 0
+	state["stop"] = ""
+	state["causes"] = []
+	if int(state["chamber"]) == 0 and int(state["mag"]) > 0:
+		state["mag"] = int(state["mag"]) - 1
+		state["chamber"] = 1
+
+func handling_scale() -> float:
+	return clampf(1.0 + 0.004 * (50.0 - float(stats.get("handling", 50.0))), 0.7, 1.5)
+
+## An empty gun takes a little longer: the action has to be sent home. For a tube this is the time of one round.
+func reload_time() -> float:
+	var t := float(stats.get("reload_time", 2.4)) * handling_scale()
+	if loose():
+		return t * 0.6
+	return t * (1.15 if int(state["chamber"]) == 0 else 1.0)
+
+## Tubes are filled round by round, and firing stops it: what is in is in.
+func loose() -> bool:
+	return PartDB.tags_of(unit["children"].get("feed", {}).get("id", "")).has("feed:tube") or layout in ["pump", "lever"]
+
+func load_one() -> void:
+	if int(state["chamber"]) == 0:
+		state["chamber"] = 1
+	else:
+		state["mag"] = mini(full_mag(), int(state["mag"]) + 1)
+
+## A cylinder or a breech is chamber and magazine in one; a box gun takes a full magazine on top of the round in the chamber.
+func full_mag() -> int:
+	return capacity - 1 if layout in ["revolver", "break_action"] or capacity == 1 else capacity
+
+func can_reload() -> bool:
+	return not jammed() and (int(state["mag"]) < full_mag() or int(state["chamber"]) == 0)
+
+func reload() -> void:
+	state["mag"] = full_mag()
+	if int(state["chamber"]) == 0:
+		state["mag"] = capacity - 1
+		state["chamber"] = 1
+
+func clean() -> void:
+	state["foul"] = 0.0
+	state["heat"] = 0.0
+
+func tick(delta: float) -> void:
+	state["heat"] = float(state["heat"]) * pow(2.0, -delta / 14.0)
+	if float(state["heat"]) < 0.5:
+		state["heat"] = 0.0
+
+## The ways this gun can fire, simplest first: what the receiver does, replaced by a selector's own list, plus what a trigger adds.
+static func modes_of(build: Build) -> Array:
+	var modes: Array = PartDB.get_part(build.root["id"]).get("cycle", {}).get("modes", ["semi"]).duplicate()
+	var add := []
+	for n in build.all_nodes():
+		var c: Dictionary = PartDB.get_part(n["id"]).get("cycle", {})
+		if PartDB.get_part(n["id"])["category"] == "selector" and c.has("modes"):
+			modes = modes + c["modes"]
+		add.append_array(c.get("modes_add", []))
+	if "manual" in modes:                   # one pull, one shot, whatever hangs on the trigger
+		return ["manual"]
+	modes = modes + add
+	return ["semi", "burst", "auto"].filter(func(m): return m in modes)

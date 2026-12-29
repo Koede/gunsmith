@@ -1,13 +1,14 @@
 extends Node3D
 ## Workbench: assemble a build from parts, swap parts per slot, inspect (orbit, x-ray, explode, animate).
 ## Command line (after `--`): --preset <id>  --shot <file.png>  --cam yaw,pitch,dist  --xray  --explode <0..1>
-##                            --anim <0..1>  --target x,y,z  --tab <parts|slots|builds|options|details>  --finish <id>  --select <anchor/path>  --wire
+##                            --range <paper|plates|runner>  --ads  --anim <0..1>  --target x,y,z  --tab <parts|slots|builds|options|details>  --finish <id>  --select <anchor/path>  --wire
 
 var build := Build.new()
 var selected_path: Array = []          # anchors from root to the selected slot
 var model_root: Node3D
 var cam: Camera3D
 var _env: Environment
+var _bench_nodes: Array = []           # what belongs to the bench and not to the gun: hidden at the range
 var cam_target := Vector3(0.05, 0.0, 0.0)
 var yaw := -32.0
 var pitch := 14.0
@@ -64,6 +65,7 @@ var _infobar: PanelContainer
 var _undo_btn: Button
 var _remove_btn: Button
 var _frame_btn: Button
+var _range_btn: Button
 var _free := Rect2(0, 0, 1600, 900)    # the part of the screen the gun has to itself
 
 # UI
@@ -151,6 +153,12 @@ func _ready() -> void:
 		yaw = float(c[0]); pitch = float(c[1])
 		if c.size() > 2 and float(c[2]) > 0.0:
 			dist = float(c[2])
+	if args.has("range"):
+		open_range()
+		range_scene.set_target(String(args["range"]).capitalize() if args["range"] != "1" else "Paper")
+		if args.has("ads"):
+			range_scene.ads_on = true
+			range_scene.ads = 1.0
 	if args.has("tab"):
 		show_tab(String(args["tab"]).capitalize())
 	if args.has("shot"):
@@ -270,6 +278,7 @@ func _make_environment() -> void:
 	fm.render_priority = -10                # under the see-through shells of the x-ray view
 	floor_mi.material_override = fm
 	floor_mi.layers = 2
+	_bench_nodes = [floor_mi, fill]
 	add_child(floor_mi)
 	cam = Camera3D.new()
 	cam.fov = 38
@@ -430,8 +439,10 @@ func _build_ui() -> void:
 		b.add_theme_font_size_override("font_size", 14)
 		ih.add_child(b)
 	_frame_btn = _button("Frame", _frame_build)
-	_frame_btn.theme = theme
-	layer.add_child(_frame_btn)
+	_range_btn = _button("Range", open_range)
+	for b in [_frame_btn, _range_btn]:
+		b.theme = theme
+		layer.add_child(b)
 
 	status = RichTextLabel.new()
 	status.theme = theme
@@ -685,6 +696,7 @@ func _make_options_page() -> void:
 	es.max_value = 1.0
 	es.step = 0.01
 	es.custom_minimum_size.y = 40
+	_explode_slider = es
 	es.value_changed.connect(func(v): explode = v; _rebuild(false))
 	rv.add_child(es)
 	var ll := Label.new()
@@ -794,6 +806,8 @@ func _layout() -> void:
 		var note_h := 84.0
 		_infobar.position = Vector2(pw + 24.0, vs.y - note_h - 10.0)
 		_infobar.size = Vector2(mid, note_h)
+		_range_btn.size = Vector2(110, 44)
+		_range_btn.position = Vector2(vs.x - pw - 134.0, 12)
 		_free = Rect2(pw + 16.0, 60.0, mid + 16.0, vs.y - 60.0 - note_h)
 		return
 	var bar_h := 72.0
@@ -813,6 +827,8 @@ func _layout() -> void:
 	_infobar.size = Vector2(_free.size.x - 16.0, bar_h - 8.0)
 	_frame_btn.size = Vector2(72, 44)
 	_frame_btn.position = Vector2(_free.size.x - 80.0, 8)
+	_range_btn.size = Vector2(72, 44)
+	_range_btn.position = Vector2(_free.size.x - 80.0, 58)
 	status.position = Vector2(10, 8)
 	status.size = Vector2(_free.size.x - 100.0, 0)
 
@@ -860,12 +876,22 @@ func _on_grabber(ev: InputEvent) -> void:
 		_drag_height = _drag_from + (_drag_y - ev.global_position.y)
 		_layout()
 
+## The range puts the gun together and switches the x-ray off; the switches have to say so.
+func _sync_view_options() -> void:
+	for t in _checks:
+		_checks[t].set_pressed_no_signal({"X-ray shell (see internals)": xray, "Animate firing cycle": animate}.get(t, _checks[t].button_pressed))
+	_explode_slider.set_value_no_signal(explode)
+
+var _checks := {}
+var _explode_slider: HSlider
+
 func _add_check(parent: Control, text: String, val: bool, cb: Callable) -> void:
 	var c := CheckBox.new()
 	c.custom_minimum_size.y = 40
 	c.text = text
 	c.button_pressed = val
 	c.toggled.connect(cb)
+	_checks[text] = c
 	parent.add_child(c)
 
 # --- undo ---------------------------------------------------------------------------------
@@ -1719,12 +1745,14 @@ const TAP_SLOP := 12.0                 # logical px a finger may wander and stil
 const TAP_MS := 700
 
 func _over_ui(pos: Vector2) -> bool:
-	for c in [_left_panel, _right_panel, _sheet, _infobar, _frame_btn]:
+	for c in [_left_panel, _right_panel, _sheet, _infobar, _frame_btn, _range_btn]:
 		if c != null and c.visible and c.get_global_rect().has_point(pos):
 			return true
 	return false
 
 func _input(ev: InputEvent) -> void:
+	if range_scene != null:
+		return
 	# Real touches are handled here (the GUI also gets them as emulated mouse). A finger that lands on a panel
 	# belongs to the GUI, a finger that lands on the model belongs to the camera.
 	if ev is InputEventScreenTouch:
@@ -1795,6 +1823,8 @@ func _input(ev: InputEvent) -> void:
 		_last_drag_ms = now
 
 func _unhandled_input(ev: InputEvent) -> void:
+	if range_scene != null:
+		return
 	if ev is InputEventMouseMotion or ev is InputEventMouseButton:
 		if ev.device == InputEvent.DEVICE_ID_EMULATION:
 			return          # touches are handled in _input
@@ -1934,11 +1964,62 @@ func _keep() -> void:
 	if keep_bench:
 		Saves.save_bench(build, _open_build().get("id", ""))
 
+# --- the firing range ---------------------------------------------------------------------------
+
+var range_scene: FiringRange
+
+## Take the gun to the range. It is the same model and the same build: what is fired there is fired.
+func open_range() -> void:
+	if range_scene != null or catalog_mode:
+		return
+	explode = 0.0
+	xray = false
+	animate = false
+	selected_path = ["__none__"]
+	_rebuild()
+	for g in _anchor_gizmos_all():
+		g.visible = false
+	$UI.visible = false
+	_bench_light(false)
+	range_scene = FiringRange.new()
+	add_child(range_scene)
+	range_scene.left.connect(close_range)
+	range_scene.enter(self)
+
+func close_range() -> void:
+	var r := range_scene
+	range_scene = null
+	add_child(model_root)
+	r.queue_free()
+	anim_t = 0.0
+	_apply_animation()
+	$UI.visible = true
+	_bench_light(true)
+	cam.current = true
+	selected_path = []
+	_sync_view_options()
+	_rebuild()
+	if not r.card.is_empty():
+		var c: Dictionary = r.card
+		_say("[b]Back from the range[/b]\n" + ("Last string: group %.1f cm at %d m, %d points." % [c["group"], c["distance"], c["score"]] if c["kind"] == "Paper" else "Last string: %d hits with %d shots at %d m." % [c["hits"], c["shots"], c["distance"]]))
+	else:
+		_say("[b]Back from the range[/b]\nThe gun keeps its rounds, heat and dirt.")
+
+func _bench_light(on: bool) -> void:
+	for l in _bench_nodes:
+		l.visible = on
+
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT] and _bench_dirty > 0.0:
 		_keep()
 
 func _process(delta: float) -> void:
+	if range_scene != null:
+		_frames += 1
+		if _shot_path != "" and _frames > 20:
+			RenderingServer.frame_post_draw.connect(_save_shot, CONNECT_ONE_SHOT)
+			set_process(false)
+		return
 	if turntable:
 		yaw += delta * 14.0
 	if _touches.is_empty() and _orbit_vel.length() > 2.0:
