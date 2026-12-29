@@ -56,6 +56,9 @@ static func part(c: Control, id: String, title: String, number: String, state: i
 		c.draw_circle(at, 9, YELLOW, true, -1.0, true)
 		c.draw_line(at + Vector2(0, -5), at + Vector2(0, 1.5), Color.BLACK, 2.2)
 		c.draw_circle(at + Vector2(0, 4.8), 1.4, Color.BLACK)
+	var house: String = PartDB.get_part(id).get("maker", "")
+	if house != "":                         # a stripe in the maker's colour under the picture
+		c.draw_rect(Rect2(6, ph - 1, c.size.x - 12, 2.5), Color(PartDB.makers[house]["color"], 0.35 if state == BLOCKED else 0.95))
 	_text(c, title, Vector2(6, ph + 3), c.size.x - 12, 13, Color(0.55, 0.57, 0.6) if state == BLOCKED else Color(0.94, 0.95, 0.97), 2)
 	if current:
 		c.draw_style_box(_box(Color.TRANSPARENT, CYAN, 2), r)

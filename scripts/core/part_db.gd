@@ -44,6 +44,9 @@ static var class_rules := {}
 static var uids := {}               # id -> uid
 static var shared_models := {}      # catalog part id -> detailed part id whose model it borrows
 static var models := {}             # catalog part id -> script in scripts/models that draws it (data/models.json)
+static var makers := {}             # id -> house (data/makers.json); a part names its house in record["maker"]
+static var variety := {}            # the bonus for having every house on one gun
+static var _made_by := {}
 static var renames := {}            # retired part id -> current id (data/migrations.json)
 static var _tags := {}              # id -> Dictionary of derived tags
 static var _loaded := false
@@ -83,6 +86,8 @@ static func _add(rec: Dictionary) -> void:
 		push_error("PartDB: duplicate id " + id)
 		return
 	parts[id] = rec
+	if _made_by.has(id):
+		rec["maker"] = _made_by[id]
 	uids[id] = int(rec.get("uid", 0))
 	var cat: String = rec["category"]
 	if not by_category.has(cat):
@@ -121,6 +126,11 @@ static func _load_tables() -> void:
 	class_rules = _read_json(CONTENT + "/data/class_rules.json")
 	shared_models = _read_json(CONTENT + "/data/shared_models.json")
 	models = _read_json(CONTENT + "/data/models.json")
+	var mk = _read_json(CONTENT + "/data/makers.json")
+	for m in mk["makers"]:
+		makers[m["id"]] = m
+	variety = mk["variety"]
+	_made_by = mk["parts"]
 	for m in _read_json(CONTENT + "/data/migrations.json"):
 		if m["kind"] == "rename_id":
 			renames[m["old"]] = m["new"]
