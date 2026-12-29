@@ -905,8 +905,14 @@ func undo() -> void:
 	if _undo_stack.is_empty():
 		return
 	var u: Dictionary = _undo_stack.pop_back()
+	var before := build
 	build = Build.new()
 	build.root = build.from_dict(u["tree"])
+	if before.root["id"] == build.root["id"]:          # taking back a part does not put fired rounds back
+		for n in before.all_nodes():
+			var same := build.node_at(before.path_of(n["uid"])) if n.has("state") else {}
+			if not same.is_empty():
+				same["state"] = n["state"]
 	build.stash = u["stash"].map(func(e): return {"node": build.from_dict(e["tree"]), "reason": e["reason"], "path": e["path"]})
 	build.default_finish = u["finish"]
 	selected_path = u["path"]
@@ -1972,6 +1978,10 @@ var range_scene: FiringRange
 func open_range() -> void:
 	if range_scene != null or catalog_mode:
 		return
+	_keep()
+	_touches.clear()
+	_tap.clear()
+	_orbit_vel = Vector2.ZERO
 	explode = 0.0
 	xray = false
 	animate = false
@@ -2001,7 +2011,7 @@ func close_range() -> void:
 	_rebuild()
 	if not r.card.is_empty():
 		var c: Dictionary = r.card
-		_say("[b]Back from the range[/b]\n" + ("Last string: group %.1f cm at %d m, %d points." % [c["group"], c["distance"], c["score"]] if c["kind"] == "Paper" else "Last string: %d hits with %d shots at %d m." % [c["hits"], c["shots"], c["distance"]]))
+		_say("[b]Back from the range[/b]\n" + ("Last string: %s%d points at %d m." % ["group %.1f cm, " % c["group"] if c["group"] > 0.0 else "", c["score"], c["distance"]] if c["kind"] == "Paper" else "Last string: %d hits with %d shots at %d m." % [c["hits"], c["shots"], c["distance"]]))
 	else:
 		_say("[b]Back from the range[/b]\nThe gun keeps its rounds, heat and dirt.")
 

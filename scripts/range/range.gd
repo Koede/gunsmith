@@ -14,6 +14,7 @@ const STRING_SHOTS := 10
 const EYE := Vector3(0, 1.6, 0)
 const TARGET_Y := 1.45
 const LANE_HALF := 2.4
+const PAPER := "res://content/base/range/paper.res"
 const SEE_THROUGH := ["glass", "lens_coat", "screen", "hole"]
 
 var bench: Node
@@ -49,6 +50,8 @@ var fire_held := false
 var _burst_left := 0
 var _cool := 0.0                       # until the gun can fire again
 var _wants_release := false
+var _tapped := 0.0                     # a tap shorter than a frame still fires
+var _save_in := 0.0
 var _clock := 0.0
 
 # what the hands are doing: {"name", "t", "time", "done": Callable}
@@ -59,7 +62,6 @@ var _cycle_time := 0.1
 # string
 var shots: Array = []                  # {"at": Vector2 cm from the middle, "hit": bool, "score": n, "t": s, "shot": n}
 var string_shot := 0
-var string_from := 0.0
 var string_jams := 0
 
 var _pending: Array = []               # bullets in the air: {"t", "dir": Vector2 metres at the target, ...}
@@ -70,10 +72,11 @@ var _cases: Array = []
 var _flash: MeshInstance3D
 var _flash_light: OmniLight3D
 var _puffs: Array = []
+var _flash_left := 0.0
+var _flash_frames := 0
 var _shadows: Array = []
 var _stop_loading := false              # a shot ends the filling of a tube
 var _runner_t := 0.0
-var _plates_from := -1.0
 var _touches := {}                     # finger -> zone id or "look"
 
 # ---------------------------------------------------------------- coming and going
@@ -115,6 +118,7 @@ func enter(from: Node) -> void:
 	hud = RangeHud.new()
 	hud.range_node = self
 	layer.add_child(hud)
+	sfx.warm()
 	_load_gun()
 	set_target(target_kind)
 	cam.current = true
@@ -125,9 +129,14 @@ func enter(from: Node) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	sfx.play("rack", -8.0)
 	if units.is_empty():
-		say("This gun cannot fire. Look at the warning on the bench.")
+		say("This gun cannot fire.\nThe bench says what is missing.")
 
 func leave() -> void:
+	if not is_processing():
+		return
+	set_process(false)
+	set_process_input(false)
+	gun.visible = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	for i in unit_info.size():
 		_rest_feed(i)
@@ -226,27 +235,51 @@ func _find_sight() -> Dictionary:
 		var tip := Vector3(irons.position.x, front["box"].end.y + 0.0005, 0.0)
 		if front["node"] != rear["node"] and tip.y < best["eye"].y - 0.001 and not _blocked(rear["node"], tip):
 			best["eye"] = tip
+		for k in 6:                             # nor may anything else on the gun be in the way
+			var top := _in_the_way(best["eye"], null)
+			if top < 0.0:
+				break
+			best["eye"].y = top + 0.001
 	if best.is_empty():
 		best = {"eye": Vector3(-0.1, 0.075, 0.0), "zoom": 1.0, "dot": false, "name": "the bare top of the gun"}
 	best["eye"].x = minf(best["eye"].x, back + 0.03)
 	if best["dot"] and best["zoom"] < 1.9:
 		best["shut"] = best["tint"].a > 0.0 or _blocked(best["node"], best["eye"])
+		best["gone"] = _in_the_way(best["eye"], best["node"]) >= 0.0
 	return best
 
 ## Many tubes are drawn solid behind their lens. Those are looked through like a scope, with a ring for the tube.
 func _blocked(node: Node3D, eye: Vector3) -> bool:
-	for mi in bench._meshes_of(node):
-		var z: String = mi.get_meta("zone", "")
-		if z in SEE_THROUGH or z.begins_with("glow_") or z == "emissive_red":
-			continue
-		var back: Transform3D = (gun.global_transform.affine_inverse() * mi.global_transform).affine_inverse()
-		var from := back * (eye - Vector3(0.05, 0, 0))
-		var dir := (back.basis * Vector3.RIGHT).normalized()
-		var f: PackedVector3Array = mi.mesh.get_faces()
-		for i in range(0, f.size(), 3):
-			if Geometry3D.ray_intersects_triangle(from, dir, f[i], f[i + 1], f[i + 2]) != null:
-				return true
+	return bench._meshes_of(node).any(func(mi): return _hits(mi, eye))
+
+func _hits(mi: MeshInstance3D, eye: Vector3) -> bool:
+	var z: String = mi.get_meta("zone", "")
+	if z in SEE_THROUGH or z.begins_with("glow_") or z == "emissive_red":
+		return false
+	var box := _on_gun(mi)
+	if box.end.x < eye.x or eye.y < box.position.y or eye.y > box.end.y or eye.z < box.position.z or eye.z > box.end.z:
+		return false
+	var back: Transform3D = (gun.global_transform.affine_inverse() * mi.global_transform).affine_inverse()
+	var from := back * (eye - Vector3(0.05, 0, 0))
+	var dir := (back.basis * Vector3.RIGHT).normalized()
+	var f: PackedVector3Array = mi.mesh.get_faces()
+	for i in range(0, f.size(), 3):
+		if Geometry3D.ray_intersects_triangle(from, dir, f[i], f[i + 1], f[i + 2]) != null:
+			return true
 	return false
+
+## The top of the lowest thing on the gun, `but` for one part, that stands between the eye and the target; -1 when it is clear.
+func _in_the_way(eye: Vector3, but: Node3D) -> float:
+	var top := -1.0
+	for key in bench._part_nodes:
+		var node: Node3D = bench._part_nodes[key]
+		if node == but:
+			continue
+		for mi in bench._meshes_of(node):
+			if _hits(mi, eye):
+				var y := _on_gun(mi).end.y
+				top = y if top < 0.0 else minf(top, y)
+	return top
 
 ## With the eye at a sight without zoom the glass must not be in the way: at the bench it is drawn dark, to look like
 ## glass from outside.
@@ -419,6 +452,7 @@ func set_target(kind: String) -> void:
 			_targets.append(_plate(0.2, 0.0, TARGET_Y))
 			_bar(Vector3(LANE_HALF * 2, 0.04, 0.04), Vector3(0, TARGET_Y - 0.26, -0.03))
 	new_string()
+	string_jams = 0
 
 func _bar(size: Vector3, at: Vector3) -> void:
 	var mi := MeshInstance3D.new()
@@ -453,8 +487,13 @@ func _plate(r: float, x: float, y: float) -> Dictionary:
 static var _paper: ImageTexture
 
 static func _paper_texture() -> ImageTexture:
-	if _paper != null:
-		return _paper
+	if _paper == null and ResourceLoader.exists(PAPER):       # drawn beforehand by tools/bake_range.gd
+		_paper = load(PAPER)
+	if _paper == null:
+		_paper = draw_paper()
+	return _paper
+
+static func draw_paper() -> ImageTexture:
 	var w := 480
 	var h := 640
 	var img := Image.create(w, h, true, Image.FORMAT_RGB8)
@@ -472,16 +511,13 @@ static func _paper_texture() -> ImageTexture:
 				c = Color(0.85, 0.2, 0.15)
 			img.set_pixel(x, y, c)
 	img.generate_mipmaps()
-	_paper = ImageTexture.create_from_image(img)
-	return _paper
+	return ImageTexture.create_from_image(img)
 
 # ---------------------------------------------------------------- strings and cards
 
 func new_string() -> void:
 	shots.clear()
 	string_shot = 0
-	string_jams = 0
-	_plates_from = -1.0
 	if _holes != null:
 		for c in _holes.get_children():
 			c.queue_free()
@@ -494,7 +530,7 @@ func _score_cm(cm: float) -> int:
 
 func _close_string() -> void:
 	var hits := shots.filter(func(s): return s["hit"])
-	var c := {"kind": target_kind, "distance": distance, "shots": string_shot, "hits": hits.size(), "jams": string_jams, "gun": PartDB.get_part(build.root["id"])["name"],
+	var c := {"kind": target_kind, "distance": distance, "shots": shots.size(), "hits": hits.size(), "jams": string_jams, "gun": PartDB.get_part(build.root["id"])["name"],
 		"time": shots[-1]["t"] - shots[0]["t"] if shots.size() > 1 else 0.0, "score": 0, "group": 0.0, "by_gun": 0.0, "by_hand": 0.0, "at": Vector2.ZERO}
 	for s in shots:
 		c["score"] += s["score"]
@@ -515,6 +551,7 @@ func _close_string() -> void:
 	card = c
 	card_age = 0.0
 	sfx.play("card", -10.0)
+	_pending.clear()
 	string_shot = 0                         # the next shot starts a new string; the holes stay until then
 	string_jams = 0
 
@@ -537,21 +574,21 @@ func press_fire() -> void:
 		sfx.play("click", -6.0)
 		return
 	_stop_loading = true
+	_tapped = 0.12
 	if mode == "burst":
 		_burst_left = 3
 
 func release_fire() -> void:
 	fire_held = false
-	_wants_release = false
 
-func _try_fire() -> void:
+## One pull, on every barrel at once. True when it fired and another pull may already be due in this frame.
+func _try_fire() -> bool:
 	if units.is_empty() or _cool > 0.0 or not action.is_empty():
-		return
-	if not fire_held and _burst_left <= 0:
-		return
-	if _wants_release and _burst_left <= 0:
-		return
-	var fired := false
+		return false
+	if _burst_left <= 0 and _tapped <= 0.0 and (not fire_held or _wants_release):
+		return false
+	_tapped = 0.0
+	var fired := []
 	var stop := ""
 	for i in units.size():
 		var u: GunCycle = units[i]
@@ -560,23 +597,26 @@ func _try_fire() -> void:
 			continue
 		var r := u.pull()
 		if r["shot"]:
-			fired = true
-			_shot(i, u)
+			fired.append(i)
 		if r["stop"] != "":
 			stop = r["stop"]
 			string_jams += 1
 			sfx.play("click" if stop == "no_fire" else "rack", -8.0)
+	for i in fired:
+		_shot(i, units[i], i == fired[-1])
 	_burst_left = maxi(0, _burst_left - 1)
 	if mode != "auto" and _burst_left <= 0:
 		_wants_release = true
 	if stop != "":
 		_burst_left = 0
 		_wants_release = true
-	if fired:
-		_cool = _slowest_interval()
+	if not fired.is_empty():
+		_touched()
+		var every := _slowest_interval()
+		_cool += every
 		_cycle_t = 0.0
 		var hand: bool = mode == "manual" and not units[0].layout in ["revolver", "break_action"]
-		_cycle_time = _cool * 0.92 if hand else clampf(_cool * 0.95, 0.05, 0.14)
+		_cycle_time = every * 0.92 if hand else clampf(every * 0.95, 0.05, 0.14)
 		if hand and stop == "" and units[0].rounds() > 0:
 			sfx.play("rack", -12.0, 0.9)
 	elif stop == "":
@@ -584,6 +624,12 @@ func _try_fire() -> void:
 		_burst_left = 0
 		_wants_release = true
 		say("Empty. Reload.")
+	return not fired.is_empty() and _cool <= 0.0
+
+## Something changed that has to be kept: written a moment later, and at once when the page goes to the background.
+func _touched() -> void:
+	_save_in = 1.0
+	bench._bench_dirty = 1.0
 
 func _slowest_interval() -> float:
 	var t := 0.0
@@ -591,19 +637,19 @@ func _slowest_interval() -> float:
 		t = maxf(t, u.interval())
 	return t
 
-func _shot(i: int, u: GunCycle) -> void:
-	if string_shot == 0:
-		new_string()
-		string_from = _clock
-		card_age = maxf(card_age, 6.0)
-	string_shot += 1
-	var n := string_shot
+func _shot(i: int, u: GunCycle, last: bool) -> void:
+	var n := 0                              # while the plates get up a shot counts for nothing
+	if not _getting_up():
+		if string_shot == 0:
+			new_string()
+		string_shot += 1
+		n = string_shot
 	var aim := look + climb
 	var spread := float(u.stats.get("spread", 5.0)) * (1.0 if ads > 0.8 else 2.0)
 	var fly := float(distance) / maxf(float(u.stats.get("velocity", 700.0)), 60.0)
 	for k in u.pellets:
 		var off := Vector2.from_angle(u.rng.randf() * TAU) * sqrt(u.rng.randf()) * spread * 0.001
-		_pending.append({"t": fly, "aim": aim, "off": off, "shot": n, "n": u.pellets, "last": k == u.pellets - 1 and i == _last_live(), "dmg": float(u.stats.get("damage", 30.0))})
+		_pending.append({"t": fly, "aim": aim, "off": off, "shot": n, "n": u.pellets, "last": k == u.pellets - 1 and last, "dmg": float(u.stats.get("damage", 30.0))})
 	sfx.shot(float(u.stats.get("noise", 70.0)), float(u.stats.get("damage", 30.0)), u.suppressed)
 	# the kick: up and to one side, more from the hip
 	var rv := float(u.stats.get("recoil_v", 30.0)) * (0.55 if ads_on else 0.8)
@@ -618,13 +664,15 @@ func _shot(i: int, u: GunCycle) -> void:
 	_flash.visible = true
 	_flash_light.position = Vector3(0, 0.0, -1.0)
 	_flash_light.light_energy = 0.5 if u.suppressed else 3.0
+	_flash_left = 0.045
+	_flash_frames = 3
 	if u.layout != "revolver" and u.layout != "break_action":
 		_throw_case(unit_info[i]["port"], u)
 	if hud.touch_screen():
 		Input.vibrate_handheld(18)
 
-func _last_live() -> int:
-	return units.size() - 1
+func _getting_up() -> bool:
+	return target_kind == "Plates" and _targets.any(func(t): return t["back"] > 0.0)
 
 func _throw_case(port: Vector3, u: GunCycle) -> void:
 	var mi: MeshInstance3D
@@ -670,11 +718,11 @@ func _land(b: Dictionary) -> void:
 			t["swing"] = 1.0
 			if target_kind == "Plates":
 				t["down"] = 1.0
-				if _plates_from < 0.0:
-					_plates_from = string_from
 			break
 	if not hit:
 		_puff(p)
+	if b["shot"] == 0:
+		return
 	# a cloud counts once, by its best pellet
 	var same := shots.filter(func(s): return s["shot"] == b["shot"])
 	var s := {"at": at, "hit": hit, "score": score, "t": _clock, "shot": b["shot"], "off": b["off"] * d * 100.0}
@@ -817,12 +865,19 @@ func _process(delta: float) -> void:
 	_clock += delta
 	card_age += delta
 	message_age += delta
-	_cool = maxf(0.0, _cool - delta)
+	_cool = maxf(-delta, _cool - delta)      # what is left over of a frame counts for the next shot
+	if _save_in > 0.0:
+		_save_in -= delta
+		if _save_in <= 0.0:
+			bench._keep()
 	for u in units:
 		u.tick(delta)
 	if not action.is_empty():
 		_act(delta)
-	_try_fire()
+	for k in 4:
+		if not _try_fire():
+			break
+	_tapped = maxf(0.0, _tapped - delta)
 	_fly(delta)
 	_move_targets(delta)
 	_move_cases(delta)
@@ -840,6 +895,7 @@ func _act(delta: float) -> void:
 				if step[1] != "rack" or units[0].state["chamber"] == 0:
 					sfx.play(step[1], -8.0)
 	if f >= 1.0:
+		_touched()
 		var done: Callable = action["done"]
 		action = {}
 		done.call()
@@ -915,13 +971,18 @@ func _settle(delta: float) -> void:
 	var want := 1.0 if ads_on and action.is_empty() else 0.0
 	var speed := 1000.0 / clampf(150.0 + 5.0 * (100.0 - float(gun_stats.get("handling", 60.0))), 120.0, 900.0)
 	ads = move_toward(ads, want, delta * speed)
-	_flash_light.light_energy = maxf(0.0, _flash_light.light_energy - delta * 60.0)
-	if _flash.visible and _flash_light.light_energy <= 0.0:
+	_flash_left -= delta
+	_flash_frames -= 1
+	if _flash.visible and _flash_left <= 0.0 and _flash_frames <= 0:       # seen for two frames at least
 		_flash.visible = false
+		_flash_light.light_energy = 0.0
 	for p in _puffs:
 		p["t"] += delta
 		p["node"].scale = Vector3.ONE * (1.0 + p["t"] * 2.5)
 		p["mat"].albedo_color.a = maxf(0.0, 0.5 - p["t"] * 0.7)
+		if p["t"] > 0.75:
+			p["node"].queue_free()
+	_puffs = _puffs.filter(func(p): return p["t"] <= 0.75)
 
 ## How far the hands wander, in degrees. Steady builds and a rested eye wander less.
 func _sway() -> Vector2:
@@ -986,7 +1047,7 @@ func _place_gun() -> void:
 			anim = absf(sin(PI * 2.0 * f)) * 0.5
 	rig.transform = Transform3D(Basis.from_euler(tilt), at)
 	_open_sight(ads > 0.6 and not scoped())
-	gun.visible = not (scoped() and ads > 0.93)
+	gun.visible = not ((scoped() or sight.get("gone", false)) and ads > 0.93)
 	bench.anim_t = anim
 	bench._apply_animation()
 

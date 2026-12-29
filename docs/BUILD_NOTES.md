@@ -66,7 +66,7 @@ Where the code differs from, or fills a gap in, `docs/design/HANDOFF.md`.
 
 First milestone of the handoff ("One gun, end to end"): `scripts/core/gun_cycle.gd` holds the rules of one barrel while it
 fires, `scripts/range/range.gd` the lane, the aiming and the scoring, `range_hud.gd` what is drawn over it and `sfx.gd` the
-sounds, which are worked out in code (there are no sound files). The Range button on the bench opens it with the gun on the
+sounds. Sounds and the paper target are worked out in code and written once by `tools/bake_range.gd`. The Range button on the bench opens it with the gun on the
 bench; the model is lent, not copied.
 
 - **State** (chamber, magazine, heat, dirt, shots, stoppage) lives in `node["state"]` of the fire unit, so it survives the

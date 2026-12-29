@@ -441,6 +441,48 @@ func _range(bench: Node) -> void:
 	_check(bench.range_scene == null and bench.get_node("UI").visible and bench.cam.current, "back at the bench")
 	_check(bench._part_nodes.size() == parts and bench.model_root.get_parent() == bench and bench.model_root.transform.is_equal_approx(Transform3D.IDENTITY), "with the gun as it was")
 	_check(int(bench.build.root["children"]["fu_1"]["state"]["shots"]) == shots_ and shots_ > 11, "and it remembers its rounds (%d)" % shots_)
+	# undo does not put fired rounds back
+	bench.selected_path = ["stock"]
+	bench._remember()
+	bench.build.root["children"]["fu_1"]["state"]["mag"] = 3
+	bench.undo()
+	_check(int(bench.build.root["children"]["fu_1"]["state"]["mag"]) == 3, "undo leaves the magazine as it is")
+	# through a scope the gun is hidden; it has to be back on the bench, and leaving twice is once
+	bench._apply_preset("marksman")
+	bench._rebuild()
+	bench.open_range()
+	r = bench.range_scene
+	r.ads_on = true
+	r.ads = 1.0
+	r._process(0.02)
+	_check(r.scoped() and not bench.model_root.visible, "the scope fills the view")
+	r.leave()
+	r.leave()
+	await _frames(2)
+	_check(bench.model_root.visible and bench.range_scene == null, "and the gun is back on the bench")
+	# four barrels, one of them stuck: a string still ends; and the rate does not hang on the frame rate
+	bench._apply_preset("rcv_whirlwind_rotary")
+	bench._rebuild()
+	bench.open_range()
+	r = bench.range_scene
+	r.units[3].state["stop"] = "stovepipe"
+	r.press_fire()
+	r.release_fire()
+	r._process(0.02)
+	for k in 10:
+		r._process(0.05)
+	_check(r.string_shot == 3 and r.shots.size() == 3, "a tap shorter than a frame fires the barrels that can (%d)" % r.string_shot)
+	r.mode = "auto"
+	for u2 in r.units:
+		u2.state.merge({"stop": "", "mag": 100, "chamber": 1, "shots": 0}, true)
+	r.press_fire()
+	for k in 20:
+		r._process(0.05)
+	r.release_fire()
+	var due: float = 1.0 / r.units[0].interval()
+	_check(absf(int(r.units[0].state["shots"]) - due) <= 1.5 and r.card.get("shots", 0) >= 10, "one second of fire is %.1f shots (%d)" % [due, r.units[0].state["shots"]])
+	r.leave()
+	await _frames(1)
 	# every kind of gun can go, one that cannot fire as well
 	for id in ["bare", "rcv_snub_wheel", "rcv_barrow_pump", "rcv_whirlwind_rotary", "rcv_dry_creek_lever"]:
 		bench._apply_preset(id)

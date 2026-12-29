@@ -1,8 +1,11 @@
 class_name Sfx
 extends Node
-## The range's sounds, made from noise and sine waves when the range opens: no sound files to load.
+## The range's sounds, made from noise and sine waves. tools/bake_range.gd writes them to content/base/range
+## once, because working them out takes a phone too long.
 
 const RATE := 22050
+const NAMES := ["bang", "cough", "ring", "click", "rack", "mag", "case", "thud", "card"]
+const DIR := "res://content/base/range/"
 
 var _players: Array = []
 var _next := 0
@@ -14,9 +17,15 @@ func _ready() -> void:
 		add_child(p)
 		_players.append(p)
 
+## Everything in memory before the first shot, so that no sound comes late.
+func warm() -> void:
+	for n in NAMES:
+		if not _cache.has(n):
+			_cache[n] = load(DIR + n + ".res") if ResourceLoader.exists(DIR + n + ".res") else make(n)
+
 func play(name: String, volume_db := 0.0, pitch := 1.0) -> void:
 	if not _cache.has(name):
-		_cache[name] = _make(name)
+		_cache[name] = load(DIR + name + ".res") if ResourceLoader.exists(DIR + name + ".res") else make(name)
 	var p: AudioStreamPlayer = _players[_next]
 	_next = (_next + 1) % _players.size()
 	p.stream = _cache[name]
@@ -28,7 +37,7 @@ func play(name: String, volume_db := 0.0, pitch := 1.0) -> void:
 func shot(noise: float, damage: float, suppressed: bool) -> void:
 	play("cough" if suppressed else "bang", clampf(-22.0 + noise * 0.24, -20.0, 0.0), clampf(1.35 - damage * 0.005, 0.6, 1.3) * randf_range(0.96, 1.04))
 
-func _make(name: String) -> AudioStreamWAV:
+static func make(name: String) -> AudioStreamWAV:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(name)
 	var secs: float = {"bang": 0.7, "cough": 0.22, "ring": 1.4, "click": 0.05, "rack": 0.22, "mag": 0.16, "case": 0.25, "thud": 0.12, "card": 0.3}.get(name, 0.1)

@@ -92,7 +92,7 @@ func _draw() -> void:
 		if g.modes.size() > 1:
 			_round_button("mode", Vector2(size.x - 152, low - 122), 28, g.mode.capitalize())
 	_gun_state(Vector2(10, low - 74.0), touch)
-	_middle(mid, bad, touch)
+	_middle(mid, low, bad, touch)
 
 func _gun_state(at: Vector2, touch: bool) -> void:
 	var g := range_node
@@ -131,9 +131,10 @@ func _gun_state(at: Vector2, touch: bool) -> void:
 	_text("Jam chance %s" % ("none" if risk < 0.005 else "%d%% a shot" % ceili(risk * 100.0)), Vector2(at.x + 10, at.y + 69), 11, DIM if risk < 0.005 else AMBER if risk < 0.15 else RED)
 
 ## What needs saying in the middle: a stoppage and its cause, what the hands are doing, the result of a string.
-func _middle(mid: Vector2, bad: GunCycle, touch: bool) -> void:
+func _middle(mid: Vector2, low: float, bad: GunCycle, touch: bool) -> void:
 	var g := range_node
-	var y := size.y * 0.60
+	# clear of the thumbs' buttons and of the view of the target
+	var y := size.y * 0.60 if not touch else clampf(low - 330.0, 214.0, size.y * 0.60)
 	if not g.action.is_empty():
 		var label: String = {"reload": "Reloading", "load": "Loading one by one, fire to stop", "clear": "Clearing", "clean": "Cleaning"}[g.action["name"]]
 		if bad != null:
@@ -153,12 +154,19 @@ func _middle(mid: Vector2, bad: GunCycle, touch: bool) -> void:
 		_text("Because of " + why[0] if not why.is_empty() else "", Vector2(r.position.x, y + 31), 12, DIM, HORIZONTAL_ALIGNMENT_CENTER, w)
 		_text((", ".join(why.slice(1)) if why.size() > 1 else ("Tap Clear" if touch else "Press R to clear it")), Vector2(r.position.x, y + 47), 12, DIM, HORIZONTAL_ALIGNMENT_CENTER, w)
 		return
-	if g.card_age < 6.0 and not g.card.is_empty():
+	if g.card_age < (6.0 if g.string_shot == 0 else 2.5) and not g.card.is_empty():
 		_card(mid, y)
 	elif g.message_age < 2.5:
-		_text(g.message, Vector2(0, y), 15, AMBER, HORIZONTAL_ALIGNMENT_CENTER, size.x)
+		var lines := g.message.split("\n")
+		_box(Rect2(mid.x - 140, y - 24, 280, 16 + lines.size() * 20))
+		for i in lines.size():
+			_text(lines[i], Vector2(0, y - 2 + i * 20), 15, AMBER, HORIZONTAL_ALIGNMENT_CENTER, size.x)
 	elif g.string_shot == 0 and g._clock < 6.0:
-		_text("Drag to aim, tap to fire" if touch else "Mouse to aim, left to fire, right for the sights, R reload, V mode, C clean, B back", Vector2(0, 74.0 if size.y > size.x else size.y - 20.0), 14, INK, HORIZONTAL_ALIGNMENT_CENTER, size.x if size.y <= size.x else size.x - 120.0)
+		var say_: String = "Drag to aim, FIRE to shoot" if touch else "Mouse to aim, left to fire, right for the sights, R reload, V mode, C clean, B back"
+		var w := _wide(say_, 14) + 24.0
+		var top := size.y - 40.0 if not touch else low - 236.0
+		_box(Rect2(mid.x - w * 0.5, top, w, 28))
+		_text(say_, Vector2(0, top + 19), 14, INK, HORIZONTAL_ALIGNMENT_CENTER, size.x)
 
 func _card(mid: Vector2, y: float) -> void:
 	var c := range_node.card

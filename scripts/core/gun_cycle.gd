@@ -60,7 +60,7 @@ static func for_unit(build: Build, info: Dictionary) -> GunCycle:
 	if not STOPPAGES.has(c.state["stop"]):
 		c.state["stop"] = ""
 	c.unit["state"] = c.state
-	c.rng.seed = hash(build.root["id"]) + int(c.state["shots"]) * 7919
+	c.rng.seed = hash(build.root["id"] + str(info["path"])) + int(c.state["shots"]) * 7919
 	return c
 
 ## Shot loads send a cloud; everything else one bullet.
