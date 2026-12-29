@@ -1151,5 +1151,77 @@
   "scope": "build",
   "uid": 2340,
   "since": 3
+ },
+ {
+  "id": "mag_magpie_cylinder",
+  "name": "Magpie Long Cylinder",
+  "desc": "Chambers as long as a shell, with a step inside for pistol rounds",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 5,
+    "label": "Magpie Long Cylinder"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 10,
+    "label": "Magpie Long Cylinder"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 4,
+    "label": "Magpie Long Cylinder"
+   }
+  ],
+  "tags": [
+   "feed:internal",
+   "speedloader_slot"
+  ],
+  "ammo": {
+   "accepts_families": [
+    "pistol",
+    "shot"
+   ]
+  },
+  "fits": {
+   "type": "feed",
+   "standard": "fu_a",
+   "also_fits": []
+  },
+  "mass_kg": 0.24,
+  "requires": [
+   {
+    "tag": "cyl:long",
+    "scope": "host"
+   }
+  ],
+  "offers": [
+   {
+    "id": "loader",
+    "type": "loader",
+    "standard": "loader_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_loader",
+    "role": "loader"
+   }
+  ],
+  "special": "Holds five shells, or four of the fat slugs",
+  "category": "magazine",
+  "kind": "part",
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "price": 130,
+  "uid": 2351,
+  "since": 3,
+  "part_family": "magpie"
  }
 ]

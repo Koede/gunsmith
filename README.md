@@ -3,7 +3,7 @@
 A 3D gun builder (Godot 4, GDScript). Build guns from data-driven parts, swap anything per slot, look at the
 internals, then take the build to the firing range. All names are fictional.
 
-- **The bench:** 1,154 parts, all modeled, on 103 receivers. Saved builds with names, build codes to share, a round picker, fourteen finishes for the gun or for one part, parts with settings, five makers
+- **The bench:** 1,158 parts, all modeled, on 104 receivers. Saved builds with names, build codes to share, a round picker, fourteen finishes for the gun or for one part, parts with settings, five makers
   whose parts help each other, and a shelf that keeps what came off.
 - **The range:** paper, plates, pop-ups, a runner and a table of things to break, from 10 to 100 m. Recoil, reloads, jams with a cause, heat and dirt, day to
   night, resting on the counter, eleven drills with medals, and four switches just for fun.
@@ -68,7 +68,7 @@ The chips filter the list. Drag the handle to make the sheet taller or put it aw
 | Drills | G | **Drills** |
 | Back to the bench | B or Esc | **Bench** |
 
-The dropdown starts with seven finished example builds (★), then lists all 103 receivers (grouped by class). Picking a receiver seats its default fire-unit bundle and auto-fills the required slots and the common optional ones. Swapping the receiver keeps every part that still fits and shelves the rest.
+The dropdown starts with seven finished example builds (★), then lists all 104 receivers (grouped by class). Picking a receiver seats its default fire-unit bundle and auto-fills the required slots and the common optional ones. Swapping the receiver keeps every part that still fits and shelves the rest.
 
 ## Layout
 

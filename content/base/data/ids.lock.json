@@ -1,5 +1,5 @@
 {
- "next_uid": 2350,
+ "next_uid": 2354,
  "ids": [
   {
    "id": "chb_series_p_carbine_fit",
@@ -8099,6 +8099,30 @@
    "id": "hg_strap_pump",
    "kind": "part",
    "uid": 2349,
+   "added_in": 3
+  },
+  {
+   "id": "rcv_magpie_twobore",
+   "kind": "part",
+   "uid": 2350,
+   "added_in": 3
+  },
+  {
+   "id": "mag_magpie_cylinder",
+   "kind": "part",
+   "uid": 2351,
+   "added_in": 3
+  },
+  {
+   "id": "brl_magpie_short",
+   "kind": "part",
+   "uid": 2352,
+   "added_in": 3
+  },
+  {
+   "id": "brl_magpie_long",
+   "kind": "part",
+   "uid": 2353,
    "added_in": 3
   }
  ]

@@ -13,6 +13,8 @@ const BARREL_MM := {"pistol": 110, "revolver": 130, "smg": 260, "carbine": 330, 
 static func _misfit(build: Build, offer: Dictionary, rec: Dictionary) -> int:
 	var host := PartDB.get_part(build.root["id"])
 	var gives: Array = rec.get("offers", []).map(func(o): return o["id"])
+	if rec.get("part_family", "") != "" and rec["part_family"] == host.get("part_family", ""):
+		return -1                          # drawn as a set with this receiver
 	match offer["type"]:
 		"fire_unit":
 			return 0 if rec["id"] in host.get("defaults", {}).values() else 1

@@ -826,5 +826,161 @@
   "scope": "build",
   "uid": 2328,
   "since": 3
+ },
+ {
+  "id": "brl_magpie_short",
+  "name": "Magpie Short Barrel",
+  "desc": "One bore for a heavy pistol slug or a shotgun shell",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 4,
+    "label": "Magpie Short Barrel"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": 12,
+    "label": "Magpie Short Barrel"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": -3,
+    "label": "Magpie Short Barrel"
+   }
+  ],
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "tags": [],
+  "ammo": {
+   "accepts": [
+    "cal_dray",
+    "cal_stdbore"
+   ],
+   "length_mm": 82,
+   "pressure_rating": "std",
+   "bore": "rifled",
+   "multi": {
+    "switch_penalty": {
+     "delay_s": 1.8,
+     "handling": -1
+    }
+   }
+  },
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "mass_kg": 0.31,
+  "price": 170,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "special": "Shells open up fast: best on what is close",
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "magpie",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2352,
+  "since": 3
+ },
+ {
+  "id": "brl_magpie_long",
+  "name": "Magpie Long Barrel",
+  "desc": "The same two rounds from a long barrel with a wooden forend",
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -14,
+    "label": "Magpie Long Barrel"
+   },
+   {
+    "stat": "velocity",
+    "op": "add",
+    "value": 14,
+    "label": "Magpie Long Barrel"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 6,
+    "label": "Magpie Long Barrel"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Magpie Long Barrel"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -7,
+    "label": "Magpie Long Barrel"
+   }
+  ],
+  "fits": {
+   "type": "barrel",
+   "standard": "shank_s",
+   "also_fits": []
+  },
+  "tags": [],
+  "ammo": {
+   "accepts": [
+    "cal_dray",
+    "cal_stdbore"
+   ],
+   "length_mm": 230,
+   "pressure_rating": "std",
+   "bore": "rifled",
+   "multi": {
+    "switch_penalty": {
+     "delay_s": 1.8,
+     "handling": -1
+    }
+   }
+  },
+  "offers": [
+   {
+    "id": "sight_front",
+    "type": "optic",
+    "standard": "iron_f",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_front",
+    "role": "sight_front"
+   }
+  ],
+  "mass_kg": 0.62,
+  "price": 240,
+  "rarity": 2,
+  "complexity": 1,
+  "span": 1,
+  "special": "Reaches further with the slug and keeps the shell together",
+  "category": "barrel",
+  "kind": "part",
+  "part_family": "magpie",
+  "requires": [],
+  "requires_any": [],
+  "forbids": [],
+  "scope": "build",
+  "uid": 2353,
+  "since": 3
  }
 ]

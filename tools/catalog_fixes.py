@@ -376,3 +376,6 @@ _bal("rcv_pacer_light_support", "Pacer Light Support", ("handling", ADD, 8))
 for _p, _c in {"trg_sniper_hair_wall": 190, "trg_cadence_match": 200, "trg_custom_tuned_elite": 640, "hg_tool_less_swap_guard": 95, "hg_armored_ballistic_guard": 110, "trg_charge_burst": 150,
                "mz_single_baffle_cap": 30, "mz_pepperpot": 40, "buf_tungsten_core_buffer": 130}.items():
     add(_p, set={"price": _c})
+
+# Shells need the long cylinder of the Magpie Two-Bore; the ordinary one is for the short rounds revolvers fire.
+add("mag_revolving_cylinder", ammo={"accepts_families": ["pistol", "mag"]})

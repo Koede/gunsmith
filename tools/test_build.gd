@@ -135,6 +135,16 @@ func _init() -> void:
 	var rt := Build.new()
 	rt.root = rt.from_dict(rb.to_dict())
 	check(rt.to_dict() == rb.to_dict(), "build round-trips through its dictionary form")
+	# one bore for slugs and shells: both rounds work, and an ordinary cylinder leaves only the slug
+	var pie := Build.for_receiver("rcv_magpie_twobore")
+	Autofill.fill(pie)
+	var pu: Dictionary = pie.fire_units()[0]["node"]
+	var both: Array = Validator.unit_chain(pie, pu)["usable"]
+	check("cal_dray" in both and "cal_stdbore" in both, "the Magpie takes slugs and shells (%s)" % [both])
+	for cal in ["cal_dray", "cal_stdbore"]:
+		pu["caliber"] = cal
+		check(Validator.active_caliber(pie, pu) == cal, "and %s can be loaded" % cal)
+	check(not "cal_stdbore" in PartDB.accepted_calibers(PartDB.get_part("mag_revolving_cylinder")), "shells do not go into an ordinary cylinder")
 	print("failures: %d" % fails)
 	quit(1 if fails > 0 else 0)
 

@@ -2,8 +2,8 @@
 
 ## Where things stand
 
-- **The bench:** 1,154 parts, each with its own model, on the handoff data model (build tree with fire units, validator with reasons and caliber chain, stats,
-  autofill, 92 calibers, 68 loads), 103 receivers and seven example builds to start from. Saved builds, build codes, a round picker, a shelf for
+- **The bench:** 1,158 parts, each with its own model, on the handoff data model (build tree with fire units, validator with reasons and caliber chain, stats,
+  autofill, 92 calibers, 68 loads), 104 receivers and seven example builds to start from. Saved builds, build codes, a round picker, a shelf for
   what came off, settings on parts that switch, five makers. Part picker with pictures, on the lower half of a phone. See `docs/parts-format.md` and `docs/BUILD_NOTES.md`.
 - **The range:** paper, plates, pop-ups, a runner and a table of things to break at 10 to 100 m; recoil, reloads, jams, heat and dirt; hands; several barrels fired together,
   in turn or alone; day, dusk and night; resting on the counter; eleven drills with medals; numbers that count only in some situations. See "Range" in `docs/BUILD_NOTES.md`.
@@ -31,7 +31,7 @@ parts, then adapters, mounts and small parts. `godot --headless --path . -s tool
 | --- | --- | --- |
 | 1 | 11 receivers, one per gun class; the drawing kit; quick-fill now prefers a feed and barrel length that suit the class | done |
 | 2 | 32 receivers: the other pistols, revolvers, shotguns and lever guns; `tools/register_models.py` and `tools/list_parts.py` | done |
-| 3 | 58 receivers: SMGs, carbines, rifles, marksman, bolt, support and exotic guns. All 103 receivers are now modeled. Picker pictures are cached and can be baked in parallel (`tools/bake_previews.gd` header) | done |
+| 3 | 58 receivers: SMGs, carbines, rifles, marksman, bolt, support and exotic guns. All 104 receivers are now modeled. Picker pictures are cached and can be baked in parallel (`tools/bake_previews.gd` header) | done |
 | 4 | 55 barrels: pistol, revolver, rifle, special and shotgun. All 70 barrels are modeled | done |
 | 5 | 136 magazines and feeds: boxes, drums, spirals, belts, tubes, cylinders, clips, loaders, floor plates, followers, springs, catches and well adapters. All magazines are modeled | done |
 | 6 | 170 optics: iron sights, red dots, holographic, prism, scopes, magnifiers, night vision, thermal, smart and offset sights. All optics are modeled. Feeds that need a tag on the receiver (tubes, belts, cylinders) can now be fitted, and quick-fill picks them | done |
@@ -41,7 +41,7 @@ parts, then adapters, mounts and small parts. `godot --headless --path . -s tool
 | 10 | 11 lights, 11 lasers, 8 bipods, 8 slings, 40 accessories, 12 buffers, 20 springs, 11 gas parts and 8 chamber pieces. Only the 69 extenders are left | done |
 | 11 | 69 extenders: clip-on extenders, optic and rail adapters, muzzle adapters, fire-unit frames and multi-barrel units, magazine couplers, drop-in cassettes. **No placeholder shapes are left** | done |
 | 12 | Improvement pass, part 1: 67 parts redrawn (the 15 first magazines and the 5 that borrowed them, the 15 first triggers, which faced backwards, 10 grips, 2 stocks, bolts, handles, hammer, selector, basic sights, basic muzzle devices), 13 touched up. Dark and bright steel and rubber no longer read as pure black. `shared_models.json` is empty: every part has its own model. Quick-fill picks parts to match the receiver's look (`content/base/data/quick_fill.json`) | done |
-| 13 | Improvement pass, part 2: all 103 receivers filled and looked over (`docs/screenshots/models/all-guns-*.jpg`). Ridge wire stock redrawn. Quick-fill leaves the guard's top rail empty, skips stocks on pistol-style guns and matches barrel lengths less strictly | done |
+| 13 | Improvement pass, part 2: all 104 receivers filled and looked over (`docs/screenshots/models/all-guns-*.jpg`). Ridge wire stock redrawn. Quick-fill leaves the guard's top rail empty, skips stocks on pistol-style guns and matches barrel lengths less strictly | done |
 
 ## Running on the owner's Windows PC
 

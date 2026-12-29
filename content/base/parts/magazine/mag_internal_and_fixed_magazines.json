@@ -356,6 +356,12 @@
   "rarity": 1,
   "complexity": 1,
   "span": 1,
+  "ammo": {
+   "accepts_families": [
+    "pistol",
+    "mag"
+   ]
+  },
   "price_guessed": true,
   "price": 40,
   "uid": 1244,
