@@ -510,7 +510,13 @@ func _range(bench: Node) -> void:
 		var m: Array = d["medals"]
 		_check((m[0] > m[1] and m[1] > m[2]) if d["scoring"] == "time_s" else (m[0] < m[1] and m[1] < m[2]), "%s: gold is harder than silver than bronze" % d["name"])
 		_check(d["target"] in FiringRange.TARGETS and int(d["distance"]) in FiringRange.DISTANCES and d["scoring"] in ["time_s", "score", "hits"], "%s: the range has what it needs" % d["name"])
-	_check(RangeDrill.medal_for(RangeDrill.all()[0], 75.0) == 2 and RangeDrill.medal_for(RangeDrill.all()[1], 14.1) == 0, "a limit counts as reached")
+	_check(RangeDrill.medal_for({"scoring": "score", "medals": [60, 75, 88]}, 75.0) == 2 and RangeDrill.medal_for({"scoring": "time_s", "medals": [14.0, 9.0, 5.0]}, 14.1) == 0, "a limit counts as reached")
+	r._clock = 1.0                          # hands off the middle
+	r._pending.clear()
+	r._shot(0, u, true)
+	var went: Vector2 = r._pending[0]["aim"]
+	_check((went - r.look - r._sway()).length() < 0.6 and r._sway().length() > 0.0, "a shot goes where the sights point")
+	r._pending.clear()
 	u.state["mag"] = 7
 	u.state["foul"] = 33.0
 	r.set_distance(50)
@@ -521,6 +527,10 @@ func _range(bench: Node) -> void:
 	r.press_fire()
 	r._process(0.05)
 	_check(u.rounds() == u.capacity + 1, "nobody fires before the start")
+	r.press_reload()
+	_check(r.action.is_empty(), "nor reloads")
+	r._touched()
+	_check(r._save_in <= 0.0, "a drill's gun is not written down")
 	r.release_fire()
 	for k in 70:
 		r._process(0.05)

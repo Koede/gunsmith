@@ -30,9 +30,10 @@ static func best(id: String) -> Dictionary:
 		_read = true
 		var d = JSON.parse_string(FileAccess.get_file_as_string(file)) if FileAccess.file_exists(file) else null
 		if d is Dictionary:
-			for k in d:
-				if d[k] is Dictionary and (d[k].get("value") is float or d[k].get("value") is int):
-					_best[k] = {"value": float(d[k]["value"]), "medal": clampi(int(d[k].get("medal", 0)), 0, 3), "gun": str(d[k].get("gun", ""))}
+			for r in all():                    # the medal is worked out again: its limits may have changed
+				var b = d.get(r["id"])
+				if b is Dictionary and (b.get("value") is float or b.get("value") is int) and is_finite(float(b["value"])) and float(b["value"]) > 0.0:
+					_best[r["id"]] = {"value": float(b["value"]), "medal": medal_for(r, float(b["value"])), "gun": str(b.get("gun", ""))}
 	return _best.get(id, {})
 
 static func medals_won() -> int:

@@ -110,7 +110,7 @@ func _thumbs(mid: Vector2, touch: bool) -> void:
 	# thumbs
 	var low := size.y - (40.0 if size.y > size.x else 16.0)
 	var bad := g.jammed_unit()
-	if touch:
+	if touch and not (g.drill != null and g.drill.phase == "done"):
 		_round_button("fire", Vector2(size.x - 62, low - 58), 48, "FIRE", g.fire_held, Color(0.50, 0.16, 0.13, 0.82))
 		_round_button("aim", Vector2(size.x - 62, low - 160), 36, "Aim", g.ads_on)
 		_round_button("reload", Vector2(size.x - 160, low - 40), 36, "Clear" if bad != null else "Reload", false, Color(0.62, 0.42, 0.08, 0.9) if bad != null else PANEL)
@@ -138,8 +138,9 @@ func _drill_list(keys: bool) -> void:
 	var all := RangeDrill.all()
 	var cols := 1 if size.x < 620.0 else 2
 	var w := minf(size.x - 16.0, 420.0 * cols)
-	var h := 52.0
-	var tall := 50.0 + ceilf(float(all.size()) / cols) * (h + 6.0) + 4.0
+	var rows := ceilf(float(all.size()) / cols)
+	var h := minf(52.0, (size.y - 62.0) / rows - 6.0)
+	var tall := 50.0 + rows * (h + 6.0) + 4.0
 	var box := Rect2((size.x - w) * 0.5, maxf(4.0, (size.y - tall) * 0.5), w, tall)
 	_box(box, Color(0.07, 0.08, 0.10, 0.96), 14)
 	_text("Drills", box.position + Vector2(14, 31), 18)
@@ -152,10 +153,12 @@ func _drill_list(keys: bool) -> void:
 		_box(r, Color(0.16, 0.18, 0.22))
 		var best := RangeDrill.best(d["id"])
 		_medal(r.position + Vector2(24, h * 0.5), 12.0, int(best.get("medal", 0)))
-		_text(d["name"], r.position + Vector2(46, 21), 15)
-		_text(d["goal"], r.position + Vector2(46, 39), 12, DIM)
+		var both := h >= 42.0
+		_text(d["name"], r.position + Vector2(46, h * 0.40 if both else h * 0.5 + 5.0), 15)
+		if both:
+			_text(d["goal"], r.position + Vector2(46, h * 0.75), 12, DIM)
 		if not best.is_empty():
-			_text(RangeDrill.say(d, best["value"]), r.position + Vector2(0, 21), 13, CYAN, HORIZONTAL_ALIGNMENT_RIGHT, cw - 12)
+			_text(RangeDrill.say(d, best["value"]), r.position + Vector2(0, h * 0.40 if both else h * 0.5 + 5.0), 13, CYAN, HORIZONTAL_ALIGNMENT_RIGHT, cw - 12)
 
 ## What is asked, the clock, and the medal that can still be had.
 func _drill_head(d: RangeDrill) -> void:

@@ -1,24 +1,24 @@
 {
   "drills": [
     {"id": "drill_steady_ten", "name": "Steady ten", "goal": "Ten shots on paper at 25 m", "target": "Paper", "distance": 25,
-      "limit": {"shots": 10, "time_s": 90}, "scoring": "score", "medals": [60, 75, 88], "one_bullet": true},
+      "limit": {"shots": 10, "time_s": 90}, "scoring": "score", "medals": [40, 65, 85], "one_bullet": true},
     {"id": "drill_quick_plates", "name": "Quick plates", "goal": "Five plates at 10 m, fast", "target": "Plates", "distance": 10,
-      "limit": {"time_s": 40}, "scoring": "time_s", "medals": [14.0, 9.0, 5.5]},
+      "limit": {"time_s": 40}, "scoring": "time_s", "medals": [22.0, 11.0, 6.0]},
     {"id": "drill_from_the_hip", "name": "From the hip", "goal": "Ten shots at 10 m, no sights", "target": "Paper", "distance": 10,
-      "limit": {"shots": 10, "time_s": 40}, "scoring": "score", "medals": [45, 65, 82], "one_bullet": true, "hip_only": true},
+      "limit": {"shots": 10, "time_s": 40}, "scoring": "score", "medals": [38, 58, 75], "one_bullet": true, "hip_only": true},
     {"id": "drill_far_plates", "name": "Far plates", "goal": "Five plates at 50 m", "target": "Plates", "distance": 50,
-      "limit": {"time_s": 80}, "scoring": "time_s", "medals": [35.0, 22.0, 13.0]},
+      "limit": {"time_s": 90}, "scoring": "time_s", "medals": [75.0, 32.0, 14.0]},
     {"id": "drill_catch_it", "name": "Catch it", "goal": "Hit the runner at 25 m, ten shots", "target": "Runner", "distance": 25,
       "limit": {"shots": 10, "time_s": 45}, "scoring": "hits", "medals": [4, 6, 9]},
-    {"id": "drill_clear_table", "name": "Clear the table", "goal": "Everything off the table at 10 m", "target": "Table", "distance": 10,
-      "limit": {"time_s": 90}, "scoring": "time_s", "medals": [45.0, 28.0, 17.0]},
+    {"id": "drill_clear_table", "name": "Clear the table", "goal": "Hit or knock over everything at 10 m", "target": "Table", "distance": 10,
+      "limit": {"time_s": 90}, "scoring": "time_s", "medals": [70.0, 35.0, 16.0]},
     {"id": "drill_empty_start", "name": "Empty start", "goal": "Reload first, then five plates at 10 m", "target": "Plates", "distance": 10,
-      "limit": {"time_s": 45}, "scoring": "time_s", "medals": [19.0, 13.0, 8.5], "start": {"empty": true}},
+      "limit": {"time_s": 45}, "scoring": "time_s", "medals": [28.0, 16.0, 9.0], "start": {"empty": true}},
     {"id": "drill_lights_out", "name": "Lights out", "goal": "Five plates at 25 m by night", "target": "Plates", "distance": 25, "lights": "Night",
-      "limit": {"time_s": 60}, "scoring": "time_s", "medals": [26.0, 16.0, 9.5]},
+      "limit": {"time_s": 60}, "scoring": "time_s", "medals": [50.0, 24.0, 10.0]},
     {"id": "drill_hot_and_dirty", "name": "Hot and dirty", "goal": "Five plates at 25 m with a gun in need of care", "target": "Plates", "distance": 25,
-      "limit": {"time_s": 60}, "scoring": "time_s", "medals": [28.0, 17.0, 10.0], "start": {"heat": 75, "foul": 75}},
-    {"id": "drill_long_five", "name": "Long five", "goal": "Five shots on paper at 100 m", "target": "Paper", "distance": 100,
-      "limit": {"shots": 5, "time_s": 90}, "scoring": "score", "medals": [18, 30, 42], "one_bullet": true}
+      "limit": {"time_s": 60}, "scoring": "time_s", "medals": [50.0, 27.0, 12.0], "start": {"heat": 80, "foul": 62}},
+    {"id": "drill_long_five", "name": "Long five", "goal": "Five shots at 100 m: bring a precise rifle", "target": "Paper", "distance": 100,
+      "limit": {"shots": 5, "time_s": 90}, "scoring": "score", "medals": [8, 18, 30], "one_bullet": true}
   ]
 }
