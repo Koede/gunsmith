@@ -805,6 +805,28 @@ func _range(bench: Node) -> void:
 	r.leave()
 	await _frames(2)
 	_check(bench.build.root["children"]["fu_1"]["load"] == "load_match", "the bench knows them")
+	# pop-ups: shoot at whatever is up, and miss one
+	bench.open_range()
+	r = bench.range_scene
+	await _frames(1)
+	r.set_target("Pop-ups")
+	r.set_distance(10)
+	var ups := 0
+	var was := -1
+	for k in 2400:
+		if r._pop != was and r._pop >= 0:
+			ups += 1
+		was = r._pop
+		if r._pop >= 0 and r._pop_t > 0.3 and ups != 3 and r._pending.is_empty() and r._targets[r._pop]["down"] == 0.0:
+			var t: Dictionary = r._targets[r._pop]
+			r._pending.append({"t": 0.0, "aim": Vector2(rad_to_deg(atan2(t["x"], 10.0)), rad_to_deg(atan2(t["y"] - r.eye().y, 10.0))), "off": Vector2.ZERO, "shot": ups, "n": 1, "last": true, "dmg": 30.0, "pen": 20.0, "eye": r.eye()})
+		r._process(0.02)
+		if not r.card.is_empty():
+			break
+	_check(r.card.get("kind", "") == "Pop-ups" and r.card["hits"] == 9 and r.card["time"] > 0.25 and r.card["time"] < 0.5, "ten pop-ups, nine hit: %s" % [[r.card.get("hits"), r.card.get("time"), ups]])
+	r.leave()
+	bench.range_kept = {}
+	await _frames(2)
 	# iron sights: the eye behind the rear one, the tip of the front one on the aim
 	for id in ["rcv_heirloom_bolt", "rcv_dry_creek_lever", "rcv_twin_gorge"]:
 		bench._apply_preset(id)

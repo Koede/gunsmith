@@ -232,6 +232,8 @@ func _drill_head(d: RangeDrill) -> void:
 		var m := d.within_reach()
 		_medal(at + Vector2(20, 53), 7.0, m)
 		_text("%s until %.1f s" % [RangeDrill.MEDALS[m - 1], float(d.rec["medals"][m - 1])] if m > 0 else "%d s to finish it" % maxi(0, ceili(float(d.rec["limit"]["time_s"]) - d.t)), at + Vector2(34, 57), 12, INK)
+	elif g.target_kind == "Pop-ups":
+		_text("%d hit, %d to come" % [g.pops_hit, FiringRange.POPS - g.pops], at + Vector2(12, 57), 13, INK)
 	else:
 		_text("%d shots left" % d.shots_left(g.string_shot), at + Vector2(12, 57), 13, INK)
 
@@ -396,6 +398,12 @@ func _card(mid: Vector2, y: float) -> void:
 			lines.append("The whole table with %d shot%s at %d m" % [c["shots"], "" if c["shots"] == 1 else "s", c["distance"]])
 			if not before.is_empty():
 				lines.append("%+.1f s against %s" % [c["time"] - before["time"], last])
+		"Pop-ups":
+			head = "%d of %d hit" % [c["hits"], FiringRange.POPS]
+			if c["hits"] > 0:
+				lines.append("%.2f s each, with %d shot%s at %d m" % [c["time"], c["shots"], "" if c["shots"] == 1 else "s", c["distance"]])
+			if not before.is_empty():
+				lines.append("%+d hits against %s" % [c["hits"] - before["hits"], last])
 		"Runner":
 			head = "%d of %d hits" % [c["hits"], c["shots"]]
 			lines.append("Moving plate at %d m" % c["distance"])
@@ -444,6 +452,9 @@ func _target_view(at: Vector2, s: float) -> void:
 		score += h["score"]
 	if g.junk != null:
 		_text("%d left" % g.junk.left_over(), at + Vector2(0, s + 13), 12, DIM, HORIZONTAL_ALIGNMENT_CENTER, s)
+		return
+	if g.target_kind == "Pop-ups":
+		_text("%d hit, %d to come" % [g.pops_hit + int(g._pop >= 0 and g._targets[g._pop]["down"] > 0.0), FiringRange.POPS - g.pops], at + Vector2(0, s + 13), 12, DIM, HORIZONTAL_ALIGNMENT_CENTER, s)
 		return
 	_text("%d of %d  ·  %d pts" % [mini(g.shots.size(), 99), FiringRange.STRING_SHOTS if g.drill == null else int(g.drill.rec["limit"].get("shots", 10)), score] if g.target_kind != "Plates" else "%d of 5 down" % g._targets.filter(func(t): return t["down"] > 0.0).size(), at + Vector2(0, s + 13), 12, DIM, HORIZONTAL_ALIGNMENT_CENTER, s)
 

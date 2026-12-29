@@ -8,7 +8,8 @@ extends Node3D
 signal left
 
 const DISTANCES := [10, 25, 50, 100]
-const TARGETS := ["Paper", "Plates", "Runner", "Table"]
+const TARGETS := ["Paper", "Plates", "Runner", "Pop-ups", "Table"]
+const POPS := 10                         # plates that come up in one round of pop-ups
 const RINGS_CM := [2.5, 5.0, 7.5, 10.0, 12.5, 15.0, 17.5, 20.0, 22.5, 25.0]      # outer edge of the 10, 9, 8... ring
 const STRING_SHOTS := 10
 const EYE := Vector3(0, 1.6, 0)
@@ -98,6 +99,11 @@ var _shadows: Array = []
 var _stuck: Node3D
 var _stop_loading := false              # a shot ends the filling of a tube
 var _runner_t := 0.0
+var pops := 0                          # pop-ups: how many have come and gone, how many were hit, and how fast
+var pops_hit := 0
+var _pops_time := 0.0
+var _pop := -1                         # the plate that is up
+var _pop_t := 0.0                      # how long it has been up, or until the next one
 var _touches := {}                     # finger -> zone id or "look"
 var drill: RangeDrill                  # the challenge that is on, or null
 var tricks: RangeTricks
@@ -536,7 +542,7 @@ func now(i: int) -> Dictionary:
 		"heat": float(u.state["heat"]), "mag_fill": float(u.state["mag"]) / maxf(u.full_mag(), 1.0),
 		"foul_band": "clean" if float(u.state["foul"]) < 15.0 else "fouled" if float(u.state["foul"]) < 45.0 else "dirty",
 		"hit_streak": _streak, "hit_class": "target",
-		"target_moving": target_kind == "Runner", "target_switch": target_kind in ["Plates", "Table"] and _clock - _last_hit < 1.2,
+		"target_moving": target_kind == "Runner", "target_switch": target_kind in ["Plates", "Pop-ups", "Table"] and _clock - _last_hit < 1.2,
 		"charged": _charged, "light_level": LEVEL[lights], "nv": night_vision(),
 		"load_power": PartDB.loads.get(unit_info[i]["load"], {}).get("power", "std"), "cal_family": PartDB.calibers.get(unit_info[i]["cal"], {}).get("caliber_family", ""),
 	}
@@ -792,6 +798,7 @@ func set_target(kind: String) -> void:
 	_junk_again = 0.0
 	_junk_clear = 0.0
 	_runner_t = 0.0
+	_pops_again(1.5)
 	match kind:
 		"Paper":
 			var q := MeshInstance3D.new()
@@ -822,6 +829,14 @@ func set_target(kind: String) -> void:
 			_bar(Vector3(3.2, 0.05, 0.05), Vector3(0, 1.12, -0.03))
 			for px in [-1.55, 1.55]:
 				_bar(Vector3(0.05, 1.12, 0.05), Vector3(px, 0.56, -0.03))
+		"Pop-ups":
+			for at in [[-1.5, 1.2], [0.0, 1.45], [1.5, 1.05]]:
+				var t := _plate(0.175, at[0], at[1])
+				t["down"] = 2.0
+				t["lie"] = 1.0
+				_targets.append(t)
+				_bar(Vector3(0.05, at[1] - 0.2, 0.05), Vector3(at[0], (at[1] - 0.2) * 0.5, -0.03))
+				_bar(Vector3(0.36, 0.05, 0.12), Vector3(at[0], at[1] - 0.2, -0.03))
 		"Table":
 			junk = RangeJunk.new()
 			junk.broke.connect(func(n: String, db: float): sfx.play(n, db - distance * 0.06, randf_range(0.92, 1.08)))
@@ -832,6 +847,50 @@ func set_target(kind: String) -> void:
 	new_string()
 	string_jams = 0
 	_dim_target()
+
+func _pops_again(wait: float) -> void:
+	pops = 0
+	pops_hit = 0
+	_pops_time = 0.0
+	_pop = -1
+	_pop_t = wait
+
+## How long a pop-up stays: longer when it is far.
+func pop_stays() -> float:
+	return 1.5 + 0.5 * maxi(0, DISTANCES.find(distance) - 1)
+
+## One plate after another comes up for a moment, at a time and a place nobody knows.
+func _run_pops(delta: float) -> void:
+	for t in _targets:
+		t["lie"] = move_toward(t["lie"], 1.0 if t["down"] > 0.0 else 0.0, delta * 7.0)
+		t["node"].rotation.x = -deg_to_rad(88.0) * smoothstep(0.0, 1.0, t["lie"])
+	if drill != null and drill.phase != "run":
+		return
+	if _pop < 0:
+		_pop_t -= delta
+		if _pop_t > 0.0 or pops >= POPS:
+			return
+		var next: Array = range(_targets.size()).filter(func(i): return _targets[i]["lie"] >= 1.0)
+		if not next.is_empty():
+			_pop = next.pick_random()
+			_pop_t = 0.0
+			_targets[_pop]["down"] = 0.0
+			sfx.play("click", -14.0, 0.7)
+		return
+	_pop_t += delta
+	var hit: bool = _targets[_pop]["down"] > 0.0
+	if not hit and _pop_t < pop_stays():
+		return
+	_targets[_pop]["down"] = 2.0
+	pops += 1
+	pops_hit += int(hit)
+	_pops_time += _pop_t if hit else 0.0
+	_pop = -1
+	_pop_t = randf_range(0.7, 2.0)
+	if pops >= POPS and drill == null:
+		if not shots.is_empty():
+			_close_string()
+		_pops_again(4.0)
 
 func _bar(size: Vector3, at: Vector3) -> void:
 	var mi := MeshInstance3D.new()
@@ -922,6 +981,9 @@ func _close_string() -> void:
 				c["by_gun"] = maxf(c["by_gun"], a["off"].distance_to(b["off"]))
 				c["by_hand"] = maxf(c["by_hand"], (a["at"] - a["off"]).distance_to(b["at"] - b["off"]))
 		c["at"] = mid
+	if target_kind == "Pop-ups":
+		c["hits"] = pops_hit
+		c["time"] = _pops_time / maxf(pops_hit, 1.0)
 	var key := "%s %d" % [target_kind, distance]
 	c["before"] = last_cards.get(key, {})
 	var keep := c.duplicate()
@@ -929,7 +991,7 @@ func _close_string() -> void:
 	last_cards[key] = keep
 	card = c
 	card_age = 0.0
-	if c["hits"] >= shots.size() * 0.7 and c["hits"] > 0:
+	if c["hits"] >= (POPS if target_kind == "Pop-ups" else shots.size()) * 0.7 and c["hits"] > 0:
 		tricks.cheer()
 	sfx.play("card", -10.0)
 	_pending.clear()
@@ -1101,6 +1163,9 @@ func _run_drill(delta: float) -> void:
 				var clear := junk.left_over() == 0 if junk != null else _targets.all(func(x): return x["down"] > 0.0)
 				if clear or over:
 					_end_drill(drill.t, clear)
+			elif target_kind == "Pop-ups":
+				if over or pops >= POPS:
+					_end_drill(float(pops_hit), true)
 			elif over or drill.shots_left(string_shot) == 0 and _pending.is_empty():
 				var v := 0.0
 				for s in shots.slice(0, int(drill.rec["limit"].get("shots", shots.size()))):      # two barrels can overshoot
@@ -1350,7 +1415,7 @@ func _shot(i: int, u: GunCycle, last: bool) -> void:
 func _getting_up() -> bool:
 	if junk != null:
 		return _junk_again > 0.0
-	return target_kind == "Plates" and _targets.any(func(t): return t["back"] > 0.0)
+	return target_kind == "Plates" and _targets.any(func(t): return t["back"] > 0.0) or target_kind == "Pop-ups" and pops == 0 and _pop < 0
 
 func _throw_case(port: Vector3, u: GunCycle) -> void:
 	if _held_cases >= 0:
@@ -1427,7 +1492,7 @@ func _land(b: Dictionary) -> void:
 			score = 5 + int(round(5.0 * (1.0 - rel.length() / t["r"])))
 			sfx.play("ring", clampf(-6.0 - d * 0.08, -16.0, -6.0), 1.25 - t["r"] * 1.6)
 			t["swing"] = 1.0
-			if target_kind == "Plates":
+			if target_kind in ["Plates", "Pop-ups"]:
 				t["down"] = 1.0
 			break
 	if hit:
@@ -1459,7 +1524,7 @@ func _land(b: Dictionary) -> void:
 			_close_string()
 			for t in _targets:
 				t["back"] = 2.0
-	elif junk == null and b["shot"] >= STRING_SHOTS and string_shot >= STRING_SHOTS:
+	elif junk == null and target_kind != "Pop-ups" and b["shot"] >= STRING_SHOTS and string_shot >= STRING_SHOTS:
 		_close_string()
 
 func _hole(p: Vector2) -> void:
@@ -1798,8 +1863,10 @@ func _move_targets(delta: float) -> void:
 		var t: Dictionary = _targets[0]
 		t["x"] = sin(_runner_t * 0.9) * (LANE_HALF - 0.5)
 		t["node"].position.x = t["x"]
+	if target_kind == "Pop-ups":
+		_run_pops(delta)
 	for t in _targets:
-		if target_kind == "Paper":
+		if target_kind in ["Paper", "Pop-ups"]:
 			break
 		t["swing"] = maxf(0.0, t["swing"] - delta * 1.6)
 		var lean := 0.0

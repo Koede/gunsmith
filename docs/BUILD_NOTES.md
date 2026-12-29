@@ -95,6 +95,7 @@ bench; the model is lent, not copied.
   linking modules (feature 05) are not asked for.
 - **Rounds**: tapping the box with the rounds lists what the barrels in use take (`pick_ammo`, feature 14 rules 24 and 25). Picking one empties the gun and
   the hands load it; the bench keeps the choice.
+- **Pop-ups** (feature 14 rule 8): three 35 cm plates, one at a time up for 1.5 s (2 s at 50 m, 2.5 s at 100 m), ten to a round.
 - **Table** (`junk.gd`): cans, bottles, melons, a crate and a keg as rigid bodies, frozen until the first hit. Broken pieces are
   only drawn, not simulated, to keep phones fast.
 - **Situations** (`scripts/core/moment.gd`): about 360 modifiers carry a `state` such as `{"braced": true}`. `now()` in range.gd says how things stand
@@ -105,7 +106,7 @@ bench; the model is lent, not copied.
   with a bipod, and a fifth off the kick. **Lights** go from day to dusk to night; lamps on the gun burn when it is not day, an infrared one only through a night sight.
 - **Range, penetration, durability**: beyond its range a gun spreads up to 75% wider and hits up to half as hard; penetration carries a bullet through what it breaks on the
   table; a durable gun gets dirty more slowly. All ours: the handoff's falloff, armor and wear need targets and a shop we do not have.
-- **Drills** (`drill.gd`, `content/base/data/drills.json`; handoff feature 14, rule 29): ten challenges, each with a target, a distance, a limit and three medals. A drill
+- **Drills** (`drill.gd`, `content/base/data/drills.json`; handoff feature 14, rule 29): eleven challenges, each with a target, a distance, a limit and three medals. A drill
   fills and cleans the gun, or sets the state it asks for, and gives everything back afterwards. The best result of each is kept in `user://drills.json`. The
   thresholds are ours and untried by people: change them in the data. Drills on paper want one bullet a shot, because a cloud always finds the middle.
 - **Single parts** (`tricks.gd`): laser dots (an infrared one only through a night sight), tracers, the case catcher, cooler pack, combo tracker, chime spring and

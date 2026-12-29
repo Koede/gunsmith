@@ -76,5 +76,5 @@ func finish(v: float, done: bool, gun: String) -> void:
 static func say(r: Dictionary, v: float) -> String:
 	match r["scoring"]:
 		"time_s": return "%.1f s" % v
-		"hits": return "%d of %d hits" % [int(v), int(r["limit"]["shots"])]
+		"hits": return "%d of %d hits" % [int(v), int(r["limit"].get("shots", r["limit"].get("count", 10)))]
 	return "%d of %d" % [int(v), int(r["limit"]["shots"]) * 10]
