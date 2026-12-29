@@ -464,7 +464,20 @@
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
-  "forbids": [],
+  "forbids": [
+   {
+    "tag": "cycle:manual",
+    "scope": "build"
+   },
+   {
+    "tag": "cycle:lever",
+    "scope": "build"
+   },
+   {
+    "tag": "cycle:pump",
+    "scope": "build"
+   }
+  ],
   "requires_any": [],
   "scope": "build",
   "offers": [],

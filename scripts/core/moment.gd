@@ -43,7 +43,7 @@ static func _compare(have, op: String, x) -> bool:
 	return false
 
 ## Conditions the range has no notion of yet: moving about, weather, armor and the like. A part says so on its card.
-const NOT_YET := ["moving", "weather", "cover", "seated", "terrain", "backdrop", "varied_background", "smoke", "event", "battery", "action", "charged",
+const NOT_YET := ["moving", "weather", "cover", "seated", "terrain", "backdrop", "varied_background", "smoke", "event", "battery", "action",
 	"pinged", "ranged", "range_marked", "polarity_match", "zoom_changed", "turning_fast", "cam_family_match", "target", "target_size", "target_marked",
 	"ladder_match", "cocked", "dual_wield", "beat_gap_s", "beat_shots", "wall_hold_s", "backup_deployed", "jammed", "rest_shots", "drop"]
 

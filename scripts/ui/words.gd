@@ -145,6 +145,15 @@ const _STATES := {
 }
 const _OPS := {"gte": ">=", "lte": "<=", "gt": ">", "lt": "<", "eq": "=", "ne": "!="}
 
+## The catalog puts this part's special effect off, and nothing here makes up for it.
+static func later(rec: Dictionary) -> bool:
+	return rec["id"] in RangeTricks.IDLE or rec.get("deferred", []).any(func(d): return String(d).begins_with("deferred:")) and not rec["id"] in RangeTricks.WORKS
+
+static func later_note(rec: Dictionary) -> String:
+	if not later(rec):
+		return ""
+	return "  [color=#889](%s in the game yet)[/color]" % ("only partly" if rec["id"] in RangeTricks.PARTLY else "not")
+
 ## A modifier's runtime condition: "when shouldered", "from shot 4 of a string".
 static func state(s: Dictionary) -> String:
 	var out := []

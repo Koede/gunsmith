@@ -92,6 +92,12 @@ var _stop_loading := false              # a shot ends the filling of a tube
 var _runner_t := 0.0
 var _touches := {}                     # finger -> zone id or "look"
 var drill: RangeDrill                  # the challenge that is on, or null
+var tricks: RangeTricks
+var _charging := -1.0                  # since when a charge trigger is held, or -1
+var _charged := false
+var _charge := 0.0                     # how far it was when it was let go
+var _eject := "right"
+var _held_cases := -1                  # cases kept until the reload, or -1 when they fly
 var picking := false                   # the list of challenges is open
 var _before := {}                      # target, distance, lights and gun as they were before it
 
@@ -119,6 +125,7 @@ var _has := {}                         # what is on the gun: "bipod", "stock"
 var _burst := 3
 var _ads_mult := 1.0
 var _aspect := 1.0
+var _fanning := false                  # holding the trigger keeps the hammer going
 var _lit: Array = []                   # [light, energy by day]
 var _glow: Array = []                  # [callable that takes 0..1]
 
@@ -229,10 +236,16 @@ func _load_gun() -> void:
 		links.append("In turn")
 		for i in units.size():
 			links.append("Barrel %d" % (i + 1))
-	link = "All"
+	link = "In turn" if build.root["id"] == "rcv_linked_pair" and units.size() > 1 else "All"
 	modes = GunCycle.modes_of(build)
+	if build.all_nodes().any(func(n): return n["id"] == "ext_match_cassette") and "semi" in modes:
+		modes = ["semi"]
 	mode = modes[-1] if modes.size() == 1 else modes[0]
 	sight = _find_sight()
+	tricks = RangeTricks.new()
+	tricks.range_node = self
+	add_child(tricks)
+	tricks.read(build)
 
 ## The front end of a barrel and all that is screwed on it, on the gun model.
 func _muzzle_of(path: Array) -> Vector3:
@@ -401,12 +414,16 @@ func _read_parts() -> void:
 	_burst = 3
 	_ads_mult = 1.0
 	_aspect = 1.0
+	_fanning = Build.setting_of(build.root).get("id", "") == "fan"
 	_users = _conds.map(func(c): return c[1]).filter(func(n): return n != null)
 	for n in GunCycle.parts_for(build, []):
 		var rec := PartDB.get_part(n["id"])
 		if rec.get("category", "") in _has:
 			_has[rec["category"]] = true
 		_ads_mult *= float(rec.get("handling", {}).get("ads_mult", 1.0)) * float(rec.get("optic", {}).get("ads_mult", 1.0))
+		_eject = rec.get("handling", {}).get("eject_side", _eject)
+		if rec.get("physics", {}).get("hold_cases", false):
+			_held_cases = 0
 		_aspect *= float(rec.get("physics", {}).get("spread_aspect", 1.0))
 		for d in Build.setting_of(n).get("deferred", []):
 			if String(d).begins_with("cycle.burst_count "):
@@ -444,7 +461,7 @@ func now(i: int) -> Dictionary:
 		"foul_band": "clean" if float(u.state["foul"]) < 15.0 else "fouled" if float(u.state["foul"]) < 45.0 else "dirty",
 		"hit_streak": _streak, "hit_class": "target",
 		"target_moving": target_kind == "Runner", "target_switch": target_kind in ["Plates", "Table"] and _clock - _last_hit < 1.2,
-		"light_level": LEVEL[lights], "nv": night_vision(),
+		"charged": _charged, "light_level": LEVEL[lights], "nv": night_vision(),
 		"load_power": PartDB.loads.get(unit_info[i]["load"], {}).get("power", "std"), "cal_family": PartDB.calibers.get(unit_info[i]["cal"], {}).get("caliber_family", ""),
 	}
 	d.merge(_always)
@@ -828,6 +845,8 @@ func _close_string() -> void:
 	last_cards[key] = keep
 	card = c
 	card_age = 0.0
+	if c["hits"] >= shots.size() * 0.7 and c["hits"] > 0:
+		tricks.cheer()
 	sfx.play("card", -10.0)
 	_pending.clear()
 	string_shot = 0                         # the next shot starts a new string; the holes stay until then
@@ -837,7 +856,7 @@ func _close_string() -> void:
 
 func pick_drill(open_: bool) -> void:
 	picking = open_ and drill == null
-	release_fire()
+	release_fire(true)
 	_free_mouse(picking)
 
 func _free_mouse(yes: bool) -> void:
@@ -857,12 +876,12 @@ func start_drill(r: Dictionary) -> void:
 	if drill == null:
 		bench._keep()                            # the gun as it is; nothing is written while a drill is on
 		_save_in = 0.0
-		_before = {"parts": _users.map(func(n): return n.get("state", {}).duplicate(true)), "target": target_kind, "distance": distance, "lights": lights, "guns": units.map(func(u): return u.state.duplicate(true))}
+		_before = {"tricks": tricks.keep(), "free": units.map(func(u): return u.free_left), "cases": _held_cases, "parts": _users.map(func(n): return n.get("state", {}).duplicate(true)), "target": target_kind, "distance": distance, "lights": lights, "guns": units.map(func(u): return u.state.duplicate(true))}
 	drill = RangeDrill.new(r)
 	card_age = 99.0
 	card = {}
 	action = {}
-	release_fire()
+	release_fire(true)
 	_burst_left = 0
 	_cool = 0.0
 	ads_on = false
@@ -870,6 +889,7 @@ func start_drill(r: Dictionary) -> void:
 		var u: GunCycle = units[i]
 		_rest_feed(i)
 		u.clean()
+		u.free_left = u.free_clears
 		u.state["stop"] = ""
 		u.state["causes"] = []
 		u.state["chamber"] = 1
@@ -880,6 +900,8 @@ func start_drill(r: Dictionary) -> void:
 		if from.get("empty", false):
 			u.state["chamber"] = 0
 			u.state["mag"] = 0
+	tricks.fresh()
+	_held_cases = mini(_held_cases, 0)
 	distance = int(r["distance"])
 	target_kind = r["target"]
 	set_target(target_kind)
@@ -892,13 +914,16 @@ func stop_drill() -> void:
 	if drill == null:
 		return
 	drill = null
-	release_fire()
+	release_fire(true)
 	_burst_left = 0
 	_tapped = 0.0
 	_cool = 0.0
 	for i in _users.size():
 		_users[i]["state"] = _before["parts"][i]
+	tricks.give_back(_before["tricks"])
+	_held_cases = _before["cases"]
 	for i in units.size():
+		units[i].free_left = _before["free"][i]
 		for k in _before["guns"][i]:
 			units[i].state[k] = _before["guns"][i][k]
 	action = {}
@@ -938,10 +963,12 @@ func _run_drill(delta: float) -> void:
 				_end_drill(v, true)
 
 func _end_drill(v: float, done: bool) -> void:
-	release_fire()
+	release_fire(true)
 	_burst_left = 0
 	drill.finish(v, done, PartDB.get_part(build.root["id"])["name"])
 	sfx.play("ring" if drill.medal > 0 else "card", -6.0, 1.0 + 0.25 * drill.medal)
+	if drill.medal > 0:
+		tricks.cheer()
 	_free_mouse(true)
 
 # ---------------------------------------------------------------- firing
@@ -966,14 +993,52 @@ func press_fire() -> void:
 		sfx.play("click", -6.0)
 		return
 	_stop_loading = true
+	var why := tricks.stopped()
+	if why != "":
+		sfx.play("click", -6.0)
+		say(why)
+		fire_held = false
+		return
+	if not action.is_empty():                   # no burst that goes off by itself when the hands are done
+		return
+	if not tricks.charge.is_empty() and (tricks.charge["mode"] == mode or mode == "manual" and int(tricks.charge["rounds"]) == 1):
+		_charging = _clock                  # fires when it is let go
+		return
 	_tapped = 0.12
 	if mode == "burst":
+		if tricks.has.has("trg_pause_reset_burst"):
+			climb = Vector2.ZERO
+			climb_v = Vector2.ZERO
 		_bursts = _bursts + 1 if _clock - _last_shot < STRING_GAP else 0
 		_burst_left = _burst_now()
 		_in_string = 0
 
-func release_fire() -> void:
+## `cancel`: the finger did not mean it, so a charged trigger does not go off either.
+func release_fire(cancel := false) -> void:
 	fire_held = false
+	if _charging < 0.0:
+		return
+	var full := charged_by()
+	_charging = -1.0
+	if cancel:
+		_charged = false
+		_charge = 0.0
+		return
+	if not action.is_empty():
+		return
+	_charged = full >= 1.0 and not tricks.charge.has("tiers")
+	_charge = full
+	if int(tricks.charge["rounds"]) > 1:
+		_bursts = _bursts + 1 if _clock - _last_shot < STRING_GAP else 0
+		_burst_left = 1 + roundi(full * (int(tricks.charge["rounds"]) - 1))
+		_in_string = 0
+	else:
+		_tapped = 0.12
+		_wants_release = false
+
+## How far a charge trigger has come, 0 to 1.
+func charged_by() -> float:
+	return clampf((_clock - _charging) / float(tricks.charge["hold_s"]), 0.0, 1.0) if _charging >= 0.0 else 0.0
 
 ## One pull, on every barrel at once. True when it fired and another pull may already be due in this frame.
 func _try_fire() -> bool:
@@ -981,11 +1046,12 @@ func _try_fire() -> bool:
 		return false
 	if drill != null and (drill.phase != "run" or drill.shots_left(string_shot) == 0):
 		return false
-	if _burst_left <= 0 and _tapped <= 0.0 and (not fire_held or _wants_release):
+	if _burst_left <= 0 and _tapped <= 0.0 and (not fire_held or _wants_release or _charging >= 0.0):
 		return false
 	_tapped = 0.0
 	var fired := []
 	var stop := ""
+	var dud := false
 	var turn := _pulled()
 	for i in turn:
 		var u: GunCycle = units[i]
@@ -996,6 +1062,7 @@ func _try_fire() -> bool:
 		var r := u.pull()
 		if r["shot"]:
 			fired.append(i)
+		dud = dud or r.get("dud", false)
 		if r["stop"] != "":
 			stop = r["stop"]
 			string_jams += 1
@@ -1003,7 +1070,7 @@ func _try_fire() -> bool:
 	for i in fired:
 		_shot(i, units[i], i == fired[-1])
 	_burst_left = maxi(0, _burst_left - 1)
-	if mode != "auto" and _burst_left <= 0:
+	if mode != "auto" and _burst_left <= 0 and not _fanning:
 		_wants_release = true
 	if stop != "":
 		_burst_left = 0
@@ -1023,7 +1090,13 @@ func _try_fire() -> bool:
 		if link == "In turn":                          # the others get ready while one fires
 			_turn = turn[0] + 1
 			every /= maxi(1, units.filter(func(u): return not u.jammed() and u.rounds() > 0).size())
-		_cool += every
+		_cool += every / tricks.rate(_in_string)
+		var shut := tricks.lockout(units[fired[0]], _clock - _string_from, _in_string)
+		if shut > 0.0:
+			_cool += shut
+			_in_string = 0
+		_charged = false
+		_charge = 0.0
 		_cycle_t = 0.0
 		var hand: bool = mode == "manual" and not units[0].layout in ["revolver", "break_action"]
 		_cycle_time = every * 0.92 if hand else clampf(every * 0.95, 0.05, 0.14)
@@ -1035,7 +1108,9 @@ func _try_fire() -> bool:
 		sfx.play("click", -4.0)
 		_burst_left = 0
 		_wants_release = true
-		say("Empty. Reload.")
+		_charged = false
+		_charge = 0.0
+		say("A dud. The next one is up." if dud and fired.is_empty() and units[turn[0]].rounds() > 0 else "A dud, and it was the last one." if dud else "Empty. Reload.")
 	return not fired.is_empty() and _cool <= 0.0
 
 ## Something changed that has to be kept: written a moment later, and at once when the page goes to the background.
@@ -1070,6 +1145,11 @@ func _slowest_interval() -> float:
 		t = maxf(t, u.interval())
 	return t
 
+## How much wider a gun shoots at this distance than within its range.
+func past_range(u: GunCycle) -> float:
+	var r := maxf(float(u.stats.get("range", 55.0)), 5.0)
+	return 1.0 + 0.5 * clampf((distance - r) / r, 0.0, 1.5)
+
 func _shot(i: int, u: GunCycle, last: bool) -> void:
 	var n := 0                              # while the plates get up a shot counts for nothing
 	if not _getting_up():
@@ -1079,12 +1159,12 @@ func _shot(i: int, u: GunCycle, last: bool) -> void:
 		n = string_shot
 	var at_ := aim()                         # where the sights point, the unsteady hands included
 	var spread := float(u.stats.get("spread", 5.0)) * (1.0 if ads > 0.8 else 2.0)
-	var past := clampf((distance - float(u.stats.get("range", 55.0))) / maxf(float(u.stats.get("range", 55.0)), 5.0), 0.0, 1.5)
-	spread *= 1.0 + 0.5 * past               # beyond its range a gun loses its aim and its punch
+	spread *= past_range(u)                  # beyond its range a gun loses its aim and its punch
+	var past := (past_range(u) - 1.0) * 2.0
 	var fly := float(distance) / maxf(float(u.stats.get("velocity", 700.0)), 60.0)
-	for k in u.pellets:
+	for k in (0 if tricks.has.has("mz_training_adapter") else u.pellets):       # blanks
 		var off := Vector2.from_angle(u.rng.randf() * TAU) * sqrt(u.rng.randf()) * spread * 0.001 * (Vector2(sqrt(_aspect), 1.0 / sqrt(_aspect)) if u.pellets > 1 else Vector2.ONE)
-		_pending.append({"t": fly, "aim": at_, "off": off, "shot": n, "n": u.pellets, "last": k == u.pellets - 1 and last, "dmg": float(u.stats.get("damage", 30.0)) * (1.0 - 0.35 * past), "pen": float(u.stats.get("penetration", 20.0)) / (u.pellets if u.pellets > 1 else 1), "eye": eye()})
+		_pending.append({"t": fly, "aim": at_, "off": off, "shot": n, "n": u.pellets, "last": k == u.pellets - 1 and last, "dmg": float(u.stats.get("damage", 30.0)) * (1.0 - 0.35 * past) * tricks.damage(_charge), "pen": float(u.stats.get("penetration", 20.0)) / (u.pellets if u.pellets > 1 else 1), "eye": eye()})
 	sfx.shot(float(u.stats.get("noise", 70.0)), float(u.stats.get("damage", 30.0)), u.suppressed)
 	# the kick: up and to one side, more from the hip
 	var rv := float(u.stats.get("recoil_v", 30.0)) * (0.55 if ads > 0.5 else 0.8) * lerpf(1.0, 0.8, rest)
@@ -1093,6 +1173,7 @@ func _shot(i: int, u: GunCycle, last: bool) -> void:
 	look += Vector2(randf_range(-0.3, 0.3) * rh * 0.02, rv * 0.009)       # the part the shooter has to pull back down
 	kick = minf(1.0, kick + 0.35 + rv * 0.012)
 	var m: Vector3 = unit_info[i]["muzzle"]
+	tricks.shot(u, unit_info[i]["load"], gun.global_transform * m, at_)
 	_flash.position = m + Vector3(0.05, 0, 0)
 	_flash.scale = Vector3.ONE * u.flash * (0.6 if u.suppressed else 1.0) * randf_range(0.8, 1.25)
 	_flash.rotation = Vector3(randf() * TAU, PI * 0.5, 0)
@@ -1102,7 +1183,7 @@ func _shot(i: int, u: GunCycle, last: bool) -> void:
 	for t in _torches:
 		if t["flash"] and lights != "Day":
 			t["node"].visible = true
-			get_tree().create_timer(0.15).timeout.connect(func(): if is_instance_valid(t["node"]): t["node"].visible = false)
+			t["until"] = _clock + 0.4               # a string of shots makes a steady light, no flicker
 	_flash_left = 0.045
 	_flash_frames = 3
 	if u.layout != "revolver" and u.layout != "break_action":
@@ -1116,6 +1197,9 @@ func _getting_up() -> bool:
 	return target_kind == "Plates" and _targets.any(func(t): return t["back"] > 0.0)
 
 func _throw_case(port: Vector3, u: GunCycle) -> void:
+	if _held_cases >= 0:
+		_held_cases += 1
+		return
 	var mi: MeshInstance3D
 	if _cases.size() >= 24:
 		mi = _cases[0]["node"]
@@ -1132,7 +1216,7 @@ func _throw_case(port: Vector3, u: GunCycle) -> void:
 		add_child(mi)
 	var side := cam.global_transform.basis.x
 	mi.global_position = gun.global_transform * port
-	_cases.append({"node": mi, "v": side * randf_range(1.4, 2.3) + Vector3.UP * randf_range(1.2, 2.0) + cam.global_transform.basis.z * randf_range(0.0, 0.7), "w": Vector3(randf(), randf(), randf()) * 25.0, "floor": false, "delay": 0.0 if mode != "manual" else _slowest_interval() * 0.4})
+	_cases.append({"node": mi, "v": side * randf_range(1.4, 2.3) * (0.25 if _eject != "right" else 1.0) + Vector3.UP * randf_range(1.2, 2.0) * (1.5 if _eject == "up" else 1.0) - cam.global_transform.basis.z * (2.4 if _eject == "forward" else 0.0) + cam.global_transform.basis.z * randf_range(0.0, 0.7), "w": Vector3(randf(), randf(), randf()) * 25.0, "floor": false, "delay": 0.0 if mode != "manual" else _slowest_interval() * 0.4})
 
 ## The case or round that is in the way, standing in the port until it is cleared out.
 func _show_stuck(bad: GunCycle) -> void:
@@ -1290,7 +1374,9 @@ func press_reload() -> void:
 	if bad != null:
 		start("clear", bad.clear_time(), func():
 			for u in units:
-				u.clear()
+				if u.jammed():
+					u.clear()
+					u.free_left = maxi(0, u.free_left - 1)
 			sfx.play("rack", -8.0))
 		return
 	var need := units.filter(func(u): return u.can_reload())
@@ -1307,18 +1393,36 @@ func press_reload() -> void:
 				if u.can_reload():
 					u.load_one()
 			_reloaded(need)
+			_drop_cases()
 			sfx.play("mag", -12.0, 1.3)
 			if not _stop_loading and need.any(func(u): return u.can_reload()):
 				press_reload.call_deferred())
 		return
+	if tricks.has.has("rcv_carousel_revolver") and need.all(func(u): return u.rounds() == 0):
+		if tricks.spare:
+			t = 0.3
+		tricks.spare = not tricks.spare       # the next empty one takes both
 	start("reload", t, func():
+		_drop_cases()
 		for u in need:
 			u.reload()
 		_reloaded(need))
 
+## Cases that an ejector held back fall out with the reload.
+func _drop_cases() -> void:
+	if _held_cases <= 0:
+		return
+	var n := mini(_held_cases, 8)
+	_held_cases = -1
+	for k in n:
+		_throw_case(unit_info[0]["port"] + Vector3(randf() * 0.02, 0, 0), units[0])
+	_held_cases = 0
+
 ## A fresh magazine starts its own count again; one that wears with every loading counts them. Loading a tube counts once.
 func _reloaded(which: Array) -> void:
 	var again := _fresh_mag and which.all(func(u): return u.loose())
+	if not again:
+		tricks.reloaded()
 	_fresh_mag = true
 	for n in _users:
 		if again or PartDB.get_part(n["id"]).get("category", "") != "magazine" or not which.any(func(u): return _under(u.unit, n)):
@@ -1346,6 +1450,7 @@ func press_clean() -> void:
 			say("Wiped down and cooled off."))
 
 func next_mode() -> void:
+	release_fire(true)
 	mode = modes[(modes.find(mode) + 1) % modes.size()]
 	sfx.play("click", -10.0, 1.4)
 
@@ -1378,6 +1483,7 @@ func _process(delta: float) -> void:
 	_stand(delta)
 	if drill != null:
 		_run_drill(delta)
+	tricks.every_frame(delta)
 	for k in 4:
 		if not _try_fire():
 			break
@@ -1496,6 +1602,8 @@ func _settle(delta: float) -> void:
 	if night_vision() != saw:
 		_relight()
 	for t in _torches:
+		if t["flash"] and t["node"].visible and _clock > t.get("until", 0.0):
+			t["node"].visible = false
 		if t["strobe"] > 0.0 and lights != "Day":
 			t["node"].visible = fmod(_clock * minf(t["strobe"], 1.5), 1.0) < 0.6       # slow: fast flashing is dangerous for some people
 	_flash_left -= delta
@@ -1514,6 +1622,8 @@ func _settle(delta: float) -> void:
 ## How far the hands wander, in degrees. Steady builds and a rested eye wander less.
 func _sway() -> Vector2:
 	var s := lerpf(0.20, 0.03, float(gun_stats.get("steadiness", 50.0)) / 100.0) * lerpf(1.6, 1.0, ads) * lerpf(1.0, 0.22 if _has["bipod"] else 0.4, rest)
+	if _ads_since >= 0.0 and _clock - _ads_since < 2.2:      # a held breath: the first two seconds on the sights
+		s *= 1.0 - 0.9 * minf(tricks.breath, 1.0)
 	return Vector2(sin(_clock * 1.13) + 0.5 * sin(_clock * 2.31 + 1.0), 0.8 * sin(_clock * 1.67 + 0.6) + 0.4 * sin(_clock * 2.9)) * s
 
 func scoped() -> bool:
@@ -1631,7 +1741,7 @@ func _press(id: String) -> void:
 
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
-		release_fire()
+		release_fire(true)
 		_burst_left = 0
 		_touches.clear()
 

@@ -227,6 +227,8 @@ add("chb_series_p_carbine_fit", special="Shared crate: a pistol and a submachine
 # --- balance: see docs/BUILD_NOTES.md
 add("mz_overwatch_long_silencer", special="The first shot after a pause of 3 seconds is quieter still.")
 add("mz_dew_wet_can", modifiers=[mod("noise", "add", -8, label="Dew Wet-Can"), mod("noise", "add", -8, label="Dew Wet-Can", state={"part_shots": {"lte": 3}})])
+add("trg_charge_release", set={"cycle": {"charge_shot": {"hold_s": 1.0}, "modes_add": ["semi"]}})      # an automatic-only gun has to have a mode for it
+add("trg_charge_burst", forbids=[req("cycle:manual", "build"), req("cycle:lever", "build"), req("cycle:pump", "build")])
 add("brl_wrap_around_integral_can", tags_plus=["suppressor"])
 for _id in ("ext_reach_extender", "mz_comp_can_mount", "ext_ratchet_dial_mount"):      # one of each in a row: chained into themselves they made any gun
     add(_id, tags_plus=["chain:" + _id], forbids=[req("chain:" + _id, "subtree")])

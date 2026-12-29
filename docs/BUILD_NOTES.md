@@ -101,6 +101,9 @@ bench; the model is lent, not copied.
 - **Drills** (`drill.gd`, `content/base/data/drills.json`; handoff feature 14, rule 29): ten challenges, each with a target, a distance, a limit and three medals. A drill
   fills and cleans the gun, or sets the state it asks for, and gives everything back afterwards. The best result of each is kept in `user://drills.json`. The
   thresholds are ours and untried by people: change them in the data. Drills on paper want one bullet a shot, because a cloud always finds the middle.
+- **Single parts** (`tricks.gd`): laser dots (an infrared one only through a night sight), tracers, the case catcher, cooler pack, combo tracker, chime spring and
+  confetti, triggers that fire when they are let go, bolts and gas parts that lock for a moment, a kicker that clears a standing case. A revolver turns past a dud. A part
+  whose special effect the catalog puts off (`deferred:`) says "not in the game yet" on its card, unless its id is in `RangeTricks.WORKS`.
 - Not there yet: wear, wind and drop, moving about.
 
 ## Makers
