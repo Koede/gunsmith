@@ -24,8 +24,7 @@ const BUILDERS := {
 ## LOD table: quality factor and the camera distance at which the level starts (metres).
 const LODS := [
 	{"q": 1.0, "begin": 0.0, "end": 2.2},
-	{"q": 0.45, "begin": 2.2, "end": 7.0},
-	{"q": 0.2, "begin": 7.0, "end": 0.0},
+	{"q": 0.45, "begin": 2.2, "end": 0.0},
 ]
 
 const ON_SLIDE := ["sight_rear", "optic_cut", "sight_front"]

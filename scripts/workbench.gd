@@ -588,7 +588,7 @@ func save_build(as_new := false) -> void:
 		_undo_stack[i]["preset"] = "own:" + id
 	_fill_presets("own:" + id)
 	build_grid.reveal(_preset_index)
-	_say("[b]Saved as %s[/b]\n%s" % [name, "Your build is up to date." if over != "" else "Your builds come first in the list."])
+	_say("[b]Saved as %s[/b]\n%s" % [name, "This browser may forget it when the page closes. Copy code, under Options, keeps it for good." if not OS.is_userfs_persistent() else "Your build is up to date." if over != "" else "Your builds come first in the list."])
 	_take_photo(id)
 
 ## A picture of the whole gun for the card, taken by a camera of its own that does not see the slot markers.
@@ -637,22 +637,20 @@ func _on_delete_build() -> void:
 
 func _on_copy_code() -> void:
 	var code := Saves.to_code(build)
+	if WebBox.open("This gun as a line of text. Paste it anywhere; Use code turns it back into the gun.", code, "Copy", func(_t): pass):
+		return
 	DisplayServer.clipboard_set(code)
-	_say("[b]Code copied[/b]\n%s" % ("If your browser allowed it, you can paste it anywhere." if OS.has_feature("web") else "Paste it anywhere. Use code turns it back into this gun."))
+	_say("[b]Code copied[/b]\nPaste it anywhere. Use code turns it back into this gun.")
 
 func _on_use_code() -> void:
-	var text := ""
-	if OS.has_feature("web"):               # a browser hands over the clipboard only through its own box
-		var got = JavaScriptBridge.eval("(function(){try{return window.prompt('Paste a build code')||''}catch(e){return ''}})()", true)
-		text = got if got is String else ""
-	else:
-		text = DisplayServer.clipboard_get()
-	use_code(text)
+	if WebBox.open("Paste a build code. It starts with GS1.", "", "Use it", func(t: String): if t.strip_edges() != "": use_code(t)):
+		return
+	use_code(DisplayServer.clipboard_get())
 
 func use_code(text: String) -> bool:
 	var b := Saves.from_code(text)
 	if b == null:
-		_say("[b]No build code found[/b]\nA code starts with GS1. %s" % ("Your browser may not let this page ask for one." if text == "" and OS.has_feature("web") else "Copy the whole of it."))
+		_say("[b]No build code found[/b]\nA code starts with GS1. Copy the whole of it.")
 		return false
 	_remember()
 	build = b
@@ -709,7 +707,7 @@ func _make_options_page() -> void:
 	var lo := OptionButton.new()
 	lo.custom_minimum_size.y = 44
 	lo.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
-	for t in ["By distance", "Full", "Medium", "Low"]:
+	for t in ["By distance", "Full", "Low"]:
 		lo.add_item(t)
 	lo.item_selected.connect(func(i): force_lod = i - 1; _apply_lod_override())
 	rv.add_child(lo)

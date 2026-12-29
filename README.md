@@ -24,7 +24,8 @@ Needs a GPU with Vulkan (Forward+ renderer). First launch builds textures and me
 
 `GODOT=/path/to/godot tools/build_web.sh` exports the single-thread Web build (Compatibility renderer, needs the 4.4.x
 web export templates) and packages it into `build/artifact/` for a claude.ai artifact: the engine wasm is gzipped
-(`engine.bin.wasm`, unpacked in the page) and the pck is base64 text, because artifact files are size-capped and typed.
+(`engine.bin.wasm`, unpacked in the page) and so is the pck (`pack.N.bin.wasm`), because artifact files are size-capped and typed.
+CAD models keep one level of detail there; delete `assets/cad/**/*.import` once if yours date from before 29 December, for a smaller pack.
 Publish every file in `build/artifact/` with `index.html` as the entry.
 
 ### Touch controls
