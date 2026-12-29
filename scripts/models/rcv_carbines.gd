@@ -202,5 +202,5 @@ static func rcv_paladin_kit_carbine(d: Draw) -> void:
 	C.slots(d, {"hw": 17.5, "rear": -203, "top": 30.6, "mag": [-27, -100], "trg": [-68, -33], "saf": [-96, -32], "port": [-116, 8], "port_z": 19, "chg": [-192, 19], "aux": [-172, -46], "rear_x": -160, "cut_x": -92, "grip": [-100, -56], "rel": [-58, -30]})
 	C.rail3(d, -152, -22, 30.6)
 	d.slot("aux_2", 0, -48)
-	d.slot("novelty", -128, -45)
+	d.slot("novelty", -128, -45, 0, 180)
 	d.slot("module", -140, 0, -19.5, -90)

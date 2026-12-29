@@ -138,14 +138,18 @@ func _thumbs(mid: Vector2, touch: bool) -> void:
 		if g.modes.size() > 1:
 			_round_button("mode", Vector2(size.x - 152, low - 122), 28, g.mode.capitalize())
 		_round_button("rest", Vector2(size.x - 152, low - 188), 28, "Rest", g.resting)
+		if g.glow.any():
+			_round_button("glow", Vector2(size.x - 62, low - 236) if size.y > size.x else Vector2(size.x - 218, low - 96), 28, "Light", g.glow.mode != "Off" and not g.glow.modes.is_empty() or g.glow.held)
 	elif g._charging >= 0.0:
 		draw_arc(mid, 26, -PI * 0.5, -PI * 0.5 + TAU * g.charged_by(), 48, AMBER if g.charged_by() < 1.0 else GREEN, 4.0, true)
 	_gun_state(Vector2(10, low - 92.0), touch)
 	if g._streak >= 2 and g.tricks != null and g.tricks.has.has("acc_combo_tracker"):
 		_text("Combo x%d" % g._streak, Vector2(0, mid.y + 64.0), 18, AMBER, HORIZONTAL_ALIGNMENT_CENTER, size.x)
+	if not touch and g.glow.any():
+		_pill("glow", Vector2(10 if g.links.size() < 2 else 170, low - 138.0), "E  " + ("Lights: " + g.glow.mode.to_lower() if not g.glow.modes.is_empty() else "Hold for light"))
 	if g.links.size() > 1:
 		_pill("link", Vector2(10, low - 138.0), {"All": "All barrels", "In turn": "Barrels in turn"}.get(g.link, g.link + " only"))
-	_working(Vector2(12, low - (148.0 if g.links.size() > 1 else 102.0)))
+	_working(Vector2(12, low - (148.0 if g.links.size() > 1 or not touch and g.glow.any() else 102.0)))
 	if g.drill == null or g.drill.phase == "run":
 		_middle(mid, low, bad, touch)
 

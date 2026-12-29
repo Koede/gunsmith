@@ -20,9 +20,15 @@
    "Party Pop: the aux input fires a confetti burst (GPUParticles3D) and does no damage"
   ],
   "fits": {
-   "type": "novelty",
-   "standard": "aux_s",
-   "also_fits": []
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_side",
+    "rail_under",
+    "light_socket",
+    "novelty"
+   ]
   },
   "mass_kg": 0.25,
   "rarity": 0,
@@ -64,9 +70,15 @@
    "the prop impulse (stagger 1) is simulated"
   ],
   "fits": {
-   "type": "novelty",
-   "standard": "aux_s",
-   "also_fits": []
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_side",
+    "rail_under",
+    "light_socket",
+    "novelty"
+   ]
   },
   "mass_kg": 0.25,
   "rarity": 0,
@@ -108,9 +120,15 @@
    "Smoke Cloud: a particle volume that blocks the view of optics for 8 s"
   ],
   "fits": {
-   "type": "novelty",
-   "standard": "aux_s",
-   "also_fits": []
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_side",
+    "rail_under",
+    "light_socket",
+    "novelty"
+   ]
   },
   "mass_kg": 0.25,
   "rarity": 0,
@@ -150,9 +168,15 @@
    "deferred: Sparkle: enemies look toward it (no enemies in v1)"
   ],
   "fits": {
-   "type": "novelty",
-   "standard": "aux_s",
-   "also_fits": []
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_side",
+    "rail_under",
+    "light_socket",
+    "novelty"
+   ]
   },
   "mass_kg": 0.25,
   "rarity": 0,
@@ -192,9 +216,15 @@
    "deferred: Sticky Gel: slows a target on hit (no target movement in v1)"
   ],
   "fits": {
-   "type": "novelty",
-   "standard": "aux_s",
-   "also_fits": []
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_side",
+    "rail_under",
+    "light_socket",
+    "novelty"
+   ]
   },
   "mass_kg": 0.25,
   "rarity": 0,
@@ -234,9 +264,15 @@
    "Bubble Block: the bubble is a prop on collision layer 5 that pops on one projectile ray and absorbs it"
   ],
   "fits": {
-   "type": "novelty",
-   "standard": "aux_s",
-   "also_fits": []
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_side",
+    "rail_under",
+    "light_socket",
+    "novelty"
+   ]
   },
   "mass_kg": 0.25,
   "rarity": 0,
@@ -275,9 +311,15 @@
    "drawing enemies is deferred"
   ],
   "fits": {
-   "type": "novelty",
-   "standard": "aux_s",
-   "also_fits": []
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_side",
+    "rail_under",
+    "light_socket",
+    "novelty"
+   ]
   },
   "mass_kg": 0.25,
   "rarity": 0,
@@ -317,9 +359,15 @@
    "Splat: a hit spawns a paint `Decal` on the surface (layer 2) and stores `mark` 2"
   ],
   "fits": {
-   "type": "novelty",
-   "standard": "aux_s",
-   "also_fits": []
+   "type": "accessory",
+   "standard": "rail_m",
+   "also_fits": [],
+   "roles": [
+    "rail_side",
+    "rail_under",
+    "light_socket",
+    "novelty"
+   ]
   },
   "mass_kg": 0.25,
   "rarity": 0,

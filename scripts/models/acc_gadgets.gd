@@ -78,6 +78,7 @@ static func acc_owner_lock(d: Draw) -> void:
 
 static func _plug(d: Draw, zone := "polymer", w := 13.0) -> void:
 	d.z(zone).box(-18, 18, -9, 0, -w, w, 2)
+	d.b.anchor_at("mount", Vector3.ZERO, Vector3(180, 0, 0))         # drawn hanging down; a rail wants them standing up
 
 static func acc_confetti_launcher(d: Draw) -> void:
 	_plug(d, "paint_yellow")

@@ -720,6 +720,7 @@ func _make_options_page() -> void:
 	rv.add_child(finish_opt)
 	_add_check(rv, "Animate firing cycle", false, func(v): animate = v)
 	_add_check(rv, "X-ray shell (see internals)", false, func(v): xray = v; _apply_xray())
+	_add_check(rv, "Lasers and lights on", true, func(v): lights_on = v)
 	_add_check(rv, "Turntable", false, func(v): turntable = v)
 	_add_check(rv, "Show slot markers", true, func(v): show_anchors = v; _apply_xray())
 	if not OS.has_feature("web"):          # the browser's renderer has no wireframe view
@@ -1156,6 +1157,7 @@ func _clone(src: Node3D) -> Node3D:
 		n = Node3D.new()
 	n.name = src.name
 	n.transform = src.transform
+	n.visible = src.visible
 	for m in src.get_meta_list():
 		n.set_meta(m, src.get_meta(m))
 	for c in src.get_children():
@@ -1177,11 +1179,13 @@ func _rebuild(full: bool = true) -> void:
 			_apply_lod_override()
 		_update_status()
 		return
+	_light_up(false)
 	_place(build.root, model_root, [], Transform3D.IDENTITY)
 	if force_lod >= 0:
 		_apply_lod_override()
 	PartDB.hitch_to_slide(_part_nodes[""], _part_nodes.keys().filter(func(k): return String(k).get_slice("|", String(k).get_slice_count("|") - 1).get_slice("#", 0) in PartDB.ON_SLIDE).map(func(k): return _part_nodes[k]))
 	_apply_xray()
+	_light_up(true)
 	_lower_mat()
 	build.hold()                             # the lists and the numbers only read the gun
 	_refresh_candidates()
@@ -2067,6 +2071,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 			dist = minf(6.0, dist * 1.1)
 	elif ev is InputEventKey and ev.pressed and ev.keycode == KEY_F:
 		_frame_build()
+	elif ev is InputEventKey and ev.pressed and ev.keycode == KEY_L:
+		_checks["Lasers and lights on"].button_pressed = not lights_on
 
 # --- tap to select ----------------------------------------------------------------------------
 
@@ -2185,6 +2191,37 @@ var range_kept := {}                   # target, distance, lights and last resul
 var _came_from: Array = []
 
 ## Take the gun to the range. It is the same model and the same build: what is fired there is fired.
+var glow: GunLights                     # the lasers and lamps of the gun, lit on the bench as well
+var lights_on := true
+var _glow_clock := 0.0
+
+func _light_up(yes: bool) -> void:
+	if glow != null:
+		glow.put_out()
+		glow.queue_free()
+		glow = null
+	if yes:
+		glow = GunLights.new()
+		add_child(glow)
+		glow.gather(_part_nodes)
+
+## What the switch on the gun starts at: a laser that is set to infrared starts there.
+func glow_mode() -> String:
+	return "Infrared" if build.all_nodes().any(func(n): return Build.setting_of(n).get("id", "") == "ir") else ""
+
+func _shine(delta: float) -> void:
+	if glow == null or not glow.any():
+		return
+	_glow_clock += delta
+	glow.held = lights_on
+	glow.set_mode("Off" if not lights_on else glow_mode() if glow_mode() in glow.modes else glow.modes[0] if not glow.modes.is_empty() else "")
+	glow.shine(_glow_clock, func(b: Dictionary) -> Array:
+		var x: Basis = b["at"].global_basis.orthonormalized()
+		var way := x.x
+		if b["id"] == "lsr_rainbow_laser":
+			way = (way - (b["at"].global_position - glow.middle(b)) * 0.25).normalized()        # they meet far down the hall
+		return [b["at"].global_position + way * 4.0, false], true, 1.2)
+
 func open_range() -> void:
 	if range_scene != null or catalog_mode:
 		return
@@ -2200,6 +2237,7 @@ func open_range() -> void:
 	_rebuild()
 	for g in _anchor_gizmos_all():
 		g.visible = false
+	_light_up(false)
 	$UI.visible = false
 	_bench_light(false)
 	range_scene = FiringRange.new()
@@ -2268,6 +2306,7 @@ func _process(delta: float) -> void:
 	if animate:
 		anim_t = fmod(anim_t + delta * 0.6, 1.0)
 	_apply_animation()
+	_shine(delta)
 	_frames += 1
 	if _shot_path != "" and _frames > 12:
 		RenderingServer.frame_post_draw.connect(_save_shot, CONNECT_ONE_SHOT)

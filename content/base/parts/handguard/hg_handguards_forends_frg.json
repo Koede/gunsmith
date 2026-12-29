@@ -55,6 +55,34 @@
     "capacity": 1,
     "anchor": "slot_rail_under",
     "role": "rail_under"
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
+    ]
    }
   ],
   "special": "Warm Hold: immune to hand-heat and cold-hand penalties",
@@ -125,6 +153,34 @@
     "capacity": 4,
     "anchor": "slot_rail_cover",
     "role": "rail_cover"
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
+    ]
    }
   ],
   "special": "Low Profile: no snag, wide view while aiming",
@@ -202,6 +258,34 @@
     "capacity": 4,
     "anchor": "slot_rail_cover",
     "role": "rail_cover"
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
+    ]
    }
   ],
   "special": "Isolated Barrel: attachments add no accuracy penalty",
@@ -453,6 +537,34 @@
     "capacity": 4,
     "anchor": "slot_rail_cover",
     "role": "rail_cover"
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
+    ]
    }
   ],
   "special": "Chimney: heat recovery +25% while stationary",
@@ -535,6 +647,34 @@
     "capacity": 4,
     "anchor": "slot_rail_cover",
     "role": "rail_cover"
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
+    ]
    }
   ],
   "special": "Corner-Cut: handles even better indoors",
@@ -611,6 +751,34 @@
     "capacity": 4,
     "anchor": "slot_rail_cover",
     "role": "rail_cover"
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
+    ]
    }
   ],
   "special": "Long Lever: steadiness bonus doubled while prone",
@@ -661,6 +829,34 @@
     "capacity": 4,
     "anchor": "slot_rail_cover",
     "role": "rail_cover"
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
+    ]
    }
   ],
   "special": "Hand Shield: immune to hand-hit damage",
@@ -705,6 +901,34 @@
     "capacity": 4,
     "anchor": "slot_rail_cover",
     "role": "rail_cover"
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
+    ]
    }
   ],
   "special": "Hot Hold: an overheating barrel no longer hurts handling (the heat is still there)",
@@ -761,6 +985,34 @@
     "capacity": 4,
     "anchor": "slot_rail_cover",
     "role": "rail_cover"
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
+    ]
    }
   ],
   "special": "Open Air: heat recovery +30% when cooling, but heats faster",
@@ -935,6 +1187,34 @@
     "capacity": 4,
     "anchor": "slot_rail_cover",
     "role": "rail_cover"
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
+    ]
    }
   ],
   "special": "Quick Swap: change guards at the workbench in 2s",
@@ -988,6 +1268,34 @@
     "capacity": 4,
     "anchor": "slot_rail_cover",
     "role": "rail_cover"
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
+    ]
    }
   ],
   "special": "Weather Seal: rain, mud and dust reliability penalties ignored",
@@ -1064,6 +1372,34 @@
     "capacity": 4,
     "anchor": "slot_rail_cover",
     "role": "rail_cover"
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
+    ]
    }
   ],
   "special": "Muzzle Anchor: sustained-fire muzzle climb -12%",

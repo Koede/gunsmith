@@ -491,6 +491,11 @@
   "requires_any": [],
   "scope": "build",
   "span": 1,
+  "light": {
+   "range_m": 28,
+   "cone_deg": 30,
+   "ir": true
+  },
   "uid": 1484,
   "since": 1,
   "part_family": "opt_night_vision_optics"

@@ -220,7 +220,7 @@ static func rcv_ember_signal_pistol(d: Draw) -> void:
 	d.text("EMBER", -46, -22, 14, -1, 4.6)
 	d.z("steel_dark").cz(-30, 2, -17, -13, 5.5, 1.0)
 	_slots(d, 28, 16, {"trg_x": -30, "trg_y": -30, "saf_x": -48, "saf_y": -14, "rear_x": -22, "cut_x": -16, "aux_x": 12, "aux_y": -28, "grip_x": -56, "grip_y": -32, "rel_x": -30, "rel_y": -2, "port_x": -14, "port_y": 2, "well_x": -76, "well_y": -108, "feed_x": -12, "feed_y": 0})
-	d.slot("novelty", -78, -122, 0, 0, 0, 0, Vector3.ONE * 0.7)
+	d.slot("novelty", -78, -122, 0, 180, 0, 0, Vector3.ONE * 0.7)
 	d.slot("spring", -30, -20, 0, 0, 0, 0, Vector3.ONE * 0.35)
 	d.slot("bolt", -4, 0, 0, 0, 0, 0, Vector3(0.25, 0.6, 0.6))
 	d.unit("feed", -14, 0, 0, 0, Vector3.ONE * 0.5)

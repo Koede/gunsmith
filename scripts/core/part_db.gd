@@ -42,6 +42,7 @@ static var reasons := {}            # reason key -> text
 static var class_rules := {}
 static var uids := {}               # id -> uid
 static var shared_models := {}      # catalog part id -> detailed part id whose model it borrows
+static var side_mounts := {}        # handguards without side rails: where an accessory sits on their sides (tools/side_mounts.gd)
 static var models := {}             # catalog part id -> script in scripts/models that draws it (data/models.json)
 static var makers := {}             # id -> house (data/makers.json); a part names its house in record["maker"]
 static var variety := {}            # the bonus for having every house on one gun
@@ -125,6 +126,7 @@ static func _load_tables() -> void:
 	class_rules = _read_json(CONTENT + "/data/class_rules.json")
 	shared_models = _read_json(CONTENT + "/data/shared_models.json")
 	models = _read_json(CONTENT + "/data/models.json")
+	side_mounts = _read_json(CONTENT + "/data/side_mounts.json")
 	var mk = _read_json(CONTENT + "/data/makers.json")
 	for m in mk["makers"]:
 		makers[m["id"]] = m
@@ -260,6 +262,7 @@ static func _build_drawn(id: String, q: float) -> ModelBuilder:
 	var b := ModelBuilder.new(q)
 	var script: GDScript = load("res://scripts/models/%s.gd" % models[id])
 	script.call(id, Draw.new(b))
+	_add_side_mounts(id, b)
 	var guessed: Array = []
 	var fallback := {}
 	for s in slots_of(id):
@@ -271,6 +274,22 @@ static func _build_drawn(id: String, q: float) -> ModelBuilder:
 			guessed.append(a)
 	b.meta["guessed_anchors"] = guessed
 	return b
+
+## Anchors for the two sides of a plain handguard, and the pads that go under an accessory there. A pad shows once something
+## sits on it (cover_own_part).
+static func _add_side_mounts(id: String, b: ModelBuilder) -> void:
+	if not side_mounts.has(id):
+		return
+	var p: Array = side_mounts[id]
+	for i in 2:
+		var key: String = ["rail_side_r", "rail_side_l"][i]
+		var side := 1.0 - i * 2.0
+		var z: float = p[2 + i * 2]
+		var pad: float = p[3 + i * 2] + 1.0
+		b.anchor_at("slot_" + key, Vector3(p[0], p[1], z * side) * 0.001, Vector3(90.0 * side, 0, 0))
+		b.begin_group("pad_" + key)
+		b.mb("steel_dark").add_box(Vector3(44, 20, pad) * 0.001, 0.0008, Transform3D(Basis.IDENTITY, Vector3(p[0], p[1], (z - pad * 0.5 + 0.2) * side) * 0.001))
+		b.end_group()
 
 ## Draw one part at quality q. Every slot of the record gets its anchor, looked up in this order: `asset.anchors` (slot
 ## anchor -> anchor the model provides), `asset.points` (slot anchor -> [x, y, z, rx, ry, rz], metres and degrees), then
@@ -291,12 +310,18 @@ static func build_model(id: String, q: float) -> ModelBuilder:
 	script.build(asset.get("variant", ""), b, asset.get("params", {}))
 	var native: Dictionary = b.anchors
 	b.anchors = {"mount": native.get("mount", Transform3D.IDENTITY)}
+	for a in native:
+		if String(a).get_slice("_", 0) in ["beam", "irbeam", "lamp", "irlamp"]:      # lenses, see GunLights
+			b.anchors[a] = native[a]
+	_add_side_mounts(id, b)
 	var names: Dictionary = asset.get("anchors", {})
 	var points: Dictionary = asset.get("points", {})
 	var guessed: Array = []
 	var fallback: Dictionary = {}
 	for s in slots_of(id):
 		var a: String = s["anchor"]
+		if b.anchors.has(a):
+			continue
 		if native.has(names.get(a, "")):
 			b.anchors[a] = native[names[a]]
 		elif points.has(a):
@@ -329,6 +354,9 @@ static func make_node(id: String, finish_id: String) -> Node3D:
 			root.set_meta("model_meta", b.meta)
 		_merge_lod(root, b.build_node("lod%d" % i, finish_id, lod["begin"], lod["end"], "lod%d" % i))
 	root.set_meta("tris", tris)
+	for c in root.get_children():
+		if String(c.name).begins_with("pad_"):
+			c.visible = false
 	for aname in anchors:
 		var a := Node3D.new()
 		a.name = String(aname)
@@ -368,6 +396,9 @@ static func cover_own_part(node: Node, slot_id: String) -> void:
 	var own := node.get_node_or_null("hammer" if slot_id == "pin" else "own_" + slot_id)
 	if own is Node3D:
 		own.visible = false
+	var pad := node.get_node_or_null("pad_" + slot_id)
+	if pad is Node3D:
+		pad.visible = true
 
 ## Several units that load through one opening (a rotary's chute, a frame's breech) show one feed, not copies inside each other.
 static func share_feed(feed_node: Node3D, host_node: Node3D, host_tpl: Node3D, unit_key: String) -> void:

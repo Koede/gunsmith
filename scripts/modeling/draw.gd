@@ -69,6 +69,14 @@ func unit(slot_id: String, x: float, y: float, zz := 0.0, rz := 0.0, scale := Ve
 	b.anchors["unit_" + slot_id] = Transform3D(Basis(Vector3(0, 0, 1), deg_to_rad(rz)) * Basis.from_scale(scale), Vector3(x, y, zz) * MM)
 	return self
 
+## A named point of the part that faces +X here, as large as `r` (mm): a lens that light comes out of. See GunLights.
+func lens(kind: String, x: float, y: float, zz := 0.0, r := 3.0) -> Draw:
+	var i := 0
+	while b.anchors.has("%s_%d" % [kind, i]):
+		i += 1
+	b.anchors["%s_%d" % [kind, i]] = Transform3D(xf.basis.orthonormalized() * Basis.from_scale(Vector3.ONE * r * MM), xf * (Vector3(x, y, zz) * MM))
+	return self
+
 # --- polygons ----------------------------------------------------------------
 
 func p(a: Array) -> PackedVector2Array:

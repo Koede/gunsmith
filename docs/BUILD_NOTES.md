@@ -9,7 +9,9 @@ Where the code differs from, or fills a gap in, `docs/design/HANDOFF.md`.
 - **Bolts in the ammo chain.** The bolt sits on the receiver, and its calibers now narrow every fire unit.
 - **Autofill** prefers a part with a detailed model among equally common ones.
 - **Side rails.** The catalog's `rail_side_l` and `rail_side_r` roles are read as one role, `rail_side`, so lights and lasers fit every
-  guard with a side rail.
+  guard with a side rail. Only two guards had one, so every handguard that is not a pump forend now takes an accessory on each side, on a pad that
+  shows once it is used; `tools/side_mounts.gd` measures where, into `data/side_mounts.json`. Rail lights, lasers and gadgets go under a barrel as well, and the
+  toy gadgets, whose own socket was on two guns, go on any rail (`open_up` in `catalog_fixes.py`).
 - **Axes.** Models use the workbench axes (+X toward the muzzle, +Y up), not the handoff's -Z.
 - **Optic mounting.** The importer gives every receiver an `optic_cut` slot (cut_s on pistols, revolvers, SMGs and exotics,
   cut_l elsewhere) and every barrel a front sight slot unless it has a fixed post.
@@ -105,13 +107,16 @@ bench; the model is lent, not copied.
   once and kept. Conditions the range has no notion of (weather, moving, armor) are in `Moment.NOT_YET`; the part's card says so. How the gun is held,
   folded and hung with add-ons counts on the bench too. A string of fire ends after 2 s (D-231); a pause is 1 s.
 - **Rest** (elbows on the counter) stands for braced, rested on cover, prone and crouched, and for deployed when there is a bipod. It takes 60% off the sway, 78%
-  with a bipod, and a fifth off the kick. **Lights** go from day to dusk to night; lamps on the gun burn when it is not day, an infrared one only through a night sight.
+  with a bipod, and a fifth off the kick. **Lights** go from day to dusk to night. **Lasers and lamps on the gun** are `GunLights` (`scripts/parts/gun_lights.gd`), one for the bench and one for the range:
+  the models mark each lens with an anchor (`Draw.lens`: `beam`, `irbeam`, `lamp`, `irlamp`), and it draws a beam to where it ends, the dot, the haze and glare of a
+  lamp and the light itself. The Light button (E) goes through what the gun has; a pressure switch lights while it is held. Infrared shows only through a light-tube
+  night sight, which sees half as far without a lamp of its own. The states `lamp` and `ir_lamp` let a part count only while the light is on.
 - **Range, penetration, durability**: beyond its range a gun spreads up to 75% wider and hits up to half as hard; penetration carries a bullet through what it breaks on the
   table; a durable gun gets dirty more slowly. All ours: the handoff's falloff, armor and wear need targets and a shop we do not have.
 - **Drills** (`drill.gd`, `content/base/data/drills.json`; handoff feature 14, rule 29): eleven challenges, each with a target, a distance, a limit and three medals. A drill
   fills and cleans the gun, or sets the state it asks for, and gives everything back afterwards. The best result of each is kept in `user://drills.json`. The
   thresholds are ours and untried by people: change them in the data. Drills on paper want one bullet a shot, because a cloud always finds the middle.
-- **Single parts** (`tricks.gd`): laser dots (an infrared one only through a night sight), tracers, the case catcher, cooler pack, combo tracker, chime spring and
+- **Single parts** (`tricks.gd`): tracers, the case catcher, cooler pack, combo tracker, chime spring and
   confetti, triggers that fire when they are let go, bolts and gas parts that lock for a moment, a kicker that clears a standing case. A revolver turns past a dud. A part
   whose special effect the catalog puts off (`deferred:`) says "not in the game yet" on its card, unless its id is in `RangeTricks.WORKS`.
 - Not there yet: wear, wind and drop, moving about.

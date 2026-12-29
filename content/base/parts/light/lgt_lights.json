@@ -4,7 +4,18 @@
   "name": "Pinpoint Torch",
   "desc": "Tight beam",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Pinpoint Torch",
+    "state": {
+     "light_level": "dim",
+     "lamp": true
+    }
+   }
+  ],
   "light": {
    "range_m": 30,
    "cone_deg": 8
@@ -32,7 +43,7 @@
   "rarity": 0,
   "price": 60,
   "complexity": 1,
-  "special": "Spot Beam: long, narrow cone",
+  "special": "Spot Beam: a long, narrow cone",
   "category": "light",
   "kind": "part",
   "requires": [],
@@ -50,7 +61,18 @@
   "name": "Floodlamp",
   "desc": "Wide beam",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 6,
+    "label": "Floodlamp",
+    "state": {
+     "light_level": "dim",
+     "lamp": true
+    }
+   }
+  ],
   "light": {
    "range_m": 25,
    "cone_deg": 70
@@ -75,7 +97,7 @@
   "rarity": 0,
   "price": 60,
   "complexity": 1,
-  "special": "Wide Wash: lights a wide arc",
+  "special": "Wide Wash: lights the whole hall",
   "category": "light",
   "kind": "part",
   "requires": [],
@@ -93,7 +115,18 @@
   "name": "Strobe Light",
   "desc": "Disorients",
   "impl": "D",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 4,
+    "label": "Strobe Light",
+    "state": {
+     "light_level": "dim",
+     "lamp": true
+    }
+   }
+  ],
   "light": {
    "range_m": 20,
    "cone_deg": 30,
@@ -115,6 +148,7 @@
    "also_fits": [],
    "roles": [
     "rail_side",
+    "rail_under",
     "light_socket"
    ]
   },
@@ -122,7 +156,7 @@
   "rarity": 0,
   "price": 60,
   "complexity": 1,
-  "special": "Flicker: pulsing light blinds nearby targets",
+  "special": "Flicker: a moving target slows down while the light is on it",
   "category": "light",
   "kind": "part",
   "requires": [],
@@ -140,7 +174,18 @@
   "name": "IR Illuminator",
   "desc": "Night-vision aid",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -14,
+    "label": "IR Illuminator",
+    "state": {
+     "light_level": "dim",
+     "ir_lamp": true
+    }
+   }
+  ],
   "light": {
    "range_m": 30,
    "cone_deg": 25,
@@ -159,6 +204,7 @@
    "also_fits": [],
    "roles": [
     "rail_side",
+    "rail_under",
     "light_socket"
    ]
   },
@@ -166,7 +212,7 @@
   "rarity": 0,
   "price": 60,
   "complexity": 1,
-  "special": "Dark Glow: visible only to night-vision wearers",
+  "special": "Dark Glow: lights the hall for a night sight, and nobody else sees it",
   "category": "light",
   "kind": "part",
   "requires": [],
@@ -184,7 +230,18 @@
   "name": "Micro-Light",
   "desc": "Tiny pistol light",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Micro-Light",
+    "state": {
+     "light_level": "dim",
+     "lamp": true
+    }
+   }
+  ],
   "light": {
    "range_m": 25,
    "cone_deg": 30
@@ -200,6 +257,7 @@
    "standard": "rail_m",
    "also_fits": [],
    "roles": [
+    "rail_side",
     "rail_under",
     "light_socket"
    ]
@@ -208,7 +266,7 @@
   "rarity": 0,
   "price": 60,
   "complexity": 1,
-  "special": "Small Frame: fits pistols with no extra weight",
+  "special": "Small Frame: hardly weighs anything",
   "category": "light",
   "kind": "part",
   "requires": [],
@@ -226,7 +284,18 @@
   "name": "Red-Filter Light",
   "desc": "Low glare",
   "impl": "D",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -5,
+    "label": "Red-Filter Light",
+    "state": {
+     "light_level": "dim",
+     "lamp": true
+    }
+   }
+  ],
   "light": {
    "range_m": 15,
    "cone_deg": 30,
@@ -245,6 +314,7 @@
    "also_fits": [],
    "roles": [
     "rail_side",
+    "rail_under",
     "light_socket"
    ]
   },
@@ -252,7 +322,7 @@
   "rarity": 0,
   "price": 60,
   "complexity": 1,
-  "special": "Soft Glow: reduced detection radius",
+  "special": "Soft Glow: a low red light",
   "category": "light",
   "kind": "part",
   "requires": [],
@@ -276,6 +346,16 @@
     "op": "add",
     "value": 3,
     "label": "Pressure-Switch Light"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -8,
+    "label": "Pressure-Switch Light",
+    "state": {
+     "light_level": "dim",
+     "lamp": true
+    }
    }
   ],
   "light": {
@@ -294,6 +374,7 @@
    "standard": "rail_m",
    "also_fits": [],
    "roles": [
+    "rail_side",
     "rail_under",
     "light_socket"
    ]
@@ -302,7 +383,7 @@
   "rarity": 0,
   "price": 60,
   "complexity": 1,
-  "special": "Hold-On: light on only while held",
+  "special": "Hold-On: lit for as long as you hold the switch",
   "category": "light",
   "kind": "part",
   "requires": [],
@@ -320,10 +401,22 @@
   "name": "Beacon Light",
   "desc": "Marks a target",
   "impl": "D",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -4,
+    "label": "Beacon Light",
+    "state": {
+     "light_level": "dim",
+     "lamp": true
+    }
+   }
+  ],
   "light": {
    "range_m": 20,
-   "cone_deg": 30
+   "cone_deg": 30,
+   "color": "red"
   },
   "fx": {
    "mark": 1
@@ -340,6 +433,7 @@
    "also_fits": [],
    "roles": [
     "rail_side",
+    "rail_under",
     "light_socket"
    ]
   },
@@ -347,7 +441,7 @@
   "rarity": 0,
   "price": 60,
   "complexity": 1,
-  "special": "Painted Target: ally damage bonus on marked",
+  "special": "Painted Target: marks the target for parts that look for a mark",
   "category": "light",
   "kind": "part",
   "requires": [],
@@ -371,6 +465,22 @@
     "op": "add",
     "value": 3,
     "label": "Solar Lamp"
+   },
+   {
+    "stat": "durability",
+    "op": "add",
+    "value": 3,
+    "label": "Solar Lamp"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Solar Lamp",
+    "state": {
+     "light_level": "dim",
+     "lamp": true
+    }
    }
   ],
   "power": {
@@ -394,6 +504,7 @@
    "also_fits": [],
    "roles": [
     "rail_side",
+    "rail_under",
     "light_socket"
    ]
   },
@@ -401,7 +512,7 @@
   "rarity": 0,
   "price": 60,
   "complexity": 1,
-  "special": "Daylight Recharge: recharges in daylight",
+  "special": "Daylight Recharge: never runs down",
   "category": "light",
   "kind": "part",
   "requires": [],

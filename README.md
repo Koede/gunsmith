@@ -53,6 +53,7 @@ The chips filter the list. Drag the handle to make the sheet taller or put it aw
 | Firing-cycle animation | **Animate firing cycle**: trigger, hammer, bolt carrier, dust cover, magazine follower, flip sight, stock slide, selector |
 | See internals | **X-ray shell** makes receivers, guards and lenses transparent |
 | Explode view | **Explode** slider |
+| Lasers and lights | L, or **Lasers and lights on** under Options |
 | Model detail | dropdown under Options: by distance, full or low |
 
 ### Range controls
@@ -65,6 +66,7 @@ The chips filter the list. Drag the handle to make the sheet taller or put it aw
 | Mode, which barrels fire | V, X | the round button, the pill at the bottom |
 | Target, distance, light, rest | T, D, L, Z | the pills at the top, **Rest** |
 | Other rounds | N | tap the box with the rounds |
+| Lasers and lights on the gun | E, held for a pressure switch | **Light** |
 | Drills | G | **Drills** |
 | Back to the bench | B or Esc | **Bench** |
 

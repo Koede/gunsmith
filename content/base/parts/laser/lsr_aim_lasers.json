@@ -263,7 +263,7 @@
   "rarity": 1,
   "price": 120,
   "complexity": 1,
-  "special": "Pulse: halves battery use.",
+  "special": "Pulse: a blinking blue dot that is easy to find",
   "category": "laser",
   "kind": "part",
   "requires": [],
@@ -363,7 +363,7 @@
   "rarity": 2,
   "price": 180,
   "complexity": 1,
-  "special": "Toggle: switch modes in 1 action.",
+  "special": "Toggle: the light switch goes from red to infrared",
   "category": "laser",
   "kind": "part",
   "requires": [],
@@ -431,7 +431,7 @@
     "scope": "fire_unit"
    }
   ],
-  "special": "Fan marker: shows the spread cone.",
+  "special": "Fan marker: five dots as wide as the pattern",
   "category": "laser",
   "kind": "part",
   "forbids": [],
