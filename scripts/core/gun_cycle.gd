@@ -40,6 +40,11 @@ var cool_mult := 1.0                    # how much faster it cools
 var bleed_shot := 0.0                   # heat and dirt that go away by themselves
 var bleed_s := 0.0
 var foul_s := 0.0
+var next_round := false                 # a dud is simply left behind: a revolver, and rotary magazines
+var kicks_clear := false                # a standing case is thrown out by itself
+var free_clears := 0                    # stoppages cleared at once for each magazine
+var free_left := 0
+var clear_s := 0.0                      # a fixed time to clear, when a part gives one
 var since := 99.0                       # seconds since the last shot
 
 static func for_unit(build: Build, info: Dictionary) -> GunCycle:
@@ -71,6 +76,10 @@ static func for_unit(build: Build, info: Dictionary) -> GunCycle:
 		var rec := PartDB.get_part(n["id"])
 		var malf: Dictionary = rec.get("malf", {})
 		var phys: Dictionary = rec.get("physics", {})
+		c.kicks_clear = c.kicks_clear or malf.get("auto_clear_stovepipe", false)
+		c.free_clears += int(malf.get("free_clears_per_mag", 0))
+		c.clear_s = float(rec.get("handling", {}).get("clear_time_s", c.clear_s))
+		c.next_round = c.next_round or n["id"] == "mag_internal_rotary"
 		c.stop_mult *= float(malf.get("stoppage_mult", 1.0))
 		c.misfire_mult *= float(malf.get("misfire_mult", 1.0))
 		c.dirt_mult *= float(malf.get("dirt_penalty_mult", 1.0))
@@ -79,6 +88,8 @@ static func for_unit(build: Build, info: Dictionary) -> GunCycle:
 		c.bleed_shot += float(phys.get("heat_bleed_per_shot", 0.0))
 		c.bleed_s += float(phys.get("heat_bleed_per_s", 0.0))
 		c.foul_s += float(phys.get("foul_decay_per_s", 0.0))
+	c.next_round = c.next_round or c.layout == "revolver"
+	c.free_left = c.free_clears
 	var s = c.unit.get("state")
 	c.state = s if s is Dictionary else {}
 	var fresh := {"chamber": 1, "mag": c.capacity - 1, "heat": 0.0, "foul": 0.0, "shots": 0, "stop": "", "causes": []}
@@ -181,6 +192,11 @@ func pull() -> Dictionary:
 		out["empty"] = int(state["mag"]) == 0
 		return out
 	if _fails("pin"):
+		if next_round:                      # the next pull brings up a fresh one
+			state["chamber"] = 1 if int(state["mag"]) > 0 else 0
+			state["mag"] = maxi(0, int(state["mag"]) - 1)
+			out["dud"] = true
+			return out
 		out["stop"] = _stop("no_fire", "pin")
 		return out
 	out["shot"] = true
@@ -215,12 +231,17 @@ func _stop(id: String, step: String) -> String:
 	return id
 
 func clear_time() -> float:
+	if free_left > 0:
+		return 0.15
+	if clear_s > 0.0:
+		return clear_s
 	return float(STOPPAGES.get(state["stop"], {}).get("time", 0.0)) * handling_scale() * clear_mult
 
 ## The stoppage is worked out of the gun: the stuck round is lost, the next one goes in.
 func clear() -> void:
 	if not jammed():
 		return
+	free_left = maxi(0, free_left - 1)
 	if state["stop"] in ["no_fire", "double_feed"]:
 		state["chamber"] = 0
 	state["stop"] = ""
@@ -257,6 +278,7 @@ func can_reload() -> bool:
 	return not jammed() and (int(state["mag"]) < full_mag() or int(state["chamber"]) == 0)
 
 func reload() -> void:
+	free_left = free_clears
 	state["mag"] = full_mag()
 	if int(state["chamber"]) == 0:
 		state["mag"] = capacity - 1
@@ -269,6 +291,8 @@ func clean() -> void:
 func tick(delta: float) -> void:
 	state["heat"] = float(state["heat"]) * pow(2.0, -delta * cool_mult / 14.0) - (bleed_s * delta if since < 1.0 else 0.0)
 	since += delta
+	if kicks_clear and state["stop"] == "stovepipe" and since > 0.3:
+		clear()
 	if foul_s > 0.0 and since > 5.0:
 		state["foul"] = maxf(0.0, float(state["foul"]) - foul_s * delta)
 	if float(state["heat"]) < 0.5:

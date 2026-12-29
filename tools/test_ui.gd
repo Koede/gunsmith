@@ -369,6 +369,68 @@ func _saves(bench: Node) -> void:
 
 ## Every part has a picture, and parts offered in the same slot do not share a drawing.
 ## To the range and back: fire a string, run dry, reload, jam, clear, change the target, go home.
+## Parts that do something of their own at the range.
+func _tricks(bench: Node) -> void:
+	var r := await _with(bench, "rcv_ridge_r1", ["lsr_green_beam", "trg_charge_release"])
+	var u: GunCycle = r.units[0]
+	r.mode = "semi"
+	var had := u.rounds()
+	r.press_fire()
+	for k in 30:
+		r._process(0.05)
+	_check(u.rounds() == had and r.charged_by() == 1.0, "a charge trigger waits while it is held")
+	r.release_fire()
+	r._process(0.02)
+	_check(u.rounds() == had - 1 and r._pending[0]["dmg"] > 33.0 if not r._pending.is_empty() else u.rounds() == had - 1, "and fires harder when it is let go")
+	r.press_fire()
+	r.release_fire(true)
+	r._process(1.0)
+	_check(u.rounds() == had - 1, "a cancelled pull does nothing")
+	_check(r.tricks.lasers.size() == 1, "one laser, one dot")
+	_check(is_equal_approx(r.tricks.ends_at(r.eye(), Vector3(0, tan(atan2(FiringRange.TARGET_Y - r.eye().y, 25.0)), -1).normalized()).z, -25.0), "the dot lies on the target")
+	_check(absf(r.tricks.ends_at(r.eye(), Vector3(1, 0, -1).normalized()).x - FiringRange.LANE_HALF) < 0.01, "or on the wall")
+	r.leave()
+	await _frames(2)
+	r = await _with(bench, "rcv_arbiter_marksman", ["ejp_case_catcher"])
+	u = r.units[0]
+	had = u.rounds()
+	for i in 10:
+		if u.jammed():
+			u.clear()
+		r.tricks.shot(u, "", Vector3.ZERO, Vector2.ZERO)
+		u.state["mag"] = int(u.state["mag"]) - 1
+	_check(u.rounds() == had - 9, "the case catcher gives one of ten back (%d of %d)" % [u.rounds(), had])
+	r.leave()
+	await _frames(2)
+	r = await _with(bench, "rcv_snub_wheel", [])
+	u = r.units[0]
+	had = u.rounds()
+	u.stats = u.stats.duplicate()
+	u.stats["reliability"] = -100.0
+	var got := u.pull()
+	_check(got.get("dud", false) and not u.jammed() and u.rounds() == had - 1, "a revolver turns past a dud")
+	r.leave()
+	await _frames(2)
+	_check(Words.later(PartDB.get_part("mz_wirecutter_bayonet")) and not Words.later(PartDB.get_part("lsr_green_beam")), "a part says when its special effect is not in the game")
+
+func _with(bench: Node, receiver: String, ids: Array) -> FiringRange:
+	bench.build = Build.for_receiver(receiver)
+	Autofill.fill(bench.build)
+	for id in ids:
+		var rec := PartDB.get_part(id)
+		var done := false
+		for n in bench.build.all_nodes():
+			for s in bench.build.slots_of_node(n):
+				if not done and s["offer"].get("type", "") == rec["fits"]["type"] and Validator.can_install(bench.build, n, s, id)["ok"]:
+					bench.build.install(n, s["key"], id)
+					done = true
+		_check(done, "%s goes on %s" % [id, receiver])
+	bench.selected_path = []
+	bench._rebuild()
+	bench.open_range()
+	await _frames(2)
+	return bench.range_scene
+
 ## Trying another receiver keeps what fits, brings shelved parts back, and always leaves a gun that fires.
 func _receivers(bench: Node) -> void:
 	bench._apply_preset("carbine")
@@ -776,6 +838,7 @@ func _run() -> void:
 	await _desktop_cards(bench)
 	_saves(bench)
 	await _range(bench)
+	await _tricks(bench)
 	await _phone(bench)
 	_pictures()
 	print("failures: %d" % failures)

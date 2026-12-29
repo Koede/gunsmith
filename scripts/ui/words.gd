@@ -145,6 +145,10 @@ const _STATES := {
 }
 const _OPS := {"gte": ">=", "lte": "<=", "gt": ">", "lt": "<", "eq": "=", "ne": "!="}
 
+## The catalog puts this part's special effect off, and nothing here makes up for it.
+static func later(rec: Dictionary) -> bool:
+	return rec.get("deferred", []).any(func(d): return String(d).begins_with("deferred:")) and not rec["id"] in RangeTricks.WORKS
+
 ## A modifier's runtime condition: "when shouldered", "from shot 4 of a string".
 static func state(s: Dictionary) -> String:
 	var out := []

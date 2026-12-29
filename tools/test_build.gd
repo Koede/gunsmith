@@ -31,7 +31,7 @@ func _moments() -> void:
 const KNOWN := ["shot_in_string", "shot_even", "string_s", "since_shot_s", "first_after", "burst_chain", "mode", "hip", "ads_s", "target_held_s", "sight", "zoom",
 	"warm_s", "range_band", "range_m", "braced", "cover_rest", "deployed", "stance", "still_s", "indoors", "heat", "mag_fill", "foul_band", "part_shots",
 	"part_reloads", "hit_streak", "hit_class", "target_moving", "target_switch", "hands", "light_level", "nv", "load_power", "cal_family", "link", "linked_fire",
-	"fold", "rail_attachments", "attach_mass_kg"]
+	"fold", "rail_attachments", "attach_mass_kg", "charged"]
 
 func check(cond: bool, msg: String) -> void:
 	print(("PASS  " if cond else "FAIL  ") + msg)
