@@ -107,7 +107,7 @@ const _STATES := {
 	"ads_s=<=": "in the first %s s on the sights", "ads_s=>=": "after %s s on the sights", "action=half_charge": "after a half charge",
 	"attach_mass_kg=>": "with over %s kg of add-ons", "backdrop=busy": "against a busy background", "backup_deployed=true": "with the backup sight up",
 	"battery=dead": "with a dead battery", "beat_gap_s=<=": "when you fire on the beat", "beat_shots==": "every %s shots on the beat",
-	"braced=true": "when shouldered", "braced=false": "when not shouldered", "burst_chain=>=": "after %s bursts in a row",
+	"braced=true": "when braced", "braced=false": "when not braced", "burst_chain=>=": "after %s bursts in a row",
 	"cal_family=mag": "with magnum ammo", "cam_family_match=false": "with ammo it is not set for", "charged=true": "when charged",
 	"cocked=false": "when not cocked", "cover=light": "through light cover", "cover_rest=true": "when rested on cover",
 	"deployed=true": "when deployed", "dual_wield=true": "with one in each hand", "event=drop_hard": "after a hard drop",
@@ -117,11 +117,11 @@ const _STATES := {
 	"heat=<": "below %s heat", "hip=true": "from the hip", "hit_class=barrier": "against barriers", "hit_class=target": "on a target hit",
 	"hit_streak=>=": "after %s hits in a row", "indoors=true": "indoors", "jammed=true": "when jammed",
 	"ladder_match=true": "with the ladder set to the range", "light_level=day": "by day", "light_level=dim": "in dim light",
-	"light_level=dusk": "at dusk", "light_level=night": "at night", "link=both": "with both magazines linked",
+	"light_level=dusk": "at dusk", "light_level=night": "at night", "link=both": "when both barrels fire together",
 	"linked_fire=true": "when both barrels fire together", "load_power=hot": "with hot loads", "load_power=hush": "with quiet loads",
 	"mag_fill=>=": "while the magazine is over %s%% full", "mag_fill=<": "while the magazine is under %s%% full",
 	"mode=auto": "in full auto", "mode=burst": "in bursts", "mode=semi": "in semi auto", "moving=true": "on the move",
-	"nv=true": "with night vision", "part_reloads=>=": "after %s reloads", "part_shots=>=": "after %s shots",
+	"nv=true": "with night vision", "part_reloads=>=": "from reload %s on", "part_shots=>=": "from shot %s on",
 	"part_shots=<=": "for its first %s shots", "pinged=true": "after a ping", "polarity_match=true": "with the right polarity",
 	"rail_attachments=>=": "with %s or more rail add-ons", "range_band=close": "up close", "range_band=mid": "at middle range",
 	"range_band=long": "at long range", "range_m=<=": "within %s m", "range_marked=true": "on a marked range",
@@ -176,6 +176,8 @@ static func when(w) -> String:
 			l = [l]
 		if not l.is_empty():
 			out.append(pair[1] % pair[2].join(l.map(func(t): return tag(t))))
+	if out.size() == 1 and out[0].ends_with(" a mounted gun"):
+		return "when mounted" if out[0].begins_with("with ") else "when not mounted"
 	return ", ".join(out)
 
 ## One modifier as a line: "Recoil -20%  when shouldered".

@@ -268,3 +268,12 @@ func _test_ammo_and_units() -> void:
 	var bolt := _filled("rcv_willow_hunter")
 	check(Validator.can_install(bolt, bolt.root, bolt.slot_for(bolt.root, "charging_handle"), "chg_acorn_knob")["ok"], "a knob goes on a bolt gun")
 	check(not Validator.can_install(bolt, bolt.root, bolt.slot_for(bolt.root, "charging_handle"), "chg_standard_t_latch")["ok"], "a rifle latch does not")
+	# --- the shelf: a part goes back to the very place it came from
+	var shelf := _filled("rcv_longwatch_sniper")
+	var moved := []
+	for n in shelf.all_nodes().slice(1):
+		var home := shelf.path_of(n["uid"])
+		shelf.remove(shelf.node_at(home.slice(0, -1)), home[-1])
+		if shelf.put_back(shelf.stash.size() - 1) != home:
+			moved.append(home)
+	check(moved.is_empty() and shelf.stash.is_empty(), "parts taken off go back where they were %s" % [moved])

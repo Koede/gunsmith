@@ -73,6 +73,8 @@ var part_grid: TouchList
 var build_grid: TouchList
 var info: RichTextLabel
 var info_page: ScrollContainer
+var _info_from := Vector2.ZERO          # where the finger came down on it
+var _info_swiped := false
 var note: RichTextLabel
 var status: RichTextLabel
 var finish_opt: OptionButton
@@ -249,6 +251,7 @@ func _make_environment() -> void:
 	var fm := ShaderMaterial.new()
 	fm.shader = Shader.new()
 	fm.shader.code = MAT_SHADER
+	fm.render_priority = -10                # under the see-through shells of the x-ray view
 	floor_mi.material_override = fm
 	add_child(floor_mi)
 	cam = Camera3D.new()
@@ -297,6 +300,11 @@ func _build_ui() -> void:
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info.mouse_filter = Control.MOUSE_FILTER_PASS      # a finger on the text scrolls the page
 	info.meta_clicked.connect(_on_info_link)
+	info.gui_input.connect(func(ev):
+		if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT:
+			if ev.pressed:
+				_info_from = ev.global_position
+			_info_swiped = ev.global_position.distance_to(_info_from) > 10.0)
 	info_page = ScrollContainer.new()
 	info_page.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	info_page.custom_minimum_size = Vector2(0, 120)
@@ -417,7 +425,7 @@ func _build_ui() -> void:
 	status.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(status)
 	get_viewport().size_changed.connect(_layout)
-	_say("Tap a slot below, or a part of the gun.")
+	_say("Pick a slot, or tap a part of the gun.")
 
 func _button(text: String, cb: Callable) -> Button:
 	var b := Button.new()
@@ -683,7 +691,7 @@ func _add_check(parent: Control, text: String, val: bool, cb: Callable) -> void:
 # --- undo ---------------------------------------------------------------------------------
 
 func _remember() -> void:
-	_undo_stack.append({"stash": build.stash.map(func(e): return {"tree": build.to_dict(e["node"]), "reason": e["reason"]}), "tree": build.to_dict(), "finish": build.default_finish, "path": selected_path, "preset": _preset_index})
+	_undo_stack.append({"stash": build.stash.map(func(e): return {"tree": build.to_dict(e["node"]), "reason": e["reason"], "path": e.get("path", [])}), "tree": build.to_dict(), "finish": build.default_finish, "path": selected_path, "preset": _preset_index})
 	if _undo_stack.size() > 40:
 		_undo_stack.pop_front()
 
@@ -693,7 +701,7 @@ func undo() -> void:
 	var u: Dictionary = _undo_stack.pop_back()
 	build = Build.new()
 	build.root = build.from_dict(u["tree"])
-	build.stash = u["stash"].map(func(e): return {"node": build.from_dict(e["tree"]), "reason": e["reason"]})
+	build.stash = u["stash"].map(func(e): return {"node": build.from_dict(e["tree"]), "reason": e["reason"], "path": e["path"]})
 	build.default_finish = u["finish"]
 	selected_path = u["path"]
 	_preset_index = u["preset"]
@@ -708,7 +716,7 @@ func open_preset(i: int) -> void:
 	_rebuild()
 	_frame_build()
 	build_grid.redraw_all()
-	_say("[b]%s[/b]\nTap a slot, or a part of the gun." % presets[i]["name"])
+	_say("[b]%s[/b]\nPick a slot, or tap a part of the gun." % presets[i]["name"])
 
 func _say(text: String) -> void:
 	note.text = text
@@ -748,6 +756,8 @@ func _set_all_finish(fid: String) -> void:
 	build.default_finish = fid
 	for n in build.all_nodes():
 		n["finish"] = fid
+	for e in build.stash:
+		build.walk(func(n, _p): n["finish"] = fid, e["node"])
 
 func _node_at(path: Array) -> Dictionary:
 	return build.node_at(path)
@@ -1308,8 +1318,8 @@ func _shelf_text() -> String:
 	return t
 
 func _on_info_link(meta) -> void:
-	if not String(meta).begins_with("shelf:"):
-		return
+	if not String(meta).begins_with("shelf:") or _info_swiped:
+		return                     # the text follows the finger, so the end of a swipe looks like a tap on the link
 	var i := int(String(meta).get_slice(":", 1))
 	if i >= build.stash.size():
 		return
@@ -1346,7 +1356,10 @@ func _update_status() -> void:
 	var names := Validator.usable_calibers(build, null).map(func(c): return PartDB.calibers.get(c, {}).get("name", c))
 	lines.append("%s kg  ·  %s" % [Words.number(build.total_weight()), "No ammo" if names.is_empty() else ", ".join(names.slice(0, 2)) + (" +%d" % (names.size() - 2) if names.size() > 2 else "")])
 	if st.has("damage") and not st.has("_dormant"):
-		lines.append("Damage %s  ·  %s  ·  Spread %s  ·  Recoil %d  ·  %d rounds  ·  Handling %d" % [Words.value("damage", st["damage"]), Words.value("fire_rate", st["fire_rate"]), Words.value("spread", st["spread"]), st["recoil_v"], st["magazine_size"], st["handling"]])
+		if compact and _free.size.x < 380.0:
+			lines.append("Damage %s  ·  Spread %s  ·  Recoil %d" % [Words.value("damage", st["damage"]), Words.number(snappedf(st["spread"], 0.1)), st["recoil_v"]])
+		else:
+			lines.append("Damage %s  ·  %s  ·  Spread %s  ·  Recoil %d  ·  %d rounds  ·  Handling %d" % [Words.value("damage", st["damage"]), Words.value("fire_rate", st["fire_rate"]), Words.value("spread", st["spread"]), st["recoil_v"], st["magazine_size"], st["handling"]])
 	status.text = "\n".join(lines)
 
 # --- camera / input -----------------------------------------------------------------------------
@@ -1363,18 +1376,23 @@ func _build_box() -> AABB:
 			first = false
 	return aabb
 
+## Where on the screen the point the camera turns around sits: the middle of what the panels leave free.
+func _view_centre() -> Vector2:
+	return _free.get_center() + (Vector2(0, 18) if compact else Vector2.ZERO)
+
 ## Camera distance that shows all of the gun.
 func _fit_dist(aabb: AABB) -> float:
 	# how far back until every corner of the gun's box falls inside the free part of the screen
 	var vs := _logical_size()
 	var t := tan(deg_to_rad(cam.fov * 0.5)) / maxf(vs.y, 1.0)          # half the view's height, per px of the screen
 	var tx := t * maxf(_free.size.x - 16.0, 60.0)
-	var ty := t * maxf(_free.size.y - (50.0 if compact else 0.0), 60.0)
+	var ty := t * maxf(_free.size.y - (56.0 if compact else 0.0), 60.0)
 	var view := Basis.from_euler(Vector3(deg_to_rad(-pitch), deg_to_rad(yaw), 0)).inverse()
+	var shift := (_view_centre() - vs * 0.5) * 2.0 * t                # the camera steps aside by this much, so near corners move further
 	var d := 0.0
 	for i in 8:
 		var c := view * (aabb.get_endpoint(i) - aabb.get_center())
-		d = maxf(d, c.z + maxf(absf(c.x) / tx, absf(c.y) / ty))
+		d = maxf(d, c.z + maxf(absf(c.x + shift.x * c.z) / tx, absf(c.y - shift.y * c.z) / ty))
 	return clampf(d, 0.3, 8.0)
 
 func _frame_build() -> void:
@@ -1615,7 +1633,7 @@ func _process(delta: float) -> void:
 	# keep the point the camera turns around in the middle of the free part of the screen
 	var vs := _logical_size()
 	var per_px := 2.0 * dist * tan(deg_to_rad(cam.fov * 0.5)) / maxf(vs.y, 1.0)
-	var off := (_free.get_center() + (Vector2(0, 18) if compact else Vector2.ZERO) - vs * 0.5) * per_px
+	var off := (_view_centre() - vs * 0.5) * per_px
 	cam.h_offset = -off.x
 	cam.v_offset = off.y
 	if animate:

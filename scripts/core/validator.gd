@@ -236,7 +236,7 @@ static func can_install(build: Build, parent_node: Dictionary, slot: Dictionary,
 			if _scope_tags(build, pm, parent_node, r["scope"], old_uid, cand_tags).has(r["tag"]):
 				hit = true
 		if not hit:
-			_issue(res, "REQUIRES_MISSING", "requires_missing", {"tag": " or ".join(any.map(func(x): return _norm(x, def_scope)["tag"])), "scope": def_scope}, true)
+			_issue(res, "REQUIRES_MISSING", "requires_missing", {"tag": " or ".join(any.map(func(x): return _norm(x, def_scope)["tag"])), "scope": _norm(any[0], def_scope)["scope"]}, true)
 	for e in part.get("forbids", []):
 		var r := _norm(e, def_scope)
 		var tags := _scope_tags(build, pm, parent_node, r["scope"], old_uid, cand_tags)

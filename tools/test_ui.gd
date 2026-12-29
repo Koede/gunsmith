@@ -72,6 +72,15 @@ func _finger(prev: Vector2, pos: Vector2, pressed: bool, drag: bool) -> void:
 	root.push_input(m, true)
 	await process_frame
 
+## A finger down and up on the details text, moved in between or not.
+func _swipe_info(bench: Node, moved: bool) -> void:
+	for pressed in [true, false]:
+		var ev := InputEventMouseButton.new()
+		ev.button_index = MOUSE_BUTTON_LEFT
+		ev.pressed = pressed
+		ev.global_position = Vector2(60, 600.0 - (90.0 if moved and not pressed else 0.0))
+		bench.info.gui_input.emit(ev)
+
 func _card(bench: Node, state: int) -> int:
 	for i in bench._shown.size():
 		if bench._shown[i]["state"] == state and not bench._shown[i]["current"]:
@@ -197,6 +206,11 @@ func _phone(bench: Node) -> void:
 	bench.selected_path = ["grip"]
 	bench._on_remove()
 	bench.show_tab("Details")
+	await _frames(3)
+	_swipe_info(bench, true)
+	bench._on_info_link("shelf:0")
+	_check(bench.build.stash.size() == 1, "a swipe that starts on its name leaves it there")
+	_swipe_info(bench, false)
 	_check(bench.build.stash.size() == 1 and bench.info.text.contains("[url=shelf:0]"), "a part taken off waits in Details")
 	bench._on_info_link("shelf:0")
 	await _frames(2)
@@ -210,7 +224,7 @@ func _phone(bench: Node) -> void:
 	var other: String = bench.build.default_finish
 	bench.undo()
 	_check(other != fin and bench.build.default_finish == fin and bench.finish_opt.get_item_metadata(bench.finish_opt.selected) == fin, "Undo brings the old finish back")
-	# held sideways
+	# held sideways, no gun runs off its half of the screen
 	root.size = Vector2i(820, 380)
 	bench.force_size = Vector2(820, 380)
 	bench._layout()
@@ -223,6 +237,19 @@ func _phone(bench: Node) -> void:
 	bench._layout()
 	await _frames(3)
 	_check(bench.compact and bench._sheet.position.x >= 412, "so it does on a phone that is over 900 wide")
+	var cut := []
+	for p in bench.presets.filter(func(x): return not x.has("tree")):
+		bench._apply_preset(p["id"])
+		bench._rebuild()
+		bench._frame_build()
+		await _frames(2)
+		var whole: AABB = bench._build_box()
+		for k in 8:
+			var q: Vector2 = bench.cam.unproject_position(whole.get_endpoint(k))
+			if q.x < -1.0 or q.x > bench._free.end.x + 1.0 or q.y < 0.0:
+				cut.append(p["id"])
+				break
+	_check(cut.is_empty(), "no gun runs off its half of the screen %s" % [cut])
 
 ## Every part has a picture, and parts offered in the same slot do not share a drawing.
 func _pictures() -> void:
