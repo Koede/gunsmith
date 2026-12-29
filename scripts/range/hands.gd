@@ -417,8 +417,8 @@ func _cone(pile: Dictionary, a: Vector3, b: Vector3) -> void:
 # ---------------------------------------------------------------- moving them
 
 ## Called every frame after the gun has been posed. `what` is the action the range is busy with, `f` how far it is (0 to 1),
-## `cycling` that the action is being worked by hand after a shot, `rack` that the reload ends with the handle.
-func pose(delta: float, what: String, f: float, cycling: bool, rack: bool) -> void:
+## `cycling` that the action is being worked by hand after a shot, `rounds` how many go in one by one, `rack` that the reload ends with the handle.
+func pose(delta: float, what: String, f: float, cycling: bool, rounds: int, rack: bool) -> void:
 	var to_l := Vector3.ZERO
 	var to_r := Vector3.ZERO
 	var fast_l := 16.0
@@ -428,6 +428,11 @@ func pose(delta: float, what: String, f: float, cycling: bool, rack: bool) -> vo
 		feed = Vector3(feed.x, minf(feed.y, -0.055), -0.03)
 	var on_knob := false
 	match what:
+		"reload" when rounds > 0:                              # to the pouch and back for each of them
+			if f > 0.05 and f < 0.82:
+				var k := clampf((f - 0.18) / 0.62, 0.0, 0.999) * rounds
+				to_l = feed + Vector3(-0.02, -0.012 - 0.09 * absf(cos(PI * fposmod(k - 0.1, 1.0))), 0.0) - grab["left"]
+				fast_l = 26.0
 		"reload":
 			if f < 0.74 or not rack:
 				if f > 0.05 and f < 0.78:

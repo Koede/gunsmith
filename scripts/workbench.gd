@@ -2218,12 +2218,15 @@ func _sample(keys: Array, t: float) -> float:
 			return lerpf(keys[i][1], keys[i + 1][1], f)
 	return keys[keys.size() - 1][1]
 
-func _apply_animation() -> void:
+## `still`: parts that stay as they are. The range moves only what a shot moves; the bench shows everything that can.
+func _apply_animation(still := {}) -> void:
 	for g in _animated:
-		if not is_instance_valid(g):
+		if not is_instance_valid(g) or still.has(g):
 			continue
 		var a: Dictionary = g.get_meta("anim")
 		var v := _sample(a.get("keys", []), anim_t)
+		if anim_t > 0.6 and g.name == &"cylinder":        # it goes on to the next chamber, not back to the last one
+			v = 1.0
 		var rest: Vector3 = g.get_meta("rest")
 		var axis: Vector3 = a.get("axis", Vector3.RIGHT)
 		if a.get("type", "slide") == "slide":

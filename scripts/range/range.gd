@@ -21,6 +21,8 @@ const LIT := {"Day": 1.0, "Dusk": 0.30, "Night": 0.035}
 const STRING_GAP := 2.0                 # seconds without a shot that end a string (D-231)
 const PAPER := "res://content/base/range/paper.res"
 const SEE_THROUGH := ["glass", "lens_coat", "screen", "hole"]
+## What the bench moves to show that it can, and no shot does: sights that fold, safeties, stocks that fold or slide.
+const NO_SHOT_MOVES := ["optic", "selector", "grip", "bolt_release", "fold", "lid", "rods", "comb", "ladder", "mode_toggle", "mute_dial", "dial", "selector_drum", "barrel_lever", "hinge_latch", "mag_paddle"]
 
 var bench: Node
 var build: Build
@@ -64,6 +66,12 @@ var _clock := 0.0
 var action := {}
 var _cycle_t := -1.0                   # the action moving after a shot, 0..1
 var _cycle_time := 0.1
+var _still := {}                       # moving parts of the model that keep still here
+var _racked := 2                       # sounds of a hand-worked action that have been heard: open, shut
+var _lift := 0.0                       # 0..1, how far the gun is held up where the hands work
+var _heft := 1.0                       # 0.75 for the smallest round to 1.75 for the biggest: how much of everything a shot is
+var _hit_t := -9.0                     # when a bullet last hit something
+var _smoke: Array = []
 
 # string
 var shots: Array = []                  # {"at": Vector2 cm from the middle, "hit": bool, "score": n, "t": s, "shot": n}
@@ -249,6 +257,14 @@ func _load_gun() -> void:
 		modes = ["semi"]
 	mode = modes[-1] if modes.size() == 1 else modes[0]
 	sight = _find_sight()
+	_still.clear()
+	for g in bench._animated:
+		var of: Node = g
+		while of != null and not of.has_meta("part_id"):
+			of = of.get_parent()
+		var cat: String = PartDB.get_part(of.get_meta("part_id", "")).get("category", "") if of != null else ""
+		if cat in NO_SHOT_MOVES or String(g.name) in NO_SHOT_MOVES or cat == "stock" and g.name == &"slide":
+			_still[g] = true
 	tricks = RangeTricks.new()
 	tricks.range_node = self
 	add_child(tricks)
@@ -1062,7 +1078,14 @@ func press_fire() -> void:
 		say(why)
 		fire_held = false
 		return
+	if action.get("name", "") == "load" and action["t"] < action["time"] * 0.6 and units.any(func(u): return u.rounds() > 0):
+		action = {}                              # this round is not in yet: the gun comes down at once
+		sfx.play("click", -12.0, 0.8)
+		fire_held = false
+		return
 	if not action.is_empty():                   # no burst that goes off by itself when the hands are done
+		if action["time"] - action["t"] < 0.25 and mode != "burst" and tricks.charge.is_empty():
+			_tapped = 0.4                       # but a tap that came a moment early counts
 		return
 	if not tricks.charge.is_empty() and (tricks.charge["mode"] == mode or mode == "manual" and int(tricks.charge["rounds"]) == 1):
 		_charging = _clock                  # fires when it is let go
@@ -1163,8 +1186,7 @@ func _try_fire() -> bool:
 		_cycle_t = 0.0
 		var hand: bool = mode == "manual" and not units[0].layout in ["revolver", "break_action"]
 		_cycle_time = every * 0.92 if hand else clampf(every * 0.95, 0.05, 0.14)
-		if hand and stop == "" and units[0].rounds() > 0:
-			sfx.play("rack", -12.0, 0.9)
+		_racked = 0 if hand and stop == "" else 2
 	elif stop == "":
 		if link == "In turn":
 			_turn = turn[0] + 1
@@ -1235,14 +1257,18 @@ func _shot(i: int, u: GunCycle, last: bool) -> void:
 	climb_v += Vector2(randf_range(-1.0, 1.0) * rh * 0.55, rv * 0.95)
 	look += Vector2(randf_range(-0.3, 0.3) * rh * 0.02, rv * 0.009)       # the part the shooter has to pull back down
 	kick = minf(1.0, kick + 0.35 + rv * 0.012)
+	_heft = clampf(sqrt(float(u.stats.get("damage", 30.0)) / 30.0), 0.75, 1.75)
+	if _heft > 1.25 and not u.suppressed and _clock - _last_shot > 0.25:       # a big round rolls down the hall
+		sfx.play("boom", lerpf(-15.0, -6.0, (_heft - 1.25) * 2.0), 1.15)
+	_smoke_at(gun.global_transform * unit_info[i]["muzzle"], _heft * (0.5 if u.suppressed else 1.0))
 	var m: Vector3 = unit_info[i]["muzzle"]
 	tricks.shot(u, unit_info[i]["load"], gun.global_transform * m, at_)
 	_flash.position = m + Vector3(0.05, 0, 0)
-	_flash.scale = Vector3.ONE * u.flash * (0.6 if u.suppressed else 1.0) * randf_range(0.8, 1.25)
+	_flash.scale = Vector3.ONE * u.flash * minf(_heft * _heft, 1.35) * (0.6 if u.suppressed else 1.0) * randf_range(0.8, 1.25)
 	_flash.rotation = Vector3(randf() * TAU, PI * 0.5, 0)
 	_flash.visible = true
 	_flash_light.position = Vector3(0, 0.0, -1.0)
-	_flash_light.light_energy = (0.8 if u.suppressed else 3.0) * u.flash
+	_flash_light.light_energy = (0.8 if u.suppressed else 3.0) * u.flash * minf(_heft, 1.35)
 	for t in _torches:
 		if t["flash"] and lights != "Day":
 			t["node"].visible = true
@@ -1337,7 +1363,9 @@ func _land(b: Dictionary) -> void:
 			if target_kind == "Plates":
 				t["down"] = 1.0
 			break
-	if not hit:
+	if hit:
+		_hit_t = _clock
+	else:
 		_puff(p)
 	if b["shot"] == 0:
 		return
@@ -1405,6 +1433,41 @@ func _puff(p: Vector2) -> void:
 	mi.position = at
 	_puffs.append({"node": mi, "t": 0.0, "mat": m})
 
+static var _cloud: ImageTexture
+
+## A little smoke that hangs at the muzzle. Six clouds at most, used in turn.
+func _smoke_at(at: Vector3, big: float) -> void:
+	var s: Dictionary
+	if _smoke.size() < 6:
+		var mi := MeshInstance3D.new()
+		mi.mesh = QuadMesh.new()
+		mi.mesh.size = Vector2.ONE
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+		m.billboard_keep_scale = true
+		m.disable_fog = true
+		if _cloud == null:
+			_cloud = RangeTricks._glow()
+		m.albedo_texture = _cloud
+		mi.material_override = m
+		add_child(mi)
+		s = {"node": mi, "mat": m}
+	else:
+		s = _smoke.pop_front()
+	s.merge({"t": 0.0, "big": big, "at": at + Vector3(0, 0.05 * big, 0) - cam.global_transform.basis.z * 0.05}, true)
+	_smoke.append(s)
+
+func _move_smoke(delta: float) -> void:
+	for s in _smoke:
+		s["t"] += delta
+		var k: float = s["t"] / (0.55 * s["big"])
+		s["node"].visible = k < 1.0
+		s["node"].position = s["at"] + Vector3(0, 0.12 * s["t"], -0.25 * s["t"])
+		s["node"].scale = Vector3.ONE * (0.10 + 0.20 * sqrt(minf(k, 1.0))) * s["big"]
+		s["mat"].albedo_color = Color(0.92, 0.93, 0.94, lerpf(0.62, 0.28, ads) * maxf(0.0, 1.0 - k) * minf(1.0, 0.3 + s["big"] * 0.5)) * Color(LIT[lights], LIT[lights], LIT[lights], 1.0)
+
 func _flash_material() -> StandardMaterial3D:
 	var img := Image.create(64, 64, false, Image.FORMAT_RGBA8)
 	for y in 64:
@@ -1439,8 +1502,7 @@ func press_reload() -> void:
 			for u in units:
 				if u.jammed():
 					u.clear()
-					u.free_left = maxi(0, u.free_left - 1)
-			sfx.play("rack", -8.0))
+					u.free_left = maxi(0, u.free_left - 1))
 		return
 	var need := units.filter(func(u): return u.can_reload())
 	if need.is_empty():
@@ -1470,6 +1532,22 @@ func press_reload() -> void:
 		for u in need:
 			u.reload()
 		_reloaded(need))
+
+## How many rounds the hand puts in one after the other in this reload: a cylinder or a breech has no box to swap.
+func _by_hand() -> int:
+	var n := 0
+	for u in units:
+		if u.layout in ["revolver", "break_action"]:
+			n += u.capacity - u.rounds()
+	return mini(n, 8)
+
+## The empty cases of a cylinder or a breech fall out when it is opened.
+func _shake_out() -> void:
+	for k in _by_hand():
+		_throw_case(unit_info[0]["port"] + Vector3(randf() * 0.02, 0, 0), units[0])
+		if _held_cases < 0:
+			_cases[-1]["v"] = Vector3(randf_range(-0.3, 0.3), randf_range(-0.6, 0.1), randf_range(-0.2, 0.2))
+			_cases[-1]["delay"] = 0.0
 
 ## Cases that an ejector held back fall out with the reload.
 func _drop_cases() -> void:
@@ -1556,6 +1634,7 @@ func _process(delta: float) -> void:
 	_move_cases(delta)
 	_settle(delta)
 	_place_gun(delta)
+	_move_smoke(delta)
 	if not units.is_empty():
 		var first: int = _pulled()[0]
 		for i in units.size():
@@ -1569,11 +1648,22 @@ func _act(delta: float) -> void:
 	action["t"] += delta
 	var f: float = action["t"] / maxf(action["time"], 0.01)
 	if action["name"] == "reload":
-		for step in [[0.16, "mag"], [0.62, "mag"], [0.86, "rack"]]:
-			if f >= step[0] and action["beat"] < [0.16, 0.62, 0.86].find(step[0]) + 1:
+		var n := _by_hand()
+		for step in ([[0.16, "mag"], [0.62, "mag"], [0.86, "rack"]] if n == 0 else [[0.10, "rack"]] + range(n).map(func(k): return [0.18 + 0.62 * (k + 0.6) / n, "in"]) + [[0.86, "mag"]]).slice(action["beat"]):
+			if f < step[0]:
+				break
+			action["beat"] += 1
+			if step[1] == "in":
+				sfx.play("mag", -12.0, 1.3)
+			elif step[1] != "rack" or n > 0 or units[0].state["chamber"] == 0:
+				sfx.play(step[1], -8.0)
+			if n > 0 and action["beat"] == 1:
+				_shake_out()
+	elif action["name"] == "clear":
+		for at in [0.3, 0.7]:
+			if f >= at and action["beat"] < (1 if at < 0.5 else 2):
 				action["beat"] += 1
-				if step[1] != "rack" or units[0].state["chamber"] == 0:
-					sfx.play(step[1], -8.0)
+				sfx.play("rack", -8.0)
 	if f >= 1.0:
 		_touched()
 		var done: Callable = action["done"]
@@ -1655,7 +1745,7 @@ func _settle(delta: float) -> void:
 		climb_v += (-climb * 190.0 - climb_v * 21.0) * h
 		climb += climb_v * h
 		left_ -= h
-	kick = maxf(0.0, kick - delta * (4.0 + 4.0 * kick))
+	kick = maxf(0.0, kick - delta * (4.0 + 4.0 * kick) / pow(_heft, 1.6))
 	look.x = clampf(look.x, -28.0, 28.0)
 	look.y = clampf(look.y, -30.0, 24.0)
 	var want := 1.0 if ads_on and action.is_empty() and not (drill != null and drill.rec.get("hip_only", false)) else 0.0
@@ -1718,14 +1808,17 @@ func _place_gun(delta: float) -> void:
 	var e := smoothstep(0.0, 1.0, ads)
 	var at := hip.lerp(eye, e)
 	var tilt := Vector3.ZERO
-	at += Vector3(0, kick * 0.004, kick * lerpf(0.05, 0.03, e))
-	tilt.x += kick * lerpf(0.055, 0.012, e)
+	at += Vector3(0, kick * 0.004, kick * lerpf(0.05, 0.03, e)) * _heft
+	tilt.x += kick * lerpf(0.055, 0.012, e) * _heft * _heft
 	tilt += Vector3(sight.get("turn", Vector3.ZERO)) * e
 	at += Vector3(sin(_clock * 1.3) * 0.0015, sin(_clock * 2.1) * 0.002, 0) * (1.0 - e)
 	var anim := 0.0
 	if _cycle_t >= 0.0:
 		_cycle_t += delta / _cycle_time
 		anim = clampf(_cycle_t, 0.0, 1.0)
+		if _racked < 2 and anim >= [0.28, 0.62][_racked]:       # heard when it is seen: back, and home again
+			_racked += 1
+			sfx.play("mag" if _racked == 1 else "click", -9.0 if _racked == 1 else -5.0, 1.5 if _racked == 1 else 0.7)
 		if _cycle_t >= 1.0:
 			_cycle_t = -1.0
 			anim = 0.0
@@ -1734,33 +1827,43 @@ func _place_gun(delta: float) -> void:
 		tilt += Vector3(0.03, 0.05, 0.16) * w
 		at += Vector3(-0.015, 0.012, 0.0) * w
 	var bad := jammed_unit()
-	_show_stuck(bad)
+	_show_stuck(bad if action.get("name", "") != "clear" or action["t"] < action["time"] * 0.3 else null)
 	if _cycle_t < 0.0 and not units.is_empty():
 		if bad != null and bad.state["stop"] != "no_fire":
 			anim = 0.5
-		elif bad == null and mode != "manual" and units[0].rounds() == 0:
+		elif bad == null and mode != "manual" and units[0].rounds() == 0 and not units[0].layout in ["revolver", "break_action"]:
 			anim = 0.5                      # the action stays open on an empty magazine
 	if not action.is_empty():
 		var f: float = clampf(action["t"] / maxf(action["time"], 0.01), 0.0, 1.0)
-		var up := sin(PI * f)
-		tilt += Vector3(0.25, 0.35, 0.45) * smoothstep(0.0, 0.18, f) * (1.0 - smoothstep(0.82, 1.0, f))
-		at += Vector3(-0.05, 0.10, -0.12) * smoothstep(0.0, 1.0, minf(1.0, up * 2.2))        # up where the hands can be seen
+		_lift = move_toward(_lift, 1.0 if f < 0.82 or _more_to_load() else 0.0, delta / maxf(action["time"] * 0.18, 0.12))
+		var up := smoothstep(0.0, 1.0, _lift)
+		tilt += Vector3(0.25, 0.35, 0.45) * up
+		at += Vector3(-0.05, 0.10, -0.12) * up        # up where the hands can be seen
 		if action["name"] == "load":
 			tilt *= 0.7
 			at.y += sin(PI * f) * 0.006
 		elif action["name"] == "reload":
 			_move_feed(f)
 			if f > 0.84:
-				anim = 1.0 - (f - 0.84) / 0.16 if units[0].state["chamber"] == 0 else 0.0
+				anim = 0.0 if units[0].state["chamber"] != 0 or _by_hand() > 0 else 1.0 - (f - 0.84) / 0.16 if mode == "manual" else lerpf(0.5, 1.0, smoothstep(0.85, 0.93, f))
 		elif action["name"] == "clear":
-			anim = absf(sin(PI * 2.0 * f)) * 0.5
+			var dud: bool = bad != null and bad.state["stop"] == "no_fire"
+			anim = 0.5 * absf(sin(PI * 2.0 * f) if dud else cos(PI * 1.5 * f))       # from where the stoppage left it, and shut at the end
+	elif _lift > 0.0:                           # let go of halfway: down from where it was
+		_lift = move_toward(_lift, 0.0, delta / 0.2)
+		tilt += Vector3(0.25, 0.35, 0.45) * smoothstep(0.0, 1.0, _lift)
+		at += Vector3(-0.05, 0.10, -0.12) * smoothstep(0.0, 1.0, _lift)
 	rig.transform = Transform3D(Basis.from_euler(tilt), at)
 	_open_sight(ads > 0.6 and not scoped())
 	gun.visible = not ((scoped() or sight.get("gone", false)) and ads > 0.93)
 	hands.visible = gun.visible
 	bench.anim_t = anim
-	bench._apply_animation()
-	hands.pose(delta, action.get("name", ""), clampf(action["t"] / maxf(action["time"], 0.01), 0.0, 1.0) if not action.is_empty() else 0.0, _cycle_t >= 0.0 and mode == "manual", not units.is_empty() and int(units[0].state["chamber"]) == 0)
+	bench._apply_animation(_still)
+	hands.pose(delta, action.get("name", ""), clampf(action["t"] / maxf(action["time"], 0.01), 0.0, 1.0) if not action.is_empty() else 0.0, _cycle_t >= 0.0 and mode == "manual", _by_hand() if action.get("name", "") == "reload" else 0, not units.is_empty() and int(units[0].state["chamber"]) == 0)
+
+## Another round goes in after this one: the gun stays up.
+func _more_to_load() -> bool:
+	return action.get("name", "") == "load" and not _stop_loading and units.any(func(u): return u.loose() and u.full_mag() - int(u.state["mag"]) + 1 - int(u.state["chamber"]) > 1)
 
 ## The old feed goes down and out, the new one comes up and in.
 func _move_feed(f: float) -> void:
