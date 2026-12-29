@@ -1,19 +1,19 @@
-# Session notes (2026-12-27)
+# Session notes (2026-12-29)
 
 ## Where things stand
 
-- **Done:** one workbench with 1,121 parts (112 hand-made ones and 1,009 from the handoff catalog), each with its own model, on the handoff data model (build tree with fire units, validator with reasons and caliber chain, stats,
-  autofill, 92 calibers, 68 loads). 1,061 parts
-  are drawn by code in `scripts/models/`, 60 come from CAD.
-  Seven example builds and 103 receivers to start from. See `docs/parts-format.md` and `docs/BUILD_NOTES.md`.
-- **Done:** web build and phone touch controls (`tools/build_web.sh`).
-- **Done:** part picker with a picture of every part, on the lower half of a phone (`scripts/ui/`, `scripts/workbench.gd`).
-  After adding or changing a model, run `tools/bake_previews.gd` (needs a renderer) to refresh its picture.
+- **The bench:** 1,154 parts, each with its own model, on the handoff data model (build tree with fire units, validator with reasons and caliber chain, stats,
+  autofill, 92 calibers, 68 loads), 103 receivers and seven example builds to start from. Saved builds, build codes, a round picker, a shelf for
+  what came off, settings on parts that switch, five makers. Part picker with pictures, on the lower half of a phone. See `docs/parts-format.md` and `docs/BUILD_NOTES.md`.
+- **The range:** paper, plates, a runner and a table of things to break at 10 to 100 m; recoil, reloads, jams, heat and dirt; hands; several barrels fired together,
+  in turn or alone; day, dusk and night; resting on the counter; numbers that count only in some situations. See "Range" in `docs/BUILD_NOTES.md`.
+- **Web build:** `tools/build_web.sh`, about 22 MB to download. Never opened in a real browser by us: only the unpacking code (in node) and the packed game (on a desktop) are tested.
+- **After adding or changing** a model run `tools/bake_previews.gd` (needs a renderer); after adding parts `tools/assign_makers.py`; after changing a sound or the
+  paper `tools/bake_range.gd`.
 - **In review:** Hilt Forge, the energy blade workbench (pull request #6, `lightsaber/`).
-- **Done:** real models for all parts and an improvement pass over them, in 13 merged batches (list below).
-- **Next:** firing range scene, then recoil, hold, reload and jam animations. The first milestone in the handoff is "One gun,
-  end to end".
-- **Open:** whether look-alike detailed and catalog parts should be folded into one.
+- **Night of 28 December:** the owner asked for the gaps to be found and fixed all night, with new features and balance choices approved in advance. Pull requests #23
+  onwards are that night's work, one for each feature, so that any one can be taken back with `git revert -m 1 <merge>`.
+- **Not there yet:** wear and repair, wind and bullet drop, moving about, drills, weather.
 
 ## Model batches
 

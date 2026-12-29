@@ -7,6 +7,7 @@ const DIR := "res://content/base/previews/"
 const BG_MODEL := Color(0.27, 0.30, 0.35)
 const BG_SKETCH := Color(0.09, 0.13, 0.20)
 
+static var _one_a_frame := DisplayServer.get_name() != "headless"
 static var _pages := {}                # page number -> unpacked page
 static var _cells := {}                # part id -> texture
 static var _per_page := 96
@@ -28,6 +29,7 @@ static func _load() -> void:
 
 const KEEP_PAGES := 4                 # unpacked pages, about 16 MB each: a phone has no room for all of them
 const KEEP_CELLS := 320
+static var _unpacked_at := -1          # frame of the last unpacking
 
 static func _page(n: int) -> Image:
 	var img: Image = _pages.get(n)
@@ -47,7 +49,12 @@ static func _picture(rid: String) -> Texture2D:
 	_cells.erase(rid)
 	if tex == null:
 		var i: int = int(_index[rid]) % _per_page
-		var page := _page(int(_index[rid]) / _per_page)
+		var at: int = int(_index[rid]) / _per_page
+		if not _pages.has(at) and _one_a_frame:
+			if _unpacked_at == Engine.get_process_frames():
+				return null                          # unpacking takes a phone a tenth of a second: one page a frame
+			_unpacked_at = Engine.get_process_frames()
+		var page := _page(at)
 		if page.is_empty():
 			return null
 		var img := page.get_region(Rect2i(Vector2i(i % _cols, i / _cols) * Vector2i(_cell), Vector2i(_cell)))
@@ -76,6 +83,9 @@ static func draw(ci: CanvasItem, id: String, rect: Rect2, dim := 1.0, with_mark 
 		return
 	var tex := _picture(rid)
 	if tex == null:
+		var tree := Engine.get_main_loop() as SceneTree
+		if tree != null and not tree.process_frame.is_connected(ci.queue_redraw):
+			tree.process_frame.connect(ci.queue_redraw, CONNECT_ONE_SHOT)
 		return
 	ci.set_meta("picture", tex)
 	var k := minf(rect.size.x / _cell.x, rect.size.y / _cell.y)
