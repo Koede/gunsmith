@@ -402,7 +402,7 @@ static func mag_magnum_cylinder(d: Draw) -> void:
 # Magpie cylinder: five chambers as long as a shell, flutes on the front half only, a white band where the step for pistol rounds is.
 static func mag_magpie_cylinder(d: Draw) -> void:
 	d.move("cylinder", "rotate", Vector3(1, 0, 0), 72, Vector3.ZERO, M.RISE)
-	d.z("steel_dark").turn([-30, 0, -30, 20.5, -29, 21.4, 28, 21.4, 30.6, 19, 30.6, 0], 0, 0, 40)
+	d.z("metal").turn([-30, 0, -30, 20.5, -29, 21.4, 28, 21.4, 30.6, 19, 30.6, 0], 0, 0, 40)
 	d.z("nickel").tube(-6, -3, 21.9, 20)
 	for i in 5:
 		var a := PI / 2 + i * TAU / 5

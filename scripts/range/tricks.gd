@@ -167,7 +167,7 @@ func ends_at(from: Vector3, dir: Vector3) -> Vector3:
 		var on := from + dir * ((g.distance + from.z) / -dir.z)
 		for t in g._targets:
 			var off := Vector2(on.x - t["x"], on.y - t["y"])
-			if t["down"] <= 0.0 and (absf(off.x) < 0.3 and absf(off.y) < 0.4 if g.target_kind == "Paper" else off.length() < t["r"]):
+			if t["down"] <= 0.0 and (absf(off.x) < 0.3 * g.big() and absf(off.y) < 0.4 * g.big() if g.target_kind == "Paper" else off.length() < t["r"]):
 				return on
 	var far := 108.0
 	if absf(dir.x) > 1e-5:

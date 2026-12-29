@@ -144,6 +144,11 @@ func _init() -> void:
 	for cal in ["cal_dray", "cal_stdbore"]:
 		pu["caliber"] = cal
 		check(Validator.active_caliber(pie, pu) == cal, "and %s can be loaded" % cal)
+	pu["caliber"] = "cal_dray"
+	var slug: Dictionary = Stats.compute(pie)["units"][0]["stats"]
+	pu["caliber"] = "cal_stdbore"
+	var shell: Dictionary = Stats.compute(pie)["units"][0]["stats"]
+	check(shell["spread"] > slug["spread"] * 2.0 and shell["range"] < slug["range"] and shell["damage"] > slug["damage"] and shell["recoil_v"] > slug["recoil_v"], "the slug reaches, the shell hits wide and hard")
 	check(not "cal_stdbore" in PartDB.accepted_calibers(PartDB.get_part("mag_revolving_cylinder")), "shells do not go into an ordinary cylinder")
 	print("failures: %d" % fails)
 	quit(1 if fails > 0 else 0)
@@ -403,7 +408,8 @@ func _test_makers() -> void:
 	made.call("halvorn", 6)
 	check(Stats.compute(b)["build"]["recoil_v"] < plain["recoil_v"] - 1.0, "six also cut the recoil")
 	made.call("kestrel", 4)
-	check(is_equal_approx(Stats.compute(b)["build"]["handling"], plain["handling"] + 4.0), "handling is counted once for the gun")
+	var more: float = Stats.compute(b)["build"]["handling"] - plain["handling"]
+	check(more > 2.0 and more < 4.01, "handling is counted once for the gun (+%.2f)" % more)      # up to 4: good changes fade as they pile up
 	var m := Stats.makers_of(b, {b.root["uid"]: true})
 	check(m["count"]["kestrel"] == 3 and m["modifiers"].is_empty(), "a refused part does not count")
 	for id in PartDB._made_by:

@@ -119,6 +119,18 @@
     "op": "add",
     "value": 3,
     "label": "Paddle Selector"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 2.5,
+    "label": "Paddle Selector"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 1.5,
+    "label": "Paddle Selector"
    }
   ],
   "handling": {

@@ -595,8 +595,6 @@
    "class:revolver",
    "cycle:manual",
    "cyl:long",
-   "fam:pistol",
-   "fam:shot",
    "feed:cylinder",
    "feed:internal",
    "hammer_fired",

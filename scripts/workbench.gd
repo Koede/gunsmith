@@ -709,6 +709,7 @@ func _make_options_page() -> void:
 	rv.add_child(_paint_row)
 	finish_opt = OptionButton.new()
 	finish_opt.custom_minimum_size.y = 44
+	finish_opt.allow_reselect = true           # the gun may hold parts of another color
 	finish_opt.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
 	var fids := Mats.finishes.keys()
 	for fid in fids:
@@ -1048,17 +1049,31 @@ func _on_finish(i: int) -> void:
 		var n := _node_at(selected_path)
 		if n.is_empty():
 			_say("[b]No part selected[/b]\nTap a part of the gun, then pick its finish.")
+			_sync_finish()
 			return
 		_remember()
 		n = _node_at(selected_path)
 		n["finish"] = finish_opt.get_item_metadata(i)
 		_rebuild()
-		_say("[b]%s[/b]\nThe finish of the %s." % [finish_opt.get_item_text(i), PartDB.get_part(n["id"])["name"]])
+		var what: String = PartDB.get_part(n["id"])["name"]
+		_say("[b]%s[/b]\n%s" % [finish_opt.get_item_text(i), ("The finish of the %s." if _takes_paint(n["id"]) else "The %s keeps its own color.") % what])
 		return
 	_remember()
 	_set_all_finish(finish_opt.get_item_metadata(i))
 	_rebuild()
 	_say("[b]%s[/b]\nThe finish of the whole gun." % finish_opt.get_item_text(i))
+
+## Some parts are bare steel, brass or bone all over.
+func _takes_paint(part_id: String) -> bool:
+	var a := _template(part_id, "royal_gold").find_children("*", "MeshInstance3D", true, false)
+	var b := _template(part_id, "black_oxide").find_children("*", "MeshInstance3D", true, false)
+	for i in mini(a.size(), b.size()):
+		if a[i].material_override != b[i].material_override:
+			return true
+		for s in a[i].mesh.get_surface_count() if a[i].mesh != null else 0:
+			if a[i].get_active_material(s) != b[i].get_active_material(s):
+				return true
+	return false
 
 func _sync_finish() -> void:
 	for k in 2:
@@ -1424,7 +1439,7 @@ func _difference(before: Dictionary, after: Dictionary) -> String:
 func select_slot(path: Array) -> void:
 	selected_path = path
 	_rebuild.call_deferred()
-	if compact:
+	if compact and not (_paint_one and _tab == "Options" and not path.is_empty()):      # painting goes on from part to part
 		_tab = "Parts"
 		_sheet_size = maxi(_sheet_size, 1)
 		_show_pages()
@@ -1647,6 +1662,10 @@ func install_part(pid: String) -> bool:
 			if fired and not _can_fire():
 				Autofill.make_work(build, Autofill.COMMON.filter(func(k): return had.has(k)))
 				made_bonus = "\n[color=#7d7]New barrel and feed, so that it fires.[/color]"
+			var set_: String = PartDB.get_part(pid).get("part_family", "")
+			var own: Array = PartDB.parts.values().filter(func(p): return p.get("part_family", "") == set_ and p["category"] == "barrel")
+			if set_ != "" and not own.is_empty() and not build.all_nodes().any(func(n): return n["id"] in own.map(func(p): return p["id"])):
+				made_bonus += "\n[color=#7d7]Made for its own barrel: %s.[/color]" % own[0]["name"]
 			selected_path = []
 			_rebuild()
 			return true

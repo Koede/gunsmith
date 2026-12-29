@@ -819,6 +819,29 @@ func _range(bench: Node) -> void:
 	r.leave()
 	await _frames(2)
 	_check(bench.build.root["children"]["fu_1"]["load"] == "load_match", "the bench knows them")
+	# the ammo box lies where a thumb aims: a tap opens it, a drag aims
+	bench.open_range()
+	r = bench.range_scene
+	r.hud.queue_redraw()
+	await _frames(2)
+	for z in r.hud._zones.filter(func(x): return x[0] == "ammo"):
+		for far in [40.0, 0.0]:
+			var t := InputEventScreenTouch.new()
+			t.position = z[1].get_center()
+			t.pressed = true
+			r._input(t)
+			_check(r.ammo.is_empty(), "nothing opens while the finger is down")
+			if far > 0.0:
+				var d := InputEventScreenDrag.new()
+				d.position = t.position + Vector2(far, 0)
+				d.relative = Vector2(far, 0)
+				r._input(d)
+			t = t.duplicate()
+			t.pressed = false
+			r._input(t)
+			_check(r.ammo.is_empty() == (far > 0.0), "a drag aims, a tap opens the rounds")
+	r.leave()
+	await _frames(2)
 	# pop-ups: shoot at whatever is up, and miss one
 	bench.open_range()
 	r = bench.range_scene
@@ -833,6 +856,7 @@ func _range(bench: Node) -> void:
 		was = r._pop
 		if r._pop >= 0 and r._pop_t > 0.3 and ups != 3 and r._pending.is_empty() and r._targets[r._pop]["down"] == 0.0:
 			var t: Dictionary = r._targets[r._pop]
+			r.string_shot += 1
 			r._pending.append({"t": 0.0, "aim": Vector2(rad_to_deg(atan2(t["x"], 10.0)), rad_to_deg(atan2(t["y"] - r.eye().y, 10.0))), "off": Vector2.ZERO, "shot": ups, "n": 1, "last": true, "dmg": 30.0, "pen": 20.0, "eye": r.eye()})
 		r._process(0.02)
 		if not r.card.is_empty():
