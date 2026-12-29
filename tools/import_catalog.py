@@ -667,7 +667,11 @@ DOWN = {"spread", "recoil_v", "recoil_h", "noise", "heat_gain", "reload_time"}
 def price_by_worth(rec):
     """A part costs more the more it does: its good changes count in full, its bad ones take a third off."""
     worth, rounds = 0.0, 0
-    for m in rec.get("modifiers", []):
+    mods = rec.get("modifiers", [])
+    if rec.get("settings"):                                # the position that does the most
+        mods = mods + max((x.get("modifiers", []) for x in rec["settings"]), key=lambda l: sum(abs(m["value"]) for m in l), default=[])
+    vertical = any(m["stat"] == "recoil_v" for m in mods)
+    for m in mods:
         if m["op"] == "set":
             if m["stat"] == "magazine_size":
                 rounds = m["value"]
@@ -675,11 +679,13 @@ def price_by_worth(rec):
         v = m["value"] / (WORTH.get(m["stat"], 8) if m["op"] == "add" else 20.0)
         if m["stat"] in DOWN:
             v = -v
-        if m["stat"] == "recoil_h":                        # always paired with recoil_v
+        if m["stat"] == "recoil_h" and vertical:           # the pair counts once
             continue
         worth += (v if v > 0 else v / 3) * (0.4 if "state" in m or "when" in m else 1)
     worth = max(-1.5, min(worth, 8))
-    base = PRICE_BASE.get(rec["category"], 60) + min(rounds, 200) * 0.9
+    base = PRICE_BASE.get(rec["category"], 60) + min(rounds, 60) * 0.9 + max(0, min(rounds, 500) - 60) * 0.4
+    base += 90 * max(0, sum(1 for o in rec.get("offers", []) if o["type"] == "fire_unit") - 1)
+    rec["price_guessed"] = True
     rec["price"] = max(5, int(round(base * (1 + 0.35 * worth) / 5.0)) * 5)
     if rec["rarity"] == 0:
         rec["rarity"] = 3 if worth >= 4.5 else 2 if worth >= 3 else 1 if worth >= 1.5 else 0

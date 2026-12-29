@@ -292,3 +292,10 @@ func _test_ammo_and_units() -> void:
 	# --- prices follow what a part does
 	var flat := PartDB.parts.values().filter(func(x): return x.get("price", 0) == 100).size()
 	check(flat < 40, "parts do not all cost the same (%d cost 100)" % flat)
+	check(is_equal_approx(Stats.fold(10.0, [{"m": {"stat": "magazine_size", "op": "mul_pct", "value": 100}, "kind": "part"}], "magazine_size"), 20.0), "a part that doubles the capacity doubles it")
+	var chain := _filled("rcv_harrow_standard")
+	var tube: Dictionary = chain.root["children"]["fu_1"]["children"]["barrel"]
+	tube["children"].erase("muzzle")
+	chain.install(tube, "muzzle", "mz_comp_can_mount")
+	var mount: Dictionary = tube["children"]["muzzle"]
+	check(not Validator.can_install(chain, mount, chain.slots_of_node(mount)[0], "mz_comp_can_mount")["ok"] and Validator.can_install(chain, mount, chain.slots_of_node(mount)[0], "mz_wasp_can")["ok"], "an adapter does not chain into itself, but still carries a can")

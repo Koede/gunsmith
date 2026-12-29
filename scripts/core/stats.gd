@@ -58,7 +58,7 @@ static func fold(base: float, mods: Array, stat: String) -> float:
 	var good_up: bool = PartDB.stats_def.get(stat, {}).get("good", "up") == "up"
 	var v := base
 	var set_v = null
-	var adds := 0.0                                    # bad and grouped changes; the good ones fade as they pile up
+	var adds := 0.0                                    # the bad changes; the good ones fade as they pile up
 	var pct := 0.0
 	var good_adds := 0.0
 	var good_pct := 0.0
@@ -108,7 +108,7 @@ static func fold(base: float, mods: Array, stat: String) -> float:
 				good_pct += part
 	var soft: Dictionary = PartDB.stats_def.get("_soft_steps", {})
 	adds += _fade(good_adds, soft.get("add", {}).get(stat, []))
-	pct += _fade(good_pct, soft.get("pct", []))
+	pct += _fade(good_pct, soft.get("pct", []) if stat in soft.get("pct_stats", []) else [])
 	if set_v != null:
 		v = set_v
 	v += adds

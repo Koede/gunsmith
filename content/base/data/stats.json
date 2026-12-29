@@ -109,7 +109,7 @@
    "abbr": "NSE",
    "label": "Noise",
    "unit": "pts",
-   "min": 0,
+   "min": 8,
    "max": 100,
    "good": "down",
    "decimals": 0,
@@ -311,6 +311,15 @@
     14,
     28
    ]
-  }
+  },
+  "pct_stats": [
+   "spread",
+   "recoil_v",
+   "recoil_h",
+   "reload_time",
+   "heat_gain",
+   "noise",
+   "range"
+  ]
  }
 }

@@ -55,6 +55,7 @@
   "scope": "build",
   "rarity": 0,
   "span": 1,
+  "price_guessed": true,
   "price": 85,
   "uid": 1166,
   "since": 1,
@@ -133,7 +134,8 @@
   "scope": "build",
   "rarity": 0,
   "span": 1,
-  "price": 80,
+  "price_guessed": true,
+  "price": 100,
   "uid": 1167,
   "since": 1,
   "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
@@ -194,6 +196,7 @@
   "scope": "build",
   "rarity": 0,
   "span": 1,
+  "price_guessed": true,
   "price": 85,
   "uid": 1168,
   "since": 1,
@@ -286,7 +289,8 @@
    "unit_b": "ext_bundle_breech"
   },
   "unit_feed": "mag_break_action_pair",
-  "price": 90,
+  "price_guessed": true,
+  "price": 195,
   "uid": 1169,
   "since": 1,
   "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
@@ -378,7 +382,8 @@
    "unit_b": "ext_bundle_breech"
   },
   "unit_feed": "mag_break_action_pair",
-  "price": 95,
+  "price_guessed": true,
+  "price": 200,
   "uid": 1170,
   "since": 1,
   "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
@@ -480,7 +485,8 @@
    "unit_c": "ext_bundle_breech"
   },
   "unit_feed": "mag_break_action_pair",
-  "price": 80,
+  "price_guessed": true,
+  "price": 260,
   "uid": 1171,
   "since": 1,
   "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
@@ -569,7 +575,8 @@
    "unit_b": "ext_bundle_breech"
   },
   "unit_feed": "mag_break_action_pair",
-  "price": 80,
+  "price_guessed": true,
+  "price": 170,
   "uid": 1172,
   "since": 1,
   "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
@@ -684,7 +691,8 @@
    "unit_b": "ext_bundle_breech"
   },
   "unit_feed": "mag_break_action_pair",
-  "price": 115,
+  "price_guessed": true,
+  "price": 245,
   "uid": 1175,
   "since": 1,
   "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
@@ -808,7 +816,8 @@
    "unit_d": "ext_bundle_breech"
   },
   "unit_feed": "mag_multi_barrel_cluster",
-  "price": 85,
+  "price_guessed": true,
+  "price": 365,
   "uid": 1176,
   "since": 1,
   "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
@@ -894,7 +903,8 @@
    "unit_b": "ext_bundle_breech"
   },
   "unit_feed": "mag_break_action_pair",
-  "price": 80,
+  "price_guessed": true,
+  "price": 170,
   "uid": 1177,
   "since": 1,
   "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
