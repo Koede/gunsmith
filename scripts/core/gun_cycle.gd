@@ -40,6 +40,7 @@ var cool_mult := 1.0                    # how much faster it cools
 var bleed_shot := 0.0                   # heat and dirt that go away by themselves
 var bleed_s := 0.0
 var foul_s := 0.0
+var since := 99.0                       # seconds since the last shot
 
 static func for_unit(build: Build, info: Dictionary) -> GunCycle:
 	var c := GunCycle.new()
@@ -62,7 +63,11 @@ static func for_unit(build: Build, info: Dictionary) -> GunCycle:
 	c.suppressed = inside.has("suppressor")
 	build.walk(func(n, _p): c.flash *= float(PartDB.get_part(n["id"]).get("physics", {}).get("flash_scale", 1.0)), c.unit)
 	c.flash = clampf(c.flash, 0.1, 2.0)
-	for n in build.all_nodes():
+	var others := []                        # parts of the other barrels are no business of this one
+	for o in build.fire_units():
+		if o["node"]["uid"] != c.unit["uid"]:
+			others.append(o["node"]["uid"])
+	for n in parts_for(build, others):
 		var rec := PartDB.get_part(n["id"])
 		var malf: Dictionary = rec.get("malf", {})
 		var phys: Dictionary = rec.get("physics", {})
@@ -86,6 +91,20 @@ static func for_unit(build: Build, info: Dictionary) -> GunCycle:
 	c.unit["state"] = c.state
 	c.rng.seed = hash(build.root["id"] + str(info["path"])) + int(c.state["shots"]) * 7919
 	return c
+
+## All parts that count on this gun, without the barrels in `others` and what hangs on them.
+static func parts_for(build: Build, others: Array) -> Array:
+	var off := Validator.not_counted(build)
+	var out := []
+	var todo := [build.root]
+	while not todo.is_empty():
+		var n: Dictionary = todo.pop_back()
+		if n["uid"] in others:
+			continue
+		if not off.has(n["uid"]):
+			out.append(n)
+		todo.append_array(n["children"].values())
+	return out
 
 ## Shot loads send a cloud; everything else one bullet.
 static func pellets_of(cal: String, load: String) -> int:
@@ -165,6 +184,7 @@ func pull() -> Dictionary:
 		out["stop"] = _stop("no_fire", "pin")
 		return out
 	out["shot"] = true
+	since = 0.0
 	state["shots"] = int(state["shots"]) + 1
 	state["chamber"] = 0
 	state["heat"] = minf(MAX_HEAT, float(state["heat"]) + float(stats.get("heat_gain", 30.0)) * 0.06 * power)
@@ -247,8 +267,9 @@ func clean() -> void:
 	state["heat"] = 0.0
 
 func tick(delta: float) -> void:
-	state["heat"] = float(state["heat"]) * pow(2.0, -delta * cool_mult / 14.0) - bleed_s * delta
-	if foul_s > 0.0:
+	state["heat"] = float(state["heat"]) * pow(2.0, -delta * cool_mult / 14.0) - (bleed_s * delta if since < 1.0 else 0.0)
+	since += delta
+	if foul_s > 0.0 and since > 5.0:
 		state["foul"] = maxf(0.0, float(state["foul"]) - foul_s * delta)
 	if float(state["heat"]) < 0.5:
 		state["heat"] = 0.0

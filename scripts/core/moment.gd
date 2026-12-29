@@ -45,7 +45,7 @@ static func _compare(have, op: String, x) -> bool:
 ## Conditions the range has no notion of yet: moving about, weather, armor and the like. A part says so on its card.
 const NOT_YET := ["moving", "weather", "cover", "seated", "terrain", "backdrop", "varied_background", "smoke", "event", "battery", "action", "charged",
 	"pinged", "ranged", "range_marked", "polarity_match", "zoom_changed", "turning_fast", "cam_family_match", "target", "target_size", "target_marked",
-	"ladder_match", "cocked", "dual_wield", "beat_gap_s", "beat_shots", "wall_hold_s", "backup_deployed", "jammed"]
+	"ladder_match", "cocked", "dual_wield", "beat_gap_s", "beat_shots", "wall_hold_s", "backup_deployed", "jammed", "rest_shots", "drop"]
 
 static func possible(state: Dictionary) -> bool:
 	for k in state:
@@ -60,25 +60,43 @@ static func always(build: Build) -> Dictionary:
 	for n in build.all_nodes():
 		var rec := PartDB.get_part(n["id"])
 		var cat: String = rec.get("category", "")
-		if Build.setting_of(n).get("id", "") == "folded":
-			d["fold"] = "folded"
-		if cat == "stock":
-			d["hands"].append("shouldered")
+		if cat == "stock":                                  # other parts fold as well, but the word is about the stock
+			if Build.setting_of(n).get("id", "") == "folded":
+				d["fold"] = "folded"
+			else:
+				d["hands"].append("shouldered")
 		if cat in ["optic", "optic_mount", "light", "laser", "bipod", "foregrip", "accessory", "rail_cover"]:
 			d["rail_attachments"] += 1
 			d["attach_mass_kg"] += float(rec.get("mass_kg", 0.0))
 	return d
 
-## Every condition on the gun, each once.
-static func on_gun(build: Build) -> Array:
+## Rounds through a part and magazines put in, for the ones that change with use: each part has its own count, in its `state`.
+static func counts_use(m: Dictionary) -> bool:
+	return m.get("state") is Dictionary and (m["state"].has("part_shots") or m["state"].has("part_reloads"))
+
+static func for_part(now: Dictionary, node: Dictionary) -> Dictionary:
+	if not now.has("mode"):                              # on the bench
+		return now
+	var s: Dictionary = node.get("state", {})
+	return now.merged({"part_shots": int(s.get("used", 0)) + 1, "part_reloads": int(s.get("loads", 0))}, true)
+
+## Every condition on the gun, each once: [state, the part when it counts its own use]. `off`: parts that do not count.
+static func on_gun(build: Build, off := {}) -> Array:
 	var out := []
 	var seen := {}
-	var lists := build.all_nodes().map(func(n): return Stats.mods_of(n))
+	var lists := []
+	for n in build.all_nodes():
+		if off.has(n["uid"]):
+			continue
+		var own := Stats.mods_of(n)
+		for m in own.filter(counts_use):
+			out.append([m["state"], n])
+		lists.append(own.filter(func(m): return not counts_use(m)))
 	for u in build.fire_units():
 		lists.append(PartDB.loads.get(Validator.active_load(build, u["node"]), {}).get("modifiers", []))
 	for mods in lists:
 		for m in mods:
 			if m.has("state") and not seen.has(str(m["state"])):
 				seen[str(m["state"])] = true
-				out.append(m["state"])
+				out.append([m["state"], null])
 	return out

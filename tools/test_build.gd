@@ -18,7 +18,10 @@ func _moments() -> void:
 	check(warm["build"]["fire_rate"] > cold * 1.05 and warm["active"].size() == 6, "the Rolling Pull warms up: %d to %d" % [cold, warm["build"]["fire_rate"]])
 	var odd := []
 	for id in PartDB.parts:
-		for m in PartDB.parts[id].get("modifiers", []):
+		var all: Array = PartDB.parts[id].get("modifiers", []).duplicate()
+		for s in PartDB.parts[id].get("settings", []):
+			all.append_array(s.get("modifiers", []))
+		for m in all:
 			if m.has("state") and m["state"] is Dictionary:
 				for k in m["state"]:
 					if not k in Moment.NOT_YET and not k in KNOWN:

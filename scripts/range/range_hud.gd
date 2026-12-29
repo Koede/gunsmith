@@ -72,7 +72,7 @@ func _draw() -> void:
 			draw_arc(mid, tube * 0.93, 0, TAU, 80, Color(0.35, 0.37, 0.4, 0.5), 1.5, true)
 		draw_circle(mid, 2.6, Color(1.0, 0.15, 0.1), true, -1.0, true)
 	elif g.ads < 0.5 and g.action.is_empty():
-		var gap := 7.0 + float(g.units[0].stats.get("spread", 5.0)) * 1.4 if not g.units.is_empty() else 10.0
+		var gap := 7.0 + float(g.chosen()[0].stats.get("spread", 5.0)) * 1.4 if not g.units.is_empty() else 10.0
 		for d in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
 			draw_line(mid + d * gap, mid + d * (gap + 8.0), Color(1, 1, 1, 0.8), 2.0)
 	var touch := touch_screen()
@@ -95,7 +95,7 @@ func _draw() -> void:
 		_round_button("reload", Vector2(size.x - 160, low - 40), 36, "Clear" if bad != null else "Reload", false, Color(0.62, 0.42, 0.08, 0.9) if bad != null else PANEL)
 		if g.modes.size() > 1:
 			_round_button("mode", Vector2(size.x - 152, low - 122), 28, g.mode.capitalize())
-		_round_button("rest", Vector2(size.x - 142, low - 190), 28, "Rest", g.resting)
+		_round_button("rest", Vector2(size.x - 152, low - 188), 28, "Rest", g.resting)
 	_gun_state(Vector2(10, low - 74.0), touch)
 	if g.links.size() > 1:
 		_pill("link", Vector2(10, low - 120.0), {"All": "All barrels", "In turn": "Barrels in turn"}.get(g.link, g.link + " only"))
@@ -106,18 +106,19 @@ func _draw() -> void:
 func _working(at: Vector2) -> void:
 	var seen := {}
 	for a in range_node.active:
-		seen[a["id"]] = "%s: %s" % [PartDB.get_part(a["id"])["name"], Words.state(a["m"]["state"])]        # the last step of a ladder says it
+		var good: bool = Words.good(a["m"]["stat"], float(a["m"].get("value", 0.0)))
+		seen["%s %s" % [a["id"], good]] = ["%s: %s" % [PartDB.get_part(a["id"])["name"], Words.state(a["m"]["state"])], good]        # the last step of a ladder says it
 	var lines: Array = seen.values()
 	if lines.size() > 3:
-		lines = lines.slice(0, 2) + ["and %d more" % (lines.size() - 2)]
-	var room := size.x - 200.0 if touch_screen() else 420.0
+		lines = lines.slice(0, 2) + [["and %d more" % (lines.size() - 2), true]]
+	var room := size.x - 200.0 if size.x < size.y else 190.0 if touch_screen() else 420.0
 	for i in lines.size():
 		var y := at.y - (lines.size() - 1 - i) * 16.0
-		var t: String = lines[i]
+		var t: String = lines[i][0]
 		while _wide(t, 11) > room and t.length() > 8:
 			t = t.left(-2).strip_edges() + "…" if not t.ends_with("…") else t.left(-3).strip_edges() + "…"
 		draw_string_outline(ThemeDB.fallback_font, Vector2(at.x, y), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 4, Color(0, 0, 0, 0.6))
-		_text(t, Vector2(at.x, y), 11, GREEN)
+		_text(t, Vector2(at.x, y), 11, GREEN if lines[i][1] else AMBER)
 
 func _gun_state(at: Vector2, touch: bool) -> void:
 	var g := range_node
@@ -195,7 +196,7 @@ func _middle(mid: Vector2, low: float, bad: GunCycle, touch: bool) -> void:
 	elif g.string_shot == 0 and g._clock < 6.0:
 		var say_: String = "Drag to aim, FIRE to shoot" if touch else "Mouse to aim, left to fire, right for the sights, R reload, V mode, X barrels" if g.links.size() > 1 else "Mouse to aim, left to fire, right for the sights, R reload, V mode"
 		var w := _wide(say_, 14) + 24.0
-		var top := size.y - 40.0 if not touch else low - 236.0
+		var top := size.y - 40.0 if not touch else low - 258.0
 		_box(Rect2(mid.x - w * 0.5, top, w, 28))
 		_text(say_, Vector2(0, top + 19), 14, INK, HORIZONTAL_ALIGNMENT_CENTER, size.x)
 

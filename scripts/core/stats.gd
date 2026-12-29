@@ -211,7 +211,7 @@ static func compute(build: Build, now := {}) -> Dictionary:
 				var live := true
 				if m.has("state"):
 					out["conditional"] += 1
-					live = Moment.holds(m["state"], now)
+					live = Moment.holds(m["state"], Moment.for_part(now, n) if Moment.counts_use(m) else now)
 				if not live:
 					continue
 				if m.has("when") and not _when_ok(m, Validator.tags_in_scope(build, pm, n, m["when"].get("scope", "build") if m["when"] is Dictionary else "build", tags)):

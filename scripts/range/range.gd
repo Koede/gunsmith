@@ -99,12 +99,14 @@ var rest := 0.0                        # 0 standing, 1 down on the counter
 var active: Array = []                 # what counts for the next shot: [{"id": part, "m": modifier}]
 var _conds: Array = []
 var _always := {}
+var _users: Array = []                 # parts that change with use
+var _ahead := 0
+var _ahead_in := 0.0
 var _moments := {}                     # which conditions hold, as a string of 0 and 1 -> Stats.compute
 var _in_string := 0                    # shots in the current string of fire (not the ten on the card)
 var _string_from := 0.0
 var _last_shot := -99.0
 var _fresh_mag := false
-var _reloads := 0
 var _streak := 0
 var _bursts := 0
 var _last_hit := -99.0
@@ -207,7 +209,7 @@ func _load_gun() -> void:
 	unit_info.clear()
 	var full := Stats.compute(build)
 	gun_stats = full["build"]
-	_conds = Moment.on_gun(build)
+	_conds = Moment.on_gun(build, Validator.not_counted(build))
 	_always = Moment.always(build)
 	_read_parts()
 	for k in full["units"].size():
@@ -395,7 +397,8 @@ func _read_parts() -> void:
 	_burst = 3
 	_ads_mult = 1.0
 	_aspect = 1.0
-	for n in build.all_nodes():
+	_users = _conds.map(func(c): return c[1]).filter(func(n): return n != null)
+	for n in GunCycle.parts_for(build, []):
 		var rec := PartDB.get_part(n["id"])
 		if rec.get("category", "") in _has:
 			_has[rec["category"]] = true
@@ -407,7 +410,7 @@ func _read_parts() -> void:
 	_ads_mult = clampf(_ads_mult, 0.6, 2.0)
 
 func _burst_now() -> int:
-	for n in build.all_nodes():
+	for n in GunCycle.parts_for(build, []):
 		var by: Dictionary = PartDB.get_part(n["id"]).get("cycle", {}).get("burst_count_by_heat", {})
 		if not by.is_empty() and units.any(func(u): return float(u.state["heat"]) >= float(by["gte"])):
 			return int(by["count"])
@@ -435,7 +438,7 @@ func now(i: int) -> Dictionary:
 		"still_s": _clock - _down_since, "moving": false, "indoors": true,
 		"heat": float(u.state["heat"]), "mag_fill": float(u.state["mag"]) / maxf(u.full_mag(), 1.0),
 		"foul_band": "clean" if float(u.state["foul"]) < 15.0 else "fouled" if float(u.state["foul"]) < 45.0 else "dirty",
-		"part_shots": int(u.state["shots"]) + 1, "part_reloads": _reloads, "hit_streak": _streak, "hit_class": "target",
+		"hit_streak": _streak, "hit_class": "target",
 		"target_moving": target_kind == "Runner", "target_switch": target_kind in ["Plates", "Table"] and _clock - _last_hit < 1.2,
 		"light_level": LEVEL[lights], "nv": night_vision(),
 		"load_power": PartDB.loads.get(unit_info[i]["load"], {}).get("power", "std"), "cal_family": PartDB.calibers.get(unit_info[i]["cal"], {}).get("caliber_family", ""),
@@ -450,18 +453,36 @@ func now(i: int) -> Dictionary:
 func _use_moment(i: int) -> void:
 	if _conds.is_empty():
 		return
-	var d := now(i)
+	var full := _worked_out(now(i))
+	units[i].stats = full["units"][unit_info[i]["at"]]["stats"]
+	gun_stats = full["build"]
+	active = full["active"]
+
+func _worked_out(d: Dictionary) -> Dictionary:
 	var key := ""
 	for c in _conds:
-		key += "1" if Moment.holds(c, d) else "0"
+		key += "1" if Moment.holds(c[0], d if c[1] == null else Moment.for_part(d, c[1])) else "0"
 	if not _moments.has(key):
 		if _moments.size() > 200:
 			_moments.clear()
 		_moments[key] = Stats.compute(build, d)
-	var full: Dictionary = _moments[key]
-	units[i].stats = full["units"][unit_info[i]["at"]]["stats"]
-	gun_stats = full["build"]
-	active = full["active"]
+	return _moments[key]
+
+## While nothing is fired, work out one of the next shots of a string now and then, so that a burst does not have to.
+func _look_ahead(delta: float, i: int) -> void:
+	_ahead_in -= delta
+	if _conds.is_empty() or _ahead_in > 0.0 or _clock - _last_shot < 0.4:
+		return
+	_ahead_in = 0.06
+	_ahead = _ahead % 12 + 1
+	var d := now(i)
+	d["shot_in_string"] = _ahead
+	d["shot_even"] = _ahead % 2 == 0
+	if _ahead > 1:
+		d["since_shot_s"] = 0.1
+		d["first_after"] = d["first_after"].filter(func(a): return a == "pump")
+		d["string_s"] = (_ahead - 1) * units[i].interval()
+	_worked_out(d)
 
 # ---------------------------------------------------------------- light and dark
 
@@ -830,7 +851,7 @@ func press_fire() -> void:
 	_stop_loading = true
 	_tapped = 0.12
 	if mode == "burst":
-		_bursts = _bursts + 1 if _clock - _last_shot < 1.0 else 0
+		_bursts = _bursts + 1 if _clock - _last_shot < STRING_GAP else 0
 		_burst_left = _burst_now()
 		_in_string = 0
 
@@ -874,6 +895,10 @@ func _try_fire() -> bool:
 		_in_string += 1
 		_last_shot = _clock
 		_fresh_mag = false
+		for n in _users:
+			var home := units.filter(func(u): return _under(u.unit, n))
+			if home.is_empty() or fired.any(func(i): return units[i] in home):
+				_use(n)["used"] = int(_use(n).get("used", 0)) + 1
 		_touched()
 		var every := _slowest_interval()
 		if link == "In turn":                          # the others get ready while one fires
@@ -1156,6 +1181,7 @@ func press_reload() -> void:
 			for u in need:
 				if u.can_reload():
 					u.load_one()
+			_reloaded(need)
 			sfx.play("mag", -12.0, 1.3)
 			if not _stop_loading and need.any(func(u): return u.can_reload()):
 				press_reload.call_deferred())
@@ -1163,14 +1189,35 @@ func press_reload() -> void:
 	start("reload", t, func():
 		for u in need:
 			u.reload()
-		_fresh_mag = true
-		_reloads += 1)
+		_reloaded(need))
+
+## A fresh magazine starts its own count again; one that wears with every loading counts them. Loading a tube counts once.
+func _reloaded(which: Array) -> void:
+	var again := _fresh_mag and which.all(func(u): return u.loose())
+	_fresh_mag = true
+	for n in _users:
+		if again or PartDB.get_part(n["id"]).get("category", "") != "magazine" or not which.any(func(u): return _under(u.unit, n)):
+			continue
+		var s := _use(n)
+		s["used"] = 0
+		s["loads"] = int(s.get("loads", 0)) + 1
+
+func _use(n: Dictionary) -> Dictionary:
+	if not n.get("state") is Dictionary:
+		n["state"] = {}
+	return n["state"]
+
+func _under(top: Dictionary, n: Dictionary) -> bool:
+	return top["uid"] == n["uid"] or top["children"].values().any(func(c): return _under(c, n))
 
 func press_clean() -> void:
 	if action.is_empty() and not units.is_empty():
 		start("clean", 2.0, func():
 			for u in units:
 				u.clean()
+			for n in _users:                       # rewound, refilled: springs and barrels want replacing
+				if PartDB.get_part(n["id"]).get("category", "") in ["magazine", "muzzle_device"]:
+					n["state"] = {}
 			say("Wiped down and cooled off."))
 
 func next_mode() -> void:
@@ -1214,7 +1261,12 @@ func _process(delta: float) -> void:
 	_settle(delta)
 	_place_gun(delta)
 	if not units.is_empty():
-		_use_moment(units.find(chosen()[0]) if link != "In turn" else _pulled()[0])
+		var first: int = _pulled()[0]
+		for i in units.size():
+			if i != first:
+				_use_moment(i)
+		_use_moment(first)                     # last: the hands and the green lines follow it
+		_look_ahead(delta, first)
 	hud.queue_redraw()
 
 func _act(delta: float) -> void:
@@ -1318,7 +1370,7 @@ func _settle(delta: float) -> void:
 		_relight()
 	for t in _torches:
 		if t["strobe"] > 0.0 and lights != "Day":
-			t["node"].visible = fmod(_clock * t["strobe"], 1.0) < 0.5
+			t["node"].visible = fmod(_clock * minf(t["strobe"], 1.5), 1.0) < 0.6       # slow: fast flashing is dangerous for some people
 	_flash_left -= delta
 	_flash_frames -= 1
 	if _flash.visible and _flash_left <= 0.0 and _flash_frames <= 0:       # seen for two frames at least

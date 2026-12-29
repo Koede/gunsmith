@@ -58,7 +58,7 @@ static func _clean(d, depth: int, budget: Array) -> Dictionary:
 			out[k] = d[k]
 	if d.get("state") is Dictionary:
 		var s := {}
-		for k in ["chamber", "mag", "heat", "foul", "shots"]:
+		for k in ["chamber", "mag", "heat", "foul", "shots", "used", "loads"]:
 			if d["state"].get(k) is float or d["state"].get(k) is int:
 				s[k] = clampf(float(d["state"][k]), 0.0, 100.0 if k in ["heat", "foul"] else 1.0 if k == "chamber" else 1e7)
 		s["stop"] = str(d["state"].get("stop", ""))
