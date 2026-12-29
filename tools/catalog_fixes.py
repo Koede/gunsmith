@@ -476,3 +476,19 @@ add("lsr_pulse_beam", special="Pulse: a blinking blue dot that is easy to find")
 add("lsr_rainbow_laser", special="Disco Beam: six colors that meet on the target")
 add("lsr_dual_spectrum_laser", special="Toggle: the light switch goes from red to infrared")
 add("lsr_spread_fan_laser", special="Fan marker: five dots as wide as the pattern")
+
+# The toys do what they say at the range (RangeGadgets), in the words of what is there to be seen.
+for _id, _says in {
+    "acc_paint_splat_gun": "Splat: paint that stays and marks the target",
+    "acc_foam_rocket_tube": "Soft Hit: topples things and stops a moving target for a moment",
+    "acc_gel_blob_launcher": "Sticky Gel: a moving target slows down for a while",
+    "acc_glitter_grenade_pod": "Sparkle: a moving target turns to the glitter",
+    "acc_smoke_puff_mortar": "Smoke Cloud: eight seconds of smoke that only a thermal sight sees through",
+    "acc_bubble_cannon": "Bubble Block: drifting bubbles, and each one stops a bullet",
+    "acc_sound_whistle_pod": "Lure: a moving target comes to the middle",
+    "acc_ping_scanner": "Ping: rings everything there is to hit for 2 s, every 15 s",
+    "acc_confetti_launcher": "Party Pop: confetti at the press of a button, and after a good result",
+    "acc_owner_lock": "Locked: it reads your hand for a second before the first shot",
+    "acc_cleaning_pod": "Auto Clean: brushes the dirt out while you do not fire",
+}.items():
+    add(_id, special=_says)

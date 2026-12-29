@@ -95,6 +95,7 @@ var _flash_light: OmniLight3D
 var _puffs: Array = []
 var _flash_left := 0.0
 var glow: GunLights                    # the lasers and lamps on the gun
+var toys: RangeGadgets                  # what the Gadget button uses
 var readouts: GunReadouts              # counters, windows and gauges on the gun
 var _swing := Basis.IDENTITY            # how far the gun is turned away from where the sights point, while the hands are busy
 var _flash_frames := 0
@@ -107,6 +108,8 @@ var pops_hit := 0
 var _pops_time := 0.0
 var _pop := -1                         # the plate that is up
 var _pop_t := 0.0                      # how long it has been up, or until the next one
+var _mouse_on := ""                    # what the mouse went down on
+var _squeezed_at := 0.0                # when the light button went down
 var _touches := {}                     # finger -> zone id or "look"
 var drill: RangeDrill                  # the challenge that is on, or null
 var tricks: RangeTricks
@@ -213,6 +216,10 @@ func enter(from: Node) -> void:
 		_shadows.append([l, l.shadow_enabled])
 		l.shadow_enabled = false                # made for a gun on a mat, not one at arm's length
 		_lit.append([l, l.light_energy])
+	toys = RangeGadgets.new()
+	toys.range_node = self
+	add_child(toys)
+	toys.gather(bench._part_nodes)
 	readouts = GunReadouts.new()
 	readouts.gather(bench._part_nodes, bench._animated)
 	glow = GunLights.new()
@@ -221,7 +228,8 @@ func enter(from: Node) -> void:
 	for i in unit_info:
 		nose = nose.max(i["muzzle"])
 	glow.gather(bench._part_nodes, gun, nose)
-	glow.set_mode(kept.get("glow", bench.glow_mode()))
+	var set_so: Array = kept.get("glow", [])                    # the switch as it was left, if this is still the same gun set the same way
+	glow.set_mode(set_so[1] if set_so.size() == 2 and set_so[0] == _glow_key() else bench.glow_mode())
 	set_lights(kept.get("lights", "Day"))
 	if not hud.touch_screen() and DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -253,8 +261,11 @@ func leave() -> void:
 		l[0].shadow_enabled = l[1]
 	for l in _lit:
 		l[0].light_energy = l[1]
-	bench.range_kept = {"lights": lights, "target": target_kind, "distance": distance, "mode": mode if modes.size() > 1 else bench.range_kept.get("mode", ""), "cards": last_cards, "glow": glow.mode}
+	bench.range_kept = {"lights": lights, "target": target_kind, "distance": distance, "mode": mode if modes.size() > 1 else bench.range_kept.get("mode", ""), "cards": last_cards, "glow": [_glow_key(), glow.mode]}
 	left.emit()
+
+func _glow_key() -> String:
+	return "%s %s %s" % [build.root["id"], bench.glow_mode(), ",".join(glow.modes)]
 
 func _load_gun() -> void:
 	units.clear()
@@ -562,7 +573,7 @@ func now(i: int) -> Dictionary:
 		"hit_streak": _streak, "hit_class": "target",
 		"target_moving": target_kind == "Runner", "target_switch": target_kind in ["Plates", "Pop-ups", "Table"] and _clock - _last_hit < 1.2,
 		"charged": _charged, "light_level": LEVEL[lights], "nv": night_vision(),
-		"lamp": glow != null and glow.lit(), "ir_lamp": glow != null and glow.lit_infrared() and light_tube(), "target_marked": tricks != null and tricks.marked(), "pinged": tricks != null and tricks.pinged > _clock, "ranged": _ads_since >= 0.0 and _clock - _ads_since >= 1.0,
+		"lamp": glow != null and glow.lit(), "ir_lamp": glow != null and glow.lit_infrared() and light_tube(), "target_marked": tricks != null and tricks.marked(), "smoke": toys != null and toys.smoky(), "pinged": tricks != null and tricks.pinged > _clock, "ranged": _ads_since >= 0.0 and _clock - _ads_since >= 1.0,
 		"load_power": PartDB.loads.get(unit_info[i]["load"], {}).get("power", "std"), "cal_family": PartDB.calibers.get(unit_info[i]["cal"], {}).get("caliber_family", ""),
 	}
 	d.merge(_always)
@@ -826,6 +837,8 @@ func set_target(kind: String) -> void:
 		_face_target()
 	if _holder != null:
 		_holder.queue_free()
+	if toys != null:
+		toys.fresh_target()
 	_holder = Node3D.new()
 	_holder.position = Vector3(0, 0, -float(distance))
 	add_child(_holder)
@@ -920,7 +933,7 @@ func _run_pops(delta: float) -> void:
 			_targets[_pop]["swing"] = 0.0
 			sfx.play("click", -14.0, 0.7)
 		return
-	_pop_t += delta
+	_pop_t += delta * tricks.pace()                 # held by gel or dazzled it stays up for longer
 	var hit: bool = _targets[_pop]["down"] > 0.0
 	if not hit and _pop_t < pop_stays():
 		return
@@ -997,6 +1010,8 @@ static func draw_paper() -> ImageTexture:
 # ---------------------------------------------------------------- strings and cards
 
 func new_string() -> void:
+	if toys != null:
+		toys.helped = false
 	shots.clear()
 	string_shot = 0
 	if _holes != null:
@@ -1030,7 +1045,9 @@ func _close_string() -> void:
 	var key := "%s %d" % [target_kind, distance]
 	c["before"] = last_cards.get(key, {})
 	c["fun"] = FUN.filter(func(f): return fun.has(f[0])).map(func(f): return f[1])
-	if fun.is_empty():
+	if toys.helped:
+		c["fun"].append("a gadget's help")
+	if fun.is_empty() and not toys.helped:
 		var keep := c.duplicate()
 		keep.erase("before")
 		last_cards[key] = keep
@@ -1043,6 +1060,7 @@ func _close_string() -> void:
 	sfx.play("card", -10.0)
 	_pending.clear()
 	string_shot = 0                         # the next shot starts a new string; the holes stay until then
+	toys.helped = false
 	string_jams = 0
 
 # ---------------------------------------------------------------- drills
@@ -1108,11 +1126,12 @@ func load_with(row: Dictionary) -> void:
 		elif Validator.active_caliber(build, node) == row["cal"] and (row["load"] == "" or row["load"] in Validator.loads_for(build, node)):
 			node["load"] = row["load"]
 		u.state.merge({"mag": 0, "chamber": 0, "stop": "", "causes": []}, true)
-	var was := {"mode": mode, "link": link}
+	var was := {"mode": mode, "link": link, "unlock": tricks.unlock}
 	tricks.queue_free()
 	_moments.clear()
 	active = []
 	_load_gun()
+	tricks.unlock = was["unlock"]
 	mode = was["mode"] if was["mode"] in modes else mode
 	link = was["link"] if was["link"] in links else link
 	set_target(target_kind)                 # half a round of plates with the old ammo does not count for the new
@@ -1147,6 +1166,8 @@ func start_drill(r: Dictionary) -> void:
 		_save_in = 0.0
 		_before = {"tricks": tricks.keep(), "free": units.map(func(u): return u.free_left), "cases": _held_cases, "parts": _users.map(func(n): return n.get("state", {}).duplicate(true)), "target": target_kind, "distance": distance, "lights": lights, "guns": units.map(func(u): return u.state.duplicate(true))}
 	drill = RangeDrill.new(r)
+	toys.clear_air()
+	tricks.unlock = 1.0                          # the hand on the gun is known by now
 	card_age = 99.0
 	card = {}
 	action = {}
@@ -1533,11 +1554,12 @@ func _land(b: Dictionary) -> void:
 	var hit := false
 	var score := 0
 	var at := Vector2(p.x, p.y - TARGET_Y) * 100.0
-	if junk != null:
+	var eaten: bool = toys.catches(b["eye"], Vector3(p.x, p.y, -d) - b["eye"])       # by a bubble
+	if junk != null and not eaten:
 		var on := Vector3(p.x, p.y, -d)
 		hit = junk.hit(b["eye"], b["eye"] + (on - b["eye"]) * 1.25, b["dmg"] / maxf(b["n"], 1.0), b["pen"])
 	for t in _targets:
-		if t["down"] > 0.0:
+		if t["down"] > 0.0 or eaten:
 			continue
 		var tx: float = t["x"]
 		var rel := Vector2(p.x - tx, p.y - t["y"])
@@ -1557,7 +1579,7 @@ func _land(b: Dictionary) -> void:
 			break
 	if hit:
 		_hit_t = _clock
-	else:
+	elif not eaten:
 		_puff(p)
 	if b["shot"] == 0:
 		return
@@ -1597,7 +1619,7 @@ func _hole(p: Vector2) -> void:
 	mi.mesh = q
 	mi.rotation_degrees = Vector3(90, 0, 0)
 	mi.material_override = _paint(Color(0.02, 0.02, 0.02) if (p - Vector2(0, TARGET_Y)).length() > 0.1 * big() else Color(0.75, 0.72, 0.66), 1.0)
-	mi.position = Vector3(p.x, p.y, 0.002)
+	mi.position = Vector3(p.x, p.y, 0.009)                 # in front of any paint
 	_holes.add_child(mi)
 
 func _puff(p: Vector2) -> void:
@@ -1921,9 +1943,13 @@ func _move_targets(delta: float) -> void:
 				_close_string()
 				_junk_again = 3.5
 	if target_kind == "Runner" and not _targets.is_empty():
-		_runner_t += delta * tricks.pace()
 		var t: Dictionary = _targets[0]
-		t["x"] = sin(_runner_t * 0.9) * (LANE_HALF - 0.5)
+		if toys != null and toys.lure_left > 0.0 and drill == null:             # it goes to see what that was, and on from there
+			t["x"] = move_toward(t["x"], toys.lure_x, delta * 2.4 * tricks.pace())
+			_runner_t = asin(clampf(t["x"] / (LANE_HALF - 0.5), -1.0, 1.0)) / 0.9
+		else:
+			_runner_t += delta * tricks.pace()
+			t["x"] = sin(_runner_t * 0.9) * (LANE_HALF - 0.5)
 		t["node"].position.x = t["x"]
 	if target_kind == "Pop-ups":
 		_run_pops(delta)
@@ -2151,12 +2177,21 @@ func _press(id: String) -> void:
 		"clean": press_clean()
 		"lights": set_lights(LIGHTS[(LIGHTS.find(lights) + 1) % LIGHTS.size()])
 		"rest": resting = not resting
+		"toy": toys.use()
 		"glow":
 			glow.held = glow.squeezed()              # a pressure switch: for as long as the finger stays
-			next_glow()
+			_squeezed_at = _clock
+			if not glow.held:
+				next_glow()
 		"distance": next_distance()
 		"target": next_target()
 		"bench": leave()
+
+## The light button comes up. With a pressure switch on the gun a quick tap turns the rest on and off.
+func _let_go() -> void:
+	if glow.held and _clock - _squeezed_at < 0.25:
+		next_glow()
+	glow.held = false
 
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
@@ -2182,7 +2217,7 @@ func _input(ev: InputEvent) -> void:
 			if _touches.get(ev.index, "") == "fire":
 				release_fire()
 			elif _touches.get(ev.index, "") == "glow":
-				glow.held = false
+				_let_go()
 			_touches.erase(ev.index)
 		get_viewport().set_input_as_handled()
 	elif ev is InputEventScreenDrag:
@@ -2200,8 +2235,11 @@ func _input(ev: InputEvent) -> void:
 		if ev.button_index == MOUSE_BUTTON_LEFT:
 			if not ev.pressed:
 				release_fire()
-				glow.held = false
+				if _mouse_on == "glow":
+					_let_go()
+				_mouse_on = ""
 			elif z != "":
+				_mouse_on = z
 				_press(z)
 			else:
 				press_fire()
@@ -2212,7 +2250,7 @@ func _input(ev: InputEvent) -> void:
 			if ev.pressed: press_fire()
 			else: release_fire()
 		elif ev.keycode == KEY_E and not ev.pressed:
-			glow.held = false
+			_let_go()
 		elif ev.pressed:
 			match ev.keycode:
 				KEY_R: _press("reload")
@@ -2227,6 +2265,7 @@ func _input(ev: InputEvent) -> void:
 				KEY_N: _press("ammo")
 				KEY_U: _press("fun")
 				KEY_E: _press("glow")
+				KEY_Q: _press("toy")
 				KEY_G: _press("stop" if drill != null else "drills")
 				KEY_ENTER, KEY_KP_ENTER:
 					if drill != null and drill.phase == "done":

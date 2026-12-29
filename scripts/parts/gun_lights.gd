@@ -72,6 +72,10 @@ func infrared() -> bool:
 func squeezed() -> bool:
 	return lamps.any(func(l): return l["held"])
 
+## Is there anything for a switch to do? A lamp that only comes on with a shot has none.
+func switched() -> bool:
+	return not modes.is_empty() or squeezed()
+
 func any() -> bool:
 	return not beams.is_empty() or not lamps.is_empty()
 
@@ -227,6 +231,9 @@ func _collect_glass(n: Node3D, mine: Array) -> void:
 		if not z in LENSES:
 			continue
 		var own: Array = lamp if not lamp.is_empty() and (laser.is_empty() or z == "glow_amber") else laser if not laser.is_empty() else lamp
+		var two: Array = own.filter(func(e): return e["ir"] == (z == "glow_violet"))
+		if own.size() > two.size() and not two.is_empty() and own.any(func(e): return e["ir"]) and own.any(func(e): return not e["ir"]):
+			own = two                            # a red lens and a violet one: each has its own
 		_glass.append([mi, mi.material_override, own])
 
 static var _lens_mats := {}

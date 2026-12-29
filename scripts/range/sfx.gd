@@ -4,7 +4,7 @@ extends Node
 ## once, because working them out takes a phone too long.
 
 const RATE := 22050
-const NAMES := ["bang", "cough", "ring", "click", "rack", "mag", "case", "thud", "card", "clank", "glass", "splat", "boom"]
+const NAMES := ["bang", "cough", "ring", "click", "rack", "mag", "case", "thud", "card", "clank", "glass", "splat", "boom", "whistle", "pop"]
 const DIR := "res://content/base/range/"
 
 var _players: Array = []
@@ -40,7 +40,7 @@ func shot(noise: float, damage: float, suppressed: bool) -> void:
 static func make(name: String) -> AudioStreamWAV:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(name)
-	var secs: float = {"bang": 0.7, "cough": 0.22, "ring": 1.4, "click": 0.05, "rack": 0.22, "mag": 0.16, "case": 0.25, "thud": 0.12, "card": 0.3, "clank": 0.35, "glass": 0.6, "splat": 0.35, "boom": 1.6}.get(name, 0.1)
+	var secs: float = {"bang": 0.7, "cough": 0.22, "ring": 1.4, "click": 0.05, "rack": 0.22, "mag": 0.16, "case": 0.25, "thud": 0.12, "card": 0.3, "clank": 0.35, "glass": 0.6, "splat": 0.35, "boom": 1.6, "whistle": 0.65, "pop": 0.08}.get(name, 0.1)
 	var n := int(secs * RATE)
 	var data := PackedByteArray()
 	data.resize(n * 2)
@@ -94,6 +94,13 @@ static func make(name: String) -> AudioStreamWAV:
 				low = lerpf(low, w, 0.12)
 				low2 = lerpf(low2, w, 0.02)
 				v = w * 0.6 * exp(-t * 60.0) + low * 1.5 * exp(-t * 9.0) + low2 * 4.5 * exp(-t * 3.2) + sin(TAU * 44.0 * t) * 0.6 * exp(-t * 5.0)
+			"whistle":                       # up and down again, a little unsteady
+				var f := 1500.0 + 900.0 * sin(PI * minf(t / 0.55, 1.0)) + 25.0 * sin(TAU * 28.0 * t)
+				low += TAU * f / RATE
+				v = (sin(low) * 0.4 + w * 0.05) * smoothstep(0.0, 0.05, t) * smoothstep(0.62, 0.5, t)
+			"pop":
+				low += TAU * (420.0 + 2600.0 * t * 12.0) / RATE
+				v = sin(low) * exp(-t * 55.0) * 0.9 + w * 0.25 * exp(-t * 220.0)
 			"card":
 				v = sin(TAU * (660.0 if t < 0.12 else 880.0) * t) * 0.35 * exp(-fmod(t, 0.12) * 12.0)
 		data.encode_s16(i * 2, int(clampf(v * 0.8, -1.0, 1.0) * 32000.0))

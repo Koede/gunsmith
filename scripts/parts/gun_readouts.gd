@@ -27,6 +27,8 @@ func gather(part_nodes: Dictionary, animated: Array) -> void:
 	for key in part_nodes:
 		var n: Node3D = part_nodes[key]
 		var id: String = n.get_meta("part_id", "")
+		for old in n.get_children().filter(func(c): return c.has_meta("readout")):       # the bench had its own digits there
+			old.free()
 		for c in n.get_children():
 			var what := String(c.name)
 			if what.begins_with("live_"):               # the example goes out of sight, digits come in its place

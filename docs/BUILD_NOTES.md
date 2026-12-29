@@ -11,6 +11,8 @@ Where the code differs from, or fills a gap in, `docs/design/HANDOFF.md`.
 - **Counters** (`GunReadouts`, `scripts/parts/gun_readouts.gd`): digits, windows, needles and lamps on the parts follow the gun, on the bench and at the range. The
   models mark digits with `Draw.live` (the text is the example on the part card) and the rest with named groups. An ammo counter also shows its number beside the
   sights while you aim. The fifteen hand-made magazines have a place for a counter, measured by `tools/side_mounts.gd`.
+- **Toys on the rail** (`RangeGadgets`, `scripts/range/gadgets.gd`): paint, foam rocket, gel, glitter, smoke, bubbles, whistle, scanner and confetti. The Gadget button (Q)
+  carries the name of the next one that is ready. They are off in a drill, a drill starts with clear air, and a card made with their help is not kept for comparing.
 - **Side rails.** The catalog's `rail_side_l` and `rail_side_r` roles are read as one role, `rail_side`, so lights and lasers fit every
   guard with a side rail. Only two guards had one, so every handguard that is not a pump forend now takes an accessory on each side, on a pad that
   shows once it is used; `tools/side_mounts.gd` measures where, into `data/side_mounts.json`. Rail lights, lasers and gadgets go under a barrel as well, and the

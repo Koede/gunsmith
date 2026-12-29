@@ -168,18 +168,26 @@ func _thumbs(mid: Vector2, touch: bool) -> void:
 		if g.modes.size() > 1:
 			_round_button("mode", Vector2(size.x - 152, low - 122), 28, g.mode.capitalize())
 		_round_button("rest", Vector2(size.x - 152, low - 188), 28, "Rest", g.resting)
-		if g.glow.any():
+		if g.glow.switched():
 			_round_button("glow", Vector2(size.x - 62, low - 236) if size.y > size.x else Vector2(size.x - 218, low - 96), 28, "Light", g.glow.mode != "Off" and not g.glow.modes.is_empty() or g.glow.held)
+		if g.toys.any():
+			var at := Vector2(46, low - 196) if size.y > size.x else Vector2(size.x - 242, low - 34)
+			_round_button("toy", at, 30, g.toys.label())
+			if g.toys.filled() < 1.0:
+				draw_arc(at, 33, -PI * 0.5, -PI * 0.5 + TAU * g.toys.filled(), 40, AMBER, 3.0, true)
 	elif g._charging >= 0.0:
 		draw_arc(mid, 26, -PI * 0.5, -PI * 0.5 + TAU * g.charged_by(), 48, AMBER if g.charged_by() < 1.0 else GREEN, 4.0, true)
 	_gun_state(Vector2(10, low - 92.0), touch)
 	if g._streak >= 2 and g.tricks != null and g.tricks.has.has("acc_combo_tracker"):
 		_text("Combo x%d" % g._streak, Vector2(0, mid.y + 64.0), 18, AMBER, HORIZONTAL_ALIGNMENT_CENTER, size.x)
-	if not touch and g.glow.any():
-		_pill("glow", Vector2(10 if g.links.size() < 2 else 170, low - 138.0), "E  " + ("Lights: " + g.glow.mode.to_lower() if not g.glow.modes.is_empty() else "Hold for light"))
+	var px := 10.0 if g.links.size() < 2 else 170.0
+	if not touch and g.toys.any():
+		px = _pill("toy", Vector2(px, low - 138.0), "Q  " + g.toys.label() + ("" if g.toys.filled() >= 1.0 else " in %d" % ceili(g.toys.up()["ready"] - g._clock)))
+	if not touch and g.glow.switched():
+		_pill("glow", Vector2(px, low - 138.0), "E  " + ("Hold for light" if g.glow.modes.is_empty() else "Lights: " + g.glow.mode.to_lower() + (", hold for more" if g.glow.squeezed() else "")))
 	if g.links.size() > 1:
 		_pill("link", Vector2(10, low - 138.0), {"All": "All barrels", "In turn": "Barrels in turn"}.get(g.link, g.link + " only"))
-	_working(Vector2(12, low - (148.0 if g.links.size() > 1 or not touch and g.glow.any() else 102.0)))
+	_working(Vector2(12, low - (148.0 if g.links.size() > 1 or not touch and (g.glow.switched() or g.toys.any()) else 102.0)))
 	if g.drill == null or g.drill.phase == "run":
 		_middle(mid, low, bad, touch)
 
@@ -432,7 +440,7 @@ func _middle(mid: Vector2, low: float, bad: GunCycle, touch: bool) -> void:
 	elif g.string_shot == 0 and g._clock < 6.0 and not g.units.is_empty():
 		var say_: String = "Drag to look, Aim for the sights, FIRE to shoot" if touch else "Mouse to aim, left to fire, right for the sights, R reload, V mode, X barrels" if g.links.size() > 1 else "Mouse to aim, left to fire, right for the sights, R reload, V mode"
 		var w := _wide(say_, 14) + 24.0
-		var top := size.y - 40.0 if not touch else low - 258.0
+		var top := size.y - 40.0 if not touch else low - (330.0 if size.y > size.x and (g.glow.switched() or g.toys.any()) else 258.0)
 		_box(Rect2(mid.x - w * 0.5, top, w, 28))
 		_text(say_, Vector2(0, top + 19), 14, INK, HORIZONTAL_ALIGNMENT_CENTER, size.x)
 

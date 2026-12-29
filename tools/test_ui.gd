@@ -499,6 +499,7 @@ func _tricks(bench: Node) -> void:
 	await _frames(2)
 	await _lights(bench)
 	await _counters(bench)
+	await _toys(bench)
 	_check(Words.later(PartDB.get_part("mz_wirecutter_bayonet")) and not Words.later(PartDB.get_part("lsr_green_beam")), "a part says when its special effect is not in the game")
 
 ## Lamps, infrared and the pressure switch.
@@ -524,8 +525,11 @@ func _lights(bench: Node) -> void:
 	r._press("glow")
 	r._process(0.02)
 	var squeezed: bool = r.glow.lamps[0]["spot"].visible
-	r.glow.held = false
+	r.set_process(false)
+	r._clock += 1.0
+	r._let_go()
 	r._process(0.02)
+	r.set_process(true)
 	_check(not idle and squeezed and not r.glow.lamps[0]["spot"].visible, "a pressure switch lights the lamp while it is held")
 	r.leave()
 	await _frames(2)
@@ -559,6 +563,7 @@ func _counters(bench: Node) -> void:
 	var u: GunCycle = r.units[0]
 	var said := func() -> Mesh: return r.readouts.list.filter(func(e): return e["kind"] == "digits")[0]["node"].mesh
 	var behind := func() -> int: return r.readouts.list.filter(func(e): return e["kind"] == "round" and e["node"].visible).size()
+	_check(r.gun.find_children("*", "MeshInstance3D", true, false).filter(func(m): return m.has_meta("readout")).size() == r.readouts.list.filter(func(e): return e["kind"] == "digits").size(), "one set of digits on each display")
 	r._process(0.02)
 	_check(said.call() == GunReadouts.digits(str(u.rounds())) and behind.call() == 6, "a counter shows the rounds and the window is full")
 	u.state["mag"] = 9
@@ -574,6 +579,57 @@ func _counters(bench: Node) -> void:
 	for k in 40:
 		r._process(0.05)
 	_check(r.tricks.pinged > r._clock and r.active.any(func(a): return a["id"] == "lsr_range_ping_laser"), "holding the aim pings the target")
+	r.leave()
+	await _frames(2)
+
+## Whatever comes out of the toys on the rail.
+func _toys(bench: Node) -> void:
+	var r := await _with(bench, "rcv_ridge_r1", ["acc_gel_blob_launcher", "acc_paint_splat_gun"])
+	r.toys.set_process(false)
+	var wait := func(s: float) -> void:
+		for k in int(s / 0.02):
+			r._process(0.02)
+			r.toys._process(0.02)
+	r.set_target("Paper")
+	r.toys._throw("paint", r.gun)
+	wait.call(0.8)
+	_check(r.toys.painted() and r.tricks.marked(), "paint sticks to the target and marks it")
+	r.set_target("Paper")
+	_check(not r.toys.painted(), "a new target is clean")
+	r.toys._throw("gel", r.gun)
+	wait.call(1.2)
+	_check(r.tricks.pace() < 0.5, "gel slows a target down")
+	r.toys._throw("smoke", r.gun)
+	wait.call(1.5)
+	_check(r.now(0)["smoke"], "smoke hangs in the hall")
+	r.toys._blow(r.gun)
+	wait.call(0.5)
+	var b: Dictionary = r.toys._bubbles[0]
+	var n: int = r.toys._bubbles.size()
+	_check(r.toys.catches(r.eye(), (b["node"].global_position - r.eye()) * 2.0) and r.toys._bubbles.size() == n - 1, "a bubble stops one bullet and is gone")
+	r.set_target("Paper")
+	for d in FiringRange.DISTANCES:
+		r.distance = d
+		r.set_target("Paper")
+		r.toys._throw("foam", r.gun)
+		wait.call(1.1)
+		_check(r.toys.daze_left > 0.0, "a foam rocket reaches the target at %d m" % d)
+	r.distance = 10
+	for kind in FiringRange.TARGETS:
+		r.set_target(kind)
+		for k in ["foam", "glitter", "paint"]:
+			r.toys._throw(k, r.gun)
+		r.toys._scan()
+		wait.call(0.4)
+	r.toys.use()
+	r.toys.use()
+	_check(r.toys.toys.all(func(t): return t["ready"] > r._clock), "the button goes through the toys")
+	r.toys._blow(r.gun)
+	r.toys._throw("smoke", r.gun)
+	wait.call(1.0)
+	r.start_drill(RangeDrill.all()[0])
+	_check(r.toys._bubbles.is_empty() and r.toys._fly.is_empty() and not r.toys.smoky(), "a drill starts with clear air")
+	_check(not r.toys.any() and r.tricks.pace() == 1.0, "and none of them helps in a drill")
 	r.leave()
 	await _frames(2)
 
