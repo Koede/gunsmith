@@ -95,7 +95,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": -12,
+    "value": -26,
     "label": "Hush 7 Sound Can"
    },
    {
@@ -230,8 +230,8 @@
   "modifiers": [
    {
     "stat": "noise",
-    "op": "mul_pct",
-    "value": -55,
+    "op": "add",
+    "value": -32,
     "label": "Hexcell Suppressor"
    }
   ],
@@ -579,8 +579,8 @@
   "modifiers": [
    {
     "stat": "noise",
-    "op": "mul_pct",
-    "value": -50,
+    "op": "add",
+    "value": -28,
     "label": "Radiator Finned Can"
    },
    {
@@ -629,8 +629,8 @@
   "modifiers": [
    {
     "stat": "noise",
-    "op": "mul_pct",
-    "value": -40,
+    "op": "add",
+    "value": -22,
     "label": "Wasp Compact Can"
    },
    {

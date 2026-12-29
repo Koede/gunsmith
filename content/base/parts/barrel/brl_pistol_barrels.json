@@ -72,10 +72,10 @@
     "role": "sight_front"
    }
   ],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price": 135,
   "uid": 1028,
   "since": 1,
   "part_family": "brl_pistol_barrels"
@@ -129,10 +129,10 @@
     "role": "sight_front"
    }
   ],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price": 115,
   "uid": 1029,
   "since": 1,
   "part_family": "brl_pistol_barrels"
@@ -208,10 +208,10 @@
     "role": "sight_front"
    }
   ],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price": 140,
   "uid": 1030,
   "since": 1,
   "part_family": "brl_pistol_barrels"
@@ -289,10 +289,10 @@
     "role": "sight_front"
    }
   ],
-  "price": 100,
-  "rarity": 0,
+  "rarity": 1,
   "complexity": 1,
   "span": 1,
+  "price": 170,
   "uid": 1031,
   "since": 1,
   "part_family": "brl_pistol_barrels"
@@ -368,10 +368,10 @@
   "forbids": [],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price": 115,
   "uid": 1032,
   "since": 1,
   "part_family": "brl_pistol_barrels"
@@ -451,10 +451,10 @@
     "role": "sight_front"
    }
   ],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price": 130,
   "uid": 1033,
   "since": 1,
   "part_family": "brl_pistol_barrels"
@@ -526,10 +526,10 @@
     "role": "sight_front"
    }
   ],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price": 145,
   "uid": 1034,
   "since": 1,
   "part_family": "brl_pistol_barrels"
@@ -612,10 +612,10 @@
   "forbids": [],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price": 140,
   "uid": 1035,
   "since": 1,
   "part_family": "brl_pistol_barrels"
@@ -684,10 +684,10 @@
     "role": "sight_front"
    }
   ],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price": 130,
   "uid": 1036,
   "since": 1,
   "part_family": "brl_pistol_barrels"
@@ -763,10 +763,10 @@
     "role": "sight_front"
    }
   ],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price": 120,
   "uid": 1037,
   "since": 1,
   "part_family": "brl_pistol_barrels"
@@ -847,10 +847,10 @@
     "role": "sight_front"
    }
   ],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price": 115,
   "uid": 1038,
   "since": 1,
   "part_family": "brl_pistol_barrels"
@@ -952,10 +952,10 @@
   "forbids": [],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
-  "rarity": 0,
+  "rarity": 2,
   "complexity": 1,
   "span": 1,
+  "price": 265,
   "uid": 1039,
   "since": 1,
   "part_family": "brl_pistol_barrels"

@@ -284,5 +284,33 @@
  },
  "weakest_link_weight": 0.8,
  "handling_weight_k": 5.0,
- "rel_floor": 20
+ "rel_floor": 20,
+ "soft_steps": {
+  "pct": [
+   30,
+   60
+  ],
+  "add": {
+   "handling": [
+    12,
+    24
+   ],
+   "range": [
+    20,
+    40
+   ],
+   "noise": [
+    30,
+    50
+   ],
+   "reliability": [
+    10,
+    20
+   ],
+   "steadiness": [
+    14,
+    28
+   ]
+  }
+ }
 }

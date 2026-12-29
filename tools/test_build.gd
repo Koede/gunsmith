@@ -277,3 +277,18 @@ func _test_ammo_and_units() -> void:
 		if shelf.put_back(shelf.stash.size() - 1) != home:
 			moved.append(home)
 	check(moved.is_empty() and shelf.stash.is_empty(), "parts taken off go back where they were %s" % [moved])
+	# --- balance: good changes fade as they pile up, bad ones never do, and more of a good thing is still more
+	var part := func(op, v): return {"m": {"stat": "recoil_v", "op": op, "value": v}, "kind": "part"}
+	var cut := []
+	for n in [1, 2, 4, 8, 40]:
+		cut.append(100.0 - Stats.fold(100.0, range(n).map(func(_i): return part.call("mul_pct", -20)), "recoil_v"))
+	check(is_equal_approx(cut[0], 20.0) and cut[1] < 40.0 and cut[1] > 30.0 and cut[3] > cut[2] and cut[4] < 76.0, "recoil cuts fade: %s" % [cut])
+	check(is_equal_approx(Stats.fold(100.0, range(4).map(func(_i): return part.call("mul_pct", 20)), "recoil_v"), 180.0), "added recoil counts in full")
+	# --- a suppressor makes a gun clearly quieter
+	var loud := _filled("rcv_harrow_standard")
+	var quiet := _filled("rcv_harrow_standard")
+	quiet.install(quiet.root["children"]["fu_1"]["children"]["barrel"], "muzzle", "mz_standard_rifle_can")
+	check(Stats.compute(loud)["build"]["noise"] - Stats.compute(quiet)["build"]["noise"] > 20.0, "a can takes over 20 off the noise")
+	# --- prices follow what a part does
+	var flat := PartDB.parts.values().filter(func(x): return x.get("price", 0) == 100).size()
+	check(flat < 40, "parts do not all cost the same (%d cost 100)" % flat)

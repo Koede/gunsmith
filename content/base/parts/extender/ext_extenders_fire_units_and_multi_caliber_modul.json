@@ -53,9 +53,9 @@
   "forbids": [],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "span": 1,
+  "price": 85,
   "uid": 1166,
   "since": 1,
   "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
@@ -131,9 +131,9 @@
   "forbids": [],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "span": 1,
+  "price": 80,
   "uid": 1167,
   "since": 1,
   "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
@@ -192,9 +192,9 @@
   "forbids": [],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "span": 1,
+  "price": 85,
   "uid": 1168,
   "since": 1,
   "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
@@ -279,7 +279,6 @@
    }
   ],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "span": 1,
   "defaults": {
@@ -287,6 +286,7 @@
    "unit_b": "ext_bundle_breech"
   },
   "unit_feed": "mag_break_action_pair",
+  "price": 90,
   "uid": 1169,
   "since": 1,
   "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
@@ -371,7 +371,6 @@
    }
   ],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "span": 1,
   "defaults": {
@@ -379,6 +378,7 @@
    "unit_b": "ext_bundle_breech"
   },
   "unit_feed": "mag_break_action_pair",
+  "price": 95,
   "uid": 1170,
   "since": 1,
   "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
@@ -472,7 +472,6 @@
    }
   ],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "span": 1,
   "defaults": {
@@ -481,6 +480,7 @@
    "unit_c": "ext_bundle_breech"
   },
   "unit_feed": "mag_break_action_pair",
+  "price": 80,
   "uid": 1171,
   "since": 1,
   "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
@@ -562,7 +562,6 @@
    }
   ],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "span": 1,
   "defaults": {
@@ -570,6 +569,7 @@
    "unit_b": "ext_bundle_breech"
   },
   "unit_feed": "mag_break_action_pair",
+  "price": 80,
   "uid": 1172,
   "since": 1,
   "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
@@ -677,7 +677,6 @@
    }
   ],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "span": 1,
   "defaults": {
@@ -685,6 +684,7 @@
    "unit_b": "ext_bundle_breech"
   },
   "unit_feed": "mag_break_action_pair",
+  "price": 115,
   "uid": 1175,
   "since": 1,
   "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
@@ -799,7 +799,6 @@
    }
   ],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "span": 1,
   "defaults": {
@@ -809,6 +808,7 @@
    "unit_d": "ext_bundle_breech"
   },
   "unit_feed": "mag_multi_barrel_cluster",
+  "price": 85,
   "uid": 1176,
   "since": 1,
   "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"
@@ -887,7 +887,6 @@
    }
   ],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "span": 1,
   "defaults": {
@@ -895,6 +894,7 @@
    "unit_b": "ext_bundle_breech"
   },
   "unit_feed": "mag_break_action_pair",
+  "price": 80,
   "uid": 1177,
   "since": 1,
   "part_family": "ext_extenders_fire_units_and_multi_caliber_modul"

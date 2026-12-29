@@ -85,10 +85,10 @@
     "role": "sight_front"
    }
   ],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price": 135,
   "uid": 1040,
   "since": 1,
   "part_family": "brl_shotgun_barrels"
@@ -174,10 +174,10 @@
   "forbids": [],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price": 135,
   "uid": 1041,
   "since": 1,
   "part_family": "brl_shotgun_barrels"
@@ -272,10 +272,10 @@
   "forbids": [],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price": 140,
   "uid": 1042,
   "since": 1,
   "part_family": "brl_shotgun_barrels"
@@ -361,10 +361,10 @@
   "forbids": [],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price": 140,
   "uid": 1043,
   "since": 1,
   "part_family": "brl_shotgun_barrels"
@@ -459,10 +459,10 @@
   "forbids": [],
   "requires_any": [],
   "scope": "build",
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price": 165,
   "uid": 1044,
   "since": 1,
   "part_family": "brl_shotgun_barrels"
@@ -544,10 +544,10 @@
     "role": "sight_front"
    }
   ],
-  "price": 100,
-  "rarity": 0,
+  "rarity": 1,
   "complexity": 1,
   "span": 1,
+  "price": 170,
   "uid": 1045,
   "since": 1,
   "part_family": "brl_shotgun_barrels"
@@ -624,10 +624,10 @@
     "role": "sight_front"
    }
   ],
-  "price": 100,
-  "rarity": 0,
+  "rarity": 1,
   "complexity": 1,
   "span": 1,
+  "price": 225,
   "uid": 1046,
   "since": 1,
   "part_family": "brl_shotgun_barrels"
@@ -711,10 +711,10 @@
     "role": "sight_front"
    }
   ],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price": 140,
   "uid": 1047,
   "since": 1,
   "part_family": "brl_shotgun_barrels"
@@ -786,10 +786,10 @@
     "role": "sight_front"
    }
   ],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price": 95,
   "uid": 1048,
   "since": 1,
   "part_family": "brl_shotgun_barrels"
@@ -875,10 +875,10 @@
     "role": "sight_front"
    }
   ],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price": 130,
   "uid": 1049,
   "since": 1,
   "part_family": "brl_shotgun_barrels"
@@ -949,10 +949,10 @@
     "role": "sight_front"
    }
   ],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price": 120,
   "uid": 1050,
   "since": 1,
   "part_family": "brl_shotgun_barrels"
@@ -1032,10 +1032,10 @@
     "role": "sight_front"
    }
   ],
-  "price": 100,
   "rarity": 0,
   "complexity": 1,
   "span": 1,
+  "price": 135,
   "uid": 1051,
   "since": 1,
   "part_family": "brl_shotgun_barrels"
