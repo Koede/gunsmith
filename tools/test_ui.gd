@@ -179,6 +179,34 @@ func _phone(bench: Node) -> void:
 		box = mi.global_transform * mi.mesh.get_aabb() if box.size == Vector3.ZERO else box.merge(mi.global_transform * mi.mesh.get_aabb())
 	await _touch(bench.cam.unproject_position(box.get_center()))
 	_check(bench.selected_path == ["grip"], "tapping the grip on the gun selects it (%s)" % [bench.selected_path])
+	# the ammo tile: a load changes the numbers, a round the gun can't use says so, Undo takes it back
+	bench._apply_preset("marksman")
+	bench.select_slot(["fu_1", bench.AMMO])
+	await _frames(4)
+	var dmg: float = Stats.compute(bench.build)["build"]["spread"]
+	var li := -1
+	for i in bench._shown.size():
+		if bench._shown[i]["id"] == "load_match":
+			li = i
+	bench.part_grid.reveal(li)
+	await _frames(2)
+	await _touch(bench.part_grid.rect_of(li).get_center())
+	_check(bench.build.root["children"]["fu_1"].get("load", "") == "load_match" and Stats.compute(bench.build)["build"]["spread"] < dmg and bench.note.text.contains("Spread"), "match ammo tightens the spread and says so")
+	bench.undo()
+	await _frames(2)
+	_check(not bench.build.root["children"]["fu_1"].has("load") and not bench._ammo_unit().is_empty(), "Undo takes the load back out")
+	bench._on_remove()
+	_check(bench.build.root["children"].has("fu_1"), "Remove does nothing on the ammo")
+	# a part that switches shows its positions, and they change the gun
+	bench._apply_preset("carbine")
+	bench.selected_path = ["handguard", "foregrip"]
+	bench.install_part("fgp_flip_grip")
+	await _frames(3)
+	_check(bench.setting_row.visible and bench._settings.size() == 2, "a part that switches shows its positions")
+	await _touch(bench.setting_row.rect_of(1).get_center())
+	_check(Build.setting_of(bench._node_at(bench.selected_path))["id"] == "angled" and bench.note.text.contains("Recoil"), "tapping one sets it")
+	bench.undo()
+	_check(Build.setting_of(bench._node_at(bench.selected_path))["id"] == "vertical", "Undo sets it back")
 	# every tab opens, and the handle puts the sheet away and brings it back
 	for b in bench._tab_row.get_children():
 		await _touch(b.get_global_rect().get_center())
@@ -250,6 +278,93 @@ func _phone(bench: Node) -> void:
 				cut.append(p["id"])
 				break
 	_check(cut.is_empty(), "no gun runs off its half of the screen %s" % [cut])
+
+## Save, change, open, delete; the bench comes back; codes. In a folder of its own, so a player's builds are never touched.
+func _saves(bench: Node) -> void:
+	Saves.dir = "user://test_builds/"
+	Saves.bench_file = "user://test_bench.json"
+	for b in Saves.list():
+		Saves.erase(b["id"])
+	bench._apply_preset("marksman")
+	bench._rebuild()
+	var gun := JSON.stringify(bench.build.to_dict())
+	bench.save_build()
+	_check(Saves.list().size() == 1 and bench._open_build().has("own"), "Save makes a build of your own")
+	bench.selected_path = ["grip"]
+	bench._on_remove()
+	bench.save_build()
+	_check(Saves.list().size() == 1 and not Saves.load_build(Saves.list()[0]["id"]).root["children"].has("grip"), "saving again updates it")
+	bench.undo()
+	bench.save_build()
+	bench.open_preset(5)
+	bench.save_build()
+	_check(Saves.list().size() == 2, "a changed example is saved as a new build")
+	bench.open_preset(1)
+	_check(JSON.stringify(bench.build.to_dict()) == gun, "a saved build opens as it was")
+	bench._on_delete_build()
+	_check(Saves.list().size() == 2, "one tap on Delete only asks")
+	bench._on_delete_build()
+	_check(Saves.list().size() == 1 and bench._open_build().is_empty() and JSON.stringify(bench.build.to_dict()) == gun, "the second deletes the file and leaves the gun")
+	bench.save_build()
+	_check(Saves.list().size() == 2, "saving after a delete makes a new one and overwrites nothing")
+	# codes
+	var code := Saves.to_code(bench.build)
+	bench._apply_preset("carbine")
+	_check(bench.use_code("  " + code + "\n") and JSON.stringify(bench.build.to_dict()) == gun, "a code (%d letters) gives the same gun back" % code.length())
+	var wrong := 0
+	for t in ["", "hello", "GS1-", "GS1-!!!!", code.left(40), code.insert(30, "A"), "GS1-" + Marshalls.raw_to_base64("[1,2]".to_utf8_buffer().compress(FileAccess.COMPRESSION_DEFLATE)).trim_suffix("=").trim_suffix("="), "GS1-" + "A".repeat(30000)]:
+		var before := JSON.stringify(bench.build.to_dict())
+		if bench.use_code(t) and Validator.audit(bench.build).is_empty() or JSON.stringify(bench.build.to_dict()) != before and PartDB.get_part(bench.build.root["id"]).is_empty():
+			wrong += 1
+	_check(wrong == 0, "a broken code does no harm")
+	_check(bench.use_code("look: `" + code + "`, nice") and bench.use_code(code.insert(60, "\n  ")), "a code is found between other words and over two lines")
+	# Save, Undo, Save again is one build; another receiver is another build
+	for b in Saves.list():
+		Saves.erase(b["id"])
+	bench._fill_presets("none")
+	bench._apply_preset("carbine")
+	bench._undo_stack.clear()
+	bench.selected_path = ["grip"]
+	bench._on_remove()
+	bench.save_build()
+	bench.undo()
+	bench.save_build()
+	_check(Saves.list().size() == 1, "Save, Undo, Save keeps one build")
+	bench.selected_path = []
+	bench.install_part("rcv_longwatch_sniper")
+	bench.save_build()
+	_check(Saves.list().size() == 2, "on another receiver Save makes another build")
+	bench.save_build(true)
+	_check(Saves.list().size() == 3, "Save as new makes a copy")
+	bench._on_delete_build()
+	bench.show_tab("Options")
+	bench._on_delete_build()
+	bench.show_tab("Parts")
+	_check(Saves.list().size() == 3, "Delete forgets the first tap when something else happens")
+	# a tall stack of extenders survives
+	var deep := {"id": "ext_folding_rail", "children": {}}
+	for i in 30:
+		deep = {"id": "ext_folding_rail", "children": {PartDB.slots_of("ext_folding_rail")[0]["key"]: deep}}
+	var tall := Saves.unpack({"root": {"id": "rcv_harrow_standard", "children": {PartDB.slots_of("rcv_harrow_standard")[0]["key"]: deep}}})
+	_check(tall.all_nodes().size() == 32 and Saves.from_code(Saves.to_code(tall)).all_nodes().size() == 32, "a tall stack is saved whole (%d)" % tall.all_nodes().size())
+	# the bench: written down after a change, and back at the next start
+	bench.open_preset(8)
+	Saves.save_bench(bench.build, bench._open_build()["id"])
+	var left := Saves.load_bench()
+	_check(JSON.stringify(left["build"].to_dict()) == JSON.stringify(bench.build.to_dict()) and left["base"] == bench._open_build()["id"], "the gun on the bench is still there next time")
+	# damaged and hand-made files
+	var f := FileAccess.open(Saves.dir + "bad.json", FileAccess.WRITE)
+	f.store_string("{\"root\": {\"id\": 5}, \"name\": [1]")
+	f.close()
+	f = FileAccess.open(Saves.dir + "odd.json", FileAccess.WRITE)
+	f.store_string("{\"root\": {\"id\": \"rcv_harrow_standard\", \"finish\": 3, \"children\": {\"grip\": {\"id\": \"gone_part\"}, \"nowhere\": {\"id\": \"grp_x\"}, \"stock\": 7}}, \"stash\": [1, {}], \"finish\": []}")
+	f.close()
+	_check(Saves.load_build("bad") == null and Saves.load_build("odd").root["children"].is_empty(), "damaged files are skipped, unknown parts dropped")
+	for b in Saves.list() + [{"id": "bad"}]:
+		Saves.erase(b["id"])
+	DirAccess.remove_absolute(Saves.dir)
+	DirAccess.remove_absolute(Saves.bench_file)
+	bench._fill_presets("carbine")
 
 ## Every part has a picture, and parts offered in the same slot do not share a drawing.
 func _pictures() -> void:
@@ -333,6 +448,7 @@ func _run() -> void:
 	await _frames(2)
 	_check(bench.build.root["children"]["stock"]["id"] == "stk_rampart_plate", "and is on the gun")
 	await _desktop_cards(bench)
+	_saves(bench)
 	await _phone(bench)
 	_pictures()
 	print("failures: %d" % failures)

@@ -7,6 +7,7 @@ var build := Build.new()
 var selected_path: Array = []          # anchors from root to the selected slot
 var model_root: Node3D
 var cam: Camera3D
+var _env: Environment
 var cam_target := Vector3(0.05, 0.0, 0.0)
 var yaw := -32.0
 var pitch := 14.0
@@ -69,6 +70,8 @@ var _free := Rect2(0, 0, 1600, 900)    # the part of the screen the gun has to i
 var slot_list: TouchList
 var slot_strip: TouchList
 var chip_row: TouchList
+var setting_row: TouchList             # the positions of a part that switches
+var _settings: Array = []
 var part_grid: TouchList
 var build_grid: TouchList
 var info: RichTextLabel
@@ -88,11 +91,15 @@ var _listed_path: Array = ["__none__"]
 var _cand_ids: Array = []
 var _preset_index := 0
 var _undo_stack: Array = []
+var keep_bench := false                 # write the gun on the bench down after every change, and start with it next time
+var _bench_dirty := 0.0
+var _delete_btn: Button
+var _build_row: HBoxContainer
+var _photos := {}                       # own build id -> texture
 
 func _ready() -> void:
 	PartDB.ensure_loaded()
 	Mats.load_finishes()
-	_load_presets()
 	_make_environment()
 	model_root = Node3D.new()
 	add_child(model_root)
@@ -101,7 +108,15 @@ func _ready() -> void:
 	_build_ui()
 	var args := _parse_args()
 	var preset_id: String = args.get("preset", "carbine")
+	keep_bench = DisplayServer.get_name() != "headless" and not args.has("shot") and get_tree().current_scene == self      # not under a tool
 	_apply_preset(preset_id)
+	if keep_bench and not args.has("preset"):
+		var left := Saves.load_bench()
+		if not left.is_empty():
+			build = left["build"]
+			_set_preset(left["base"])
+		if Saves.trouble != "":
+			_say("[b]Welcome back[/b]\n[color=#fc3]%s[/color]" % Saves.trouble)
 	if args.has("finish"):
 		_set_all_finish(args["finish"])
 	if args.has("catalog"):
@@ -158,9 +173,9 @@ func _parse_args() -> Dictionary:
 	return out
 
 func _load_presets() -> void:
-	# Finished example builds first, then one entry per receiver, grouped by class. Picking a receiver seats its unit
+	# The player's own builds first, then the finished examples, then one entry per receiver, grouped by class. Picking a receiver seats its unit
 	# bundle and fills the gun.
-	presets = []
+	presets = Saves.list().map(func(b): return {"id": "own:" + b["id"], "name": b["name"], "own": b["id"]})
 	for p in JSON.parse_string(FileAccess.get_file_as_string(PartDB.CONTENT + "/data/presets.json")):
 		presets.append({"id": p["id"], "name": String(p["name"]), "tree": p["tree"]})
 	var rows := []
@@ -198,6 +213,7 @@ void fragment() {
 
 func _make_environment() -> void:
 	var env := Environment.new()
+	_env = env
 	var sky := Sky.new()
 	var sm := ProceduralSkyMaterial.new()
 	sm.sky_top_color = Color(0.50, 0.58, 0.72)
@@ -253,6 +269,7 @@ func _make_environment() -> void:
 	fm.shader.code = MAT_SHADER
 	fm.render_priority = -10                # under the see-through shells of the x-ray view
 	floor_mi.material_override = fm
+	floor_mi.layers = 2
 	add_child(floor_mi)
 	cam = Camera3D.new()
 	cam.fov = 38
@@ -334,10 +351,9 @@ func _build_ui() -> void:
 	preset_opt.fit_to_longest_item = false
 	preset_opt.clip_text = true
 	preset_opt.allow_reselect = true          # picking the build you are on starts it over
-	for p in presets:
-		preset_opt.add_item(p["name"])
 	preset_opt.item_selected.connect(open_preset)
 	_left_box.add_child(preset_opt)
+	_fill_presets()
 	_right_panel = PanelContainer.new()
 	_right_panel.theme = theme
 	_right_panel.add_theme_stylebox_override("panel", side)
@@ -443,6 +459,9 @@ func _make_parts_page() -> void:
 	slot_strip.custom_minimum_size.y = 64
 	slot_strip.painter = func(c, i):
 		var s: Dictionary = _slots[i]
+		if s.has("round"):
+			PartCards.round_tile(c, s["round"], s["load"], s["label"], s["path"] == selected_path, s["bad"])
+			return
 		PartCards.slot(c, s["id"], s["label"], s["required"], s["path"] == selected_path)
 	slot_strip.tapped.connect(func(i): select_slot(_slots[i]["path"]))
 	v.add_child(slot_strip)
@@ -452,10 +471,20 @@ func _make_parts_page() -> void:
 	chip_row.painter = func(c, i): PartCards.chip(c, _chips[i]["text"], _chips[i]["key"] == _filter)
 	chip_row.tapped.connect(func(i): set_filter(_chips[i]["key"]))
 	v.add_child(chip_row)
+	setting_row = TouchList.new()
+	setting_row.sideways = true
+	setting_row.custom_minimum_size.y = 36
+	setting_row.painter = func(c, i): PartCards.chip(c, _settings[i]["label"], _settings[i]["current"], true)
+	setting_row.tapped.connect(func(i): choose_setting(_settings[i]["id"]))
+	setting_row.visible = false
+	v.add_child(setting_row)
 	part_grid = TouchList.new()
 	part_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	part_grid.painter = func(c, i):
 		var r: Dictionary = _shown[i]
+		if r.has("round"):
+			PartCards.round(c, r["round"], r["load"], r["name"], r["number"], r["state"], r["current"])
+			return
 		PartCards.part(c, r["id"], r["name"], r["number"], r["state"], r["current"])
 	part_grid.tapped.connect(_on_card)
 	v.add_child(part_grid)
@@ -466,21 +495,162 @@ func _make_slots_page() -> void:
 	slot_list.cell_height = 44.0
 	slot_list.painter = func(c, i):
 		var s: Dictionary = _slots[i]
+		if s.has("round"):
+			PartCards.round_row(c, s["round"], s["load"], s["label"], s["path"] == selected_path, s["path"].size(), s["bad"])
+			return
 		PartCards.slot_row(c, s["id"], s["label"], s["required"], s["path"] == selected_path, s["path"].size())
 	slot_list.tapped.connect(func(i): select_slot(_slots[i]["path"]))
 	_pages["Slots"] = slot_list
 
 func _make_builds_page() -> void:
+	var v := VBoxContainer.new()
+	_pages["Builds"] = v
+	_delete_btn = _button("Delete", _on_delete_build)
+	_build_row = _row([_button("Save", save_build), _button("Save as new", save_build.bind(true)), _delete_btn])
 	build_grid = TouchList.new()
+	build_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	build_grid.painter = func(c, i):
 		var p: Dictionary = presets[i]
+		if p.has("own"):
+			if not _photos.has(p["own"]):
+				_photos[p["own"]] = Saves.photo_of(p["own"])
+			PartCards.build(c, _photos[p["own"]], p["name"], "Mine", i == _preset_index)
+			return
 		var rid: String = p["tree"]["id"] if p.has("tree") else p["id"]
 		if PartPicture.render_id("preset:" + p["id"]) != "":
 			rid = "preset:" + p["id"]
 		PartCards.part(c, rid, p["name"], "Example" if p.has("tree") else PartCards.family_label(PartDB.get_part(p["id"])), PartCards.OK, i == _preset_index)
 	build_grid.tapped.connect(open_preset)
+	v.add_child(build_grid)
+
+func _row(buttons: Array) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	for b in buttons:
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.add_theme_font_size_override("font_size", 14)
+		row.add_child(b)
+	return row
+
+## The list of builds changed: show it, still on the build that is open.
+func _fill_presets(open_id := "") -> void:
+	var id: String = open_id if open_id != "" else _open_build().get("id", "")
+	_load_presets()
+	preset_opt.clear()
+	for p in presets:
+		preset_opt.add_item(p["name"])
+	_set_preset(id)
+
+## The entry the gun on the bench came from, or {} when it came from none (a code, a deleted build).
+func _open_build() -> Dictionary:
+	return presets[_preset_index] if _preset_index >= 0 and _preset_index < presets.size() else {}
+
+func _set_preset(id: String) -> void:
+	_bench_dirty = 0.6
+	_preset_index = -1
+	for i in presets.size():
+		if presets[i]["id"] == id:
+			_preset_index = i
+	preset_opt.select(_preset_index)
+	if _preset_index < 0:
+		preset_opt.text = "Unsaved build"
 	build_grid.set_items(presets.size())
-	_pages["Builds"] = build_grid
+	_delete_btn.text = "Delete"
+	_delete_btn.disabled = not _open_build().has("own")
+
+## Save the gun on the bench: over the open build when it is the player's own and still on the same receiver, else as a new one.
+func save_build(as_new := false) -> void:
+	var open := _open_build()
+	var over := ""
+	if open.has("own") and not as_new:
+		var old := Saves.load_build(open["own"])
+		if old != null and old.root["id"] == build.root["id"]:
+			over = open["own"]
+	var name: String = open["name"] if over != "" else Saves.fresh_name(PartDB.get_part(build.root["id"])["name"])
+	var id := Saves.save(build, name, over)
+	if id == "":
+		_say("[b]Not saved[/b]\nThis device does not let the game keep files.")
+		return
+	# the steps that led here belong to this build now: Undo and Save again must not make a second one
+	for i in range(_undo_stack.size() - 1, -1, -1):
+		if _undo_stack[i]["preset"] != open.get("id", ""):
+			break
+		_undo_stack[i]["preset"] = "own:" + id
+	_fill_presets("own:" + id)
+	build_grid.reveal(_preset_index)
+	_say("[b]Saved as %s[/b]\n%s" % [name, "Your build is up to date." if over != "" else "Your builds come first in the list."])
+	_take_photo(id)
+
+## A picture of the whole gun for the card, taken by a camera of its own that does not see the slot markers.
+func _take_photo(id: String) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var vp := SubViewport.new()
+	vp.size = Vector2i(528, 320)
+	vp.world_3d = get_viewport().find_world_3d()
+	vp.msaa_3d = Viewport.MSAA_4X
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(vp)
+	var c := Camera3D.new()
+	c.fov = 30
+	c.near = 0.01
+	c.cull_mask = 1
+	vp.add_child(c)
+	var whole := _build_box()
+	var view := Basis.from_euler(Vector3(deg_to_rad(-12.0), deg_to_rad(-22.0), 0))
+	var t := tan(deg_to_rad(15.0)) * 0.95
+	c.transform = Transform3D(view, whole.get_center() + view.z * _far_enough(whole, view, t * 528.0 / 320.0, t, Vector2.ZERO))
+	c.environment = _env.duplicate()
+	c.environment.background_color = PartPicture.BG_MODEL        # like the other cards
+	c.current = true
+	for i in 2:
+		await RenderingServer.frame_post_draw
+	var img := vp.get_texture().get_image()
+	vp.queue_free()
+	img.resize(264, 160, Image.INTERPOLATE_LANCZOS)
+	Saves.save_photo(id, img)
+	_photos.erase(id)
+	build_grid.redraw_all()
+
+func _on_delete_build() -> void:
+	var open := _open_build()
+	if not open.has("own"):
+		return
+	if _delete_btn.text == "Delete":
+		_say("[b]Delete %s?[/b]\nTap Sure to delete the saved build. The gun stays on the bench." % open["name"])
+		_delete_btn.text = "Sure?"           # a second tap deletes; whatever else happens puts the button back
+		return
+	Saves.erase(open["own"])
+	_photos.erase(open["own"])
+	_fill_presets("none")
+	_say("[b]%s deleted[/b]\nIt is still on the bench. Save keeps it." % open["name"])
+
+func _on_copy_code() -> void:
+	var code := Saves.to_code(build)
+	DisplayServer.clipboard_set(code)
+	_say("[b]Code copied[/b]\n%s" % ("If your browser allowed it, you can paste it anywhere." if OS.has_feature("web") else "Paste it anywhere. Use code turns it back into this gun."))
+
+func _on_use_code() -> void:
+	var text := ""
+	if OS.has_feature("web"):               # a browser hands over the clipboard only through its own box
+		var got = JavaScriptBridge.eval("(function(){try{return window.prompt('Paste a build code')||''}catch(e){return ''}})()", true)
+		text = got if got is String else ""
+	else:
+		text = DisplayServer.clipboard_get()
+	use_code(text)
+
+func use_code(text: String) -> bool:
+	var b := Saves.from_code(text)
+	if b == null:
+		_say("[b]No build code found[/b]\nA code starts with GS1. %s" % ("Your browser may not let this page ask for one." if text == "" and OS.has_feature("web") else "Copy the whole of it."))
+		return false
+	_remember()
+	build = b
+	_set_preset("none")
+	selected_path = []
+	_rebuild()
+	_frame_build()
+	_say("[b]%s[/b]\nBuilt from the code. %s" % [PartDB.get_part(build.root["id"])["name"], Saves.trouble])
+	return true
 
 func _make_options_page() -> void:
 	var sc := ScrollContainer.new()
@@ -528,6 +698,10 @@ func _make_options_page() -> void:
 	lo.item_selected.connect(func(i): force_lod = i - 1; _apply_lod_override())
 	rv.add_child(lo)
 	rv.add_child(_button("Frame build (F)", _frame_build))
+	var cl := Label.new()
+	cl.text = "This gun as a line of text"
+	rv.add_child(cl)
+	rv.add_child(_row([_button("Copy code", _on_copy_code), _button("Use code", _on_use_code)]))
 	for c in rv.get_children():
 		c.mouse_filter = Control.MOUSE_FILTER_PASS      # so a drag that starts on a control still scrolls the page
 
@@ -553,10 +727,15 @@ func _place_pages() -> void:
 		var p: Control = _pages[t]
 		if p.get_parent() != null:
 			p.get_parent().remove_child(p)
+	if _build_row.get_parent() != null:
+		_build_row.get_parent().remove_child(_build_row)
 	if compact:
 		for t in TABS:
 			_sheet_body.add_child(_pages[t])
+		_pages["Builds"].add_child(_build_row)
+		_pages["Builds"].move_child(_build_row, 0)
 	else:
+		_left_box.add_child(_build_row)           # the builds themselves are in the list above it
 		_left_box.add_child(_pages["Slots"])
 		_left_box.add_child(_pages["Parts"])
 		_left_box.move_child(_actions, -1)
@@ -574,6 +753,7 @@ func _show_pages() -> void:
 		b.set_pressed_no_signal(b.text == _tab)
 
 func show_tab(t: String) -> void:
+	_delete_btn.text = "Delete"
 	_tab = t
 	if _sheet_size == 0:
 		_sheet_size = 1
@@ -691,7 +871,7 @@ func _add_check(parent: Control, text: String, val: bool, cb: Callable) -> void:
 # --- undo ---------------------------------------------------------------------------------
 
 func _remember() -> void:
-	_undo_stack.append({"stash": build.stash.map(func(e): return {"tree": build.to_dict(e["node"]), "reason": e["reason"], "path": e.get("path", [])}), "tree": build.to_dict(), "finish": build.default_finish, "path": selected_path, "preset": _preset_index})
+	_undo_stack.append({"stash": build.stash.map(func(e): return {"tree": build.to_dict(e["node"]), "reason": e["reason"], "path": e.get("path", [])}), "tree": build.to_dict(), "finish": build.default_finish, "path": selected_path, "preset": _open_build().get("id", "")})
 	if _undo_stack.size() > 40:
 		_undo_stack.pop_front()
 
@@ -704,31 +884,39 @@ func undo() -> void:
 	build.stash = u["stash"].map(func(e): return {"node": build.from_dict(e["tree"]), "reason": e["reason"], "path": e["path"]})
 	build.default_finish = u["finish"]
 	selected_path = u["path"]
-	_preset_index = u["preset"]
-	preset_opt.select(_preset_index)
-	build_grid.redraw_all()
+	_set_preset(u["preset"])
 	_rebuild()
 	_say("[b]Undone[/b]")
 
 func open_preset(i: int) -> void:
 	_remember()
-	_apply_preset(presets[i]["id"])
+	if not _apply_preset(presets[i]["id"]):
+		_undo_stack.pop_back()
+		_set_preset(presets[i]["id"])         # so that Delete can clear it away
+		_say("[b]%s[/b]\nThis saved build cannot be read. Delete takes it off the list." % presets[i]["name"])
+		return
 	_rebuild()
 	_frame_build()
-	build_grid.redraw_all()
-	_say("[b]%s[/b]\nPick a slot, or tap a part of the gun." % presets[i]["name"])
+	_say("[b]%s[/b]\n%s" % [presets[i]["name"], Saves.trouble if presets[i].has("own") and Saves.trouble != "" else "Pick a slot, or tap a part of the gun."])
 
 func _say(text: String) -> void:
+	_delete_btn.text = "Delete"
 	note.text = text
 	_layout()
 
 # --- presets / data ---------------------------------------------------------------------
 
-func _apply_preset(preset_id: String) -> void:
+func _apply_preset(preset_id: String) -> bool:
 	for i in presets.size():
 		if presets[i]["id"] == preset_id:
 			var fin := build.default_finish
-			if presets[i].has("tree"):
+			if presets[i].has("own"):
+				var own := Saves.load_build(presets[i]["own"])
+				if own == null:
+					return false
+				build = own
+				fin = own.default_finish
+			elif presets[i].has("tree"):
 				build = Build.new()
 				build.root = build.from_dict(presets[i]["tree"])
 			else:
@@ -736,10 +924,9 @@ func _apply_preset(preset_id: String) -> void:
 				Autofill.fill(build)
 			build.default_finish = fin
 			selected_path = []
-			_preset_index = i
-			if preset_opt:
-				preset_opt.select(i)
-			return
+			_set_preset(preset_id)
+			return true
+	return false
 
 func _on_finish(i: int) -> void:
 	_remember()
@@ -837,6 +1024,7 @@ func _rebuild(full: bool = true) -> void:
 	_sync_finish()
 	_sync_buttons()
 	_trim_caches()
+	_bench_dirty = 0.6
 
 func _place(node: Dictionary, parent: Node3D, path: Array, local_xf: Transform3D, parent_tpl: Node3D = null) -> void:
 	var rec := PartDB.get_part(node["id"])
@@ -898,6 +1086,7 @@ func _add_gizmo(parent: Node3D, xf: Transform3D, path: Array, offer: Dictionary)
 	mi.set_meta("inside", offer.get("rule", "optional") != "required" and offer["type"] in INSIDE_TYPES)
 	mi.visible = show_anchors and _marker_reachable(mi)
 	mi.set_meta("gizmo", true)
+	mi.layers = 2                            # the photo camera leaves these out
 	mi.set_meta("path", path)
 	if sel:
 		mi.scale = Vector3.ONE * 1.5
@@ -1020,6 +1209,82 @@ func _slot_of_selection() -> Dictionary:
 
 # --- picker -------------------------------------------------------------------------------
 
+## The last step of the path to what a barrel is loaded with: not a slot, but picked like one.
+const AMMO := "@ammo"
+
+## The fire unit whose ammo is selected, or {}.
+func _ammo_unit() -> Dictionary:
+	return _node_at(selected_path.slice(0, -1)) if not selected_path.is_empty() and selected_path[-1] == AMMO else {}
+
+## The rounds the barrel takes, then the ways the chosen one can be loaded.
+func _ammo_rows(unit: Dictionary) -> void:
+	var ch := Validator.unit_chain(build, unit)
+	var now := Validator.active_caliber(build, unit)
+	var load_now := Validator.active_load(build, unit)
+	for c in ch["usable"] + ch["barrel"].filter(func(x): return not x in ch["usable"]):
+		var rec: Dictionary = PartDB.calibers.get(c, {})
+		var ok: bool = c in ch["usable"]
+		_rows.append({"id": c, "round": c, "load": "", "name": rec.get("name", c), "state": PartCards.OK if ok else PartCards.BLOCKED, "current": c == now, "model": true,
+			"why": "" if ok else "The barrel takes it, but the rest of the gun does not", "number": Words.FAMILIES.get(rec.get("caliber_family", ""), ""), "family": "Rounds"})
+	if now == "":
+		return                      # nothing to load
+	var plain := {"id": "", "round": now, "load": "", "name": "Standard load", "state": PartCards.OK, "current": load_now == "", "model": true, "why": "", "number": "", "family": "Loads"}
+	var loads := Validator.loads_for(build, unit).map(func(l): return {"id": l, "round": now, "load": l, "name": PartDB.loads[l]["name"], "state": PartCards.OK, "current": l == load_now, "model": true, "why": "", "number": "", "family": "Loads"})
+	loads.sort_custom(func(a, b): return a["name"] < b["name"])
+	_rows.append(plain)
+	_rows.append_array(loads)
+
+func _choose_round(r: Dictionary) -> void:
+	var rec: Dictionary = PartDB.calibers.get(r["id"], {}) if r["family"] == "Rounds" else PartDB.loads.get(r["id"], {})
+	var said := "\n" + String(rec.get("desc", "")) if rec.get("desc", "") != "" else ""
+	if r["state"] == PartCards.BLOCKED:
+		_say("[b]%s[/b]  [color=#f58]won't work[/color]\n%s" % [r["name"], r["why"]])
+		return
+	if r["current"]:
+		_say("[b]%s[/b]%s" % [r["name"], said])
+		return
+	_remember()
+	var before: Dictionary = Stats.compute(build)["build"]
+	_ammo_unit()["caliber" if r["family"] == "Rounds" else "load"] = r["id"]
+	_rebuild()
+	var change := _difference(before, Stats.compute(build)["build"])
+	_say("[b]%s[/b]%s" % [r["name"], "\n" + change if change != "" else said])
+
+## Put the selected part in another of its positions.
+func choose_setting(id: String) -> void:
+	var node := _node_at(selected_path)
+	if node.is_empty() or Build.setting_of(node).get("id", "") == id:
+		return
+	_remember()
+	var before: Dictionary = Stats.compute(build)["build"]
+	node["setting"] = id
+	_rebuild()
+	var change := _difference(before, Stats.compute(build)["build"])
+	if Stats.compute(build)["build"].has("_dormant") and not before.has("_dormant"):
+		change = "[color=#fc3]The gun cannot fire like this: no round fits every part.[/color]"
+	_say("[b]%s: %s[/b]%s" % [PartDB.get_part(node["id"])["name"], Build.setting_of(node).get("label", ""), "\n" + change if change != "" else ""])
+
+func _refresh_settings() -> void:
+	var node := _node_at(selected_path)
+	_settings = []
+	var all: Array = PartDB.get_part(node["id"]).get("settings", []) if not node.is_empty() else []
+	if all.any(func(x): return not x.get("modifiers", []).is_empty() or x.has("family") or x.has("active_slot")):      # the others change nothing yet
+		for s in all:
+			_settings.append({"id": s["id"], "label": s["label"], "current": Build.setting_of(node).get("id", "") == s["id"]})
+	setting_row.visible = _settings.size() > 1
+	setting_row.widths = _settings.map(func(x): return PartCards.chip_width(x["label"]))
+	setting_row.set_items(_settings.size())
+	for i in _settings.size():
+		if _settings[i]["current"]:
+			setting_row.reveal(i)
+
+func _difference(before: Dictionary, after: Dictionary) -> String:
+	var d := {}
+	for st in after:
+		if st != "_dormant" and before.has(st) and absf(after[st] - before[st]) > 0.05:
+			d[st] = after[st] - before[st]
+	return _changes(d)
+
 ## Select a slot and show what goes in it.
 func select_slot(path: Array) -> void:
 	selected_path = path
@@ -1029,7 +1294,9 @@ func select_slot(path: Array) -> void:
 		_sheet_size = maxi(_sheet_size, 1)
 		_show_pages()
 	var node := _node_at(path)
-	if node.is_empty():
+	if not path.is_empty() and path[-1] == AMMO:
+		_say("[b]%s[/b]\nPick a round, then how it is loaded." % PartDB.calibers.get(Validator.active_caliber(build, _node_at(path.slice(0, -1))), {}).get("name", "Ammo"))
+	elif node.is_empty():
 		_say("[b]%s[/b]\nEmpty. Pick a part below." % _label_of(path))
 	else:
 		_say(_describe(node["id"], ""))
@@ -1055,6 +1322,12 @@ func _walk_slots(node: Dictionary, path: Array, label: String, required: bool, s
 	_slots.append({"path": path, "id": node.get("id", ""), "label": label if seen[label] == 1 else "%s %d" % [label, seen[label]], "required": required})
 	if node.is_empty():
 		return
+	if PartDB.is_unit(PartDB.get_part(node["id"])) and node["children"].has("barrel"):
+		var ch := Validator.unit_chain(build, node)
+		var cal := Validator.active_caliber(build, node)
+		if cal != "" or not ch["barrel"].is_empty():
+			seen["Ammo"] = seen.get("Ammo", 0) + 1
+			_slots.append({"path": path + [AMMO], "id": cal, "round": cal if cal != "" else ch["barrel"][0], "load": Validator.active_load(build, node), "label": "Ammo" if seen["Ammo"] == 1 else "Ammo %d" % seen["Ammo"], "required": false, "bad": cal == ""})
 	for s in build.slots_of_node(node):
 		_walk_slots(node["children"].get(s["key"], {}), path + [s["key"]], PartCards.slot_label(s["key"]), s["offer"].get("rule", "optional") == "required", seen)
 
@@ -1070,7 +1343,9 @@ func _refresh_candidates() -> void:
 	_rows.clear()
 	_cand_ids.clear()
 	var sel := _slot_of_selection()
-	if not sel.is_empty():
+	if not _ammo_unit().is_empty():
+		_ammo_rows(_ammo_unit())
+	elif not sel.is_empty():
 		var pool: Array
 		if sel["offer"].is_empty():
 			pool = PartDB.by_category.get("receiver", [])
@@ -1099,6 +1374,7 @@ func _refresh_candidates() -> void:
 	_listed_path = selected_path
 	if moved:
 		_filter = "all"
+	_refresh_settings()
 	_refresh_chips()
 	_show_rows(moved)
 
@@ -1118,7 +1394,8 @@ func _refresh_chips() -> void:
 		_chips.append({"key": "model", "text": "3D models %d" % models})
 	if fam.size() > 1:
 		var names := fam.keys()
-		names.sort()
+		if not "Rounds" in names:
+			names.sort()
 		for f in names:
 			_chips.append({"key": "f:" + f, "text": "%s %d" % [f, fam[f]]})
 	if not _chips.any(func(c): return c["key"] == _filter):
@@ -1139,6 +1416,8 @@ func _show_rows(jump: bool) -> void:
 			"model": return r["model"]
 		return "f:" + r["family"] == _filter)
 	part_grid.set_items(_shown.size(), jump)
+	if jump and not _shown.is_empty() and _shown[0].get("family", "") == "Rounds":
+		return                      # the rounds come first; the load further down can wait
 	if jump:
 		for i in _shown.size():
 			if _shown[i]["current"]:
@@ -1147,6 +1426,9 @@ func _show_rows(jump: bool) -> void:
 ## Tapping a card puts the part on the gun, or says why it cannot go there.
 func _on_card(i: int) -> void:
 	var r: Dictionary = _shown[i]
+	if r.has("round"):
+		_choose_round(r)
+		return
 	var pid: String = r["id"]
 	if r["current"]:
 		_refresh_info(pid)
@@ -1182,6 +1464,9 @@ func _change_text(pid: String) -> String:
 	if selected_path.is_empty():
 		return ""
 	var d := Stats.delta(build, selected_path.slice(0, selected_path.size() - 1), selected_path[-1], pid)
+	return _changes(d)
+
+func _changes(d: Dictionary) -> String:
 	for st in ["price", "weight", "complexity"]:         # on every part; the Details tab has them
 		d.erase(st)
 	var order := d.keys()
@@ -1222,6 +1507,8 @@ func install_part(pid: String) -> bool:
 	return true
 
 func _on_remove() -> void:
+	if not _ammo_unit().is_empty():
+		return
 	var sel := _slot_of_selection()
 	if sel.is_empty() or sel["offer"].is_empty():
 		return
@@ -1240,7 +1527,26 @@ func _refresh_info(preview_id: String = "") -> void:
 	if pid == "" and not sel.is_empty() and not sel["node"].is_empty():
 		pid = sel["node"]["id"]
 	info_page.scroll_vertical = 0
+	if not _ammo_unit().is_empty() and preview_id == "":
+		info.text = _ammo_text(_ammo_unit()) + _gun_text() + _shelf_text()
+		return
 	info.text = (_part_text(pid) + _fit_text(sel, pid if preview_id != "" else "") if pid != "" else "[i]Empty slot. Pick a part from the list.[/i]\n") + _gun_text() + _shelf_text()
+
+func _ammo_text(unit: Dictionary) -> String:
+	var t := ""
+	for rec in [PartDB.calibers.get(Validator.active_caliber(build, unit), {}), PartDB.loads.get(Validator.active_load(build, unit), {})]:
+		if rec.is_empty():
+			continue
+		t += "[b]%s[/b]\n" % rec["name"]
+		if rec.has("caliber_family"):
+			t += "[color=#9aa]%s round[/color]\n" % Words.FAMILIES.get(rec["caliber_family"], "")
+		t += "[i]%s[/i]\n" % rec.get("desc", "")
+		for m in rec.get("modifiers", []):
+			t += "  %s\n" % _mod_line(m)
+		if rec.get("special", "") != "":
+			t += "[i]%s[/i]\n" % rec["special"]
+		t += "\n"
+	return t.trim_suffix("\n")
 
 func _part_text(pid: String) -> String:
 	var rec := PartDB.get_part(pid)
@@ -1387,13 +1693,16 @@ func _fit_dist(aabb: AABB) -> float:
 	var t := tan(deg_to_rad(cam.fov * 0.5)) / maxf(vs.y, 1.0)          # half the view's height, per px of the screen
 	var tx := t * maxf(_free.size.x - 16.0, 60.0)
 	var ty := t * maxf(_free.size.y - (56.0 if compact else 0.0), 60.0)
-	var view := Basis.from_euler(Vector3(deg_to_rad(-pitch), deg_to_rad(yaw), 0)).inverse()
+	var view := Basis.from_euler(Vector3(deg_to_rad(-pitch), deg_to_rad(yaw), 0))
 	var shift := (_view_centre() - vs * 0.5) * 2.0 * t                # the camera steps aside by this much, so near corners move further
+	return clampf(_far_enough(aabb, view, tx, ty, shift), 0.3, 8.0)
+
+func _far_enough(aabb: AABB, view: Basis, tx: float, ty: float, shift: Vector2) -> float:
 	var d := 0.0
 	for i in 8:
-		var c := view * (aabb.get_endpoint(i) - aabb.get_center())
+		var c := view.inverse() * (aabb.get_endpoint(i) - aabb.get_center())
 		d = maxf(d, c.z + maxf(absf(c.x + shift.x * c.z) / tx, absf(c.y - shift.y * c.z) / ty))
-	return clampf(d, 0.3, 8.0)
+	return d
 
 func _frame_build() -> void:
 	var aabb := _build_box()
@@ -1619,6 +1928,16 @@ func _anchor_gizmos_all() -> Array:
 				out.append(c)
 	return out
 
+## Write the bench down, if it changed since the last time.
+func _keep() -> void:
+	_bench_dirty = 0.0
+	if keep_bench:
+		Saves.save_bench(build, _open_build().get("id", ""))
+
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT] and _bench_dirty > 0.0:
+		_keep()
+
 func _process(delta: float) -> void:
 	if turntable:
 		yaw += delta * 14.0
@@ -1636,6 +1955,10 @@ func _process(delta: float) -> void:
 	var off := (_view_centre() - vs * 0.5) * per_px
 	cam.h_offset = -off.x
 	cam.v_offset = off.y
+	if _bench_dirty > 0.0:
+		_bench_dirty -= delta
+		if _bench_dirty <= 0.0:
+			_keep()
 	if animate:
 		anim_t = fmod(anim_t + delta * 0.6, 1.0)
 	_apply_animation()

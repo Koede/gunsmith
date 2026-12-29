@@ -11,6 +11,9 @@ const STATS := {
 const UNITS := {"fire_rate": " rpm", "velocity": " m/s", "spread": " mrad", "reload_time": " s", "weight": " kg"}
 const _DIGITS := {"spread": 1, "reload_time": 1, "weight": 2}
 
+const FAMILIES := {"rim": "Rimfire", "pistol": "Pistol", "smg": "Submachine gun", "inter": "Rifle", "full": "Full-power rifle", "mag": "Magnum", "shot": "Shotgun",
+	"special": "Special"}
+
 static func stat(id: String) -> String:
 	return STATS.get(id, plain(id))
 
