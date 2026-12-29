@@ -98,7 +98,10 @@ bench; the model is lent, not copied.
   with a bipod, and a fifth off the kick. **Lights** go from day to dusk to night; lamps on the gun burn when it is not day, an infrared one only through a night sight.
 - **Range, penetration, durability**: beyond its range a gun spreads up to 75% wider and hits up to half as hard; penetration carries a bullet through what it breaks on the
   table; a durable gun gets dirty more slowly. All ours: the handoff's falloff, armor and wear need targets and a shop we do not have.
-- Not there yet: wear, wind and drop, moving about, drills.
+- **Drills** (`drill.gd`, `content/base/data/drills.json`; handoff feature 14, rule 29): ten challenges, each with a target, a distance, a limit and three medals. A drill
+  fills and cleans the gun, or sets the state it asks for, and gives everything back afterwards. The best result of each is kept in `user://drills.json`. The
+  thresholds are ours and untried by people: change them in the data. Drills on paper want one bullet a shot, because a cloud always finds the middle.
+- Not there yet: wear, wind and drop, moving about.
 
 ## Makers
 

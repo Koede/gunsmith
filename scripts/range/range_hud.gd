@@ -50,11 +50,11 @@ func _round_button(id: String, c: Vector2, r: float, label: String, on := false,
 	draw_arc(c, r, 0, TAU, 40, Color(1, 1, 1, 0.35), 1.5, true)
 	_text(label, c + Vector2(-r, 5), 14, INK, HORIZONTAL_ALIGNMENT_CENTER, r * 2.0)
 
-func _pill(id: String, at: Vector2, label: String, w := 0.0) -> float:
+func _pill(id: String, at: Vector2, label: String, w := 0.0, col := PANEL) -> float:
 	var wide := maxf(w, _wide(label, 14) + 24.0)
 	var r := Rect2(at, Vector2(wide, 40))
 	_zones.append([id, r])
-	_box(r)
+	_box(r, col)
 	_text(label, at + Vector2(0, 25), 14, INK, HORIZONTAL_ALIGNMENT_CENTER, wide)
 	return at.x + wide + 6.0
 
@@ -78,18 +78,39 @@ func _draw() -> void:
 	var touch := touch_screen()
 	# along the top: where to
 	var keys := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED        # no pointer to press them with: name the keys
+	var drill := g.drill
+	if g.picking:
+		_drill_list(keys)
+		return
 	var x := _pill("bench", Vector2(8, 8), "B  Bench" if keys else "Bench")
+	if drill != null:
+		_pill("stop", Vector2(x, 8), "G  Stop" if keys else "Stop")
+		_drill_head(drill)
+	else:
+		x = _free_pills(x, keys, touch)
+	_target_view(Vector2(size.x - 118.0, 54.0) if size.x < size.y else Vector2(size.x - 124.0, 8.0), 110.0)
+	_thumbs(mid, touch)
+	if drill != null and drill.phase == "done":
+		_drill_result(drill, mid, keys)
+
+func _free_pills(x: float, keys: bool, touch: bool) -> float:
+	var g := range_node
 	x = _pill("target", Vector2(x, 8), ("T  " if keys else "") + g.target_kind)
 	x = _pill("distance", Vector2(x, 8), ("D  " if keys else "") + "%d m" % g.distance)
 	x = _pill("clean", Vector2(x, 8), "C  Clean" if keys else "Clean")
 	x = _pill("lights", Vector2(x, 8), ("L  " if keys else "") + g.lights)
 	if not touch:
-		_pill("rest", Vector2(x, 8), ("Z  " if keys else "") + ("Stand up" if g.resting else "Rest on the counter"))
-	_target_view(Vector2(size.x - 118.0, 54.0) if size.x < size.y else Vector2(size.x - 124.0, 8.0), 110.0)
+		x = _pill("rest", Vector2(x, 8), ("Z  " if keys else "") + ("Stand up" if g.resting else "Rest on the counter"))
+	var won := RangeDrill.medals_won()
+	var label := ("G  " if keys else "") + ("Drills" if won == 0 else "Drills %d/%d" % [won, RangeDrill.all().size()])
+	return _pill("drills", Vector2(8, 54) if size.x < 560.0 else Vector2(x, 8), label)
+
+func _thumbs(mid: Vector2, touch: bool) -> void:
+	var g := range_node
 	# thumbs
 	var low := size.y - (40.0 if size.y > size.x else 16.0)
 	var bad := g.jammed_unit()
-	if touch:
+	if touch and not (g.drill != null and g.drill.phase == "done"):
 		_round_button("fire", Vector2(size.x - 62, low - 58), 48, "FIRE", g.fire_held, Color(0.50, 0.16, 0.13, 0.82))
 		_round_button("aim", Vector2(size.x - 62, low - 160), 36, "Aim", g.ads_on)
 		_round_button("reload", Vector2(size.x - 160, low - 40), 36, "Clear" if bad != null else "Reload", false, Color(0.62, 0.42, 0.08, 0.9) if bad != null else PANEL)
@@ -100,7 +121,87 @@ func _draw() -> void:
 	if g.links.size() > 1:
 		_pill("link", Vector2(10, low - 120.0), {"All": "All barrels", "In turn": "Barrels in turn"}.get(g.link, g.link + " only"))
 	_working(Vector2(12, low - (130.0 if g.links.size() > 1 else 84.0)))
-	_middle(mid, low, bad, touch)
+	if g.drill == null or g.drill.phase == "run":
+		_middle(mid, low, bad, touch)
+
+const MEDAL := [Color(0.35, 0.38, 0.43), Color(0.80, 0.50, 0.24), Color(0.80, 0.83, 0.88), Color(1.0, 0.80, 0.25)]
+
+func _medal(at: Vector2, r: float, m: int) -> void:
+	draw_circle(at, r, MEDAL[m] if m > 0 else Color(0, 0, 0, 0.3), true, -1.0, true)
+	draw_arc(at, r, 0, TAU, 32, MEDAL[m].darkened(0.3) if m > 0 else MEDAL[0], 1.5, true)
+	if m > 0:
+		draw_arc(at, r * 0.62, 0, TAU, 32, MEDAL[m].darkened(0.25), 1.5, true)
+
+## The list to pick from: one column on a phone held upright, two when there is width.
+func _drill_list(keys: bool) -> void:
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0.03, 0.04, 0.05, 0.72))
+	var all := RangeDrill.all()
+	var cols := 1 if size.x < 620.0 else 2
+	var w := minf(size.x - 16.0, 420.0 * cols)
+	var rows := ceilf(float(all.size()) / cols)
+	var h := minf(52.0, (size.y - 62.0) / rows - 6.0)
+	var tall := 50.0 + rows * (h + 6.0) + 4.0
+	var box := Rect2((size.x - w) * 0.5, maxf(4.0, (size.y - tall) * 0.5), w, tall)
+	_box(box, Color(0.07, 0.08, 0.10, 0.96), 14)
+	_text("Drills", box.position + Vector2(14, 31), 18)
+	_pill("drills", box.position + Vector2(w - 84, 4), "G  Close" if keys else "Close", 76, Color(0.20, 0.23, 0.28))
+	for i in all.size():
+		var d: Dictionary = all[i]
+		var cw := (w - 16.0 - (cols - 1) * 6.0) / cols
+		var r := Rect2(box.position + Vector2(8.0 + (i % cols) * (cw + 6.0), 48.0 + (i / cols) * (h + 6.0)), Vector2(cw, h))
+		_zones.append(["drill:%d" % i, r])
+		_box(r, Color(0.16, 0.18, 0.22))
+		var best := RangeDrill.best(d["id"])
+		_medal(r.position + Vector2(24, h * 0.5), 12.0, int(best.get("medal", 0)))
+		var both := h >= 42.0
+		_text(d["name"], r.position + Vector2(46, h * 0.40 if both else h * 0.5 + 5.0), 15)
+		if both:
+			_text(d["goal"], r.position + Vector2(46, h * 0.75), 12, DIM)
+		if not best.is_empty():
+			_text(RangeDrill.say(d, best["value"]), r.position + Vector2(0, h * 0.40 if both else h * 0.5 + 5.0), 13, CYAN, HORIZONTAL_ALIGNMENT_RIGHT, cw - 12)
+
+## What is asked, the clock, and the medal that can still be had.
+func _drill_head(d: RangeDrill) -> void:
+	var g := range_node
+	var up := size.x < size.y
+	var at := Vector2(8, 54) if up else Vector2(170, 8)
+	var w := (size.x - 134.0) if up else minf(size.x - 310.0, 420.0)
+	_box(Rect2(at, Vector2(w, 66)))
+	_text(d.rec["name"], at + Vector2(12, 22), 15)
+	var goal: String = d.rec["goal"]
+	while _wide(goal, 12) > w - 20.0:
+		goal = goal.left(-2) + "…" if not goal.ends_with("…") else goal.left(-3) + "…"
+	_text(goal, at + Vector2(12, 38), 12, DIM)
+	if d.phase == "ready":
+		_text("Get ready", at + Vector2(12, 57), 13, AMBER)
+		var n := str(ceili(maxf(d.t, 0.01)))
+		draw_string_outline(ThemeDB.fallback_font, Vector2(0, size.y * 0.34), n, HORIZONTAL_ALIGNMENT_CENTER, size.x, 64, 10, Color(0, 0, 0, 0.6))
+		_text(n, Vector2(0, size.y * 0.34), 64, INK, HORIZONTAL_ALIGNMENT_CENTER, size.x)
+		return
+	_text("%.1f s" % d.t, at + Vector2(0, 23), 16, CYAN, HORIZONTAL_ALIGNMENT_RIGHT, w - 12)
+	if d.timed():
+		var m := d.within_reach()
+		_medal(at + Vector2(20, 53), 7.0, m)
+		_text("%s until %.1f s" % [RangeDrill.MEDALS[m - 1], float(d.rec["medals"][m - 1])] if m > 0 else "%d s to finish it" % maxi(0, ceili(float(d.rec["limit"]["time_s"]) - d.t)), at + Vector2(34, 57), 12, INK)
+	else:
+		_text("%d shots left" % d.shots_left(g.string_shot), at + Vector2(12, 57), 13, INK)
+
+func _drill_result(d: RangeDrill, mid: Vector2, _keys: bool) -> void:
+	var w := minf(size.x - 20.0, 340.0)
+	var r := Rect2(mid.x - w * 0.5, 190.0 if size.y > size.x else 90.0, w, 176)
+	_box(r, Color(0.05, 0.08, 0.11, 0.95), 14)
+	_medal(r.position + Vector2(44, 46), 24.0, d.medal)
+	_text(RangeDrill.say(d.rec, d.value) if d.finished else "Out of time", r.position + Vector2(84, 40), 22, CYAN if d.medal > 0 else INK)
+	_text("%s medal" % RangeDrill.MEDALS[d.medal - 1] if d.medal > 0 else "No medal this time", r.position + Vector2(84, 61), 14, MEDAL[d.medal] if d.medal > 0 else DIM)
+	var next := ""
+	if d.medal < 3:
+		next = "%s: %s" % [RangeDrill.MEDALS[d.medal], RangeDrill.say(d.rec, float(d.rec["medals"][d.medal]))]
+		next += " or less" if d.timed() else ""
+	var best := RangeDrill.best(d.rec["id"])
+	_text(next if next != "" else "Nothing left to win here", r.position + Vector2(16, 92), 13)
+	_text("Your best so far" if d.record else "Best: %s with the %s" % [RangeDrill.say(d.rec, best["value"]), best["gun"]] if not best.is_empty() else "", r.position + Vector2(16, 111), 12, GREEN if d.record else DIM)
+	_pill("again", r.position + Vector2(12, 124), "Again", w * 0.5 - 18.0, Color(0.16, 0.44, 0.55))
+	_pill("stop", r.position + Vector2(w * 0.5 + 6.0, 124), "Done", w * 0.5 - 18.0, Color(0.20, 0.23, 0.28))
 
 ## Parts whose situation has come: what they do for the next shot, the newest lines nearest the counter.
 func _working(at: Vector2) -> void:
@@ -274,7 +375,7 @@ func _target_view(at: Vector2, s: float) -> void:
 	if g.junk != null:
 		_text("%d left" % g.junk.left_over(), at + Vector2(0, s + 13), 12, DIM, HORIZONTAL_ALIGNMENT_CENTER, s)
 		return
-	_text("%d of %d  ·  %d pts" % [mini(g.shots.size(), 99), FiringRange.STRING_SHOTS, score] if g.target_kind != "Plates" else "%d of 5 down" % g._targets.filter(func(t): return t["down"] > 0.0).size(), at + Vector2(0, s + 13), 12, DIM, HORIZONTAL_ALIGNMENT_CENTER, s)
+	_text("%d of %d  ·  %d pts" % [mini(g.shots.size(), 99), FiringRange.STRING_SHOTS if g.drill == null else int(g.drill.rec["limit"].get("shots", 10)), score] if g.target_kind != "Plates" else "%d of 5 down" % g._targets.filter(func(t): return t["down"] > 0.0).size(), at + Vector2(0, s + 13), 12, DIM, HORIZONTAL_ALIGNMENT_CENTER, s)
 
 func _scope(mid: Vector2) -> void:
 	var r := minf(size.x, size.y) * 0.46

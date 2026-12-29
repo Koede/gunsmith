@@ -91,6 +91,9 @@ var _stuck: Node3D
 var _stop_loading := false              # a shot ends the filling of a tube
 var _runner_t := 0.0
 var _touches := {}                     # finger -> zone id or "look"
+var drill: RangeDrill                  # the challenge that is on, or null
+var picking := false                   # the list of challenges is open
+var _before := {}                      # target, distance, lights and gun as they were before it
 
 # how things stand, for parts whose numbers count only in some situations
 var lights := "Day"
@@ -183,6 +186,7 @@ func enter(from: Node) -> void:
 func leave() -> void:
 	if not is_processing():
 		return
+	stop_drill()
 	set_process(false)
 	set_process_input(false)
 	gun.visible = true
@@ -829,6 +833,117 @@ func _close_string() -> void:
 	string_shot = 0                         # the next shot starts a new string; the holes stay until then
 	string_jams = 0
 
+# ---------------------------------------------------------------- drills
+
+func pick_drill(open_: bool) -> void:
+	picking = open_ and drill == null
+	release_fire()
+	_free_mouse(picking)
+
+func _free_mouse(yes: bool) -> void:
+	if not hud.touch_screen() and DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if yes else Input.MOUSE_MODE_CAPTURED
+
+func start_drill(r: Dictionary) -> void:
+	picking = false
+	if units.is_empty():
+		_free_mouse(false)
+		say("This gun cannot fire.\nThe bench says what is missing.")
+		return
+	if r.get("one_bullet", false) and chosen().any(func(u): return u.pellets > 1):
+		_free_mouse(false)
+		say("%s counts single holes.\nLoad a slug, or fire another barrel." % r["name"])
+		return
+	if drill == null:
+		bench._keep()                            # the gun as it is; nothing is written while a drill is on
+		_save_in = 0.0
+		_before = {"parts": _users.map(func(n): return n.get("state", {}).duplicate(true)), "target": target_kind, "distance": distance, "lights": lights, "guns": units.map(func(u): return u.state.duplicate(true))}
+	drill = RangeDrill.new(r)
+	card_age = 99.0
+	card = {}
+	action = {}
+	release_fire()
+	_burst_left = 0
+	_cool = 0.0
+	ads_on = false
+	for i in units.size():
+		var u: GunCycle = units[i]
+		_rest_feed(i)
+		u.clean()
+		u.state["stop"] = ""
+		u.state["causes"] = []
+		u.state["chamber"] = 1
+		u.state["mag"] = u.full_mag()
+		var from: Dictionary = r.get("start", {})
+		u.state["heat"] = float(from.get("heat", 0.0))
+		u.state["foul"] = float(from.get("foul", 0.0))
+		if from.get("empty", false):
+			u.state["chamber"] = 0
+			u.state["mag"] = 0
+	distance = int(r["distance"])
+	target_kind = r["target"]
+	set_target(target_kind)
+	_face_target()
+	set_lights(r.get("lights", "Day"))
+	_free_mouse(false)
+
+## Back to how things were before the first drill: the target, the light, and what was in the gun.
+func stop_drill() -> void:
+	if drill == null:
+		return
+	drill = null
+	release_fire()
+	_burst_left = 0
+	_tapped = 0.0
+	_cool = 0.0
+	for i in _users.size():
+		_users[i]["state"] = _before["parts"][i]
+	for i in units.size():
+		for k in _before["guns"][i]:
+			units[i].state[k] = _before["guns"][i][k]
+	action = {}
+	for i in units.size():
+		_rest_feed(i)
+	distance = _before["distance"]
+	target_kind = _before["target"]
+	set_target(target_kind)
+	_face_target()
+	set_lights(_before["lights"])
+	_free_mouse(false)
+
+func _run_drill(delta: float) -> void:
+	match drill.phase:
+		"ready":
+			drill.t -= delta
+			if drill.beeps < RangeDrill.READY and drill.t <= RangeDrill.READY - drill.beeps:
+				drill.beeps += 1
+				sfx.play("ring", -16.0, 1.0)
+			if drill.t <= 0.0:
+				drill.t = 0.0
+				drill.phase = "run"
+				for u in units:                       # as hot as it is meant to be at the start
+					u.state["heat"] = float(drill.rec.get("start", {}).get("heat", 0.0))
+				sfx.play("ring", -6.0, 1.7)
+		"run":
+			drill.t += delta
+			var over: bool = drill.t >= float(drill.rec["limit"].get("time_s", 1e9))
+			if drill.timed():
+				var clear := junk.left_over() == 0 if junk != null else _targets.all(func(x): return x["down"] > 0.0)
+				if clear or over:
+					_end_drill(drill.t, clear)
+			elif over or drill.shots_left(string_shot) == 0 and _pending.is_empty():
+				var v := 0.0
+				for s in shots.slice(0, int(drill.rec["limit"].get("shots", shots.size()))):      # two barrels can overshoot
+					v += float(s["score"]) if drill.rec["scoring"] == "score" else float(s["hit"])
+				_end_drill(v, true)
+
+func _end_drill(v: float, done: bool) -> void:
+	release_fire()
+	_burst_left = 0
+	drill.finish(v, done, PartDB.get_part(build.root["id"])["name"])
+	sfx.play("ring" if drill.medal > 0 else "card", -6.0, 1.0 + 0.25 * drill.medal)
+	_free_mouse(true)
+
 # ---------------------------------------------------------------- firing
 
 func say(text: String) -> void:
@@ -843,6 +958,8 @@ func jammed_unit() -> GunCycle:
 	return null
 
 func press_fire() -> void:
+	if picking or drill != null and drill.phase != "run":
+		return
 	fire_held = true
 	_wants_release = false
 	if units.is_empty():
@@ -861,6 +978,8 @@ func release_fire() -> void:
 ## One pull, on every barrel at once. True when it fired and another pull may already be due in this frame.
 func _try_fire() -> bool:
 	if units.is_empty() or _cool > 0.0 or not action.is_empty():
+		return false
+	if drill != null and (drill.phase != "run" or drill.shots_left(string_shot) == 0):
 		return false
 	if _burst_left <= 0 and _tapped <= 0.0 and (not fire_held or _wants_release):
 		return false
@@ -921,6 +1040,8 @@ func _try_fire() -> bool:
 
 ## Something changed that has to be kept: written a moment later, and at once when the page goes to the background.
 func _touched() -> void:
+	if drill != null:
+		return
 	_save_in = 1.0
 	bench._bench_dirty = 1.0
 
@@ -956,17 +1077,17 @@ func _shot(i: int, u: GunCycle, last: bool) -> void:
 			new_string()
 		string_shot += 1
 		n = string_shot
-	var aim := look + climb
+	var at_ := aim()                         # where the sights point, the unsteady hands included
 	var spread := float(u.stats.get("spread", 5.0)) * (1.0 if ads > 0.8 else 2.0)
 	var past := clampf((distance - float(u.stats.get("range", 55.0))) / maxf(float(u.stats.get("range", 55.0)), 5.0), 0.0, 1.5)
 	spread *= 1.0 + 0.5 * past               # beyond its range a gun loses its aim and its punch
 	var fly := float(distance) / maxf(float(u.stats.get("velocity", 700.0)), 60.0)
 	for k in u.pellets:
 		var off := Vector2.from_angle(u.rng.randf() * TAU) * sqrt(u.rng.randf()) * spread * 0.001 * (Vector2(sqrt(_aspect), 1.0 / sqrt(_aspect)) if u.pellets > 1 else Vector2.ONE)
-		_pending.append({"t": fly, "aim": aim, "off": off, "shot": n, "n": u.pellets, "last": k == u.pellets - 1 and last, "dmg": float(u.stats.get("damage", 30.0)) * (1.0 - 0.35 * past), "pen": float(u.stats.get("penetration", 20.0)) / (u.pellets if u.pellets > 1 else 1), "eye": eye()})
+		_pending.append({"t": fly, "aim": at_, "off": off, "shot": n, "n": u.pellets, "last": k == u.pellets - 1 and last, "dmg": float(u.stats.get("damage", 30.0)) * (1.0 - 0.35 * past), "pen": float(u.stats.get("penetration", 20.0)) / (u.pellets if u.pellets > 1 else 1), "eye": eye()})
 	sfx.shot(float(u.stats.get("noise", 70.0)), float(u.stats.get("damage", 30.0)), u.suppressed)
 	# the kick: up and to one side, more from the hip
-	var rv := float(u.stats.get("recoil_v", 30.0)) * (0.55 if ads_on else 0.8) * lerpf(1.0, 0.8, rest)
+	var rv := float(u.stats.get("recoil_v", 30.0)) * (0.55 if ads > 0.5 else 0.8) * lerpf(1.0, 0.8, rest)
 	var rh := float(u.stats.get("recoil_h", 10.0))
 	climb_v += Vector2(randf_range(-1.0, 1.0) * rh * 0.55, rv * 0.95)
 	look += Vector2(randf_range(-0.3, 0.3) * rh * 0.02, rv * 0.009)       # the part the shooter has to pull back down
@@ -1089,6 +1210,8 @@ func _land(b: Dictionary) -> void:
 	_streak = _streak + 1 if shots.any(func(x): return x["shot"] == b["shot"] and x["hit"]) else 0
 	if _streak > 0:
 		_last_hit = _clock
+	if drill != null:                       # it keeps its own count
+		return
 	if target_kind == "Plates":
 		if _targets.all(func(t): return t["down"] > 0.0):
 			_close_string()
@@ -1159,6 +1282,8 @@ func start(name_: String, time: float, done: Callable) -> void:
 
 ## Reload, or clear the stoppage when there is one: one button, as the hands would do it.
 func press_reload() -> void:
+	if drill != null and drill.phase != "run":
+		return
 	if not action.is_empty() or units.is_empty():
 		return
 	var bad := jammed_unit()
@@ -1251,6 +1376,8 @@ func _process(delta: float) -> void:
 	if not action.is_empty():
 		_act(delta)
 	_stand(delta)
+	if drill != null:
+		_run_drill(delta)
 	for k in 4:
 		if not _try_fire():
 			break
@@ -1300,7 +1427,7 @@ func _move_targets(delta: float) -> void:
 			_junk_again -= delta
 			if _junk_again <= 0.0:
 				set_target("Table")
-		elif junk.left_over() == 0 and not shots.is_empty():
+		elif drill == null and junk.left_over() == 0 and not shots.is_empty():
 			_junk_clear += delta                       # let it all come down first
 			if _junk_clear > 0.9:
 				_close_string()
@@ -1362,7 +1489,7 @@ func _settle(delta: float) -> void:
 	kick = maxf(0.0, kick - delta * (4.0 + 4.0 * kick))
 	look.x = clampf(look.x, -28.0, 28.0)
 	look.y = clampf(look.y, -30.0, 24.0)
-	var want := 1.0 if ads_on and action.is_empty() else 0.0
+	var want := 1.0 if ads_on and action.is_empty() and not (drill != null and drill.rec.get("hip_only", false)) else 0.0
 	var speed := 1000.0 / clampf(150.0 + 5.0 * (100.0 - float(gun_stats.get("handling", 60.0))), 120.0, 900.0) / _ads_mult
 	var saw := night_vision()
 	ads = move_toward(ads, want, delta * speed)
@@ -1386,7 +1513,7 @@ func _settle(delta: float) -> void:
 
 ## How far the hands wander, in degrees. Steady builds and a rested eye wander less.
 func _sway() -> Vector2:
-	var s := lerpf(0.32, 0.07, float(gun_stats.get("steadiness", 50.0)) / 100.0) * lerpf(1.6, 1.0, ads) * lerpf(1.0, 0.22 if _has["bipod"] else 0.4, rest)
+	var s := lerpf(0.20, 0.03, float(gun_stats.get("steadiness", 50.0)) / 100.0) * lerpf(1.6, 1.0, ads) * lerpf(1.0, 0.22 if _has["bipod"] else 0.4, rest)
 	return Vector2(sin(_clock * 1.13) + 0.5 * sin(_clock * 2.31 + 1.0), 0.8 * sin(_clock * 1.67 + 0.6) + 0.4 * sin(_clock * 2.9)) * s
 
 func scoped() -> bool:
@@ -1472,11 +1599,24 @@ func _move_feed(f: float) -> void:
 # ---------------------------------------------------------------- input
 
 func turn(px: Vector2) -> void:
+	if picking or drill != null and drill.phase == "done":
+		return
 	var k: float = 0.11 / zoom_now() * (1.0 if hud.touch_screen() else 0.6)
 	look += Vector2(px.x, -px.y) * k
 
 func _press(id: String) -> void:
+	if id.begins_with("drill:"):
+		start_drill(RangeDrill.all()[int(id.get_slice(":", 1))])
+		return
+	if drill != null and id in ["target", "distance", "clean", "lights"] or drill != null and id == "link" and drill.rec.get("one_bullet", false) \
+			or picking and id != "drills" and id != "bench":
+		return
 	match id:
+		"drills": pick_drill(not picking)
+		"again":
+			if drill != null:
+				start_drill(drill.rec)
+		"stop": stop_drill()
 		"fire": press_fire()
 		"aim": ads_on = not ads_on and action.is_empty()
 		"reload": press_reload()
@@ -1541,4 +1681,9 @@ func _input(ev: InputEvent) -> void:
 				KEY_F: _press("aim")
 				KEY_L: _press("lights")
 				KEY_Z: _press("rest")
+				KEY_G: _press("stop" if drill != null else "drills")
+				KEY_ENTER, KEY_KP_ENTER:
+					if drill != null and drill.phase == "done":
+						_press("again")
+				KEY_ESCAPE when picking or drill != null: _press("stop" if drill != null else "drills")
 				KEY_B, KEY_TAB, KEY_ESCAPE: _press("bench")
