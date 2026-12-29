@@ -93,6 +93,8 @@ bench; the model is lent, not copied.
 - **Several barrels**: a pull fires all of them, one of them, or the next that can (`link` in range.gd). Each keeps its own rounds,
   heat, dirt and stoppages. In turn, the rate is shared out over the barrels. No extra part is needed to choose; the handoff's
   linking modules (feature 05) are not asked for.
+- **Rounds**: tapping the box with the rounds lists what the barrels in use take (`pick_ammo`, feature 14 rules 24 and 25). Picking one empties the gun and
+  the hands load it; the bench keeps the choice.
 - **Table** (`junk.gd`): cans, bottles, melons, a crate and a keg as rigid bodies, frozen until the first hit. Broken pieces are
   only drawn, not simulated, to keep phones fast.
 - **Situations** (`scripts/core/moment.gd`): about 360 modifiers carry a `state` such as `{"braced": true}`. `now()` in range.gd says how things stand

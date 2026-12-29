@@ -87,6 +87,9 @@ func _draw() -> void:
 	if g.picking:
 		_drill_list(keys)
 		return
+	if not g.ammo.is_empty():
+		_ammo_list(keys)
+		return
 	var x := _pill("bench", Vector2(8, 8), "B  Bench" if keys else "Bench")
 	if drill != null:
 		_pill("stop", Vector2(x, 8), "G  Stop" if keys else "Stop")
@@ -128,12 +131,12 @@ func _thumbs(mid: Vector2, touch: bool) -> void:
 		_round_button("rest", Vector2(size.x - 152, low - 188), 28, "Rest", g.resting)
 	elif g._charging >= 0.0:
 		draw_arc(mid, 26, -PI * 0.5, -PI * 0.5 + TAU * g.charged_by(), 48, AMBER if g.charged_by() < 1.0 else GREEN, 4.0, true)
-	_gun_state(Vector2(10, low - 74.0), touch)
+	_gun_state(Vector2(10, low - 92.0), touch)
 	if g._streak >= 2 and g.tricks != null and g.tricks.has.has("acc_combo_tracker"):
 		_text("Combo x%d" % g._streak, Vector2(0, mid.y + 64.0), 18, AMBER, HORIZONTAL_ALIGNMENT_CENTER, size.x)
 	if g.links.size() > 1:
-		_pill("link", Vector2(10, low - 120.0), {"All": "All barrels", "In turn": "Barrels in turn"}.get(g.link, g.link + " only"))
-	_working(Vector2(12, low - (130.0 if g.links.size() > 1 else 84.0)))
+		_pill("link", Vector2(10, low - 138.0), {"All": "All barrels", "In turn": "Barrels in turn"}.get(g.link, g.link + " only"))
+	_working(Vector2(12, low - (148.0 if g.links.size() > 1 else 102.0)))
 	if g.drill == null or g.drill.phase == "run":
 		_middle(mid, low, bad, touch)
 
@@ -172,6 +175,39 @@ func _drill_list(keys: bool) -> void:
 			_text(d["goal"], r.position + Vector2(46, h * 0.75), 12, DIM)
 		if not best.is_empty():
 			_text(RangeDrill.say(d, best["value"]), r.position + Vector2(0, h * 0.40 if both else h * 0.5 + 5.0), 13, CYAN, HORIZONTAL_ALIGNMENT_RIGHT, cw - 12)
+
+## What the gun can be fed, a page at a time.
+func _ammo_list(keys: bool) -> void:
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0.03, 0.04, 0.05, 0.72))
+	var g := range_node
+	var cols := 1 if size.x < 620.0 else 2
+	var w := minf(size.x - 16.0, 420.0 * cols)
+	var h := 46.0
+	var fit := maxi(1, int((size.y - 66.0) / (h + 6.0))) * cols
+	var pages := ceili(float(g.ammo.size()) / fit)
+	var from := (g.ammo_page % pages) * fit
+	var rows := ceilf(float(mini(fit, g.ammo.size())) / cols)
+	var tall := 50.0 + rows * (h + 6.0) + 4.0
+	var box := Rect2((size.x - w) * 0.5, maxf(4.0, (size.y - tall) * 0.5), w, tall)
+	_box(box, Color(0.07, 0.08, 0.10, 0.96), 14)
+	_text("Load", box.position + Vector2(14, 31), 18)
+	_pill("ammo", box.position + Vector2(w - 84, 4), "N  Close" if keys else "Close", 76, Color(0.20, 0.23, 0.28))
+	if pages > 1:
+		_pill("more", box.position + Vector2(w - 184, 4), "More %d/%d" % [g.ammo_page % pages + 1, pages], 94, Color(0.16, 0.44, 0.55))
+	for i in range(from, mini(from + fit, g.ammo.size())):
+		var a: Dictionary = g.ammo[i]
+		var k := i - from
+		var cw := (w - 16.0 - (cols - 1) * 6.0) / cols
+		var r := Rect2(box.position + Vector2(8.0 + (k % cols) * (cw + 6.0), 48.0 + (k / cols) * (h + 6.0)), Vector2(cw, h))
+		_zones.append(["ammo:%d" % i, r])
+		_box(r, Color(0.14, 0.34, 0.42) if a["on"] else Color(0.16, 0.18, 0.22))
+		var one: bool = a["says"] == ""
+		_text(a["name"], r.position + Vector2(14, h * 0.5 + 5.0 if one else 19.0), 15)
+		var says: String = a["says"]
+		while _wide(says, 12) > cw - 28.0:
+			says = says.trim_suffix("…").left(-2).strip_edges() + "…"
+		_text(says, r.position + Vector2(14, 36), 12, DIM)
+		_text("In the gun" if a["on"] else "Round" if a["round"] else "", r.position + Vector2(0, 19), 11, CYAN if a["on"] else DIM, HORIZONTAL_ALIGNMENT_RIGHT, cw - 12)
 
 ## What is asked, the clock, and the medal that can still be had.
 func _drill_head(d: RangeDrill) -> void:
@@ -243,10 +279,18 @@ func _working(at: Vector2) -> void:
 func _gun_state(at: Vector2, touch: bool) -> void:
 	var g := range_node
 	var w := 176.0 if size.x > 380.0 else 150.0
-	_box(Rect2(at, Vector2(w, 74)))
+	_box(Rect2(at, Vector2(w, 92)))
 	if g.units.is_empty():
 		_text("Cannot fire", at + Vector2(10, 30), 16, RED)
 		return
+	var what := g.ammo_name()
+	if g.drill == null:                    # the box is the way to other rounds
+		_zones.append(["ammo", Rect2(at, Vector2(w, 92))])
+		what = ("N  " if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED else "") + what
+		_text("›", at + Vector2(w - 14, 85), 16, CYAN)
+	while _wide(what, 11) > w - 28.0:
+		what = what.trim_suffix("…").left(-2).strip_edges() + "…"
+	_text(what, at + Vector2(10, 84), 11, CYAN if g.drill == null else DIM)
 	var x := at.x + 10
 	var list: Array = g.chosen()
 	if list.size() > 2:                    # many barrels: say the emptiest once, and how many there are
@@ -278,7 +322,7 @@ func _gun_state(at: Vector2, touch: bool) -> void:
 		var bar := Rect2(at.x + 42, y - 4, w - 52, 6)
 		draw_rect(bar, Color(1, 1, 1, 0.13))
 		draw_rect(Rect2(bar.position, Vector2(bar.size.x * row[1] / 100.0, 6)), RED if row[1] >= row[3][1] else AMBER if row[1] >= row[3][0] else Color(0.45, 0.72, 0.85))
-	var what := "Dud" if g.units.all(func(u): return u.next_round) else "Jam"
+	what = "Dud" if g.units.all(func(u): return u.next_round) else "Jam"
 	_text(what + " chance %s" % ("none" if risk < 0.005 else "%d%% a shot" % ceili(risk * 100.0)), Vector2(at.x + 10, at.y + 69), 11, DIM if risk < 0.005 else AMBER if risk < 0.15 else RED)
 
 ## What needs saying in the middle: a stoppage and its cause, what the hands are doing, the result of a string.
