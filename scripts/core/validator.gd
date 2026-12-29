@@ -22,6 +22,9 @@ static func _issue(res: Dictionary, code: String, key: String, params: Dictionar
 # ---------------------------------------------------------------- tag scope helpers
 
 static func _parent_map(build: Build) -> Dictionary:
+	return build.once("parents", _find_parents.bind(build))
+
+static func _find_parents(build: Build) -> Dictionary:
 	var pm := {}
 	build.walk(func(n, _p):
 		for c in n["children"].values():
@@ -303,6 +306,11 @@ static func _chain_warning(build: Build, parent: Dictionary, slot: Dictionary, p
 ## Chain parts of one unit: barrel, chamber, feed, the unit bolt, plus the receiver and the receiver bolt when they carry
 ## ammo data. B is the barrel's calibers; U is B intersected with every other chain part that lists any.
 static func unit_chain(build: Build, unit: Dictionary, replacing = null, extra_id: String = "") -> Dictionary:
+	if replacing == null and extra_id == "":
+		return build.once("chain%d" % unit["uid"], _unit_chain.bind(build, unit, null, "")).duplicate()
+	return _unit_chain(build, unit, replacing, extra_id)
+
+static func _unit_chain(build: Build, unit: Dictionary, replacing, extra_id: String) -> Dictionary:
 	var parts: Array = []     # [{id, accepts}]
 	var barrel: Array = []
 	var have_barrel := false
@@ -452,6 +460,13 @@ static func unit_limit(build: Build) -> int:
 
 ## Seated parts that do not count (feature 06 rule 15): refused ones and everything on them. uid -> true.
 static func not_counted(build: Build) -> Dictionary:
+	var mine := build.hold()
+	var out: Dictionary = build.once("off", _not_counted.bind(build)).duplicate()
+	if mine:
+		build.let_go()
+	return out
+
+static func _not_counted(build: Build) -> Dictionary:
 	var out := {}
 	build.walk(func(n, _path):
 		if PartDB.get_part(n["id"]).is_empty():

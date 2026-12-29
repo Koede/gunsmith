@@ -37,10 +37,11 @@ static func unpack(d) -> Build:
 		trouble = "%d part%s no longer in the game and left out." % [_lost, " is" if _lost == 1 else "s are"]
 	var shelf = d.get("stash", [])
 	if shelf is Array:
-		for e in shelf:
+		for i in range(shelf.size() - 1, -1, -1):          # what came off last matters most, should the room run out
+			var e = shelf[i]
 			var t := _clean(e.get("tree") if e is Dictionary else null, 0, budget)
 			if not t.is_empty():
-				b.stash.append({"node": b.from_dict(t), "reason": str(e.get("reason", "")), "path": e["path"] if e.get("path") is Array else []})
+				b.stash.push_front({"node": b.from_dict(t), "reason": str(e.get("reason", "")), "path": e["path"] if e.get("path") is Array else []})
 	return b
 
 ## Only known parts, in places the part they sit on really has.

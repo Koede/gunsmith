@@ -20,7 +20,14 @@ static func load_finishes(path: String = "res://data/finishes.json") -> void:
 
 # --- procedural textures -------------------------------------------------------
 
+static var _noises := {}                 # each kind serves several textures
+
 static func _noise_image(kind: String, size: int) -> Image:
+	if not _noises.has(kind):
+		_noises[kind] = _draw_noise(kind, size)
+	return _noises[kind].duplicate()
+
+static func _draw_noise(kind: String, size: int) -> Image:
 	var img := Image.create(size, size, false, Image.FORMAT_L8)
 	var n := FastNoiseLite.new()
 	n.seed = 7
@@ -44,6 +51,8 @@ static func _noise_image(kind: String, size: int) -> Image:
 		_:
 			n.noise_type = FastNoiseLite.TYPE_SIMPLEX
 			n.frequency = 0.05
+	if not kind in ["brushed", "wood"]:
+		return n.get_image(size, size, false, false, false)
 	for y in size:
 		for x in size:
 			var v := 0.0

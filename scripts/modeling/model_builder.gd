@@ -139,15 +139,28 @@ static func _cad_collect(n: Node, parent_xf: Transform3D, dst: MeshBuilder) -> v
 			var nr: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
 			var ix: PackedInt32Array = arr[Mesh.ARRAY_INDEX] if arr[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
 			var base := dst.verts.size()
-			for i in v.size():
-				dst.verts.append(xf * v[i])
-				dst.norms.append((nb * nr[i]).normalized() if nr.size() > i else Vector3.UP)
-				dst.uvs.append(Vector2.ZERO)
+			# whole arrays at a time: vertex by vertex takes three times as long
+			dst.verts.append_array(xf * v)
+			if nr.size() == v.size():
+				var turned := Transform3D(nb, Vector3.ZERO) * nr
+				if not nb.is_equal_approx(Basis.IDENTITY):
+					for i in turned.size():
+						turned[i] = turned[i].normalized()
+				dst.norms.append_array(turned)
+			else:
+				var up := PackedVector3Array()
+				up.resize(v.size())
+				up.fill(Vector3.UP)
+				dst.norms.append_array(up)
+			dst.uvs.resize(dst.verts.size())
 			if ix.is_empty():
 				for i in v.size():
 					ix.append(i)
 			# keep Godot's winding (imported meshes already use it); flip only if the transform mirrors
 			var mirrored := xf.basis.determinant() < 0.0
+			if base == 0 and not mirrored:
+				dst.idx.append_array(ix)
+				continue
 			for t in range(0, ix.size(), 3):
 				if mirrored:
 					dst.idx.append_array([base + ix[t], base + ix[t + 2], base + ix[t + 1]])

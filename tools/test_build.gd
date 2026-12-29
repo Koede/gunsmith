@@ -309,6 +309,20 @@ func _test_ammo_and_units() -> void:
 		if shelf.put_back(shelf.stash.size() - 1) != home:
 			moved.append(home)
 	check(moved.is_empty() and shelf.stash.is_empty(), "parts taken off go back where they were %s" % [moved])
+	# --- the shelf keeps the newest, and a save reads back in the same order
+	for i in 50:
+		shelf.stash.append({"node": shelf.make_node("chg_acorn_knob" if i < 49 else "mz_standard_rifle_can"), "reason": "removed", "path": []})
+	shelf.trim_shelf()
+	var again := Saves.unpack(Saves.pack(shelf))
+	check(shelf.stash.size() == Build.SHELF and again.stash.size() == Build.SHELF and again.stash[-1]["node"]["id"] == "mz_standard_rifle_can" and again.stash[0]["node"]["id"] == "chg_acorn_knob", "a full shelf keeps the newest, in order")
+	# --- what is worked out once while a gun is only read is what would be worked out each time
+	var held := _filled("rcv_harrow_standard")
+	var each := [Stats.compute(held), Validator.audit(held), held.fire_units().size()]
+	held.hold()
+	check(var_to_str([Stats.compute(held), Validator.audit(held), held.fire_units().size()]) == var_to_str(each) and var_to_str(Stats.compute(held)) == var_to_str(each[0]), "held and not held read the same")
+	held.let_go()
+	held.remove(held.root["children"]["fu_1"], "feed")
+	check(Stats.compute(held)["build"]["magazine_size"] == 0.0, "nothing old is left after letting go")
 	# --- balance: good changes fade as they pile up, bad ones never do, and more of a good thing is still more
 	var part := func(op, v): return {"m": {"stat": "recoil_v", "op": op, "value": v}, "kind": "part"}
 	var cut := []
