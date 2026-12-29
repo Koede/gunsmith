@@ -324,7 +324,7 @@
   },
   "mass_kg": 0.06,
   "rarity": 0,
-  "price": 80,
+  "price": 190,
   "complexity": 1,
   "requires": [
    "bolt_class"
@@ -397,7 +397,7 @@
    {
     "stat": "steadiness",
     "op": "add",
-    "value": 7,
+    "value": 2,
     "label": "Silent-Break"
    },
    {
@@ -409,7 +409,7 @@
    {
     "stat": "noise",
     "op": "mul_pct",
-    "value": -15,
+    "value": -10,
     "label": "Silent-Break"
    }
   ],
@@ -423,7 +423,7 @@
   "rarity": 0,
   "price": 80,
   "complexity": 1,
-  "special": "Hush Break: the shot itself is 15% quieter",
+  "special": "Hush Break: the shot itself is 10% quieter",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],
@@ -446,6 +446,12 @@
     "stat": "steadiness",
     "op": "add",
     "value": 6,
+    "label": "Rangefinder Wall"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 10,
     "label": "Rangefinder Wall"
    }
   ],

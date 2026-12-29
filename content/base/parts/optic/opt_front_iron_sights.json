@@ -335,7 +335,7 @@
    {
     "stat": "spread",
     "op": "mul_pct",
-    "value": -32,
+    "value": -24,
     "label": "Knife-Edge Match"
    },
    {
@@ -450,7 +450,7 @@
    {
     "stat": "spread",
     "op": "mul_pct",
-    "value": -24,
+    "value": -16,
     "label": "Insert Globe"
    },
    {
@@ -504,7 +504,13 @@
      {
       "stat": "handling",
       "op": "add",
-      "value": 4,
+      "value": 3,
+      "label": "Insert Globe"
+     },
+     {
+      "stat": "spread",
+      "op": "mul_pct",
+      "value": 8,
       "label": "Insert Globe"
      }
     ]

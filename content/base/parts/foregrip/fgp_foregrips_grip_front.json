@@ -127,6 +127,12 @@
     "op": "mul_pct",
     "value": -6,
     "label": "Hand-Stop Wedge"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 5,
+    "label": "Hand-Stop Wedge"
    }
   ],
   "malf": {
@@ -569,6 +575,28 @@
     "op": "mul_pct",
     "value": -4.5,
     "label": "Heated Hold"
+   },
+   {
+    "stat": "recoil_v",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Heated Hold",
+    "state": {
+     "heat": {
+      "lt": 20
+     }
+    }
+   },
+   {
+    "stat": "recoil_h",
+    "op": "mul_pct",
+    "value": -10,
+    "label": "Heated Hold",
+    "state": {
+     "heat": {
+      "lt": 20
+     }
+    }
    }
   ],
   "malf": {
@@ -589,7 +617,7 @@
   "requires": [
    "rail_under"
   ],
-  "special": "Cold Hands: no steadiness loss in cold weather",
+  "special": "Cold Hands: holds best while the gun is cold",
   "category": "foregrip",
   "kind": "part",
   "forbids": [],

@@ -706,14 +706,14 @@ CLASS_SET = {  # glossary platforms 0.5/0.6
     "exotic": dict(well="well_s", stock="stk_a", stock_also=[], hg=None, grip="grip_a", chg=True, rel=True, bolt=True, port=True, buf=False),
 }
 CLASS_BASE = {  # weight_ref, fire_rate, spread, recoil_v, recoil_h, range, noise, heat, durability, reliability, handling, steadiness, reload
-    "rifle": (3.0, 600, 6.0, 40, 12, 55, 70, 30, 80, 78, 70, 50, 2.4, ["semi", "auto"], "gas", 0.90, 450),
+    "rifle": (3.0, 600, 6.0, 40, 12, 55, 70, 30, 80, 86, 70, 50, 2.4, ["semi", "auto"], "gas", 0.90, 450),
     "carbine": (2.8, 650, 6.5, 38, 12, 48, 70, 30, 78, 78, 76, 46, 2.3, ["semi"], "gas", 0.80, 400),
     "pistol": (1.0, 450, 9.0, 34, 14, 32, 62, 24, 75, 80, 88, 36, 1.9, ["semi"], "blowback", 0.35, 220),
     "revolver": (1.1, 180, 7.5, 44, 16, 36, 76, 18, 90, 92, 84, 40, 4.5, ["semi"], "manual", 0.55, 300),
     "smg": (2.2, 800, 8.0, 30, 12, 34, 66, 34, 72, 74, 80, 44, 2.2, ["semi", "auto"], "blowback", 0.70, 350),
     "shotgun": (3.4, 240, 22.0, 55, 14, 25, 85, 20, 85, 80, 64, 44, 3.0, ["manual"], "pump", 1.20, 380),
     "bolt": (3.8, 50, 3.0, 55, 10, 80, 80, 20, 90, 88, 58, 62, 3.2, ["manual"], "manual", 1.30, 500),
-    "lever": (3.0, 90, 5.5, 42, 11, 50, 72, 20, 85, 84, 68, 50, 3.4, ["manual"], "lever", 1.10, 420),
+    "lever": (3.0, 90, 5.5, 42, 11, 50, 72, 20, 85, 84, 68, 66, 3.4, ["manual"], "lever", 1.10, 420),
     "dmr": (4.2, 180, 3.8, 42, 10, 70, 72, 28, 80, 80, 60, 58, 2.6, ["semi"], "gas", 1.40, 650),
     "support": (8.0, 700, 7.0, 36, 14, 55, 78, 38, 90, 70, 38, 56, 6.5, ["auto"], "gas", 3.00, 900),
     "exotic": (3.0, 400, 6.0, 30, 10, 50, 60, 30, 70, 70, 70, 50, 2.5, ["semi"], "manual", 1.00, 800),

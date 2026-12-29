@@ -235,3 +235,139 @@ add("trg_charge_burst", forbids=[req("cycle:manual", "build"), req("cycle:lever"
 add("brl_wrap_around_integral_can", tags_plus=["suppressor"])
 for _id in ("ext_reach_extender", "mz_comp_can_mount", "ext_ratchet_dial_mount"):      # one of each in a row: chained into themselves they made any gun
     add(_id, tags_plus=["chain:" + _id], forbids=[req("chain:" + _id, "subtree")])
+# --- balance: parts nobody had a reason to pick, and parts that were the answer everywhere. Hand-made parts of the same
+# pass were changed in their own detailed_*.json; rifles and levers in CLASS_BASE of tools/import_catalog.py.
+def _bal(pid, name, *mods, **kw):
+    """The whole list of modifiers of a part anew: (stat, op, value) or (stat, op, value, {"state": ...})."""
+    add(pid, modifiers=[mod(m[0], m[1], m[2], label=name, **(m[3] if len(m) > 3 else {})) for m in mods], **kw)
+
+
+def _kick(v, extra=None):          # recoil both ways
+    return [("recoil_v", "mul_pct", v, extra or {}), ("recoil_h", "mul_pct", v, extra or {})]
+
+
+def _st(**s):
+    return {"state": s}
+
+
+ADD, PCT = "add", "mul_pct"
+DIM, DIRTY = _st(light_level="dim"), _st(foul_band={"ne": "clean"})
+
+# 1. Parts nobody had a reason to pick: each is now best or second best at one thing in its slot.
+# triggers
+_bal("trg_glove_shoe", "Glove Shoe", ("fire_rate", PCT, -4), ("handling", ADD, 3))
+_bal("trg_rhythm_chain", "Rhythm Chain", *_kick(3), ("damage", PCT, 15, _st(shot_in_string={"eq": 3})), special="Timed Pull: the third shot of a string does damage +15%")
+_bal("trg_metronome_pull", "Metronome Pull", ("steadiness", ADD, 3), *_kick(-12, _st(mode="semi", shot_in_string={"gte": 2})), special="Even Cadence: recoil -12% from the second shot of a string in semi auto")
+_bal("trg_cadence_match", "Cadence Match", ("steadiness", ADD, 9), ("fire_rate", PCT, 2), ("steadiness", ADD, 9, _st(mode="semi", shot_in_string={"gte": 3})), special="Steady Cadence: the steadiness bonus doubles from the third shot of a string in semi auto")
+_bal("trg_roller_match", "Roller Match", ("steadiness", ADD, 8), ("fire_rate", PCT, 6), ("spread", PCT, -6, _st(mode="semi", shot_in_string={"gte": 2})), special="Roll Through: rapid semi shots group tighter")
+_bal("trg_reset_click_tactile", "Reset-Click Tactile", ("noise", ADD, 1), ("steadiness", ADD, 17, _st(shot_in_string={"eq": 2})), special="Cue Click: second shot steadiness +17 after a tactile reset")
+_bal("trg_rangefinder_wall", "Rangefinder Wall", ("steadiness", ADD, 6), ("range", ADD, 10))
+_bal("trg_hybrid_burst_semi", "Hybrid Burst-Semi", ("handling", ADD, 2))
+# springs
+_bal("spr_cold_weather_spring", "Cold-Weather Spring", ("reliability", ADD, 10, _st(heat={"lt": 20})), special="Frost-Ready: a cold gun runs best")
+_bal("spr_overcharge_spring", "Overcharge Spring", ("fire_rate", PCT, -4), ("reliability", ADD, 5, _st(load_power="hot")), *_kick(-12, _st(load_power="hot")))
+_bal("spr_wear_tolerant_spring", "Wear-Tolerant Spring", ("reliability", ADD, 3), ("reliability", ADD, 9, DIRTY), special="Long Life: dirt hardly slows it down")
+_bal("spr_silent_return_spring", "Silent Return Spring", ("noise", ADD, -6), ("fire_rate", PCT, -3))
+# buffers, butt pads
+_bal("buf_adaptive_sleeve_buffer", "Adaptive Sleeve Buffer", *_kick(-6), ("handling", ADD, 3))
+_bal("btp_rubber_slab_pad", "Rubber Slab Pad", ("recoil_v", PCT, -3), ("recoil_h", PCT, -12))
+_bal("btp_spring_cell_pad", "Spring-Cell Pad", *_kick(3, _st(shot_in_string={"lte": 1})), *_kick(-10, _st(shot_in_string={"gte": 2})), special="Recoil Return: recoil -10% from the second shot of a string")
+_bal("btp_slick_skid_pad", "Slick Skid Pad", *_kick(7.5), ("handling", ADD, 3.75))
+# charging handles, bolt releases
+_bal("chg_oversized_gripper", "Oversized Gripper", ("reload_time", PCT, -6))
+_bal("chg_fixed_fold_handle", "Fixed-Fold Handle", ("reliability", ADD, 4), ("steadiness", ADD, 3))
+_bal("chg_mirror_lever", "Mirror Lever", ("fire_rate", PCT, 4))
+_bal("chg_quiet_charge", "Quiet-Charge", ("noise", ADD, -8), ("fire_rate", PCT, -2))
+_bal("chg_compact_nub", "Compact Nub", ("handling", ADD, 4), ("reload_time", PCT, 6))
+_bal("rel_triangle_pad", "Triangle Pad", ("reload_time", PCT, -3), ("handling", ADD, 2), special="Gloved Thumb: reload time -3%, gloves or not")
+_bal("rel_slim_flush_release", "Slim Flush Release", ("handling", ADD, 3), ("reload_time", PCT, 4))
+_bal("rel_hold_open_plus", "Hold-Open Plus", ("reliability", ADD, 3), ("reload_time", PCT, -3))
+# safeties: twelve of fifteen did nothing a player can see
+_bal("saf_short_throw_selector", "Short-Throw Selector", ("fire_rate", PCT, 2))
+_bal("saf_paddle_selector", "Paddle Selector", ("steadiness", ADD, 3))
+_bal("saf_tang_safety", "Tang Safety", ("handling", ADD, 4))
+_bal("saf_grip_safety", "Grip Safety", ("steadiness", ADD, 4))
+_bal("saf_illuminated_safe", "Illuminated Safe", ("steadiness", ADD, 6, DIM))
+# ports, firing pins
+_bal("ejp_scrap_magnet_port", "Scrap Magnet Port", ("noise", ADD, -2), ("reliability", ADD, 2))
+_bal("pin_dead_blow_hammer", "Dead-Blow Hammer", ("reliability", ADD, 7), ("fire_rate", PCT, -4))
+_bal("pin_double_action_pull", "Double-Action Pull", ("fire_rate", PCT, -8, _st(shot_in_string={"lte": 1})), ("handling", ADD, 3))
+_bal("pin_striker_block", "Striker Block", ("reliability", ADD, 2), ("steadiness", ADD, 3))
+# foregrips
+_bal("fgp_vertical_grip", "Vertical Grip", ("recoil_v", PCT, -15), ("recoil_h", PCT, -3))
+_bal("fgp_angled_grip", "Angled Grip", ("handling", ADD, 4), *_kick(3))
+_bal("fgp_insulated_grip", "Insulated Grip", ("heat_gain", PCT, -10))
+_bal("fgp_hand_stop_wedge", "Hand-Stop Wedge", *_kick(-6), ("steadiness", ADD, 5))
+_bal("fgp_heated_hold", "Heated Hold", *_kick(-4.5), *_kick(-10, _st(heat={"lt": 20})), special="Cold Hands: holds best while the gun is cold")
+# slings, rail covers
+_bal("sln_two_point_sling", "Two-Point Sling", ("steadiness", ADD, 4), ("steadiness", ADD, 10, _st(braced=True)), special="Braced Hold: steadiness +10 more when braced")
+_bal("sln_silent_sling", "Silent Sling", ("noise", ADD, -4))
+_bal("sln_bungee_sling", "Bungee Sling", ("handling", ADD, 3))
+_bal("sln_haul_sling", "Haul Sling", *_kick(-6))
+_bal("rcov_low_anti_snag_cover", "Low Anti-Snag Cover", ("handling", ADD, 1), ("noise", ADD, -1))
+# muzzle devices
+_bal("mz_horizontal_slot", "Horizontal Slot", ("recoil_h", PCT, -30), special="Horizontal drift -30%; vertical unchanged")
+_bal("mz_jetport_dual_axis", "Jetport Dual-Axis", *_kick(-16), ("steadiness", ADD, 3), ("noise", ADD, 8))
+_bal("mz_raceway_carbon", "Raceway Carbon", *_kick(-6), ("handling", ADD, 3.5), ("durability", ADD, -15))
+_bal("mz_cinder_bladed", "Cinder Bladed", ("noise", ADD, 4), ("spread", PCT, -12, DIM), special="No glare for the shooter: accuracy +1.5 in dim light")
+_bal("mz_spark_veil", "Spark Veil", *_kick(6), ("heat_gain", PCT, -12))
+_bal("mz_choke_open_bore", "Open Bore", ("spread", PCT, 24), ("range", ADD, -10), ("damage", PCT, 8, _st(range_band="close")), special="Damage +1 up close")
+_bal("mz_shell_brake_ring", "Shell Brake Ring", ("recoil_v", PCT, -18), ("recoil_h", PCT, -6), ("spread", PCT, 8))
+# magazine parts
+_bal("mag_spg_rest_safe", "Rest-Safe Spring", ("durability", ADD, 5), ("reliability", ADD, 12, _st(first_after="pause")), special="A gun that has rested feeds without a hitch")
+_bal("mag_spg_coated", "Coated Spring", ("reliability", ADD, 4), ("reliability", ADD, 8, DIRTY))
+_bal("mag_fol_weighted", "Weighted Follower", ("reliability", ADD, 4), ("steadiness", ADD, 3))
+_bal("mag_gate_loaded_rotary", "Gate-Loaded Rotary", ("magazine_size", "set", 7), ("reload_time", PCT, 10), ("reliability", ADD, 8))
+# mounts, reticle, lasers, sights
+_bal("mnt_low_profile_mount", "Low Profile Mount", ("steadiness", ADD, 4))
+_bal("mnt_high_riser", "High Riser", ("handling", ADD, 3))
+_bal("mnt_quick_detach_lever", "Quick-Detach Lever", ("reliability", ADD, -4), ("handling", ADD, 4.5))
+_bal("ret_dot_ladder", "Dot Ladder", ("spread", PCT, -16), ("range", ADD, 5))
+_bal("lsr_pulse_beam", "Pulse Beam", ("handling", ADD, 9, _st(hip=True)), ("spread", PCT, 8, _st(hip=True)))
+_bal("opt_heat_soak_holo", "Heat-Soak Holo", ("spread", PCT, 8, _st(warm_s={"lt": 10})), ("spread", PCT, -24, _st(warm_s={"gte": 10})), special="Warm-up: accuracy -1 for the first 10 s, then accuracy +3 for the rest.")
+
+# 2. Parts that were the answer on nearly every gun: one correction each.
+_bal("buf_dual_mass_buffer", "Dual-Mass Buffer", *_kick(-9), *_kick(-6, _st(shot_in_string={"lte": 1})))                    # was -13.5 with reliability +4
+_bal("trg_pause_reset_burst", "Pause-Reset Burst", *_kick(-6), ("fire_rate", PCT, -6), *_kick(-15, _st(mode="burst")))      # was -21 in every mode
+_bal("trg_overdrive_trigger", "Overdrive Trigger", ("fire_rate", PCT, 22), ("steadiness", ADD, -6), ("heat_gain", PCT, 30), ("heat_gain", PCT, 100, _st(heat={"gte": 60})))  # was +30
+_bal("trg_silent_break", "Silent-Break", ("steadiness", ADD, 2), ("noise", ADD, -2), ("noise", PCT, -10), special="Hush Break: the shot itself is 10% quieter")
+_bal("ejp_kicker_ejector", "Kicker Ejector", ("fire_rate", PCT, 5))
+_bal("mag_weighted_tungsten_plate", "Weighted Tungsten Plate", *_kick(-12), ("handling", ADD, -3))                               # its price counted only on the move, never at the range
+_bal("mag_grip_extension_plate", "Grip Extension Plate", *_kick(-6))                                                           # handling +3 is the flush plate's
+_bal("mag_tanker_drum", "Tanker Drum", ("magazine_size", "set", 100), ("durability", ADD, 15), ("handling", ADD, -6))
+_bal("mag_banana_curve", "Banana Curve", ("magazine_size", "set", 30), ("reliability", ADD, 8), ("handling", ADD, -3, _st(stance="prone")))
+_bal("mnt_one_piece_cantilever", "One-Piece Cantilever", ("reliability", ADD, 8), ("steadiness", ADD, 2))
+_bal("mnt_heavy_steel_mount", "Heavy Steel Mount", ("reliability", ADD, 16), ("handling", ADD, -3))
+_bal("hg_carbine_short_guard", "Carbine Short Guard", ("handling", ADD, 6), ("range", ADD, -5), ("handling", ADD, 4, _st(indoors=True)))   # the range counts as indoors: it was +16.5 there
+_bal("grp_steepback", "Steepback", ("handling", ADD, 6), *_kick(4.5))
+_bal("spr_overbuilt_coil", "Overbuilt Coil", ("reliability", ADD, 8), ("durability", PCT, 30), ("fire_rate", PCT, -3), special="Service Life: durability +30%")
+_bal("opt_knife_edge_match", "Knife-Edge Match", ("spread", PCT, -24), ("spread", PCT, 8, DIM), ("spread", PCT, -8, _st(braced=True)))
+_bal("opt_insert_globe", "Insert Globe", ("spread", PCT, -16), ("spread", PCT, -4, DIM), settings=[       # was -24 before its insert, and the fast one kept all of it
+    {"id": "precision", "label": "Precision", "default": True, "modifiers": [mod("spread", PCT, -8, label="Insert Globe")]},
+    {"id": "bright", "label": "Bright", "modifiers": [mod("spread", PCT, -4, label="Insert Globe", state={"light_level": "dim"})]},
+    {"id": "fast", "label": "Fast", "modifiers": [mod("handling", ADD, 3, label="Insert Globe"), mod("spread", PCT, 8, label="Insert Globe")]}])
+_bal("stk_gel_core_stock", "Gel-Core Stock", *_kick(-18), ("handling", ADD, -4.5), *_kick(-9, {"when": {"has": "fam:mag", "scope": "fire_unit"}}))
+_bal("mag_cat_bolt_catch_release", "Bolt-Catch Release", ("reload_time", PCT, -10), ("handling", ADD, 1.5))
+_bal("mag_spg_light_load", "Light-Load Spring", ("reload_time", PCT, -10), ("reliability", ADD, -6, DIRTY), special="Worse reliability when dirty")   # rain and mud do not exist here: it had no price
+_bal("opt_grand_stack", "Grand Stack", ("spread", PCT, -24), ("range", ADD, 30), ("spread", PCT, 16, _st(braced=False, zoom={"gte": 18})))
+add("opt_dual_aperture_flip", settings=[
+    {"id": "large", "label": "Large", "default": True, "modifiers": [mod("handling", ADD, 4, label="Dual-Aperture Flip")]},
+    {"id": "small", "label": "Small", "modifiers": [mod("spread", PCT, -16, label="Dual-Aperture Flip")]}])
+add("mz_choke_adjustable_dial_choke", settings=[        # it did all that the fixed chokes do, for less: now it covers the middle
+    {"id": i, "label": i.capitalize(), **({"default": True} if v == 0 else {}), "modifiers": [mod("spread", PCT, v, label="Adjustable Dial Choke")] if v else []}
+    for i, v in (("open", 24), ("wide", 16), ("loose", 8), ("modified", 0), ("improved", -4), ("tight", -8), ("full", -12))])
+
+# 3. Receivers. Rifles and levers led in no drill and in no number of their own (see CLASS_BASE); these eight lost to a sibling.
+_bal("rcv_saltlick_ladder_sight", "Saltlick Ladder-Sight", ("handling", ADD, -3), ("range", ADD, 10), ("spread", PCT, -12, _st(braced=True)), special="Ladder Set: reaches far, and shoots tighter when braced")
+_bal("rcv_twin_tube_lever", "Twin-Tube Lever", ("reload_time", PCT, 10), ("magazine_size", PCT, 30))
+_bal("rcv_split_frame_packer", "Split-Frame Packer", ("spread", PCT, 8), ("handling", ADD, 8))
+_bal("rcv_gale_dual_barrel", "Gale Dual-Barrel", ("reload_time", PCT, 20), ("damage", PCT, 8))
+_bal("rcv_breacher_pump", "Breacher Pump", ("range", ADD, -5), ("damage", PCT, 16), ("spread", PCT, 8), special="Breach Round: a wide, heavy hit")
+_bal("rcv_gambler_lever_scatter", "Gambler Lever Scatter", ("fire_rate", PCT, -8), ("damage", PCT, 24, _st(first_after="reload")), special="Flip-Cock: the first shell after a reload hits a quarter harder")
+_bal("rcv_bastion_gun", "Bastion Gun", ("handling", ADD, -9), ("steadiness", ADD, 5), *_kick(-15), ("reliability", ADD, 6))
+_bal("rcv_pacer_light_support", "Pacer Light Support", ("handling", ADD, 8))
+
+# 4. Prices out of line with what the part does (its shelf's middle price in brackets).
+for _p, _c in {"trg_sniper_hair_wall": 190, "trg_cadence_match": 200, "trg_custom_tuned_elite": 640, "hg_tool_less_swap_guard": 95, "hg_armored_ballistic_guard": 110, "trg_charge_burst": 150,
+               "mz_single_baffle_cap": 30, "mz_pepperpot": 40, "buf_tungsten_core_buffer": 130}.items():
+    add(_p, set={"price": _c})

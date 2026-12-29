@@ -107,6 +107,15 @@
     "op": "add",
     "value": 4,
     "label": "Cinder Bladed"
+   },
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Cinder Bladed",
+    "state": {
+     "light_level": "dim"
+    }
    }
   ],
   "physics": {
@@ -122,7 +131,7 @@
    "also_fits": []
   },
   "mass_kg": 0.06,
-  "special": "No night-vision glare for the shooter",
+  "special": "No glare for the shooter: accuracy +1.5 in dim light",
   "category": "muzzle_device",
   "kind": "part",
   "requires": [],
@@ -134,7 +143,7 @@
   "complexity": 1,
   "span": 1,
   "price_guessed": true,
-  "price": 60,
+  "price": 65,
   "uid": 1089,
   "since": 1,
   "part_family": "mz_flash_hiders"
@@ -245,6 +254,12 @@
     "op": "mul_pct",
     "value": 6,
     "label": "Spark Veil"
+   },
+   {
+    "stat": "heat_gain",
+    "op": "mul_pct",
+    "value": -12,
+    "label": "Spark Veil"
    }
   ],
   "physics": {
@@ -272,7 +287,7 @@
   "complexity": 1,
   "span": 1,
   "price_guessed": true,
-  "price": 60,
+  "price": 70,
   "uid": 1092,
   "since": 1,
   "part_family": "mz_flash_hiders"

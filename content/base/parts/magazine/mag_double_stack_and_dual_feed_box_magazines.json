@@ -548,12 +548,6 @@
    {
     "stat": "handling",
     "op": "add",
-    "value": 3,
-    "label": "Banana Curve"
-   },
-   {
-    "stat": "handling",
-    "op": "add",
     "value": -3,
     "label": "Banana Curve",
     "state": {
@@ -636,7 +630,7 @@
   "complexity": 1,
   "span": 1,
   "price_guessed": true,
-  "price": 70,
+  "price": 60,
   "uid": 1195,
   "since": 1,
   "part_family": "mag_double_stack_and_dual_feed_box_magazines"

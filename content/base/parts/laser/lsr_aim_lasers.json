@@ -226,6 +226,15 @@
   "impl": "D",
   "modifiers": [
    {
+    "stat": "handling",
+    "op": "add",
+    "value": 9,
+    "label": "Pulse Beam",
+    "state": {
+     "hip": true
+    }
+   },
+   {
     "stat": "spread",
     "op": "mul_pct",
     "value": 8,

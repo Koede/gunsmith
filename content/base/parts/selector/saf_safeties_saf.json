@@ -74,7 +74,14 @@
   "name": "Short-Throw Selector",
   "desc": "Short throw",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": 2,
+    "label": "Short-Throw Selector"
+   }
+  ],
   "handling": {
    "safe_off_pct": -40
   },
@@ -106,7 +113,14 @@
   "name": "Paddle Selector",
   "desc": "Thumb paddle",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 3,
+    "label": "Paddle Selector"
+   }
+  ],
   "handling": {
    "safe_off_pct": -30
   },
@@ -181,7 +195,7 @@
    {
     "stat": "handling",
     "op": "add",
-    "value": 0.75,
+    "value": 4,
     "label": "Tang Safety"
    }
   ],
@@ -219,7 +233,14 @@
   "name": "Grip Safety",
   "desc": "Squeeze the grip to arm",
   "impl": "D",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 4,
+    "label": "Grip Safety"
+   }
+  ],
   "handling": {
    "safe_off_pct": -100
   },
@@ -372,7 +393,17 @@
   "name": "Illuminated Safe",
   "desc": "Glow indicators",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 6,
+    "label": "Illuminated Safe",
+    "state": {
+     "light_level": "dim"
+    }
+   }
+  ],
   "fx": {
    "safe_glow": true
   },

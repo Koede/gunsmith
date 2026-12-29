@@ -1290,6 +1290,12 @@
     "op": "mul_pct",
     "value": 20,
     "label": "Gale Dual-Barrel"
+   },
+   {
+    "stat": "damage",
+    "op": "mul_pct",
+    "value": 8,
+    "label": "Gale Dual-Barrel"
    }
   ],
   "settings": [

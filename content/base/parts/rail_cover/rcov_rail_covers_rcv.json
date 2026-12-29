@@ -292,7 +292,13 @@
    {
     "stat": "handling",
     "op": "add",
-    "value": 0.75,
+    "value": 1,
+    "label": "Low Anti-Snag Cover"
+   },
+   {
+    "stat": "noise",
+    "op": "add",
+    "value": -1,
     "label": "Low Anti-Snag Cover"
    }
   ],

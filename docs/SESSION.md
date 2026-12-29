@@ -18,7 +18,7 @@
 ## Model batches
 
 To add or redraw a part: read "Drawn parts" in `docs/parts-format.md`, pick the next family, write its functions in `scripts/models/`, add
-them to `content/base/data/models.json`, look at every part on a sheet from both sides plus a whole gun, bake the picker pictures, run the three checks, save
+them to `content/base/data/models.json`, look at every part on a sheet from both sides plus a whole gun, bake the picker pictures, run the four checks, save
 the sheet in `docs/screenshots/models/`, then pull request and merge into `main`.
 
 The modeling job is finished: every part has its own model, and the improvement pass over all of them (asked for by the owner on 27 Dec)

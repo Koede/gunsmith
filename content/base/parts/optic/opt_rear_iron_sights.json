@@ -697,7 +697,7 @@
      {
       "stat": "spread",
       "op": "mul_pct",
-      "value": -24,
+      "value": -16,
       "label": "Dual-Aperture Flip"
      }
     ]

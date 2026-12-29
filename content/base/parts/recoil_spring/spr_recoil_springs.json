@@ -319,7 +319,13 @@
    {
     "stat": "durability",
     "op": "mul_pct",
-    "value": 100,
+    "value": 30,
+    "label": "Overbuilt Coil"
+   },
+   {
+    "stat": "fire_rate",
+    "op": "mul_pct",
+    "value": -3,
     "label": "Overbuilt Coil"
    }
   ],
@@ -336,7 +342,7 @@
   "rarity": 0,
   "price": 30,
   "complexity": 1,
-  "special": "Service Life: part durability doubled",
+  "special": "Service Life: durability +30%",
   "category": "recoil_spring",
   "kind": "part",
   "requires": [],

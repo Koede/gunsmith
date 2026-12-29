@@ -163,6 +163,12 @@
     "op": "add",
     "value": 3,
     "label": "Hold-Open Plus"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -3,
+    "label": "Hold-Open Plus"
    }
   ],
   "tags": [
@@ -202,7 +208,13 @@
    {
     "stat": "handling",
     "op": "add",
-    "value": -0.75,
+    "value": 3,
+    "label": "Slim Flush Release"
+   },
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": 4,
     "label": "Slim Flush Release"
    }
   ],
@@ -239,7 +251,20 @@
   "name": "Triangle Pad",
   "desc": "Triangle paddle",
   "impl": "D",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "reload_time",
+    "op": "mul_pct",
+    "value": -3,
+    "label": "Triangle Pad"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 2,
+    "label": "Triangle Pad"
+   }
+  ],
   "tags": [],
   "deferred": [
    "deferred: no gloves in v1"
@@ -253,7 +278,7 @@
   "rarity": 0,
   "price": 25,
   "complexity": 1,
-  "special": "Gloved Thumb: reload time -3% with gloves",
+  "special": "Gloved Thumb: reload time -3%, gloves or not",
   "category": "bolt_release",
   "kind": "part",
   "requires": [],

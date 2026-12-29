@@ -475,7 +475,7 @@
    {
     "stat": "handling",
     "op": "add",
-    "value": 9.75,
+    "value": 6,
     "label": "Carbine Short Guard"
    },
    {
@@ -487,7 +487,7 @@
    {
     "stat": "handling",
     "op": "add",
-    "value": 6.75,
+    "value": 4,
     "label": "Carbine Short Guard",
     "state": {
      "indoors": true
@@ -649,7 +649,7 @@
   },
   "mass_kg": 1.15,
   "rarity": 2,
-  "price": 202,
+  "price": 110,
   "complexity": 1,
   "offers": [
    {
@@ -670,7 +670,6 @@
   "requires_any": [],
   "scope": "build",
   "span": 1,
-  "length_mm": 229,
   "uid": 1647,
   "since": 1,
   "part_family": "hg_handguards_forends_frg"
@@ -924,7 +923,7 @@
   },
   "mass_kg": 0.55,
   "rarity": 1,
-  "price": 211,
+  "price": 95,
   "complexity": 1,
   "offers": [
    {
@@ -945,7 +944,6 @@
   "requires_any": [],
   "scope": "build",
   "span": 1,
-  "length_mm": 218,
   "uid": 1653,
   "since": 1,
   "part_family": "hg_handguards_forends_frg"

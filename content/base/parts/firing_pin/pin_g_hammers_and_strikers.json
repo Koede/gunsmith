@@ -127,13 +127,13 @@
    {
     "stat": "reliability",
     "op": "add",
-    "value": 3,
+    "value": 7,
     "label": "Dead-Blow Hammer"
    },
    {
     "stat": "fire_rate",
     "op": "mul_pct",
-    "value": -2,
+    "value": -4,
     "label": "Dead-Blow Hammer"
    }
   ],
@@ -247,6 +247,12 @@
       "lte": 1
      }
     }
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Double-Action Pull"
    }
   ],
   "tags": [],
@@ -367,6 +373,12 @@
     "stat": "reliability",
     "op": "add",
     "value": 2,
+    "label": "Striker Block"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 3,
     "label": "Striker Block"
    }
   ],

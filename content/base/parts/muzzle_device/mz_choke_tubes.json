@@ -23,9 +23,7 @@
     "value": 8,
     "label": "Open Bore",
     "state": {
-     "range_m": {
-      "lte": 3
-     }
+     "range_band": "close"
     }
    }
   ],
@@ -36,7 +34,7 @@
    "also_fits": []
   },
   "mass_kg": 0.06,
-  "special": "Damage +1 inside 3m",
+  "special": "Damage +1 up close",
   "category": "muzzle_device",
   "kind": "part",
   "requires": [],
@@ -157,7 +155,8 @@
    {
     "id": "modified",
     "label": "Modified",
-    "default": true
+    "default": true,
+    "modifiers": []
    },
    {
     "id": "improved",
@@ -166,7 +165,7 @@
      {
       "stat": "spread",
       "op": "mul_pct",
-      "value": -8,
+      "value": -4,
       "label": "Adjustable Dial Choke"
      }
     ]
@@ -178,7 +177,7 @@
      {
       "stat": "spread",
       "op": "mul_pct",
-      "value": -16,
+      "value": -8,
       "label": "Adjustable Dial Choke"
      }
     ]
@@ -190,7 +189,7 @@
      {
       "stat": "spread",
       "op": "mul_pct",
-      "value": -24,
+      "value": -12,
       "label": "Adjustable Dial Choke"
      }
     ]

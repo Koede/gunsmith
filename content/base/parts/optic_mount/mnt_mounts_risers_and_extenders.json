@@ -64,6 +64,12 @@
     "op": "add",
     "value": -4,
     "label": "Quick-Detach Lever"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 4.5,
+    "label": "Quick-Detach Lever"
    }
   ],
   "optic": {
@@ -117,7 +123,13 @@
    {
     "stat": "reliability",
     "op": "add",
-    "value": 12,
+    "value": 8,
+    "label": "One-Piece Cantilever"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 2,
     "label": "One-Piece Cantilever"
    }
   ],
@@ -164,7 +176,14 @@
   "name": "Low Profile Mount",
   "desc": "Hugs the rail.",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 4,
+    "label": "Low Profile Mount"
+   }
+  ],
   "optic": {
    "prof_mm": -5
   },
@@ -212,7 +231,14 @@
   "name": "High Riser",
   "desc": "Raises the optic.",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "High Riser"
+   }
+  ],
   "optic": {
    "prof_mm": 10
   },
@@ -330,6 +356,12 @@
     "stat": "reliability",
     "op": "add",
     "value": 16,
+    "label": "Heavy Steel Mount"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
     "label": "Heavy Steel Mount"
    }
   ],

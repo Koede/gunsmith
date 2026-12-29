@@ -6,6 +6,7 @@ extends RefCounted
 
 const EXT_FACTOR := 0.6
 const GROUP_FACTOR := 0.8
+const SIGHT_FACTOR := 0.25          # you look through one glass: a second scope on the rail helps little
 
 static func total(build: Build, stat: String) -> float:
 	var t := 0.0
@@ -82,7 +83,7 @@ static func fold(base: float, mods: Array, stat: String) -> float:
 		var is_add: bool = m["op"] == "add"
 		if is_add:
 			x /= maxf(float(e.get("share", 1)), 1.0)
-		var group: String = m.get("stack_group", "ext:" + stat if e["kind"] == "extender" else "")
+		var group: String = m.get("stack_group", "ext:" + stat if e["kind"] == "extender" else e["kind"] + stat if String(e["kind"]).begins_with("glass:") else "")
 		if group != "" and (x > 0.0) == good_up:
 			if not groups.has(group):
 				groups[group] = []
@@ -97,7 +98,7 @@ static func fold(base: float, mods: Array, stat: String) -> float:
 		else:
 			pct += x
 	for g in groups:
-		var f := EXT_FACTOR if String(g).begins_with("ext:") else GROUP_FACTOR
+		var f := EXT_FACTOR if String(g).begins_with("ext:") else SIGHT_FACTOR if String(g).begins_with("glass:") else GROUP_FACTOR
 		var list: Array = groups[g]
 		list.sort_custom(func(a, b): return a["gain"] > b["gain"])
 		for k in list.size():
@@ -214,6 +215,8 @@ static func _compute(build: Build, now: Dictionary) -> Dictionary:
 		if not off.has(n["uid"]):
 			var rec := PartDB.get_part(n["id"])
 			var kind := "extender" if rec.get("kind", "") == "extender" and not String(rec["id"]).begins_with("ext_bundle") else "part"
+			if rec.get("category", "") in ["optic", "reticle"] and not String(rec["fits"]["standard"]).begins_with("iron_"):
+				kind = "glass:" + rec["category"]
 			for m in mods_of(n):
 				var live := true
 				if m.has("state"):

@@ -49,8 +49,7 @@
   "rarity": 0,
   "complexity": 1,
   "span": 1,
-  "price_guessed": true,
-  "price": 65,
+  "price": 30,
   "uid": 1061,
   "since": 1,
   "part_family": "mz_compensators"
@@ -181,7 +180,7 @@
    {
     "stat": "recoil_h",
     "op": "mul_pct",
-    "value": -12,
+    "value": -30,
     "label": "Horizontal Slot"
    }
   ],
@@ -192,7 +191,7 @@
    "also_fits": []
   },
   "mass_kg": 0.08,
-  "special": "Horizontal drift -2; vertical unchanged",
+  "special": "Horizontal drift -30%; vertical unchanged",
   "category": "muzzle_device",
   "kind": "part",
   "requires": [],
@@ -200,11 +199,11 @@
   "requires_any": [],
   "scope": "build",
   "offers": [],
-  "rarity": 0,
+  "rarity": 1,
   "complexity": 1,
   "span": 1,
   "price_guessed": true,
-  "price": 75,
+  "price": 90,
   "uid": 1064,
   "since": 1,
   "part_family": "mz_compensators"
@@ -218,13 +217,19 @@
    {
     "stat": "recoil_v",
     "op": "mul_pct",
-    "value": -12,
+    "value": -16,
     "label": "Jetport Dual-Axis"
    },
    {
     "stat": "recoil_h",
     "op": "mul_pct",
-    "value": -12,
+    "value": -16,
+    "label": "Jetport Dual-Axis"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 3,
     "label": "Jetport Dual-Axis"
    },
    {
@@ -259,7 +264,7 @@
   "complexity": 1,
   "span": 1,
   "price_guessed": true,
-  "price": 70,
+  "price": 80,
   "uid": 1065,
   "since": 1,
   "part_family": "mz_compensators"
@@ -582,9 +587,15 @@
     "label": "Raceway Carbon"
    },
    {
+    "stat": "handling",
+    "op": "add",
+    "value": 3.5,
+    "label": "Raceway Carbon"
+   },
+   {
     "stat": "durability",
     "op": "add",
-    "value": -5,
+    "value": -15,
     "label": "Raceway Carbon"
    }
   ],
@@ -611,7 +622,7 @@
   "complexity": 1,
   "span": 1,
   "price_guessed": true,
-  "price": 65,
+  "price": 70,
   "uid": 1071,
   "since": 1,
   "part_family": "mz_compensators"

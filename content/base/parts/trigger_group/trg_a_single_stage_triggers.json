@@ -470,6 +470,12 @@
     "op": "mul_pct",
     "value": -4,
     "label": "Glove Shoe"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": 3,
+    "label": "Glove Shoe"
    }
   ],
   "tags": [],
@@ -513,7 +519,7 @@
    {
     "stat": "steadiness",
     "op": "add",
-    "value": 3,
+    "value": 17,
     "label": "Reset-Click Tactile",
     "state": {
      "shot_in_string": {
@@ -532,7 +538,7 @@
   "rarity": 0,
   "price": 70,
   "complexity": 1,
-  "special": "Cue Click: second shot steadiness +3 after a tactile reset",
+  "special": "Cue Click: second shot steadiness +17 after a tactile reset",
   "category": "trigger_group",
   "kind": "part",
   "requires": [],

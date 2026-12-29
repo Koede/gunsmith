@@ -290,6 +290,12 @@
     "op": "add",
     "value": 4,
     "label": "Weighted Follower"
+   },
+   {
+    "stat": "steadiness",
+    "op": "add",
+    "value": 3,
+    "label": "Weighted Follower"
    }
   ],
   "malf": {
@@ -382,10 +388,12 @@
    {
     "stat": "reliability",
     "op": "add",
-    "value": -4,
+    "value": -6,
     "label": "Light-Load Spring",
     "state": {
-     "weather": "dirt"
+     "foul_band": {
+      "ne": "clean"
+     }
     }
    }
   ],
@@ -396,7 +404,7 @@
    "also_fits": []
   },
   "mass_kg": 0.01,
-  "special": "Worse reliability in dirt",
+  "special": "Worse reliability when dirty",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -509,6 +517,15 @@
     "op": "add",
     "value": 5,
     "label": "Rest-Safe Spring"
+   },
+   {
+    "stat": "reliability",
+    "op": "add",
+    "value": 12,
+    "label": "Rest-Safe Spring",
+    "state": {
+     "first_after": "pause"
+    }
    }
   ],
   "economy": {
@@ -524,7 +541,7 @@
    "also_fits": []
   },
   "mass_kg": 0.01,
-  "special": "A loaded mag can sit stored without reliability loss",
+  "special": "A gun that has rested feeds without a hitch",
   "category": "magazine",
   "kind": "part",
   "requires": [],
@@ -536,7 +553,7 @@
   "complexity": 1,
   "span": 1,
   "price_guessed": true,
-  "price": 25,
+  "price": 30,
   "uid": 1298,
   "since": 1,
   "part_family": "mag_followers_and_springs"
@@ -556,10 +573,12 @@
    {
     "stat": "reliability",
     "op": "add",
-    "value": 4,
+    "value": 8,
     "label": "Coated Spring",
     "state": {
-     "weather": "dirt"
+     "foul_band": {
+      "ne": "clean"
+     }
     }
    }
   ],

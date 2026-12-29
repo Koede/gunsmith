@@ -169,6 +169,12 @@
     "op": "mul_pct",
     "value": -16,
     "label": "Dot Ladder"
+   },
+   {
+    "stat": "range",
+    "op": "add",
+    "value": 5,
+    "label": "Dot Ladder"
    }
   ],
   "optic": {

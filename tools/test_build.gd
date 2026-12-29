@@ -330,6 +330,11 @@ func _test_ammo_and_units() -> void:
 		cut.append(100.0 - Stats.fold(100.0, range(n).map(func(_i): return part.call("mul_pct", -20)), "recoil_v"))
 	check(is_equal_approx(cut[0], 20.0) and cut[1] < 40.0 and cut[1] > 30.0 and cut[3] > cut[2] and cut[4] < 76.0, "recoil cuts fade: %s" % [cut])
 	check(is_equal_approx(Stats.fold(100.0, range(4).map(func(_i): return part.call("mul_pct", 20)), "recoil_v"), 180.0), "added recoil counts in full")
+	# --- you look through one glass: a second one helps a quarter as much
+	var glass := func(v, kind): return {"m": {"stat": "spread", "op": "mul_pct", "value": v}, "kind": kind}
+	var single := 100.0 - Stats.fold(100.0, [glass.call(-16, "glass:optic")], "spread")
+	var pair := 100.0 - Stats.fold(100.0, [glass.call(-16, "glass:optic"), glass.call(-16, "glass:optic")], "spread")
+	check(pair > single and pair < single * 1.3, "a second scope helps a little (%.1f, %.1f)" % [single, pair])
 	# --- a suppressor makes a gun clearly quieter
 	var loud := _filled("rcv_harrow_standard")
 	var quiet := _filled("rcv_harrow_standard")

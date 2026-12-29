@@ -21,9 +21,10 @@ The authority is `docs/design/HANDOFF.md` (Part 2 glossary, Part 4 feature 01 an
   `fire_unit`, `build`). Refusals return a readable reason from `content/base/data/reasons.json`.
 - The barrel is the final ammo gate: usable calibers in a fire unit are the barrel's, narrowed by the other parts in the
   chain. A narrowed or empty chain is flagged, not blocked.
-- `modifiers` apply in the order set, add, mul_pct (summed, floor 0.10), clamp. Modifiers with `state` only count.
+- `modifiers` apply in the order set, add, mul_pct (summed, floor 0.10), clamp. Good changes of the same kind fade as they pile up. Modifiers
+  with `state` count at the range, while their situation holds.
 - Ids are `[a-z0-9_]` with a category prefix. Never reuse or renumber an id: `ids.lock.json` is append-only.
-- Models: see "Models" below. A part without one gets a generated placeholder.
+- Models: see "Models" below. Every part has one; a new part without one gets a generated stand-in.
 
 Run `godot --headless --path . -s tools/check.gd -- --models` after any data change.
 
@@ -101,10 +102,9 @@ Builder conventions:
 
 ## Detailed parts
 
-112 parts: 2 receivers, 15 barrels, 15 muzzle devices, 15 handguards, 5 stocks, 15 grips, 15 magazines, 15 triggers, 2 bolt
-carriers, hammer, selector, 2 charging handles, 4 optics, 2 iron sights, light, laser, foregrip. All fictional.
+145 records in `detailed_*.json`: the first hand-made guns and their parts, and later additions such as special barrels and magazines. All fictional.
 
-They came from the older `data/parts` format, mapped like this:
+The first ones came from the older `data/parts` format, mapped like this:
 
 | Old | Now |
 | --- | --- |

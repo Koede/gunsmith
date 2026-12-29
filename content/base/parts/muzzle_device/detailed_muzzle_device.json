@@ -57,6 +57,12 @@
     "op": "add",
     "value": 3,
     "label": "Ridge Port Brake"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -3,
+    "label": "Ridge Port Brake"
    }
   ],
   "fits": {
@@ -154,7 +160,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": 4,
+    "value": 10,
     "label": "Kraken Tri-Port Compensator"
    }
   ],
@@ -232,6 +238,12 @@
     "stat": "noise",
     "op": "add",
     "value": -32,
+    "label": "Hexcell Suppressor"
+   },
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -5,
     "label": "Hexcell Suppressor"
    }
   ],
@@ -323,7 +335,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": 3,
+    "value": 7,
     "label": "Tanker Vent Brake"
    }
   ],
@@ -540,7 +552,7 @@
    {
     "stat": "noise",
     "op": "add",
-    "value": 5,
+    "value": 14,
     "label": "Flatline Box Brake"
    }
   ],
