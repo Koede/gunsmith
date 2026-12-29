@@ -69,6 +69,8 @@ var _free := Rect2(0, 0, 1600, 900)    # the part of the screen the gun has to i
 var slot_list: TouchList
 var slot_strip: TouchList
 var chip_row: TouchList
+var setting_row: TouchList             # the positions of a part that switches
+var _settings: Array = []
 var part_grid: TouchList
 var build_grid: TouchList
 var info: RichTextLabel
@@ -451,6 +453,9 @@ func _make_parts_page() -> void:
 	slot_strip.custom_minimum_size.y = 64
 	slot_strip.painter = func(c, i):
 		var s: Dictionary = _slots[i]
+		if s.has("round"):
+			PartCards.round_tile(c, s["round"], s["load"], s["label"], s["path"] == selected_path)
+			return
 		PartCards.slot(c, s["id"], s["label"], s["required"], s["path"] == selected_path)
 	slot_strip.tapped.connect(func(i): select_slot(_slots[i]["path"]))
 	v.add_child(slot_strip)
@@ -460,10 +465,20 @@ func _make_parts_page() -> void:
 	chip_row.painter = func(c, i): PartCards.chip(c, _chips[i]["text"], _chips[i]["key"] == _filter)
 	chip_row.tapped.connect(func(i): set_filter(_chips[i]["key"]))
 	v.add_child(chip_row)
+	setting_row = TouchList.new()
+	setting_row.sideways = true
+	setting_row.custom_minimum_size.y = 36
+	setting_row.painter = func(c, i): PartCards.chip(c, _settings[i]["label"], _settings[i]["current"], true)
+	setting_row.tapped.connect(func(i): choose_setting(_settings[i]["id"]))
+	setting_row.visible = false
+	v.add_child(setting_row)
 	part_grid = TouchList.new()
 	part_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	part_grid.painter = func(c, i):
 		var r: Dictionary = _shown[i]
+		if r.has("round"):
+			PartCards.round(c, r["round"], r["load"], r["name"], r["number"], r["state"], r["current"])
+			return
 		PartCards.part(c, r["id"], r["name"], r["number"], r["state"], r["current"])
 	part_grid.tapped.connect(_on_card)
 	v.add_child(part_grid)
@@ -474,6 +489,9 @@ func _make_slots_page() -> void:
 	slot_list.cell_height = 44.0
 	slot_list.painter = func(c, i):
 		var s: Dictionary = _slots[i]
+		if s.has("round"):
+			PartCards.round_row(c, s["round"], s["load"], s["label"], s["path"] == selected_path, s["path"].size())
+			return
 		PartCards.slot_row(c, s["id"], s["label"], s["required"], s["path"] == selected_path, s["path"].size())
 	slot_list.tapped.connect(func(i): select_slot(_slots[i]["path"]))
 	_pages["Slots"] = slot_list
@@ -1142,6 +1160,74 @@ func _slot_of_selection() -> Dictionary:
 
 # --- picker -------------------------------------------------------------------------------
 
+## The last step of the path to what a barrel is loaded with: not a slot, but picked like one.
+const AMMO := "@ammo"
+
+## The fire unit whose ammo is selected, or {}.
+func _ammo_unit() -> Dictionary:
+	return _node_at(selected_path.slice(0, -1)) if not selected_path.is_empty() and selected_path[-1] == AMMO else {}
+
+## The rounds the barrel takes, then the ways the chosen one can be loaded.
+func _ammo_rows(unit: Dictionary) -> void:
+	var ch := Validator.unit_chain(build, unit)
+	var now := Validator.active_caliber(build, unit)
+	var load_now := Validator.active_load(build, unit)
+	for c in ch["usable"] + ch["barrel"].filter(func(x): return not x in ch["usable"]):
+		var rec: Dictionary = PartDB.calibers.get(c, {})
+		var ok: bool = c in ch["usable"]
+		_rows.append({"id": c, "round": c, "load": "", "name": rec.get("name", c), "state": PartCards.OK if ok else PartCards.BLOCKED, "current": c == now, "model": true,
+			"why": "" if ok else "The barrel takes it, but the rest of the gun does not", "number": Words.FAMILIES.get(rec.get("caliber_family", ""), ""), "family": "Rounds"})
+	var plain := {"id": "", "round": now, "load": "", "name": "Standard load", "state": PartCards.OK, "current": load_now == "", "model": true, "why": "", "number": "", "family": "Loads"}
+	var loads := Validator.loads_for(build, unit).map(func(l): return {"id": l, "round": now, "load": l, "name": PartDB.loads[l]["name"], "state": PartCards.OK, "current": l == load_now, "model": true, "why": "", "number": "", "family": "Loads"})
+	loads.sort_custom(func(a, b): return a["name"] < b["name"])
+	_rows.append(plain)
+	_rows.append_array(loads)
+
+func _choose_round(r: Dictionary) -> void:
+	var rec: Dictionary = PartDB.calibers.get(r["id"], {}) if r["family"] == "Rounds" else PartDB.loads.get(r["id"], {})
+	var said := "\n" + String(rec.get("desc", "")) if rec.get("desc", "") != "" else ""
+	if r["state"] == PartCards.BLOCKED:
+		_say("[b]%s[/b]  [color=#f58]won't work[/color]\n%s" % [r["name"], r["why"]])
+		return
+	if r["current"]:
+		_say("[b]%s[/b]%s" % [r["name"], said])
+		return
+	_remember()
+	var before: Dictionary = Stats.compute(build)["build"]
+	_ammo_unit()["caliber" if r["family"] == "Rounds" else "load"] = r["id"]
+	_rebuild()
+	var change := _difference(before, Stats.compute(build)["build"])
+	_say("[b]%s[/b]%s" % [r["name"], "\n" + change if change != "" else said])
+
+## Put the selected part in another of its positions.
+func choose_setting(id: String) -> void:
+	var node := _node_at(selected_path)
+	if node.is_empty() or Build.setting_of(node).get("id", "") == id:
+		return
+	_remember()
+	var before: Dictionary = Stats.compute(build)["build"]
+	node["setting"] = id
+	_rebuild()
+	var change := _difference(before, Stats.compute(build)["build"])
+	_say("[b]%s: %s[/b]%s" % [PartDB.get_part(node["id"])["name"], Build.setting_of(node).get("label", ""), "\n" + change if change != "" else ""])
+
+func _refresh_settings() -> void:
+	var node := _node_at(selected_path)
+	_settings = []
+	if not node.is_empty():
+		for s in PartDB.get_part(node["id"]).get("settings", []):
+			_settings.append({"id": s["id"], "label": s["label"], "current": Build.setting_of(node).get("id", "") == s["id"]})
+	setting_row.visible = _settings.size() > 1
+	setting_row.widths = _settings.map(func(x): return PartCards.chip_width(x["label"]))
+	setting_row.set_items(_settings.size())
+
+func _difference(before: Dictionary, after: Dictionary) -> String:
+	var d := {}
+	for st in after:
+		if st != "_dormant" and before.has(st) and absf(after[st] - before[st]) > 0.05:
+			d[st] = after[st] - before[st]
+	return _changes(d)
+
 ## Select a slot and show what goes in it.
 func select_slot(path: Array) -> void:
 	selected_path = path
@@ -1151,7 +1237,9 @@ func select_slot(path: Array) -> void:
 		_sheet_size = maxi(_sheet_size, 1)
 		_show_pages()
 	var node := _node_at(path)
-	if node.is_empty():
+	if not path.is_empty() and path[-1] == AMMO:
+		_say("[b]%s[/b]\nPick a round, then how it is loaded." % PartDB.calibers.get(Validator.active_caliber(build, _node_at(path.slice(0, -1))), {}).get("name", "Ammo"))
+	elif node.is_empty():
 		_say("[b]%s[/b]\nEmpty. Pick a part below." % _label_of(path))
 	else:
 		_say(_describe(node["id"], ""))
@@ -1177,6 +1265,11 @@ func _walk_slots(node: Dictionary, path: Array, label: String, required: bool, s
 	_slots.append({"path": path, "id": node.get("id", ""), "label": label if seen[label] == 1 else "%s %d" % [label, seen[label]], "required": required})
 	if node.is_empty():
 		return
+	if PartDB.is_unit(PartDB.get_part(node["id"])) and node["children"].has("barrel"):
+		var cal := Validator.active_caliber(build, node)
+		if cal != "":
+			seen["Ammo"] = seen.get("Ammo", 0) + 1
+			_slots.append({"path": path + [AMMO], "id": cal, "round": cal, "load": Validator.active_load(build, node), "label": "Ammo" if seen["Ammo"] == 1 else "Ammo %d" % seen["Ammo"], "required": false})
 	for s in build.slots_of_node(node):
 		_walk_slots(node["children"].get(s["key"], {}), path + [s["key"]], PartCards.slot_label(s["key"]), s["offer"].get("rule", "optional") == "required", seen)
 
@@ -1192,7 +1285,9 @@ func _refresh_candidates() -> void:
 	_rows.clear()
 	_cand_ids.clear()
 	var sel := _slot_of_selection()
-	if not sel.is_empty():
+	if not _ammo_unit().is_empty():
+		_ammo_rows(_ammo_unit())
+	elif not sel.is_empty():
 		var pool: Array
 		if sel["offer"].is_empty():
 			pool = PartDB.by_category.get("receiver", [])
@@ -1221,6 +1316,7 @@ func _refresh_candidates() -> void:
 	_listed_path = selected_path
 	if moved:
 		_filter = "all"
+	_refresh_settings()
 	_refresh_chips()
 	_show_rows(moved)
 
@@ -1240,7 +1336,8 @@ func _refresh_chips() -> void:
 		_chips.append({"key": "model", "text": "3D models %d" % models})
 	if fam.size() > 1:
 		var names := fam.keys()
-		names.sort()
+		if not "Rounds" in names:
+			names.sort()
 		for f in names:
 			_chips.append({"key": "f:" + f, "text": "%s %d" % [f, fam[f]]})
 	if not _chips.any(func(c): return c["key"] == _filter):
@@ -1269,6 +1366,9 @@ func _show_rows(jump: bool) -> void:
 ## Tapping a card puts the part on the gun, or says why it cannot go there.
 func _on_card(i: int) -> void:
 	var r: Dictionary = _shown[i]
+	if r.has("round"):
+		_choose_round(r)
+		return
 	var pid: String = r["id"]
 	if r["current"]:
 		_refresh_info(pid)
@@ -1304,6 +1404,9 @@ func _change_text(pid: String) -> String:
 	if selected_path.is_empty():
 		return ""
 	var d := Stats.delta(build, selected_path.slice(0, selected_path.size() - 1), selected_path[-1], pid)
+	return _changes(d)
+
+func _changes(d: Dictionary) -> String:
 	for st in ["price", "weight", "complexity"]:         # on every part; the Details tab has them
 		d.erase(st)
 	var order := d.keys()
@@ -1344,6 +1447,8 @@ func install_part(pid: String) -> bool:
 	return true
 
 func _on_remove() -> void:
+	if not _ammo_unit().is_empty():
+		return
 	var sel := _slot_of_selection()
 	if sel.is_empty() or sel["offer"].is_empty():
 		return
@@ -1362,7 +1467,26 @@ func _refresh_info(preview_id: String = "") -> void:
 	if pid == "" and not sel.is_empty() and not sel["node"].is_empty():
 		pid = sel["node"]["id"]
 	info_page.scroll_vertical = 0
+	if not _ammo_unit().is_empty() and preview_id == "":
+		info.text = _ammo_text(_ammo_unit()) + _gun_text() + _shelf_text()
+		return
 	info.text = (_part_text(pid) + _fit_text(sel, pid if preview_id != "" else "") if pid != "" else "[i]Empty slot. Pick a part from the list.[/i]\n") + _gun_text() + _shelf_text()
+
+func _ammo_text(unit: Dictionary) -> String:
+	var t := ""
+	for rec in [PartDB.calibers.get(Validator.active_caliber(build, unit), {}), PartDB.loads.get(Validator.active_load(build, unit), {})]:
+		if rec.is_empty():
+			continue
+		t += "[b]%s[/b]\n" % rec["name"]
+		if rec.has("caliber_family"):
+			t += "[color=#9aa]%s round[/color]\n" % Words.FAMILIES.get(rec["caliber_family"], "")
+		t += "[i]%s[/i]\n" % rec.get("desc", "")
+		for m in rec.get("modifiers", []):
+			t += "  %s\n" % _mod_line(m)
+		if rec.get("special", "") != "":
+			t += "[i]%s[/i]\n" % rec["special"]
+		t += "\n"
+	return t.trim_suffix("\n")
 
 func _part_text(pid: String) -> String:
 	var rec := PartDB.get_part(pid)

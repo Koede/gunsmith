@@ -179,6 +179,34 @@ func _phone(bench: Node) -> void:
 		box = mi.global_transform * mi.mesh.get_aabb() if box.size == Vector3.ZERO else box.merge(mi.global_transform * mi.mesh.get_aabb())
 	await _touch(bench.cam.unproject_position(box.get_center()))
 	_check(bench.selected_path == ["grip"], "tapping the grip on the gun selects it (%s)" % [bench.selected_path])
+	# the ammo tile: a load changes the numbers, a round the gun can't use says so, Undo takes it back
+	bench._apply_preset("marksman")
+	bench.select_slot(["fu_1", bench.AMMO])
+	await _frames(4)
+	var dmg: float = Stats.compute(bench.build)["build"]["spread"]
+	var li := -1
+	for i in bench._shown.size():
+		if bench._shown[i]["id"] == "load_match":
+			li = i
+	bench.part_grid.reveal(li)
+	await _frames(2)
+	await _touch(bench.part_grid.rect_of(li).get_center())
+	_check(bench.build.root["children"]["fu_1"].get("load", "") == "load_match" and Stats.compute(bench.build)["build"]["spread"] < dmg and bench.note.text.contains("Spread"), "match ammo tightens the spread and says so")
+	bench.undo()
+	await _frames(2)
+	_check(not bench.build.root["children"]["fu_1"].has("load") and not bench._ammo_unit().is_empty(), "Undo takes the load back out")
+	bench._on_remove()
+	_check(bench.build.root["children"].has("fu_1"), "Remove does nothing on the ammo")
+	# a part that switches shows its positions, and they change the gun
+	bench._apply_preset("carbine")
+	bench.selected_path = ["handguard", "foregrip"]
+	bench.install_part("fgp_flip_grip")
+	await _frames(3)
+	_check(bench.setting_row.visible and bench._settings.size() == 2, "a part that switches shows its positions")
+	await _touch(bench.setting_row.rect_of(1).get_center())
+	_check(Build.setting_of(bench._node_at(bench.selected_path))["id"] == "angled" and bench.note.text.contains("Recoil"), "tapping one sets it")
+	bench.undo()
+	_check(Build.setting_of(bench._node_at(bench.selected_path))["id"] == "vertical", "Undo sets it back")
 	# every tab opens, and the handle puts the sheet away and brings it back
 	for b in bench._tab_row.get_children():
 		await _touch(b.get_global_rect().get_center())
