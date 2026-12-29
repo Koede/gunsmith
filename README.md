@@ -6,7 +6,7 @@ internals, then take the build to the firing range. All names are fictional.
 - **The bench:** 1,154 parts, all modeled, on 103 receivers. Saved builds with names, build codes to share, a round picker, fourteen finishes for the gun or for one part, parts with settings, five makers
   whose parts help each other, and a shelf that keeps what came off.
 - **The range:** paper, plates, pop-ups, a runner and a table of things to break, from 10 to 100 m. Recoil, reloads, jams with a cause, heat and dirt, day to
-  night, resting on the counter, and eleven drills with medals.
+  night, resting on the counter, eleven drills with medals, and four switches just for fun.
 
 ## Picking this up with Claude
 

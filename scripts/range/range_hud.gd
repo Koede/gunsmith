@@ -90,6 +90,9 @@ func _draw() -> void:
 	if not g.ammo.is_empty():
 		_ammo_list(keys)
 		return
+	if g.fun_open:
+		_fun_list(keys)
+		return
 	var x := _pill("bench", Vector2(8, 8), "B  Bench" if keys else "Bench")
 	if drill != null:
 		_pill("stop", Vector2(x, 8), "G  Stop" if keys else "Stop")
@@ -111,7 +114,9 @@ func _free_pills(x: float, keys: bool, touch: bool) -> float:
 		x = _pill("rest", Vector2(x, 8), ("Z  " if keys else "") + ("Stand up" if g.resting else "Rest on the counter"))
 	var won := RangeDrill.medals_won()
 	var label := ("G  " if keys else "") + ("Drills" if won == 0 else "Drills %d/%d" % [won, RangeDrill.all().size()])
-	return _pill("drills", Vector2(8, 54) if size.x < 560.0 else Vector2(x, 8), label)
+	var row := 54.0 if size.x < 560.0 else 8.0
+	x = _pill("drills", Vector2(8.0 if size.x < 560.0 else x, row), label)
+	return _pill("fun", Vector2(x, row), "U  Fun" if keys else "Fun", 0.0, PANEL if g.fun.is_empty() else Color(0.16, 0.44, 0.55, 0.85))
 
 func _thumbs(mid: Vector2, touch: bool) -> void:
 	var g := range_node
@@ -208,6 +213,28 @@ func _ammo_list(keys: bool) -> void:
 			says = says.trim_suffix("…").left(-2).strip_edges() + "…"
 		_text(says, r.position + Vector2(14, 36), 12, DIM)
 		_text("In the gun" if a["on"] else "Round" if a["round"] else "", r.position + Vector2(0, 19), 11, CYAN if a["on"] else DIM, HORIZONTAL_ALIGNMENT_RIGHT, cw - 12)
+
+## Switches that change the range and count for nothing.
+func _fun_list(keys: bool) -> void:
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0.03, 0.04, 0.05, 0.5))
+	var g := range_node
+	var w := minf(size.x - 16.0, 420.0)
+	var h := 50.0
+	var tall := 74.0 + FiringRange.FUN.size() * (h + 6.0)
+	var box := Rect2((size.x - w) * 0.5, maxf(4.0, (size.y - tall) * 0.5), w, tall)
+	_box(box, Color(0.07, 0.08, 0.10, 0.96), 14)
+	_text("Just for fun", box.position + Vector2(14, 31), 18)
+	_pill("fun", box.position + Vector2(w - 84, 4), "U  Close" if keys else "Close", 76, Color(0.20, 0.23, 0.28))
+	for i in FiringRange.FUN.size():
+		var f: Array = FiringRange.FUN[i]
+		var r := Rect2(box.position + Vector2(8, 48.0 + i * (h + 6.0)), Vector2(w - 16.0, h))
+		_zones.append(["fun:" + f[0], r])
+		var on: bool = g.fun.has(f[0])
+		_box(r, Color(0.14, 0.34, 0.42) if on else Color(0.16, 0.18, 0.22))
+		_text(f[1], r.position + Vector2(14, 21), 15)
+		_text(f[2], r.position + Vector2(14, 39), 12, DIM)
+		_text("On" if on else "Off", r.position + Vector2(0, 30), 14, CYAN if on else DIM, HORIZONTAL_ALIGNMENT_RIGHT, w - 30.0)
+	_text("Off again when you leave or start a drill.", box.position + Vector2(14, tall - 11.0), 12, DIM)
 
 ## What is asked, the clock, and the medal that can still be had.
 func _drill_head(d: RangeDrill) -> void:
@@ -409,6 +436,8 @@ func _card(mid: Vector2, y: float) -> void:
 			lines.append("Moving plate at %d m" % c["distance"])
 			if not before.is_empty():
 				lines.append("%+d hits against %s" % [c["hits"] - before["hits"], last])
+	if not c.get("fun", []).is_empty():
+		lines.append("With " + ", ".join(c["fun"]).to_lower())
 	if c["jams"] > 0:
 		lines.append("%d stoppage%s" % [c["jams"], "" if c["jams"] == 1 else "s"])
 	var w := minf(size.x - 20.0, 320.0)

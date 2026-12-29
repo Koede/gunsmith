@@ -15,6 +15,8 @@ var props: Array = []                  # {"body", "kind", "hp", "home", "done", 
 var _bits: Array = []                  # {"node", "t"}
 var _boom: MeshInstance3D
 var _boom_t := 9.0
+var gravity := 1.0                     # of the usual: see the switches for fun in range.gd
+var touchy := false                    # everything that breaks goes off like the keg
 
 func _ready() -> void:
 	_still(Vector3(3.4, 0.05, 0.6), Vector3(0, TABLE_Y - 0.025, 0), Color(0.33, 0.22, 0.13))
@@ -91,6 +93,7 @@ func _prop(kind: String, at: Vector3, c: Color) -> void:
 	b.continuous_cd = true
 	b.linear_damp = 0.3
 	b.angular_damp = 1.0
+	b.gravity_scale = gravity
 	var s := CollisionShape3D.new()
 	var r := 0.05
 	match kind:
@@ -221,17 +224,23 @@ func _break(p: Dictionary, dir: Vector3) -> void:
 			_scatter(at, p["tint"], 14, 0.07, 1.8)
 		"keg":
 			broke.emit("boom", 0.0)
-			_flash(at)
 			_scatter(at, p["tint"], 12, 0.08, 6.0)
-			for o in props:
-				if not is_instance_valid(o["body"]):
-					continue
-				var away: Vector3 = o["body"].global_position - at
-				var push := clampf(1.0 - away.length() / 1.9, 0.0, 1.0)
-				if o["kind"] in ["bottle", "melon"] and push > 0.45:
-					_break.call_deferred(o, away.normalized())
-				else:
-					o["body"].apply_impulse((away.normalized() + Vector3(0, 0.8, 0)) * push * 3.2 * o["body"].mass, Vector3(0.0, 0.02, 0.0))
+			_go_off(at, 1.0)
+	if touchy and p["kind"] != "keg":
+		broke.emit("boom", -6.0)
+		_go_off(at, 0.6)
+
+func _go_off(at: Vector3, big: float) -> void:
+	_flash(at)
+	for o in props:
+		if not is_instance_valid(o["body"]):
+			continue
+		var away: Vector3 = o["body"].global_position - at
+		var push := clampf(1.0 - away.length() / (1.9 * big), 0.0, 1.0)
+		if o["kind"] in ["bottle", "melon"] and push > 0.45:
+			_break.call_deferred(o, away.normalized())
+		else:
+			o["body"].apply_impulse((away.normalized() + Vector3(0, 0.8, 0)) * push * 3.2 * o["body"].mass, Vector3(0.0, 0.02, 0.0))
 
 ## Pieces that fly, fall and are gone after two seconds. They touch nothing: that is all a phone can take.
 func _scatter(at: Vector3, c: Color, n: int, size: float, speed: float) -> void:
@@ -260,7 +269,7 @@ func _flash(at: Vector3) -> void:
 func _process(delta: float) -> void:
 	for b in _bits:
 		b["t"] += delta
-		b["v"].y -= 9.8 * delta
+		b["v"].y -= 9.8 * gravity * delta
 		var n: MeshInstance3D = b["node"]
 		if n.position.y > 0.02 or b["v"].y > 0.0:
 			n.position += b["v"] * delta
