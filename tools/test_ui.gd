@@ -495,6 +495,19 @@ func _range(bench: Node) -> void:
 			for k in 8:
 				r._process(0.05)
 			r.release_fire()
+		if id != "bare":
+			var h := r.hands
+			_check(h.pistol == (id == "rcv_snub_wheel") and (h.grab["left"] - h.grab["right"]).length() < (0.03 if h.pistol else 0.75) and h.grab["right"].x < h.trigger.x, "%s: both hands are on the gun" % id)
+			if id == "rcv_barrow_pump":
+				r.units[0].reload()
+				r._cool = 0.0
+				r.press_fire()
+				var back := 0.0
+				for k in 10:
+					r._process(0.03)
+					back = minf(back, h.left_.position.x)
+				r.release_fire()
+				_check(back < -0.04, "the pump takes the hand along (%.3f)" % back)
 		_check(r.units.is_empty() == (id == "bare") and (id == "bare" or int(r.units[0].state["shots"]) >= 2), "%s at the range" % id)
 		r.leave()
 		await _frames(1)

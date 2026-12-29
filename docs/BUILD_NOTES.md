@@ -82,4 +82,7 @@ bench; the model is lent, not copied.
   our shot calibers already carry a wide spread.
 - **Sights**: the eye goes behind the glass of the strongest optic on the rail; from 2x up the picture is drawn like a scope,
   and so is a tube whose model is solid behind the lens. Without one it looks over or through the irons.
-- Not there yet: hands, wear, wind and drop, moving about, drills.
+- **Hands** (`hands.gd`, handoff feature 11 first cut): no authored poses. The grip and the front end are cut with planes, the
+  cuts give their size, and fingers of capsules are laid round them, so any grip on any gun is held. They follow the named
+  moving parts of the models (`own_handguard`, `lever`, `handle`, `slide`, the feed) for pumping, reloading and clearing.
+- Not there yet: wear, wind and drop, moving about, drills.

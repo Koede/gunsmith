@@ -37,6 +37,7 @@ var sfx: Sfx
 var hud: RangeHud
 var rig: Node3D                        # what the gun hangs on, in front of the camera
 var gun: Node3D
+var hands: RangeHands
 
 # aiming
 var look := Vector2.ZERO               # degrees, right and up
@@ -75,6 +76,7 @@ var _puffs: Array = []
 var _flash_left := 0.0
 var _flash_frames := 0
 var _shadows: Array = []
+var _stuck: Node3D
 var _stop_loading := false              # a shot ends the filling of a tube
 var _runner_t := 0.0
 var _touches := {}                     # finger -> zone id or "look"
@@ -98,6 +100,10 @@ func enter(from: Node) -> void:
 	gun.get_parent().remove_child(gun)
 	rig.add_child(gun)
 	gun.transform = Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3.ZERO)
+	hands = RangeHands.new()
+	rig.add_child(hands)
+	hands.transform = gun.transform
+	hands.build(bench, gun)
 	_flash = MeshInstance3D.new()
 	var q := QuadMesh.new()
 	q.size = Vector2(0.24, 0.24)
@@ -144,6 +150,8 @@ func leave() -> void:
 	rig.remove_child(gun)
 	gun.transform = Transform3D.IDENTITY
 	_flash.queue_free()
+	if _stuck != null:
+		_stuck.queue_free()
 	for l in _shadows:
 		l[0].shadow_enabled = l[1]
 	left.emit()
@@ -693,6 +701,33 @@ func _throw_case(port: Vector3, u: GunCycle) -> void:
 	mi.global_position = gun.global_transform * port
 	_cases.append({"node": mi, "v": side * randf_range(1.4, 2.3) + Vector3.UP * randf_range(1.2, 2.0) + cam.global_transform.basis.z * randf_range(0.0, 0.7), "w": Vector3(randf(), randf(), randf()) * 25.0, "floor": false, "delay": 0.0 if mode != "manual" else _slowest_interval() * 0.4})
 
+## The case or round that is in the way, standing in the port until it is cleared out.
+func _show_stuck(bad: GunCycle) -> void:
+	var stop: String = bad.state["stop"] if bad != null else ""
+	var show: bool = stop in ["stovepipe", "double_feed", "fail_to_feed"]
+	if _stuck == null and show:
+		_stuck = Node3D.new()
+		for part in [[0.0048, 0.030, 0.0, Color(0.85, 0.62, 0.25)], [0.0036, 0.012, 0.020, Color(0.72, 0.42, 0.26)]]:
+			var mi := MeshInstance3D.new()
+			var c: PrimitiveMesh = CapsuleMesh.new() if part[2] > 0.0 else CylinderMesh.new()
+			c.set("radius" if c is CapsuleMesh else "top_radius", part[0])
+			if c is CylinderMesh:
+				c.set("bottom_radius", part[0])
+			c.set("height", part[1])
+			mi.mesh = c
+			mi.material_override = _paint(part[3], 0.3, 0.9)
+			mi.position.y = part[2]
+			_stuck.add_child(mi)
+		gun.add_child(_stuck)
+	if _stuck == null:
+		return
+	_stuck.visible = show
+	if show:
+		var port: Vector3 = unit_info[units.find(bad)]["port"]
+		_stuck.get_child(1).visible = stop != "stovepipe"
+		_stuck.position = port + (Vector3(0, 0.008, 0.004) if stop == "stovepipe" else Vector3(0.0, 0.0, 0.002))
+		_stuck.rotation = Vector3(0.35, 0, 0.1) if stop == "stovepipe" else Vector3(0.2, 0, -1.25)
+
 func _land(b: Dictionary) -> void:
 	# where the bullet crosses the target's plane, in metres; the sights are set for this distance
 	var d := float(distance)
@@ -882,7 +917,7 @@ func _process(delta: float) -> void:
 	_move_targets(delta)
 	_move_cases(delta)
 	_settle(delta)
-	_place_gun()
+	_place_gun(delta)
 	hud.queue_redraw()
 
 func _act(delta: float) -> void:
@@ -998,7 +1033,7 @@ func zoom_now() -> float:
 func aim() -> Vector2:
 	return look + climb + _sway()
 
-func _place_gun() -> void:
+func _place_gun(delta: float) -> void:
 	var a := aim()
 	cam.rotation_degrees = Vector3(a.y, -a.x, 0)
 	var tall := hud.size.y > hud.size.x
@@ -1020,12 +1055,17 @@ func _place_gun() -> void:
 	at += Vector3(sin(_clock * 1.3) * 0.0015, sin(_clock * 2.1) * 0.002, 0) * (1.0 - e)
 	var anim := 0.0
 	if _cycle_t >= 0.0:
-		_cycle_t += get_process_delta_time() / _cycle_time
+		_cycle_t += delta / _cycle_time
 		anim = clampf(_cycle_t, 0.0, 1.0)
 		if _cycle_t >= 1.0:
 			_cycle_t = -1.0
 			anim = 0.0
+	if mode == "manual" and _cycle_t >= 0.0:                 # tipped over a little while the action is worked
+		var w := sin(PI * anim) * (1.0 - e * 0.6)
+		tilt += Vector3(0.03, 0.05, 0.16) * w
+		at += Vector3(-0.015, 0.012, 0.0) * w
 	var bad := jammed_unit()
+	_show_stuck(bad)
 	if _cycle_t < 0.0 and not units.is_empty():
 		if bad != null and bad.state["stop"] != "no_fire":
 			anim = 0.5
@@ -1035,7 +1075,7 @@ func _place_gun() -> void:
 		var f: float = clampf(action["t"] / maxf(action["time"], 0.01), 0.0, 1.0)
 		var up := sin(PI * f)
 		tilt += Vector3(0.25, 0.35, 0.45) * smoothstep(0.0, 0.18, f) * (1.0 - smoothstep(0.82, 1.0, f))
-		at += Vector3(-0.03, 0.03, 0.02) * minf(1.0, up * 2.0)
+		at += Vector3(-0.05, 0.10, -0.12) * smoothstep(0.0, 1.0, minf(1.0, up * 2.2))        # up where the hands can be seen
 		if action["name"] == "load":
 			tilt *= 0.7
 			at.y += sin(PI * f) * 0.006
@@ -1048,8 +1088,10 @@ func _place_gun() -> void:
 	rig.transform = Transform3D(Basis.from_euler(tilt), at)
 	_open_sight(ads > 0.6 and not scoped())
 	gun.visible = not ((scoped() or sight.get("gone", false)) and ads > 0.93)
+	hands.visible = gun.visible
 	bench.anim_t = anim
 	bench._apply_animation()
+	hands.pose(delta, action.get("name", ""), clampf(action["t"] / maxf(action["time"], 0.01), 0.0, 1.0) if not action.is_empty() else 0.0, _cycle_t >= 0.0 and mode == "manual", not units.is_empty() and int(units[0].state["chamber"]) == 0)
 
 ## The old feed goes down and out, the new one comes up and in.
 func _move_feed(f: float) -> void:
