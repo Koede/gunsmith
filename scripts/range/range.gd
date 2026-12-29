@@ -107,6 +107,8 @@ var _charge := 0.0                     # how far it was when it was let go
 var _eject := "right"
 var _held_cases := -1                  # cases kept until the reload, or -1 when they fly
 var picking := false                   # the list of challenges is open
+var ammo: Array = []                   # rows of the open list of rounds, or empty: {"cal", "load", "name", "says", "on"}
+var ammo_page := 0
 var _before := {}                      # target, distance, lights and gun as they were before it
 
 # how things stand, for parts whose numbers count only in some situations
@@ -937,9 +939,70 @@ func _close_string() -> void:
 # ---------------------------------------------------------------- drills
 
 func pick_drill(open_: bool) -> void:
+	ammo = []
 	picking = open_ and drill == null
 	release_fire(true)
 	_free_mouse(picking)
+
+# ---------------------------------------------------------------- rounds
+
+## What the barrels in use can be fed, as on the bench: the rounds they take, then the ways the one in use is loaded.
+func pick_ammo(open_: bool) -> void:
+	ammo = []
+	ammo_page = 0
+	if open_ and drill == null and action.is_empty() and not units.is_empty():
+		release_fire(true)
+		var u: Dictionary = chosen()[0].unit
+		var ch := Validator.unit_chain(build, u)
+		var now_cal := Validator.active_caliber(build, u)
+		var now_load := Validator.active_load(build, u)
+		if ch["usable"].size() > 1:
+			for c in ch["usable"]:
+				ammo.append({"cal": c, "load": "", "name": PartDB.calibers.get(c, {}).get("name", c), "says": Words.FAMILIES.get(PartDB.calibers.get(c, {}).get("caliber_family", ""), ""), "on": c == now_cal, "round": true})
+		var loads := Validator.loads_for(build, u).filter(func(l): return l != "load_ball")
+		loads.sort_custom(func(a, b): return PartDB.loads[a]["name"] < PartDB.loads[b]["name"])
+		if loads.size() > 0 or ammo.is_empty():
+			ammo.append({"cal": now_cal, "load": "", "name": "Standard load", "says": "", "on": now_load in ["", "load_ball"], "round": false})
+		for l in loads:
+			ammo.append({"cal": now_cal, "load": l, "name": PartDB.loads[l]["name"], "says": String(PartDB.loads[l].get("desc", "")).get_slice(". ", 0), "on": l == now_load, "round": false})
+	_free_mouse(not ammo.is_empty())
+
+## The hands take out what is in the gun and put the chosen round in. Every barrel in use that takes it gets it.
+func load_with(row: Dictionary) -> void:
+	pick_ammo(false)
+	if row["on"]:
+		return
+	for i in units.size():
+		_rest_feed(i)
+	_open_sight(false)
+	for u in chosen():
+		var node: Dictionary = u.unit
+		if not row["cal"] in Validator.unit_chain(build, node)["usable"]:
+			continue
+		if row["round"]:
+			node["caliber"] = row["cal"]
+			node["load"] = ""
+		elif Validator.active_caliber(build, node) == row["cal"] and (row["load"] == "" or row["load"] in Validator.loads_for(build, node)):
+			node["load"] = row["load"]
+		u.state.merge({"mag": 0, "chamber": 0, "stop": "", "causes": []}, true)
+	var was := {"mode": mode, "link": link}
+	tricks.queue_free()
+	_moments.clear()
+	active = []
+	_load_gun()
+	mode = was["mode"] if was["mode"] in modes else mode
+	link = was["link"] if was["link"] in links else link
+	new_string()
+	_streak = 0
+	_touched()
+	press_reload()
+
+func ammo_name() -> String:
+	if units.is_empty():
+		return ""
+	var i: int = maxi(0, units.find(chosen()[0]))
+	var load_: String = unit_info[i]["load"]
+	return PartDB.calibers.get(unit_info[i]["cal"], {}).get("name", "") + ("" if load_ in ["", "load_ball", "load_native"] else ", " + String(PartDB.loads.get(load_, {}).get("name", "")))
 
 func _free_mouse(yes: bool) -> void:
 	if not hud.touch_screen() and DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
@@ -1067,7 +1130,7 @@ func jammed_unit() -> GunCycle:
 	return null
 
 func press_fire() -> void:
-	if picking or drill != null and drill.phase != "run":
+	if picking or not ammo.is_empty() or drill != null and drill.phase != "run":
 		return
 	fire_held = true
 	_wants_release = false
@@ -1917,7 +1980,7 @@ func _move_feed(f: float) -> void:
 # ---------------------------------------------------------------- input
 
 func turn(px: Vector2) -> void:
-	if picking or drill != null and drill.phase == "done":
+	if picking or not ammo.is_empty() or drill != null and drill.phase == "done":
 		return
 	var k: float = 0.11 / zoom_now() * (1.0 if hud.touch_screen() else 0.6)
 	look += Vector2(px.x, -px.y) * k
@@ -1926,11 +1989,18 @@ func _press(id: String) -> void:
 	if id.begins_with("drill:"):
 		start_drill(RangeDrill.all()[int(id.get_slice(":", 1))])
 		return
-	if drill != null and id in ["target", "distance", "clean", "lights"] or drill != null and id == "link" and drill.rec.get("one_bullet", false) \
+	if id.begins_with("ammo:") and not ammo.is_empty():
+		load_with(ammo[int(id.get_slice(":", 1))])
+		return
+	if not ammo.is_empty() and not id in ["ammo", "more", "bench"]:
+		return
+	if drill != null and id in ["target", "distance", "clean", "lights", "ammo"] or drill != null and id == "link" and drill.rec.get("one_bullet", false) \
 			or picking and id != "drills" and id != "bench":
 		return
 	match id:
 		"drills": pick_drill(not picking)
+		"ammo": pick_ammo(ammo.is_empty())
+		"more": ammo_page += 1
 		"again":
 			if drill != null:
 				start_drill(drill.rec)
@@ -1999,9 +2069,11 @@ func _input(ev: InputEvent) -> void:
 				KEY_F: _press("aim")
 				KEY_L: _press("lights")
 				KEY_Z: _press("rest")
+				KEY_N: _press("ammo")
 				KEY_G: _press("stop" if drill != null else "drills")
 				KEY_ENTER, KEY_KP_ENTER:
 					if drill != null and drill.phase == "done":
 						_press("again")
+				KEY_ESCAPE when not ammo.is_empty(): _press("ammo")
 				KEY_ESCAPE when picking or drill != null: _press("stop" if drill != null else "drills")
 				KEY_B, KEY_TAB, KEY_ESCAPE: _press("bench")

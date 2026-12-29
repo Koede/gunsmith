@@ -64,6 +64,7 @@ The chips filter the list. Drag the handle to make the sheet taller or put it aw
 | Reload or clear a jam, clean | R, C | **Reload** / **Clear**, **Clean** |
 | Mode, which barrels fire | V, X | the round button, the pill at the bottom |
 | Target, distance, light, rest | T, D, L, Z | the pills at the top, **Rest** |
+| Other rounds | N | tap the box with the rounds |
 | Drills | G | **Drills** |
 | Back to the bench | B or Esc | **Bench** |
 

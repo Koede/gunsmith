@@ -783,6 +783,28 @@ func _range(bench: Node) -> void:
 	_check(tall > 90.0 and is_equal_approx(bench._infobar.size.y, 64.0) and bench._infobar.get_rect().end.y <= bench._sheet.position.y, "a long note grows, and gives way to a tall sheet (%d, %d)" % [tall, bench._infobar.size.y])
 	bench._sheet_size = size
 	bench._say("")
+	# other rounds without going back to the bench
+	bench._apply_preset("carbine")
+	bench._rebuild()
+	bench.open_range()
+	r = bench.range_scene
+	await _frames(1)
+	var shots_like: float = r.units[0].stats["spread"]
+	r._press("ammo")
+	r.press_fire()
+	_check(r.ammo.size() > 5 and r.ammo.filter(func(x): return x["on"]).size() == 1 and not r.fire_held, "the list of rounds opens, and nothing fires behind it")
+	r._press("ammo:%d" % range(r.ammo.size()).filter(func(k): return r.ammo[k]["load"] == "load_match")[0])
+	_check(r.ammo.is_empty() and r.action.get("name", "") == "reload" and r.units[0].rounds() == 0, "picking one empties the gun and the hands load it")
+	for k in 80:
+		r._process(0.1)
+	_check(r.units[0].rounds() == r.units[0].capacity and r.units[0].stats["spread"] < shots_like and r.ammo_name().ends_with("Match Grade"), "match rounds shoot tighter (%s)" % r.ammo_name())
+	r.press_fire()
+	r.release_fire()
+	r._process(0.05)
+	_check(r.units[0].rounds() == r.units[0].capacity - 1 and r.get_children().filter(func(n): return n is RangeTricks and not n.is_queued_for_deletion()).size() == 1, "and they fire")
+	r.leave()
+	await _frames(2)
+	_check(bench.build.root["children"]["fu_1"]["load"] == "load_match", "the bench knows them")
 	# iron sights: the eye behind the rear one, the tip of the front one on the aim
 	for id in ["rcv_heirloom_bolt", "rcv_dry_creek_lever", "rcv_twin_gorge"]:
 		bench._apply_preset(id)
