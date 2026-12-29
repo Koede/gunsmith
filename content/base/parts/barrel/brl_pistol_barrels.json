@@ -388,12 +388,6 @@
   "impl": "S",
   "modifiers": [
    {
-    "stat": "velocity",
-    "op": "add",
-    "value": 0,
-    "label": "Compensated Integral"
-   },
-   {
     "stat": "recoil_v",
     "op": "mul_pct",
     "value": -12,
@@ -707,12 +701,6 @@
   "desc": "Weighted lug that dampens flip",
   "impl": "S",
   "modifiers": [
-   {
-    "stat": "velocity",
-    "op": "add",
-    "value": 0,
-    "label": "Underlug Heavy"
-   },
    {
     "stat": "recoil_v",
     "op": "mul_pct",

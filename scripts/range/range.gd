@@ -404,6 +404,8 @@ func _line_up(best: Dictionary, rear: Dictionary, front: Dictionary) -> void:
 	var tip := Vector3(front["box"].position.x, front["box"].end.y, front["box"].get_center().z)
 	var at := Vector3(rear["box"].position.x, _peep(rear), 0.0)
 	var d := tip - at
+	if absf(atan2(d.y, d.x)) > 0.15:       # a post far taller than its notch would tip the hammer over the target
+		return
 	if _in_the_way(at, null, true, d.normalized()) >= 0.0:        # the gun itself hides the post: over it, as before
 		return
 	best["eye"] = at
@@ -1061,6 +1063,7 @@ func load_with(row: Dictionary) -> void:
 	pick_ammo(false)
 	if row["on"]:
 		return
+	bench._remember(bench._came_from)      # the bench can take it back
 	for i in units.size():
 		_rest_feed(i)
 	_open_sight(false)
@@ -1229,6 +1232,7 @@ func press_fire() -> void:
 	_wants_release = false
 	if units.is_empty():
 		sfx.play("click", -6.0)
+		say("This gun cannot fire.\nThe bench says what is missing.")
 		return
 	_stop_loading = true
 	var why := tricks.stopped()

@@ -842,6 +842,29 @@ func _range(bench: Node) -> void:
 			_check(r.ammo.is_empty() == (far > 0.0), "a drag aims, a tap opens the rounds")
 	r.leave()
 	await _frames(2)
+	# a round changed at the range can be taken back at the bench, and a swap of receivers brings no second sight
+	bench._apply_preset("carbine")
+	bench._rebuild()
+	bench.open_range()
+	r = bench.range_scene
+	await _frames(1)
+	r.pick_ammo(true)
+	var other: Array = r.ammo.filter(func(x): return not x["on"] and not x["round"])
+	r.load_with(other[0])
+	r.leave()
+	await _frames(2)
+	_check(bench.build.root["children"]["fu_1"].get("load", "") == other[0]["load"], "the new load came along")
+	bench.undo()
+	_check(bench.build.root["children"]["fu_1"].get("load", "") != other[0]["load"], "and undo takes back just that")
+	bench.selected_path = []
+	bench.install_part("rcv_rook_brawler")
+	_check(bench.build.root["children"].keys().filter(func(k): return String(k).begins_with("rail_top")).size() == 1, "one sight on the rail after a swap")
+	var t0 := bench._template("rcv_ridge_r1", "black_oxide") as Node3D
+	var t1 := bench._template("rcv_ridge_r1", "sakura_pink") as Node3D
+	var fresh := PartDB.make_node("rcv_ridge_r1", "sakura_pink")
+	var mats := func(n: Node) -> Array: return n.find_children("*", "MeshInstance3D", true, false).map(func(m): return m.material_override)
+	_check(mats.call(t1) == mats.call(fresh) and mats.call(t0) != mats.call(t1), "a repainted model is the same as a new one")
+	fresh.free()
 	# pop-ups: shoot at whatever is up, and miss one
 	bench.open_range()
 	r = bench.range_scene

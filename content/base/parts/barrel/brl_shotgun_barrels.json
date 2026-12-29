@@ -191,12 +191,6 @@
   "impl": "S",
   "modifiers": [
    {
-    "stat": "velocity",
-    "op": "add",
-    "value": 0,
-    "label": "Field Barrel"
-   },
-   {
     "stat": "range",
     "op": "add",
     "value": 5,
@@ -899,12 +893,6 @@
   "desc": "Gas ports reduce rise",
   "impl": "S",
   "modifiers": [
-   {
-    "stat": "velocity",
-    "op": "add",
-    "value": 0,
-    "label": "Vent-Port Gale"
-   },
    {
     "stat": "recoil_v",
     "op": "mul_pct",

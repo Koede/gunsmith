@@ -293,7 +293,7 @@ func _working(at: Vector2) -> void:
 	var seen := {}
 	for a in range_node.active:
 		var good: bool = Words.good(a["m"]["stat"], float(a["m"].get("value", 0.0)))
-		seen["%s %s" % [a["id"], good]] = ["%s: %s" % [_up(Words.state(a["m"]["state"])), PartDB.get_part(a["id"])["name"]], good]        # the last step of a ladder says it
+		seen["%s %s" % [a["id"], good]] = ["%s: %s" % [PartDB.get_part(a["id"])["name"], Words.state(a["m"]["state"])], good]        # the last step of a ladder says it
 	for u: GunCycle in range_node.chosen():
 		if u.heat_spread() > 1.0:
 			seen["hot"] = ["Hot barrel: wider groups", false]
@@ -395,8 +395,8 @@ func _middle(mid: Vector2, low: float, bad: GunCycle, touch: bool) -> void:
 		_box(Rect2(mid.x - 140, y - 24, 280, 16 + lines.size() * 20))
 		for i in lines.size():
 			_text(lines[i], Vector2(0, y - 2 + i * 20), 15, AMBER, HORIZONTAL_ALIGNMENT_CENTER, size.x)
-	elif g.string_shot == 0 and g._clock < 6.0:
-		var say_: String = "Drag to aim, FIRE to shoot" if touch else "Mouse to aim, left to fire, right for the sights, R reload, V mode, X barrels" if g.links.size() > 1 else "Mouse to aim, left to fire, right for the sights, R reload, V mode"
+	elif g.string_shot == 0 and g._clock < 6.0 and not g.units.is_empty():
+		var say_: String = "Drag to look, Aim for the sights, FIRE to shoot" if touch else "Mouse to aim, left to fire, right for the sights, R reload, V mode, X barrels" if g.links.size() > 1 else "Mouse to aim, left to fire, right for the sights, R reload, V mode"
 		var w := _wide(say_, 14) + 24.0
 		var top := size.y - 40.0 if not touch else low - 258.0
 		_box(Rect2(mid.x - w * 0.5, top, w, 28))

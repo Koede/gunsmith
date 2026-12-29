@@ -709,6 +709,7 @@ func _make_options_page() -> void:
 	rv.add_child(_paint_row)
 	finish_opt = OptionButton.new()
 	finish_opt.custom_minimum_size.y = 44
+	finish_opt.get_popup().add_theme_constant_override("v_separation", 18)      # rows a finger can hit
 	finish_opt.allow_reselect = true           # the gun may hold parts of another color
 	finish_opt.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
 	var fids := Mats.finishes.keys()
@@ -853,8 +854,8 @@ func _layout() -> void:
 		_right_panel.position = Vector2(vs.x - pw - 8.0, 8)
 		var mid := maxf(100.0, vs.x - pw * 2.0 - 48.0)
 		status.position = Vector2(pw + 24.0, 10)
-		status.size = Vector2(mid, 0)
-		var note_h := 84.0
+		status.size = Vector2(mid - 120.0, 0)
+		var note_h := 104.0
 		_infobar.position = Vector2(pw + 24.0, vs.y - note_h - 10.0)
 		_infobar.size = Vector2(mid, note_h)
 		_range_btn.size = Vector2(110, 44)
@@ -883,7 +884,7 @@ func _layout() -> void:
 	_range_btn.position = Vector2(_free.size.x - 80.0, 58)
 	status.position = Vector2(10, 8)
 	status.size = Vector2(_free.size.x - 100.0, 0)
-	if _free.size.x < 400.0 and not _sideways:       # side by side: under each other they would lie on the gun
+	if _free.size.x < 480.0 and not _sideways:       # side by side: under each other they would lie on the gun
 		_range_btn.position = Vector2(_free.size.x - 156.0, 8)
 		status.size.x = _free.size.x - 172.0
 
@@ -952,9 +953,9 @@ func _add_check(parent: Control, text: String, val: bool, cb: Callable) -> void:
 
 # --- undo ---------------------------------------------------------------------------------
 
-func _remember() -> void:
+func _remember(at := selected_path) -> void:
 	build.trim_shelf()
-	_undo_stack.append({"stash": build.stash.map(func(e): return {"tree": build.to_dict(e["node"]), "reason": e["reason"], "path": e.get("path", [])}), "tree": build.to_dict(), "finish": build.default_finish, "path": selected_path, "preset": _open_build().get("id", "")})
+	_undo_stack.append({"stash": build.stash.map(func(e): return {"tree": build.to_dict(e["node"]), "reason": e["reason"], "path": e.get("path", [])}), "tree": build.to_dict(), "finish": build.default_finish, "path": at, "preset": _open_build().get("id", "")})
 	if _undo_stack.size() > 40:
 		_undo_stack.pop_front()
 
@@ -1105,8 +1106,24 @@ func _is_shell(rec: Dictionary) -> bool:
 func _template(part_id: String, finish: String) -> Node3D:
 	var key := part_id + "|" + finish
 	if not _template_cache.has(key):
-		_template_cache[key] = PartDB.make_node(part_id, finish)
+		var have := ""                         # the same part in another color saves drawing it again
+		for fid in Mats.finishes:
+			if _template_cache.has(part_id + "|" + fid):
+				have = part_id + "|" + fid
+				break
+		_template_cache[key] = _repaint(_template_cache[have], finish) if have != "" else null
+		if _template_cache[key] == null:
+			_template_cache[key] = PartDB.make_node(part_id, finish)
 	return _template_cache[key]
+
+func _repaint(src: Node3D, finish: String) -> Node3D:
+	var n := _clone(src)
+	for mi in n.find_children("*", "MeshInstance3D", true, false) + ([n] if n is MeshInstance3D else []):
+		if not mi.has_meta("zone"):
+			n.free()
+			return null
+		mi.material_override = Mats.get_material(mi.get_meta("zone"), finish)
+	return n
 
 ## Models and meshes looked at once are kept for the next time, up to a point: browsing all day must not fill a phone's memory.
 func _trim_caches() -> void:
@@ -1880,7 +1897,7 @@ func _update_status() -> void:
 		if compact and _free.size.x < 380.0:
 			lines.append("Damage %s  ·  Spread %s  ·  Recoil %d" % [Words.value("damage", st["damage"]), Words.number(snappedf(st["spread"], 0.1)), st["recoil_v"]])
 		else:
-			lines.append("Damage %s  ·  %s  ·  Spread %s  ·  Recoil %d  ·  %d rounds  ·  Handling %d" % [Words.value("damage", st["damage"]), Words.value("fire_rate", st["fire_rate"]), Words.value("spread", st["spread"]), st["recoil_v"], st["magazine_size"], st["handling"]])
+			lines.append("Damage %s  ·  %s  ·  Spread %s  ·  Recoil %d  ·  %d round%s  ·  Handling %d" % [Words.value("damage", st["damage"]), Words.value("fire_rate", st["fire_rate"]), Words.value("spread", st["spread"]), st["recoil_v"], st["magazine_size"], "" if int(st["magazine_size"]) == 1 else "s", st["handling"]])
 	status.text = "\n".join(lines)
 
 # --- camera / input -----------------------------------------------------------------------------
