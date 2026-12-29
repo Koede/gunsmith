@@ -113,6 +113,31 @@ static func brl_vent_rib_revolver(d: Draw) -> void:
 	d.z("paint_red").box(118, 126, 12.8, 14.5, -2, 2, 0.4)
 	_sight(d, 122)
 
+# Magpie barrels: a bore wide enough for a shell with shallow rifling for the slug, black tube under a white rib.
+static func _magpie(d: Draw, long: float) -> void:
+	_tail(d, 10.4)
+	d.z("steel_dark")
+	B.tube(d, [0, 11.2, 8, 11.2, 11, 10.2, long - 12, 9.8, long - 9, 11.0, long - 1, 11.0, long, 10.2], 6.9)
+	d.z("nickel").solid([0, 7, 1, long - 4, 7, 1, long - 7, 14.5, 1, 0, 14.5, 1], -3.2, 3.2, 0.6)
+	d.z("steel_dark").solid([2, -7, 1, long * 0.62, -7, 1, long * 0.56, -17, 5, 8, -19, 5, 2, -17, 2], -5, 5, 1.6)
+	d.z("nickel").side2(Draw.oblong(long * 0.28, -12.6, long * 0.36, 3.2), 4.6, 5.6, 0.2)
+	for i in 6:
+		var a := i * TAU / 6.0
+		d.z("steel_bright").box(long - 6, long - 0.4, sin(a) * 6.6 - 0.5, sin(a) * 6.6 + 0.5, cos(a) * 6.6 - 0.5, cos(a) * 6.6 + 0.5, 0.1)
+
+static func brl_magpie_short(d: Draw) -> void:
+	_magpie(d, 82)
+	d.z("paint_orange").box(68, 74, 14.2, 16, -1.8, 1.8, 0.4)
+	_sight(d, 71)
+
+# The long one carries a wooden forend and a brass bead band.
+static func brl_magpie_long(d: Draw) -> void:
+	_magpie(d, 230)
+	d.z("wood").solid([18, -6, 2, 128, -6, 3, 122, -20, 6, 26, -24, 8], -11, 11, 5.0)
+	d.z("nickel").cx(14, 19, 13.0, -6, 0, 0.8)
+	d.z("brass").tube(196, 200, 11.4, 9.6)
+	_sight(d, 216)
+
 # Full-length weighted lug: a slab-sided keel with drilled lightening dots and a flat nose.
 static func brl_underlug_heavy(d: Draw) -> void:
 	_tail(d, 8)

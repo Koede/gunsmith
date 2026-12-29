@@ -565,5 +565,166 @@
   "wells": [
    "well_r"
   ]
+ },
+ {
+  "id": "rcv_magpie_twobore",
+  "name": "Magpie Two-Bore",
+  "desc": "A stretched wheelgun: heavy pistol slugs or shotgun shells from the same cylinder",
+  "impl": "S",
+  "modifiers": [
+   {
+    "stat": "handling",
+    "op": "add",
+    "value": -4,
+    "label": "Magpie Two-Bore"
+   }
+  ],
+  "ammo": {
+   "multi": {
+    "switch_penalty": {
+     "delay_s": 1.8,
+     "handling": -1
+    }
+   },
+   "accepts_families": [
+    "pistol",
+    "shot"
+   ]
+  },
+  "tags": [
+   "class:revolver",
+   "cycle:manual",
+   "cyl:long",
+   "fam:pistol",
+   "fam:shot",
+   "feed:cylinder",
+   "feed:internal",
+   "hammer_fired",
+   "layout:revolver",
+   "mode:semi",
+   "muzzle_mount"
+  ],
+  "class": "revolver",
+  "fire_unit_slots": 1,
+  "weight_ref": 1.1,
+  "mass_kg": 0.82,
+  "rarity": 2,
+  "price": 520,
+  "complexity": 5,
+  "cycle": {
+   "modes": [
+    "semi"
+   ]
+  },
+  "special": "Two Bore: with a Magpie barrel and the long cylinder it takes slugs or shells. Change at the bench or at the range",
+  "category": "receiver",
+  "kind": "part",
+  "requires": [],
+  "forbids": [],
+  "requires_any": [],
+  "scope": "build",
+  "offers": [
+   {
+    "id": "fu_1",
+    "type": "fire_unit",
+    "standard": "fu_a",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_fu_1",
+    "role": "unit"
+   },
+   {
+    "id": "trigger_group",
+    "type": "trigger_group",
+    "standard": "trg_p",
+    "rule": "required",
+    "capacity": 1,
+    "anchor": "slot_trigger_group",
+    "role": "trigger",
+    "also_accepts": [
+     "trg_a"
+    ]
+   },
+   {
+    "id": "selector",
+    "type": "selector",
+    "standard": "saf_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_selector",
+    "role": "selector"
+   },
+   {
+    "id": "spring",
+    "type": "recoil_spring",
+    "standard": "spr_a",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_spring",
+    "role": "spring"
+   },
+   {
+    "id": "sight_rear",
+    "type": "optic",
+    "standard": "iron_r",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_sight_rear",
+    "role": "sight_rear"
+   },
+   {
+    "id": "aux_1",
+    "type": "aux",
+    "standard": "aux_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_aux_1",
+    "role": "aux_point"
+   },
+   {
+    "id": "grip",
+    "type": "grip",
+    "standard": "grip_p",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_grip",
+    "role": "grip"
+   },
+   {
+    "id": "optic_cut",
+    "type": "optic",
+    "standard": "cut_s",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_optic_cut",
+    "role": "optic_cut",
+    "also_accepts": [
+     "cut_m",
+     "dovetail"
+    ]
+   }
+  ],
+  "span": 1,
+  "base_stats": {
+   "fire_rate": 180,
+   "spread": 7.5,
+   "recoil_v": 44,
+   "recoil_h": 16,
+   "range": 36,
+   "noise": 76,
+   "heat_gain": 18,
+   "durability": 90,
+   "reliability": 92,
+   "handling": 84,
+   "steadiness": 40,
+   "reload_time": 4.5
+  },
+  "defaults": {
+   "fu_1": "ext_bundle_revolver"
+  },
+  "complexity_budget": 100,
+  "uid": 2350,
+  "since": 3,
+  "part_family": "magpie"
  }
 ]

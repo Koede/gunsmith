@@ -123,3 +123,9 @@ house on a gun bring a small bonus, six a second one (the handoff has three and 
 each part the house whose trade its numbers suit best, at most 13% of a category for each house; about half the parts have no
 name. Rerun it after adding parts (`tools/check.gd` complains about ids that are gone). The handoff's penalty for mixing brands
 is left out: quick-filled guns are a mix, and a sandbox should not punish that.
+
+## The Magpie: one bore, two rounds
+
+`rcv_magpie_twobore`, `mag_magpie_cylinder`, `brl_magpie_short` and `brl_magpie_long` are the owner's ".45 / 12 gauge" wish in fictional terms: the barrels accept `cal_dray` and
+`cal_stdbore`, the long cylinder (needs `cyl:long` on the receiver) accepts both families, and the ordinary revolving cylinder takes no shells. Parts that share the receiver's
+`part_family` are what quick-fill reaches for first.

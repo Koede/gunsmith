@@ -380,5 +380,36 @@
     }
    }
   }
+ },
+ {
+  "id": "magpie",
+  "name": "Magpie, slugs or shells",
+  "tree": {
+   "id": "rcv_magpie_twobore",
+   "children": {
+    "fu_1": {
+     "id": "ext_bundle_revolver",
+     "children": {
+      "barrel": {
+       "id": "brl_magpie_short",
+       "children": {
+        "sight_front": {
+         "id": "opt_post_front"
+        }
+       }
+      },
+      "feed": {
+       "id": "mag_magpie_cylinder"
+      },
+      "pin": {
+       "id": "pin_ridge_hammer"
+      }
+     }
+    },
+    "trigger_group": {
+     "id": "trg_ridge_curve"
+    }
+   }
+  }
  }
 ]

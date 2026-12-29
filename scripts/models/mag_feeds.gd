@@ -399,6 +399,21 @@ static func mag_magnum_cylinder(d: Draw) -> void:
 	d.z("steel_dark").cx(19, 28, 5, 0, 0, 1).still()
 	d.slot("loader", 0, 0, -20, -90)
 
+# Magpie cylinder: five chambers as long as a shell, flutes on the front half only, a white band where the step for pistol rounds is.
+static func mag_magpie_cylinder(d: Draw) -> void:
+	d.move("cylinder", "rotate", Vector3(1, 0, 0), 72, Vector3.ZERO, M.RISE)
+	d.z("steel_dark").turn([-30, 0, -30, 20.5, -29, 21.4, 28, 21.4, 30.6, 19, 30.6, 0], 0, 0, 40)
+	d.z("nickel").tube(-6, -3, 21.9, 20)
+	for i in 5:
+		var a := PI / 2 + i * TAU / 5
+		d.z("hole").cx(30, 31, 6.4, sin(a) * 12.4, cos(a) * 12.4, 0)
+		d.z("brass").cx(-32, -29, 7.2, sin(a) * 12.4, cos(a) * 12.4, 0.5)
+		d.z("copper").cx(-32.3, -31.8, 2.0, sin(a) * 12.4, cos(a) * 12.4, 0.2)
+		d.z("steel_bright").at(0, 0, 0, i * 72.0 + 36).side2(Draw.oblong(13, 0, 28, 6), 20.6, 21.9, 0.2).home()
+		d.z("hole").at(0, 0, 0, i * 72.0 + 14).box(-27, -20, 20.8, 21.7, -2, 2, 0).home()
+	d.z("steel_dark").cx(30, 34, 5, 0, 0, 1).still()
+	d.slot("loader", 0, 0, -31, -90)
+
 # Cut-off box: a deep box with a big side lever, green feed mark and red single mark.
 static func mag_feed_cut_off_box(d: Draw) -> void:
 	_belly(d, "metal", 20, 12)
