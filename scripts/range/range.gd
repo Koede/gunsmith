@@ -208,6 +208,8 @@ func enter(from: Node) -> void:
 func leave() -> void:
 	if not is_processing():
 		return
+	for g in _red_hot:
+		g[1].material_overlay = null
 	stop_drill()
 	set_process(false)
 	set_process_input(false)
@@ -257,6 +259,7 @@ func _load_gun() -> void:
 		modes = ["semi"]
 	mode = modes[-1] if modes.size() == 1 else modes[0]
 	sight = _find_sight()
+	_heat_up()
 	_still.clear()
 	for g in bench._animated:
 		var of: Node = g
@@ -1244,6 +1247,7 @@ func _shot(i: int, u: GunCycle, last: bool) -> void:
 		n = string_shot
 	var at_ := aim()                         # where the sights point, the unsteady hands included
 	var spread := float(u.stats.get("spread", 5.0)) * (1.0 if ads > 0.8 else 2.0)
+	spread *= u.heat_spread()
 	spread *= past_range(u)                  # beyond its range a gun loses its aim and its punch
 	var past := (past_range(u) - 1.0) * 2.0
 	var fly := float(distance) / maxf(float(u.stats.get("velocity", 700.0)), 60.0)
@@ -1541,6 +1545,40 @@ func _by_hand() -> int:
 			n += u.capacity - u.rounds()
 	return mini(n, 8)
 
+const GLOW := """shader_type spatial;
+render_mode unshaded, blend_add, shadows_disabled;
+uniform float hot = 0.0;
+void fragment() {
+	float edge = 0.55 + 0.45 * abs(dot(normalize(NORMAL), normalize(VIEW)));
+	ALBEDO = mix(vec3(0.55, 0.03, 0.0), vec3(1.0, 0.32, 0.06), hot) * hot * edge;
+}"""
+static var _glow_shader: Shader
+var _red_hot: Array = []               # [barrel's index, mesh, material]
+
+## Each barrel, and what is screwed on its end, has a skin of its own that lights up with its heat.
+func _heat_up() -> void:
+	for g in _red_hot:
+		if is_instance_valid(g[1]):
+			g[1].material_overlay = null
+	_red_hot.clear()
+	if _glow_shader == null:
+		_glow_shader = Shader.new()
+		_glow_shader.code = GLOW
+	for i in units.size():
+		var key := "|".join(units[i].path + ["barrel"])
+		var m := ShaderMaterial.new()
+		m.shader = _glow_shader
+		for k in [key, key + "|muzzle"]:
+			if bench._part_nodes.has(k):
+				for mi in bench._meshes_of(bench._part_nodes[k]):
+					_red_hot.append([i, mi, m])
+
+func _show_heat() -> void:
+	for g in _red_hot:
+		var hot := smoothstep(40.0, 100.0, float(units[g[0]].state["heat"]))
+		g[1].material_overlay = g[2] if hot > 0.01 else null
+		g[2].set_shader_parameter("hot", hot * (0.75 if lights == "Day" else 1.0))
+
 ## The empty cases of a cylinder or a breech fall out when it is opened.
 func _shake_out() -> void:
 	for k in _by_hand():
@@ -1635,6 +1673,7 @@ func _process(delta: float) -> void:
 	_settle(delta)
 	_place_gun(delta)
 	_move_smoke(delta)
+	_show_heat()
 	if not units.is_empty():
 		var first: int = _pulled()[0]
 		for i in units.size():

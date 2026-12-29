@@ -63,6 +63,8 @@ static func _clean(d, depth: int, budget: Array) -> Dictionary:
 		for k in ["chamber", "mag", "heat", "foul", "shots", "used", "loads"]:
 			if d["state"].get(k) is float or d["state"].get(k) is int:
 				s[k] = clampf(float(d["state"][k]), 0.0, 100.0 if k in ["heat", "foul"] else 1.0 if k == "chamber" else 1e7)
+		if d["state"].get("at") is float or d["state"].get("at") is int:         # when it was last hot: see GunCycle
+			s["at"] = clampf(float(d["state"]["at"]), 0.0, 1e11)
 		s["stop"] = str(d["state"].get("stop", ""))
 		out["state"] = s
 	var keys := PartDB.slots_of(id).map(func(s): return s["key"])

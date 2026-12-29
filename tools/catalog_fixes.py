@@ -235,6 +235,11 @@ add("trg_charge_burst", forbids=[req("cycle:manual", "build"), req("cycle:lever"
 add("brl_wrap_around_integral_can", tags_plus=["suppressor"])
 for _id in ("ext_reach_extender", "mz_comp_can_mount", "ext_ratchet_dial_mount"):      # one of each in a row: chained into themselves they made any gun
     add(_id, tags_plus=["chain:" + _id], forbids=[req("chain:" + _id, "subtree")])
+# The shield's own rail takes covers, and covers ask for a rail. The two brace pistols take a folding stock as well as the cuff.
+add("hg_vented_heat_shield", tags_plus=["rail_any"])
+for _r in ("rcv_morrow_brace_pistol", "rcv_spool_sidearm"):
+    add(_r, tags_plus=["fold_hinge"], offers_plus=[{"id": "stock", "also_accepts": ["stk_fold"]}])
+
 # --- balance: parts nobody had a reason to pick, and parts that were the answer everywhere. Hand-made parts of the same
 # pass were changed in their own detailed_*.json; rifles and levers in CLASS_BASE of tools/import_catalog.py.
 def _bal(pid, name, *mods, **kw):
