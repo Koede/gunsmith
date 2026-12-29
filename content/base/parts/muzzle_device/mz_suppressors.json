@@ -634,7 +634,7 @@
     "scope": "fire_unit"
    }
   ],
-  "special": "No Dur loss at high heat",
+  "special": "No durability loss at high heat",
   "category": "muzzle_device",
   "kind": "part",
   "forbids": [],

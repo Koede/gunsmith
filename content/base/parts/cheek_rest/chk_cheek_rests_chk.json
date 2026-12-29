@@ -176,7 +176,9 @@
     "wet"
    ]
   },
-  "tags": [],
+  "tags": [
+   "cheek_low"
+  ],
   "deferred": [
    "no steadiness loss in rain or sweat"
   ],
@@ -478,7 +480,9 @@
     }
    }
   ],
-  "tags": [],
+  "tags": [
+   "cheek_low"
+  ],
   "fits": {
    "type": "cheek_rest",
    "standard": "chk_a",

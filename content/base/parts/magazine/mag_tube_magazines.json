@@ -508,6 +508,12 @@
     "op": "add",
     "value": -3,
     "label": "Tube Extension Sleeve"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 6,
+    "label": "Rounds held"
    }
   ],
   "tags": [

@@ -464,7 +464,9 @@
     }
    }
   ],
-  "tags": [],
+  "tags": [
+   "cat:handguard"
+  ],
   "fits": {
    "type": "handguard",
    "standard": "hg_p",

@@ -105,7 +105,7 @@ FIXES = {
     "acc_mag_digital_counter": {"requires": []},
     "acc_mag_tracer_counter": {"requires": []},
     "mag_universal_well_plate": {"modifiers": [mod("reliability", "add", -4, label="Universal Well Plate"),
-                                               mod("reliability", "add", 4, label="Rifle magazine seated", when={"has": "well_r", "scope": "children"})],
+                                               mod("reliability", "add", 4, label="Magazine made for this gun", when={"has": "own_well", "scope": "children"})],
                                  "fits": {"type": "magazine_well", "standard": "well_r", "also_fits": ["well_s", "well_p", "well_h"]},
                                  "offers+": [{"id": "magazine_well", "also_accepts": ["well_s", "well_p", "well_h"]}]},
 
@@ -209,3 +209,11 @@ add("chg_pump_cycle_handle", fits={"type": "handguard", "standard": "hg_p", "als
 # the one magnum receiver with room for a drop-in module, so the Magnum Cassette has a home
 add("rcv_obelisk_heavy_rifle", tags_plus=["fu_bay"], offers_plus=[slot("module", "behavior_module", "bm_a", "module")])
 add("brl_handguard_integrated_barrel", offers_plus=[{"id": "rail_under", "standard": "rail_m"}])
+add("chg_pump_cycle_handle", tags_plus=["cat:handguard"])
+add("brl_ported_integral_can", tags_plus=["suppressor"])
+for _r in ["chk_prone_wedge", "chk_wick_leather_wrap"]:
+    add(_r, tags_plus=["cheek_low"])
+# feeds the table describes only by what they change: as the gun's feed they need rounds of their own
+for _r, _n in {"mag_linked_secondary_feed": 10, "mag_unit_toggle_feed": 6, "mag_shell_feed_throat": 6, "mag_tube_extension_sleeve": 6,
+               "mag_twin_rail_guide": 10}.items():
+    add(_r, modifiers_plus=[mod("magazine_size", "set", _n, label="Rounds held")])

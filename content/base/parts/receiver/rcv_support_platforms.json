@@ -1676,7 +1676,7 @@
     "auto"
    ]
   },
-  "special": "Pack Feed: if the pack is hit, Cap is lost",
+  "special": "Pack Feed: if the pack is hit, capacity is lost",
   "category": "receiver",
   "kind": "part",
   "requires": [],

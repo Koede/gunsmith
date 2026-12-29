@@ -271,7 +271,7 @@
    "also_fits": []
   },
   "mass_kg": 0.09,
-  "special": "Iron sights: Zm+1",
+  "special": "Iron sights: Zm +1",
   "category": "barrel",
   "kind": "part",
   "requires": [],
@@ -361,7 +361,7 @@
     "role": "sight_front"
    }
   ],
-  "special": "Unlocks THR-S; handling -1 while a device is mounted",
+  "special": "Unlocks small-thread muzzle devices; handling -1 while a device is mounted",
   "category": "barrel",
   "kind": "part",
   "requires": [],

@@ -170,7 +170,9 @@
     "label": "Ported Integral Can"
    }
   ],
-  "tags": [],
+  "tags": [
+   "suppressor"
+  ],
   "deferred": [
    "permanent. Provides `suppressor`, `pin_fixed",
    "forbids standard `thr_s`, `thr_m`, `thr_l`, `choke_thread` muzzle fits (no `muzzle` slot offered)"

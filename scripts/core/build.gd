@@ -83,30 +83,76 @@ func install(parent: Dictionary, key: String, part_id: String) -> Dictionary:
 	var node := make_node(part_id)
 	var old = parent["children"].get(key)
 	parent["children"][key] = node
+	_seat_missing_defaults(node)
 	if old != null:
 		node["finish"] = old["finish"]
 		var was := PartDB.get_part(old["id"])
 		var now := PartDB.get_part(part_id)
-		_seat_missing_defaults(node)
-		if PartDB.is_unit(was) and PartDB.is_frame(now):          # the barrel moves into the frame's first unit
-			var feed = old["children"].get("feed")                 # the frame loads at its own breeches
-			old["children"].erase("feed")
-			if feed != null:
-				stash.append({"node": feed, "reason": "orphaned"})
-			_reseat(old, node["children"][node["children"].keys()[0]])
-			_feed_units(node)
-			return node
-		if PartDB.is_frame(was) and PartDB.is_unit(now) and not old["children"].is_empty():
-			var first: String = old["children"].keys()[0]
-			for k in old["children"]:
-				if k != first:
-					stash.append({"node": old["children"][k], "reason": "orphaned"})
-			old = old["children"][first]
-		_reseat(old, node)
-	else:
-		_seat_missing_defaults(node)
+		if (PartDB.is_unit(was) or PartDB.is_frame(was)) and (PartDB.is_frame(now) or PartDB.is_unit(now)):
+			_move_units(old, node)
+		else:
+			_reseat(old, node)
+			_wrap(old, node)
 	_feed_units(node)
 	return node
+
+## An adapter, coupler or mount goes in between: the part it is fitted over moves into the adapter's own slot when that takes it.
+func _wrap(old: Dictionary, node: Dictionary) -> void:
+	var was := PartDB.get_part(old["id"])
+	for o in was.get("offers", []):
+		if o["type"] == was.get("fits", {}).get("type", ""):
+			return                                 # it was an adapter itself: one replaces the other
+	for s in slots_of_node(node):
+		if s["offer"]["type"] == was.get("fits", {}).get("type", "") and not node["children"].has(s["key"]) and _fits(was, s["offer"]):
+			if Validator.can_install(self, node, s, old["id"], true)["ok"]:
+				node["children"][s["key"]] = old
+				# what the adapter had taken over from it goes back to it, and nothing stays seated twice
+				for k in old["children"]:
+					for k2 in node["children"].keys():
+						if k2 != s["key"] and node["children"][k2]["uid"] == old["children"][k]["uid"]:
+							node["children"].erase(k2)
+					stash = stash.filter(func(e): return e["node"]["uid"] != old["children"][k]["uid"])
+			return
+
+## Fire units move between a plain bundle and a multi-barrel frame. Each barrel goes to a slot reserved for its ammunition.
+## A frame loads at its own breeches: the gun's magazine waits on the shelf and comes back when the frame goes.
+func _move_units(old: Dictionary, node: Dictionary) -> void:
+	var from: Array = [old] if PartDB.is_unit(PartDB.get_part(old["id"])) else old["children"].values()
+	var frame_feed: String = PartDB.get_part(old["id"]).get("unit_feed", "")
+	var to_frame := PartDB.is_frame(PartDB.get_part(node["id"]))
+	var free: Array = node["children"].keys() if to_frame else [""]
+	for u in from:
+		var feed = u["children"].get("feed")
+		if feed != null and (to_frame or feed["id"] == frame_feed):
+			u["children"].erase("feed")
+			if feed["id"] != frame_feed:
+				stash.append({"node": feed, "reason": "frame"})
+		if free.is_empty():
+			if not u["children"].is_empty():
+				stash.append({"node": u, "reason": "orphaned"})
+			continue
+		var pick = free[0]
+		if to_frame and u["children"].has("barrel"):
+			var cals := PartDB.accepted_calibers(PartDB.get_part(u["children"]["barrel"]["id"]))
+			for k in free:
+				if _slot_families(node["id"], k).any(func(f): return cals.any(func(c): return c in PartDB.families.get(f, []))):
+					pick = k
+					break
+		free.erase(pick)
+		_reseat(u, node["children"][pick] if to_frame else node)
+	if not to_frame and not node["children"].has("feed"):
+		for i in range(stash.size() - 1, -1, -1):
+			var e: Dictionary = stash[i]
+			if e["reason"] == "frame" and _fits(PartDB.get_part(e["node"]["id"]), slot_for(node, "feed").get("offer", {"type": "", "standard": ""})):
+				node["children"]["feed"] = e["node"]
+				stash.remove_at(i)
+				break
+
+static func _slot_families(part_id: String, slot_id: String) -> Array:
+	for o in PartDB.get_part(part_id).get("offers", []):
+		if o["id"] == slot_id:
+			return o.get("families", [])
+	return []
 
 ## A multi-barrel frame comes with the feed its units use.
 func _feed_units(frame: Dictionary) -> void:
@@ -124,6 +170,9 @@ func _seat_missing_defaults(node: Dictionary) -> void:
 			node["children"][slot_id] = make_node(rec["defaults"][slot_id])
 
 func _reseat(old: Dictionary, node: Dictionary) -> void:
+	for k in ["caliber", "load"]:                  # the round chosen for a fire unit stays chosen
+		if old.has(k):
+			node[k] = old[k]
 	var new_slots := slots_of_node(node)
 	var taken := {}
 	for k in old["children"]:
@@ -250,10 +299,7 @@ func _units_in(node: Dictionary, path: Array, frames: Array, out: Array) -> void
 		var c: Dictionary = node["children"][k]
 		var rec := PartDB.get_part(c["id"])
 		if PartDB.is_unit(rec):
-			var fams := []
-			for o in PartDB.get_part(node["id"]).get("offers", []):
-				if o["id"] == k:
-					fams = o.get("families", [])
+			var fams := _slot_families(node["id"], k)
 			out.append({"id": "|".join(path + [k]), "key": k, "node": c, "path": path + [k], "frames": frames, "families": fams})
 		elif PartDB.is_frame(rec):
 			_units_in(c, path + [k], frames + [c], out)
@@ -275,8 +321,9 @@ func swap_receiver(part_id: String) -> Dictionary:
 			_seat_defaults(node["children"][slot_id])
 			continue
 		var unit: Dictionary = node["children"][slot_id]
-		if unit["id"] != want and PartDB.is_unit(PartDB.get_part(unit["id"])):
-			# a rifle's bundle takes boxes, a revolver's a cylinder: use the new receiver's own and keep the barrel
+		if PartDB.is_unit(PartDB.get_part(unit["id"])):
+			# a rifle's bundle takes boxes, a revolver's a cylinder: use the new receiver's own and keep the barrel. The same
+			# bundle is seated afresh too, because the new receiver may have another magazine well
 			var fresh := make_node(want, unit["finish"])
 			_reseat(unit, fresh)
 			node["children"][slot_id] = fresh

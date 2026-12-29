@@ -283,6 +283,12 @@
     "op": "add",
     "value": -2,
     "label": "Linked Secondary Feed"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 10,
+    "label": "Rounds held"
    }
   ],
   "tags": [],
@@ -302,7 +308,7 @@
     "scope": "host"
    }
   ],
-  "special": "Shares the main mag's Cap",
+  "special": "Shares the main mag's capacity",
   "category": "magazine",
   "kind": "part",
   "forbids": [],
@@ -366,7 +372,14 @@
   "name": "Unit Toggle Feed",
   "desc": "Switch between primary and secondary unit",
   "impl": "S",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 6,
+    "label": "Rounds held"
+   }
+  ],
   "tags": [],
   "deferred": [
    "the toggle between primary and secondary unit costs 1 beat (`handling.toggle_time_s` 0.5)"

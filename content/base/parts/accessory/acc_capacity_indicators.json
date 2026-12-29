@@ -126,7 +126,7 @@
  {
   "id": "acc_mag_tracer_counter",
   "name": "Tracer Counter",
-  "desc": "Last-3 tracer rounds",
+  "desc": "Last -3 tracer rounds",
   "impl": "S",
   "modifiers": [],
   "economy": {

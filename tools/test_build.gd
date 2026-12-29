@@ -121,9 +121,9 @@ func _flags(b: Build) -> Array:
 func _test_detailed() -> void:
 	var own := []
 	for cat in DirAccess.get_directories_at(PartDB.CONTENT + "/parts"):
-		var path := "%s/parts/%s/detailed_%s.json" % [PartDB.CONTENT, cat, cat]
-		if FileAccess.file_exists(path):
-			own.append_array(JSON.parse_string(FileAccess.get_file_as_string(path)).map(func(r): return r["id"]))
+		for f in DirAccess.get_files_at("%s/parts/%s" % [PartDB.CONTENT, cat]):
+			if f.begins_with("detailed_"):
+				own.append_array(JSON.parse_string(FileAccess.get_file_as_string("%s/parts/%s/%s" % [PartDB.CONTENT, cat, f])).map(func(r): return r["id"]))
 	check(own.size() >= 112 and own.all(func(id): return PartDB.parts.has(id) and PartDB.has_model(id)), "detailed parts loaded, each with a model: %d" % own.size())
 	# --- presets
 	for id in ["carbine", "marksman", "compact", "heavy", "grove", "hive"]:
@@ -219,6 +219,29 @@ func _test_ammo_and_units() -> void:
 	check(Stats.compute(p)["build"]["magazine_size"] == 2.0, "one round per barrel")
 	p.install(p.root, "fu_1", "ext_bundle_tube")
 	check(p.fire_units().size() == 1 and p.root["children"]["fu_1"]["children"].has("barrel"), "taking the frame off keeps one barrel")
+	check(_flags(p).is_empty() and Stats.compute(p)["build"]["magazine_size"] > 2.0, "and the tube magazine comes back: %s" % str(_flags(p)))
+	# --- a barrel goes to the slot kept for its ammunition
+	var tri := _filled("rcv_harrow_standard")
+	tri.remove(tri.root, "handguard")
+	var rifle: String = tri.root["children"]["fu_1"]["children"]["barrel"]["id"]
+	tri.install(tri.root, "fu_1", "ext_triple_cluster")
+	check(tri.root["children"]["fu_1"]["children"]["unit_c"]["children"].get("barrel", {}).get("id", "") == rifle, "a rifle barrel goes to the rifle bore of a triple cluster")
+	# --- an adapter goes between the gun and its magazine
+	var ad := _filled("rcv_harrow_standard")
+	var afu: Dictionary = ad.root["children"]["fu_1"]
+	var mag: String = afu["children"]["feed"]["id"]
+	ad.install(afu, "feed", "mag_locking_well_collar")
+	check(afu["children"]["feed"]["children"].get("magazine_well", {}).get("id", "") == mag, "fitting a collar keeps the magazine")
+	ad.remove(afu["children"]["feed"], "magazine_well")
+	check(Stats.compute(ad)["build"]["magazine_size"] == 0.0, "an adapter alone holds no rounds")
+	# --- refused parts do not fire
+	var no := _filled("rcv_long_wheel")
+	no.swap_receiver("rcv_snub_wheel")
+	check(_flags(no).is_empty() or Stats.compute(no)["build"].has("_dormant"), "a gun with a refused barrel cannot fire")
+	# --- a new receiver looks at the magazine again, also when both use the same bundle
+	var sw2 := _filled("rcv_harrow_standard")
+	sw2.swap_receiver("rcv_bolt_hawk_pistol_carbine")
+	check(not _flags(sw2).any(func(t): return "connector" in t), "a rifle magazine does not stay in a pistol well")
 	# --- the shuttle uses one device at a time
 	var sh := _preset("carbine")
 	var brl: Dictionary = sh.root["children"]["fu_1"]["children"]["barrel"]

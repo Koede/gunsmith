@@ -5,7 +5,7 @@
   "desc": "Implicit load of every specialty caliber. No strengths, no weaknesses",
   "modifiers": [],
   "impl": "S",
-  "special": "Native Fit: the only load a `fam:special` caliber accepts; `ammo_state.load` is set to it automatically",
+  "special": "Native Fit: the only load a special ammo caliber accepts; ammo_state.load is set to it automatically",
   "power": "std",
   "tags": [
    "load:native"
@@ -107,7 +107,7 @@
    }
   ],
   "impl": "S",
-  "special": "Soft Miss: Dmg-2 against unarmored targets",
+  "special": "Soft Miss: damage -2 against unarmored targets",
   "power": "std",
   "tags": [
    "load:ap"
@@ -158,7 +158,7 @@
    }
   ],
   "impl": "S",
-  "special": "Held Shot: first shot after a pause deals Dmg+1",
+  "special": "Held Shot: first shot after a pause deals damage +1",
   "power": "std",
   "tags": [
    "load:match"
@@ -235,7 +235,7 @@
    }
   ],
   "impl": "S",
-  "special": "Hot Burst: after 5 shots without a reinforced barrel, Rel-2",
+  "special": "Hot Burst: after 5 shots without a reinforced barrel, reliability -2",
   "power": "hot",
   "tags": [
    "load:hot"
@@ -263,7 +263,7 @@
    }
   ],
   "impl": "S",
-  "special": "Safe Indoors: the round never penetrates `mat_*` materials of class wall (set `over_pen` to -3 on walls)",
+  "special": "Safe Indoors: the round never penetrates mat_* materials of class wall (set over_pen to -3 on walls)",
   "power": "std",
   "tags": [
    "load:frangible"
@@ -288,7 +288,7 @@
    }
   ],
   "impl": "S",
-  "special": "Trace Line: every third round spawns a tracer streak (`ballistic.tracer` true for that round)",
+  "special": "Trace Line: every third round spawns a tracer streak (ballistic.tracer true for that round)",
   "power": "std",
   "tags": [
    "load:tracer"
@@ -331,7 +331,7 @@
    }
   ],
   "impl": "S",
-  "special": "Quick Reset: Rate+1 on tap-fire",
+  "special": "Quick Reset: fire rate +1 on tap-fire",
   "power": "hush",
   "tags": [
    "load:low"
@@ -378,7 +378,7 @@
    }
   ],
   "impl": "D",
-  "special": "Shard Spray: Splash+1 on the target and the one behind it",
+  "special": "Shard Spray: Splash +1 on the target and the one behind it",
   "power": "std",
   "tags": [
    "load:frag"
@@ -437,7 +437,7 @@
    }
   ],
   "impl": "E",
-  "special": "Free Stock: unlimited supply (economy hook; with `ammo_supply` off every load is unlimited anyway)",
+  "special": "Free Stock: unlimited supply (economy hook; with ammo_supply off every load is unlimited anyway)",
   "power": "std",
   "tags": [
    "load:train"
@@ -474,7 +474,7 @@
    }
   ],
   "impl": "S",
-  "special": "Bruiser: Stagger+1 on light targets",
+  "special": "Bruiser: Stagger +1 on light targets",
   "power": "std",
   "tags": [
    "load:flat"
@@ -509,7 +509,7 @@
    }
   ],
   "impl": "S",
-  "special": "Through-And-Through: pierces one thin target and keeps 50% Dmg",
+  "special": "Through-And-Through: pierces one thin target and keeps 50% damage",
   "power": "std",
   "tags": [
    "load:straight"
@@ -538,7 +538,7 @@
    }
   ],
   "impl": "D",
-  "special": "Wide Wound: wound grows by Bleed+1 after 2 seconds",
+  "special": "Wide Wound: wound grows by Bleed +1 after 2 seconds",
   "power": "std",
   "tags": [
    "load:cavity"
@@ -622,7 +622,7 @@
    }
   ],
   "impl": "S",
-  "special": "Short-Barrel Friend: Rel+1 more on short barrels",
+  "special": "Short-Barrel Friend: reliability +1 more on short barrels",
   "power": "std",
   "tags": [
    "load:cycle"
@@ -651,7 +651,7 @@
    }
   ],
   "impl": "S",
-  "special": "Cool Run: no Hvy stacking for the first 30 shots",
+  "special": "Cool Run: no heat stacking for the first 30 shots",
   "power": "std",
   "tags": [
    "load:cold"
@@ -674,7 +674,7 @@
    }
   ],
   "impl": "S",
-  "special": "Quick Draw: the first shot after a draw deals Dmg+2",
+  "special": "Quick Draw: the first shot after a draw deals damage +2",
   "power": "std",
   "tags": [
    "load:duel"
@@ -703,7 +703,7 @@
    }
   ],
   "impl": "S",
-  "special": "Far Only: Dmg-1 in close range",
+  "special": "Far Only: damage -1 in close range",
   "power": "std",
   "tags": [
    "load:otm"
@@ -744,7 +744,7 @@
    }
   ],
   "impl": "S",
-  "special": "Rod Cut: Dmg halves against unarmored targets",
+  "special": "Rod Cut: damage halves against unarmored targets",
   "power": "std",
   "tags": [
    "load:longrod"
@@ -828,7 +828,7 @@
    }
   ],
   "impl": "S",
-  "special": "Long Burst: no Hvy stacking after the 20th shot of a burst",
+  "special": "Long Burst: no heat stacking after the 20th shot of a burst",
   "power": "std",
   "tags": [
    "load:beltrated"
@@ -857,7 +857,7 @@
    }
   ],
   "impl": "S",
-  "special": "Thin Cover Pass: keeps 75% Dmg after passing thin cover",
+  "special": "Thin Cover Pass: keeps 75% damage after passing thin cover",
   "power": "std",
   "tags": [
    "load:wedge"
@@ -906,7 +906,7 @@
    }
   ],
   "impl": "S",
-  "special": "Shield Breaker: Dmg+2 against shields",
+  "special": "Shield Breaker: damage +2 against shields",
   "power": "std",
   "tags": [
    "load:shock"
@@ -998,7 +998,7 @@
    }
   ],
   "impl": "D",
-  "special": "Deep Cavity: bonus Bleed+1 on large targets",
+  "special": "Deep Cavity: bonus Bleed +1 on large targets",
   "power": "std",
   "tags": [
    "load:jhp"
@@ -1032,7 +1032,7 @@
    }
   ],
   "impl": "S",
-  "special": "Gentle Cycle: Hnd+1 when fired one-handed",
+  "special": "Gentle Cycle: handling +1 when fired one-handed",
   "power": "hush",
   "tags": [
    "load:special"
@@ -1082,7 +1082,7 @@
    }
   ],
   "impl": "S",
-  "special": "Close Only: bonus Dmg inside close range",
+  "special": "Close Only: bonus damage inside close range",
   "power": "std",
   "tags": [
    "load:capsule"
@@ -1255,7 +1255,7 @@
    }
   ],
   "impl": "D",
-  "special": "Messy: bonus Bleed+1 on unarmored targets",
+  "special": "Messy: bonus Bleed +1 on unarmored targets",
   "power": "std",
   "tags": [
    "load:hvhp"
@@ -1305,7 +1305,7 @@
    }
   ],
   "impl": "S",
-  "special": "Held Shot: Dmg+1 on the first shot after a pause",
+  "special": "Held Shot: damage +1 on the first shot after a pause",
   "power": "std",
   "tags": [
    "load:target"
@@ -1352,7 +1352,7 @@
    }
   ],
   "impl": "S",
-  "special": "Pest Control: Dmg+2 against small targets",
+  "special": "Pest Control: damage +2 against small targets",
   "power": "std",
   "tags": [
    "load:mouse"
@@ -1383,7 +1383,7 @@
    }
   ],
   "impl": "S",
-  "special": "Clean Flight: no Rng loss from wind",
+  "special": "Clean Flight: no range loss from wind",
   "power": "std",
   "tags": [
    "load:poly"
@@ -1405,7 +1405,7 @@
    }
   ],
   "impl": "S",
-  "special": "Dirty Box: Rel penalty doubles when Hvy is high",
+  "special": "Dirty Box: reliability penalty doubles when heat is high",
   "power": "std",
   "tags": [
    "load:bulk"
@@ -1537,7 +1537,7 @@
    }
   ],
   "impl": "S",
-  "special": "Hard Pellets: Pen+1 per pellet",
+  "special": "Hard Pellets: penetration +1 per pellet",
   "power": "std",
   "tags": [
    "load:hbuck"
@@ -1574,7 +1574,7 @@
    }
   ],
   "impl": "S",
-  "special": "Quick Follow-Up: Rate+1",
+  "special": "Quick Follow-Up: fire rate +1",
   "power": "std",
   "tags": [
    "load:tamed"
@@ -1846,7 +1846,7 @@
    }
   ],
   "impl": "S",
-  "special": "Wide Reach: Rng+1 more on small targets",
+  "special": "Wide Reach: range +1 more on small targets",
   "power": "std",
   "tags": [
    "load:magbird"

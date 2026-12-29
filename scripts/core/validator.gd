@@ -147,6 +147,8 @@ static func tags_in_scope(build: Build, pm: Dictionary, node: Dictionary, scope:
 			for c in node["children"].values():
 				for x in PartDB.tags_of(c["id"]):
 					t[x] = true
+				if PartDB.get_part(c["id"]).get("fits", {}).get("standard", "") in PartDB.get_part(build.root["id"]).get("wells", []):
+					t["own_well"] = true                # a magazine of the size this receiver was made for
 			return t
 		"subtree":
 			_subtree_tags(node, -1, t)
@@ -266,6 +268,11 @@ static func can_install(build: Build, parent_node: Dictionary, slot: Dictionary,
 					applies = mine < 0 or mine == _unit_root(build, pm, n).get("uid", mine)
 			if applies:
 				_issue(res, "FORBIDDEN_TAG", "forbidden_tag", {"tag": r["tag"], "by_part": nrec["name"]}, true)
+	# a slot kept for one kind of ammunition takes no frame made for another
+	var kept_for: Array = offer.get("families", [])
+	if not kept_for.is_empty() and PartDB.is_frame(part):
+		if not part["offers"].any(func(o): return o.get("families", []).any(func(f): return f in kept_for)):
+			_issue(res, "CALIBER_BLOCKED", "caliber_blocked", {}, true)
 	# 5. caliber chain (soft: warn, never block; the barrel stays the final gate at fire time)
 	if PartDB.has_ammo_gate(part) or part["category"] == "barrel":
 		var warn := _chain_warning(build, parent_node, slot, part_id, old)
@@ -371,7 +378,10 @@ static func usable_calibers(build: Build, _replacing, _extra: Dictionary = {}) -
 	if units.is_empty():
 		return []
 	var out: Array = []
+	var off := not_counted(build)
 	for u in units:
+		if unit_refused(u, off):
+			continue
 		for c in unit_chain(build, u["node"])["usable"]:
 			if not (c in out):
 				out.append(c)
@@ -454,6 +464,11 @@ static func not_counted(build: Build) -> Dictionary:
 			if out.has(n["uid"]) or not by_key.has(k) or not can_install(build, n, by_key[k], c["id"], true)["ok"]:
 				out[c["uid"]] = true)
 	return out
+
+## A unit whose own frame, bundle or barrel the rules refuse cannot fire.
+static func unit_refused(unit: Dictionary, off: Dictionary) -> bool:
+	return off.has(unit["node"]["uid"]) or off.has(unit["node"]["children"].get("barrel", {}).get("uid", -1)) \
+		or unit["frames"].any(func(f): return off.has(f["uid"]))
 
 static func _row(sev: String, code: String, node: Dictionary, path: Array, text: String) -> Dictionary:
 	return {"severity": sev, "code": code, "part": node.get("id", ""), "path": path, "text": text}

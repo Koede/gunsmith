@@ -21,7 +21,7 @@
    "desc": "Wounds that keep bleeding",
    "modifiers": [],
    "impl": "D",
-   "special": "Stacks up to three times (deferred: no health model)",
+   "special": "Stacks up to three times",
    "cost_mult": "1.25",
    "tags": [
     "fx:bleed"
@@ -36,7 +36,7 @@
    "desc": "Slow-acting toxin",
    "modifiers": [],
    "impl": "D",
-   "special": "Blocks target health regeneration while active (deferred: no health model)",
+   "special": "Blocks target health regeneration while active",
    "cost_mult": "1.5",
    "tags": [
     "fx:poison"
@@ -51,7 +51,7 @@
    "desc": "Brief stun, short-circuits electronics",
    "modifiers": [],
    "impl": "D",
-   "special": "Bonus Dmg against mechanical and electronic targets",
+   "special": "Bonus damage against mechanical and electronic targets",
    "cost_mult": "1.5",
    "tags": [
     "fx:shock_arc"
@@ -66,7 +66,7 @@
    "desc": "Slows targets",
    "modifiers": [],
    "impl": "D",
-   "special": "A frozen target shatters for bonus Dmg on the next hit",
+   "special": "A frozen target shatters for bonus damage on the next hit",
    "cost_mult": "1.5",
    "tags": [
     "fx:cryo"
@@ -103,7 +103,7 @@
     }
    ],
    "impl": "S",
-   "special": "Burst also pushes the shooter at point-blank (impulse on `GunBody`); it only damages the shooter when `friendly_fire_self` is on (D-079)",
+   "special": "Burst also pushes the shooter at point-blank (impulse on GunBody); it only damages the shooter when friendly_fire_self is on",
    "cost_mult": "2",
    "tags": [
     "fx:explosive"
@@ -204,7 +204,7 @@
    "desc": "Pulls nearby light props",
    "modifiers": [],
    "impl": "S",
-   "special": "Draws light props within 4 m toward the impact point (`fx.pull`)",
+   "special": "Draws light props within 4 m toward the impact point (fx.pull)",
    "cost_mult": "2.5",
    "tags": [
     "fx:gravity_well"
@@ -241,7 +241,7 @@
    "desc": "A follow-up hit",
    "modifiers": [],
    "impl": "D",
-   "special": "The second hit deals half Dmg, 0.5 seconds later",
+   "special": "The second hit deals half damage, 0.5 seconds later",
    "cost_mult": "2",
    "tags": [
     "fx:echo"
@@ -278,7 +278,7 @@
     }
    ],
    "impl": "S",
-   "special": "Bonus Dmg when the target is knocked into a wall",
+   "special": "Bonus damage when the target is knocked into a wall",
    "cost_mult": "1.5",
    "tags": [
     "fx:concussive"
@@ -290,7 +290,7 @@
   {
    "id": "fx_scrambler",
    "name": "Scrambler",
-   "desc": "Disables target gadgets (deferred: no gadgets in v1)",
+   "desc": "Disables target gadgets",
    "modifiers": [],
    "impl": "D",
    "special": "Disabled gadgets restart after 4 seconds",

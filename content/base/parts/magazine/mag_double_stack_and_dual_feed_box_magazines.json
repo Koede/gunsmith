@@ -833,7 +833,7 @@
     "role": "acc"
    }
   ],
-  "special": "No Con penalty while the stock is folded",
+  "special": "No concealment penalty while the stock is folded",
   "category": "magazine",
   "kind": "part",
   "requires": [],

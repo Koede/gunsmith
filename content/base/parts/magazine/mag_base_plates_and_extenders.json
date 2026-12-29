@@ -98,7 +98,7 @@
     "scope": "host"
    }
   ],
-  "special": "Ext: +2 Cap on Well-S, +4 on Well-R",
+  "special": "Ext: +2 capacity on small wells, +4 on rifle wells",
   "category": "magazine",
   "kind": "part",
   "forbids": [],

@@ -111,6 +111,15 @@ def plain(text):
         t = re.sub(r"\b" + k + r" ?([+-]\d)", w + r" \1", t)
         if k not in ("Cap", "Con", "Hot", "Sig", "Vis", "Pen", "Rate", "ER", "Dur"):
             t = re.sub(r"\b" + k + r"\b", w, t)
+    # shorthand inside a sentence; the ability's name before the colon stays as written
+    head, colon, rest = t.partition(": ")
+    if not colon:
+        head, rest = "", t
+    for k, w in {"Fam Rim": "rimfire", "Fam Shot": "shotgun shells", "Con": "concealment", "Dur": "durability", "Cap": "capacity", "Pen": "penetration",
+                 "THR-S": "small-thread muzzle devices", "Well-S": "small wells", "Well-R": "rifle wells", "Mobility": "mobility"}.items():
+        rest = re.sub(r"(?<![-\w])" + k + r"(?= |,|\.|;|$|[+-]\d)(?! that holds)", w, rest)
+    rest = re.sub(r"(?<=[a-z])([+-]\d)", r" \1", rest)
+    t = head + colon + rest
     return t[:1].upper() + t[1:]
 
 
@@ -887,6 +896,10 @@ def main():
                     patterns.append(rec)
         report["tables"] += 1
     CAL_NAMES.update({c["id"]: c["name"] for c in calibers})
+    for rec in calibers + loads + patterns + effects + extenders:
+        for k in ("desc", "special"):
+            if rec.get(k):
+                rec[k] = plain(rec[k])
     # --- overlays: apply as variants on the base barrels/magazines of the same file (kept as shared tables)
     write_all(parts, overlays, calibers, loads, effects, extenders, patterns)
 

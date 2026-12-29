@@ -154,7 +154,7 @@
    "also_fits": []
   },
   "mass_kg": 0.01,
-  "special": "Ignores Dur loss from dirt",
+  "special": "Ignores durability loss from dirt",
   "category": "magazine",
   "kind": "part",
   "requires": [],

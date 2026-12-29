@@ -31,7 +31,7 @@ func _init() -> void:
 
 ## Tags that rules ask for but nothing on any gun can provide, and quick-fill entries that never apply.
 func _words() -> void:
-	var given := {}
+	var given := {"own_well": true}            # worked out per gun, see Validator.tags_in_scope
 	for id in PartDB.parts:
 		for t in PartDB.tags_of(id):
 			given[t] = true
@@ -41,7 +41,13 @@ func _words() -> void:
 				given[t] = true
 	for id in PartDB.parts:
 		var rec := PartDB.get_part(id)
-		for e in rec.get("requires", []) + rec.get("requires_any", []):
+		var asked: Array = rec.get("requires", []) + rec.get("requires_any", [])
+		for m in rec.get("modifiers", []):
+			if m.get("when") is Dictionary and not m.has("state"):
+				for k in ["has", "any"]:
+					var w = m["when"].get(k, [])
+					asked.append_array(w if w is Array else [w])
+		for e in asked:
 			var t: String = e if e is String else e["tag"]
 			if not given.has(t) and not t.begins_with("cat:") and not t.begins_with("fam:") and not t.begins_with("cal:"):
 				error("%s requires '%s', which nothing provides" % [id, t])
@@ -118,15 +124,36 @@ func _swaps() -> void:
 			if not Validator.can_install(b, n, s, pid, true)["ok"]:
 				continue
 			trail.append("%s in %s" % [pid, s["key"]])
+			var had := _uids(b)
+			var gone: int = n["children"].get(s["key"], {}).get("uid", -1)
 			b.install(n, s["key"], pid)
 			if n["children"].get(s["key"], {}).get("id", "") != pid:
 				error("%s did not stay in %s: %s" % [pid, s["key"], " > ".join(trail)])
+			elif not Validator.can_install(b, n, b.slot_for(n, s["key"]), pid, true)["ok"]:
+				error("%s is refused once it is on: %s" % [pid, " > ".join(trail)])
+			var now := _uids(b)
+			for uid in had:                        # everything but the part that was replaced is on the gun or on the shelf
+				if uid != gone and not now.has(uid) and not String(had[uid]).begins_with("ext_bundle") and not had[uid] in FRAME_FEEDS:
+					error("%s vanished: %s" % [had[uid], " > ".join(trail)])
 			Stats.compute(b)
-			Validator.audit(b)
 			b.stash.clear()
 		for st in Stats.compute(b)["build"].values():
 			if st is float and not is_finite(st):
 				error("a stat is not a number: %s" % " > ".join(trail))
+
+## Feeds a multi-barrel frame brings along and takes away again.
+const FRAME_FEEDS := ["mag_break_action_pair", "mag_multi_barrel_cluster"]
+
+func _uids(b: Build) -> Dictionary:
+	var out := {}
+	for n in b.all_nodes():
+		out[n["uid"]] = n["id"]
+	for e in b.stash:
+		var t := Build.new()
+		t.root = e["node"]
+		for n in t.all_nodes():
+			out[n["uid"]] = n["id"]
+	return out
 
 func _bundles(b: Build) -> int:
 	var n := b.all_nodes()
@@ -134,7 +161,7 @@ func _bundles(b: Build) -> int:
 		var t := Build.new()
 		t.root = e["node"]
 		n.append_array(t.all_nodes())
-	return n.filter(func(x): return PartDB.is_unit(PartDB.get_part(x["id"]))).size()
+	return n.filter(func(x): return PartDB.is_unit(PartDB.get_part(x["id"])) or x["id"] in FRAME_FEEDS).size()
 
 func _stashed(b: Build) -> int:
 	var n := 0

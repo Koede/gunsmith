@@ -30,7 +30,7 @@
    }
   ],
   "impl": "S",
-  "special": "Second Round Strays: the second bullet has Acc-2",
+  "special": "Second Round Strays: the second bullet has accuracy -2",
   "tags": [
    "pp:twin"
   ],
@@ -69,7 +69,7 @@
    }
   ],
   "impl": "S",
-  "special": "Single Kick: all three bullets add one Rcl hit",
+  "special": "Single Kick: all three bullets add one recoil hit",
   "tags": [
    "pp:triple"
   ],

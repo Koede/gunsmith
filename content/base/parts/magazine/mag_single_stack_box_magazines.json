@@ -946,7 +946,7 @@
     "role": "acc"
    }
   ],
-  "special": "Immune to double-feeds with Fam Rim ammo; much worse reliability with any other ammo",
+  "special": "Immune to double-feeds with rimfire ammo; much worse reliability with any other ammo",
   "category": "magazine",
   "kind": "part",
   "requires": [],

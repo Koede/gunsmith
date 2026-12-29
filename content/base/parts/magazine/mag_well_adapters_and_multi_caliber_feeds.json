@@ -274,9 +274,9 @@
     "stat": "reliability",
     "op": "add",
     "value": 4,
-    "label": "Rifle magazine seated",
+    "label": "Magazine made for this gun",
     "when": {
-     "has": "well_r",
+     "has": "own_well",
      "scope": "children"
     }
    }
@@ -395,6 +395,12 @@
     "op": "add",
     "value": -1,
     "label": "Shell-Feed Throat"
+   },
+   {
+    "stat": "magazine_size",
+    "op": "set",
+    "value": 6,
+    "label": "Rounds held"
    }
   ],
   "tags": [],
@@ -421,7 +427,7 @@
     "scope": "host"
    }
   ],
-  "special": "Tube feeds both Fam Shot and the full-power family",
+  "special": "Tube feeds both shotgun shells and the full-power family",
   "category": "magazine",
   "kind": "part",
   "forbids": [],
@@ -481,7 +487,7 @@
   ],
   "mass_kg": 0.05,
   "complexity": 1,
-  "special": "Fam Rim seat reliably in non-rimmed wells",
+  "special": "Rimfire seat reliably in non-rimmed wells",
   "category": "magazine",
   "kind": "part",
   "requires": [],

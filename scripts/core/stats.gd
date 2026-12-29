@@ -115,6 +115,7 @@ static func _limit(stat: String, v: float) -> float:
 		return v
 	return clampf(v, float(def["min"]), float(def["max"]))
 
+const DEAD := ["empty", "no_barrel", "refused"]                            # unit states that cannot fire
 const SUMMED := ["damage", "recoil_v", "recoil_h", "magazine_size"]      # added up over the units of a gun
 
 ## Everything a seated part changes: its own modifiers and those of the setting it is in.
@@ -149,8 +150,11 @@ static func compute(build: Build) -> Dictionary:
 	var chains := []
 	for u in units:
 		var ch := Validator.unit_chain(build, u["node"])
+		if Validator.unit_refused(u, off):
+			ch["state"] = "refused"
+			ch["usable"] = []
 		chains.append(ch)
-		if not ch["state"] in ["empty", "no_barrel"]:
+		if not ch["state"] in DEAD:
 			live_units += 1
 	var applies := {}                                  # uid -> modifiers that hold on this gun
 	for n in build.all_nodes():
@@ -204,8 +208,9 @@ static func compute(build: Build) -> Dictionary:
 			for m in src.get("modifiers", []):
 				if m.has("state") or m.has("when"):
 					continue
-				if m["stat"] == "handling":
-					hand_ammo.append({"m": m, "kind": "part"})
+				if m["stat"] == "handling":        # felt once, however many barrels fire it
+					if not ch["state"] in DEAD:
+						hand_ammo.append({"m": m, "kind": "part", "share": live_units})
 					continue
 				if not ammo.has(m["stat"]):
 					ammo[m["stat"]] = []
@@ -217,11 +222,11 @@ static func compute(build: Build) -> Dictionary:
 		var cpx := total(build, "complexity")
 		var budget: float = float(rrec.get("complexity_budget", 100))
 		us["reliability"] = float(us.get("reliability", 78)) - 10.0 * over_units - 0.5 * maxf(0.0, cpx - budget)
-		var fed: bool = u["node"]["children"].has("feed") and not off.has(u["node"]["children"]["feed"]["uid"])
+		var fed: bool = u["node"]["children"].has("feed") and _holds_rounds(u["node"]["children"]["feed"], off)
 		for stat in us:
 			us[stat] = _limit(stat, float(us[stat]))
 		us["magazine_size"] = maxf(1.0, floorf(float(us["magazine_size"]) + 0.5)) if fed else 0.0
-		if ch["state"] in ["empty", "no_barrel"]:
+		if ch["state"] in DEAD:
 			us["_dormant"] = true
 		out["units"].append({"id": u["id"], "path": u["path"], "caliber": cal_id, "load": Validator.active_load(build, u["node"]), "stats": us, "state": ch["state"], "usable": ch["usable"]})
 		any_unit = true
@@ -278,6 +283,14 @@ static func compute(build: Build) -> Dictionary:
 			b[stat] = _limit(stat, float(b[stat]))
 	out["build"] = b
 	return out
+
+## An adapter or coupler is no magazine: somewhere on the feed there has to be a part that says how many rounds it holds.
+static func _holds_rounds(node: Dictionary, off: Dictionary) -> bool:
+	if off.has(node["uid"]):
+		return false
+	if PartDB.get_part(node["id"]).get("modifiers", []).any(func(m): return m["stat"] == "magazine_size" and m["op"] == "set"):
+		return true
+	return node["children"].values().any(func(c): return _holds_rounds(c, off))
 
 ## A shuttle holds two muzzle devices and uses one: the spare counts for its weight only.
 static func _drop_idle_devices(build: Build, off: Dictionary) -> void:

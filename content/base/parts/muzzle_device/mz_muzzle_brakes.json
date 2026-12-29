@@ -444,7 +444,7 @@
    "also_fits": []
   },
   "mass_kg": 0.09,
-  "special": "Dur drains faster under sustained fire",
+  "special": "Durability drains faster under sustained fire",
   "category": "muzzle_device",
   "kind": "part",
   "requires": [],

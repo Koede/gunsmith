@@ -14,6 +14,8 @@ static func _misfit(build: Build, offer: Dictionary, rec: Dictionary) -> int:
 	var host := PartDB.get_part(build.root["id"])
 	var gives: Array = rec.get("offers", []).map(func(o): return o["id"])
 	match offer["type"]:
+		"fire_unit":
+			return 0 if rec["id"] in host.get("defaults", {}).values() else 1
 		"barrel":
 			# a barrel with a threaded nose leaves more to build on
 			var plain := 0 if "muzzle" in gives or "choke" in gives else 1
