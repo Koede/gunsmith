@@ -203,6 +203,17 @@ func _wake() -> void:
 		if is_instance_valid(p["body"]) and p["body"].freeze:
 			p["body"].freeze = false
 
+## A soft push for everything within `reach`: it topples but does not break.
+func shove(at: Vector3, dir: Vector3, reach: float) -> void:
+	_wake()
+	for p in props:
+		if p["done"] or not is_instance_valid(p["body"]):
+			continue
+		var b: RigidBody3D = p["body"]
+		var near := 1.0 - b.global_position.distance_to(at) / reach
+		if near > 0.0:
+			b.apply_impulse((dir + Vector3(0, 0.35, 0)) * near * 2.6 * b.mass, Vector3(0, p["r"] * 0.6, 0))
+
 func _break(p: Dictionary, dir: Vector3) -> void:
 	if not is_instance_valid(p["body"]):
 		return

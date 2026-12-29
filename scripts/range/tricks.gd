@@ -8,12 +8,12 @@ extends Node3D
 const WORKS := ["lsr_ir_pointer", "lsr_red_dot_beam", "lsr_green_beam", "lsr_grip_laser", "acc_combo_tracker", "trg_charge_release", "trg_charge_burst",
 	"trg_heat_gate_burst", "opt_grand_stack", "opt_needle_scope", "pin_cock_and_fire_hammer", "opt_rusted_barn_dot", "opt_match_stretch_variable",
 	"lsr_clip_guard_laser", "lsr_rainbow_laser", "lgt_strobe_light", "lgt_red_filter_light", "lgt_beacon_light", "lgt_solar_lamp", "opt_ir_lamp_nv", "opt_dot_assist_nv", "opt_heat_gauge_optic", "trg_rangefinder_wall",
+	"acc_ping_scanner", "acc_foam_rocket_tube", "acc_glitter_grenade_pod", "acc_gel_blob_launcher",
 	"spr_silent_return_spring", "buf_silent_buffer", "mz_team_pennant", "mz_ceremonial_sabre_lug"]
 ## Half of what the card says works.
 const PARTLY := ["opt_glowvial_flip_pair", "opt_glowvial_dot_post", "opt_glowvial_night_notch", "fgp_pivot_ball", "rel_auto_drop_release", "rcv_pocket_twin"]
 ## The catalog does not put these off, but nothing here does what they say.
 const IDLE := ["rcv_ricochet_gun", "rcv_twin_tube_lever", "mag_split_dual_feed", "mag_dual_belt_switcher", "mag_over_under_duo", "rcv_choir_cylinder",
-	"acc_smoke_puff_mortar", "acc_bubble_cannon", "acc_paint_splat_gun", "acc_sound_whistle_pod",
 	"gas_burst_timer_gas", "grp_steepback", "saf_dead_man_safety"]
 
 var range_node: FiringRange
@@ -33,6 +33,8 @@ var blocked := ""                      # why this gun must not fire at all as it
 var pinged := -1.0                     # until when the target counts as pinged
 var _ping_from := -1.0
 var _warned := false
+var unlock := 0.0                      # 1 when the owner lock has opened
+var _reading := false
 var _streaks: Array = []
 var _paper: CPUParticles3D
 
@@ -56,6 +58,9 @@ func read(build: Build) -> void:
 func stopped() -> String:
 	if blocked != "":
 		return blocked
+	if has.has("acc_owner_lock") and unlock < 1.0:                  # the first touch of the trigger reads the hand
+		_reading = true
+		return "Locked to you.\nReading your hand..."
 	if range_node.rest < 1.0 and (has.has("rcv_tripod_heavy") or has.has("bpd_tripod_mount")):
 		return "It fires only when it is rested.\nPress Rest first."
 	return ""
@@ -86,16 +91,20 @@ func damage(charged: float) -> float:
 		d *= 1.0 + 0.2 * floorf(charged * float(charge["tiers"]) + 0.001)
 	return d
 
-## Something has marked the target: a beacon that shines on it.
+## Something has marked the target: a beacon that shines on it, or paint.
 func marked() -> bool:
-	return has.has("lgt_beacon_light") and range_node.glow != null and range_node.glow.lit()
+	return has.has("lgt_beacon_light") and range_node.glow != null and range_node.glow.lit() or range_node.toys != null and range_node.toys.painted()
 
 ## How fast a target moves against the usual.
 func pace() -> float:
 	var g := range_node
+	if g.drill != null or g.toys == null:
+		return 1.0
+	if g.toys.pace() < 1.0:
+		return g.toys.pace()
 	if has.has("lgt_strobe_light") and g.glow.lit() and not g._targets.is_empty():
 		var a := g.aim()
-		var t: Dictionary = g._targets[0]
+		var t: Dictionary = g._targets[clampi(g._pop, 0, g._targets.size() - 1) if g.target_kind == "Pop-ups" else 0]
 		if absf(g.eye().x + tan(deg_to_rad(a.x)) * g.distance - t["x"]) < maxf(0.6, g.distance * 0.12):
 			return 0.55
 	return 1.0
@@ -109,6 +118,11 @@ func reloaded() -> void:
 
 func every_frame(delta: float) -> void:
 	var g := range_node
+	if _reading and unlock < 1.0:
+		unlock += delta
+		if unlock >= 1.0:
+			g.sfx.play("ring", -14.0, 1.6)
+			g.say("Unlocked. It is yours.")
 	spin = clampf(spin + (delta / 1.5 if g.fire_held and g.action.is_empty() else -delta / 2.0), 0.0, 1.0)
 	if g.units.is_empty():
 		return
