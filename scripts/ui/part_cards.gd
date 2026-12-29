@@ -81,6 +81,25 @@ static func slot(c: Control, id: String, title: String, required: bool, current:
 	if current:
 		c.draw_style_box(_box(Color.TRANSPARENT, CYAN, 2), r)
 
+## One line of the slot list: the picture of what is in the slot, the slot's name, the part's name. Deeper slots sit further in.
+static func slot_row(c: Control, id: String, title: String, required: bool, current: bool, depth: int) -> void:
+	var x := 6.0 + minf(depth, 6) * 12.0
+	c.draw_style_box(_box(Color(0.12, 0.27, 0.34) if current else CARD), Rect2(x - 6.0, 0, c.size.x - x + 6.0, c.size.y))
+	var h := c.size.y - 6.0
+	var ink := Color(0.94, 0.95, 0.97)
+	var name := "Empty"
+	if id != "":
+		PartPicture.draw(c, id, Rect2(x, 3, h * 1.65, h), 1.0, false)
+		name = PartDB.get_part(id).get("name", "")
+	else:
+		ink = YELLOW if required else Color(0.60, 0.64, 0.70)
+		name = "Needed" if required else "Empty"
+	var tx := x + h * 1.65 + 8.0
+	_text(c, title, Vector2(tx, 2), c.size.x - tx - 6.0, 11, Color(0.62, 0.68, 0.74))
+	_text(c, name, Vector2(tx, 2.0 + h * 0.42), c.size.x - tx - 6.0, 14 if h > 34 else 13, ink)
+	if current:
+		c.draw_style_box(_box(Color.TRANSPARENT, CYAN, 2), Rect2(x - 6.0, 0, c.size.x - x + 6.0, c.size.y))
+
 static func chip(c: Control, title: String, current: bool) -> void:
 	c.draw_style_box(_box(Color(0.20, 0.55, 0.68) if current else CARD, Color.TRANSPARENT, 0, 16), Rect2(0, 2, c.size.x, c.size.y - 4))
 	_text(c, title, Vector2(0, c.size.y * 0.5 - 10), c.size.x, 14, Color.WHITE if current else Color(0.82, 0.85, 0.89), 1, true)
@@ -98,11 +117,18 @@ static func key_number(rec: Dictionary) -> String:
 	var len_mm = rec.get("ammo", {}).get("length_mm")
 	if len_mm != null:
 		return "%d mm" % int(len_mm)
-	var z = rec.get("optic", {}).get("zoom")
-	if z is Array and not z.is_empty():
-		return "%s-%sx" % [String.num(z[0], 1).trim_suffix(".0"), String.num(z[z.size() - 1], 1).trim_suffix(".0")]
-	if z is float and z > 1.0:
-		return "%sx" % String.num(z, 1).trim_suffix(".0")
+	return zoom_text(rec.get("optic", {}))
+
+## "4x", "5-25x", or "" for sights that do not magnify. Magnifiers multiply the optic they sit behind: "x3".
+static func zoom_text(o: Dictionary) -> String:
+	if o.has("zoom_min"):
+		return "%s-%sx" % [Words.number(o["zoom_min"]), Words.number(o["zoom_max"])]
+	if float(o.get("zoom", 1.0)) > 1.0:
+		return "%sx" % Words.number(o["zoom"])
+	if o.has("zoom_mult_min"):
+		return "x%s-%s" % [Words.number(o["zoom_mult_min"]), Words.number(o["zoom_mult_max"])]
+	if float(o.get("zoom_mult", 1.0)) > 1.0:
+		return "x%s" % Words.number(o["zoom_mult"])
 	return ""
 
 const _FAMILY_NAMES := {
@@ -154,6 +180,8 @@ const _SLOT_NAMES := {"pin": "Firing pin", "feed": "Feed", "magwell": "Mag well"
 static func slot_label(key: String) -> String:
 	var base := key.get_slice("#", 0)
 	var n := key.get_slice("#", 1) if key.contains("#") else ""
+	if base.begins_with("unit_") and base.length() == 6:         # the barrels of a frame: unit_a, unit_b...
+		return "Barrel set " + base.right(1).to_upper()
 	if base.begins_with("fu_"):
 		return "Fire unit " + base.get_slice("_", base.get_slice_count("_") - 1)
 	if not _SLOT_NAMES.has(base) and base.get_slice_count("_") > 1 and base.get_slice("_", base.get_slice_count("_") - 1).is_valid_int():
@@ -163,39 +191,3 @@ static func slot_label(key: String) -> String:
 	if not _SLOT_NAMES.has(base):
 		t = t.substr(0, 1) + t.substr(1).to_lower()
 	return t + (" " + n if n != "" else "")
-
-const _TAG_WORDS := {
-	"belt_cover": "a belt cover", "top_cover": "a top cover", "tube_under": "a tube under the barrel", "tube_side": "a side tube",
-	"tube_stock": "a tube in the stock", "clip_bridge": "a clip guide", "optic_unity": "a red dot or 1x optic",
-	"stock_mount": "a stock mount", "buf_tube": "a buffer tube", "bipod_ready": "a bipod mount", "precision": "a precision receiver",
-	"mounted": "a mounted gun", "hammer_fired": "a hammer", "heat_gauge": "a heat gauge", "rail_fwd": "a forward rail",
-	"heavy_bullet": "a heavy bullet load", "mag_rail_slot": "a rail on the magazine", "rk_scope": "a scope", "rk_long": "a long-range scope",
-	"rk_closevar": "a close-range variable optic", "rk_dot": "a red dot", "rk_thermal": "a thermal optic",
-	"cat:safety": "a safety", "cat:trigger_group": "a trigger group", "cat:stock": "a stock", "feed:enbloc": "a clip feed",
-	"feed:internal": "an internal magazine", "feed:break": "a break action", "feed:cluster": "a barrel cluster",
-	"fam:rim": "rimfire ammo", "fam:inter": "rifle ammo", "fam:full": "full-power ammo", "fam:shot": "shotgun ammo",
-	"fam:pistol": "pistol ammo", "fam:mag": "magnum ammo", "layout:bullpup": "a bullpup layout",
-	"mode:auto": "full auto", "mode:semi": "semi auto", "mode:burst": "a burst mode",
-}
-const _SCOPE_WORDS := {"host": "on the part it goes on", "build": "on this gun", "fire_unit": "in this fire unit", "ancestors": "behind it", "self": ""}
-
-## The validator speaks in tags ("Needs cycle:lever (host)"); say it in words.
-static func plain_reason(text: String) -> String:
-	var re := RegEx.create_from_string("^(\\w+) ([\\w:]+) \\((\\w+)\\)$")
-	var m := re.search(text)
-	if m == null or not _SCOPE_WORDS.has(m.get_string(3)):
-		return text
-	var tag := m.get_string(2)
-	var what: String = _TAG_WORDS.get(tag, "")
-	if what == "":
-		var v := tag.get_slice(":", 1) if tag.contains(":") else tag.trim_suffix("_class")
-		v = v.replace("_", " ")
-		if tag.begins_with("class:") or tag.ends_with("_class"):
-			what = "a %s receiver" % {"smg": "SMG", "dmr": "DMR", "pdw": "PDW", "bolt": "bolt-action"}.get(v, v)
-		elif tag.begins_with("cycle:"):
-			what = "a %s action" % v
-		elif tag.begins_with("feed:"):
-			what = "a %s feed" % v
-		else:
-			what = v
-	return "%s %s %s" % [m.get_string(1), what, _SCOPE_WORDS[m.get_string(3)]]

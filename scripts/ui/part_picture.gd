@@ -7,7 +7,8 @@ const DIR := "res://content/base/previews/"
 const BG_MODEL := Color(0.27, 0.30, 0.35)
 const BG_SKETCH := Color(0.09, 0.13, 0.20)
 
-static var _pages := {}                # page number -> texture, loaded when first shown
+static var _pages := {}                # page number -> unpacked page
+static var _cells := {}                # part id -> texture
 static var _per_page := 96
 static var _index := {}
 static var _cell := Vector2(264, 160)
@@ -25,16 +26,37 @@ static func _load() -> void:
 	for i in meta["ids"].size():
 		_index[meta["ids"][i]] = i
 
-static func _page(n: int) -> Texture2D:
-	if not _pages.has(n):
-		_pages[n] = null
-		var img := Image.new()
-		if img.load_webp_from_buffer(FileAccess.get_file_as_bytes(DIR + "models_%d.bin" % n)) == OK:
-			img.generate_mipmaps()
-			_pages[n] = ImageTexture.create_from_image(img)
-		else:
+const KEEP_PAGES := 4                 # unpacked pages, about 16 MB each: a phone has no room for all of them
+const KEEP_CELLS := 320
+
+static func _page(n: int) -> Image:
+	var img: Image = _pages.get(n)
+	_pages.erase(n)                      # used just now: last in line to go
+	if img == null:
+		img = Image.new()
+		if img.load_webp_from_buffer(FileAccess.get_file_as_bytes(DIR + "models_%d.bin" % n)) != OK:
 			push_error("PartPicture: picture page %d does not load" % n)
-	return _pages[n]
+	_pages[n] = img
+	if _pages.size() > KEEP_PAGES:
+		_pages.erase(_pages.keys()[0])
+	return img
+
+## The picture of one part, cut from its page. Whoever draws it keeps a reference, so it may leave the cache any time.
+static func _picture(rid: String) -> Texture2D:
+	var tex: Texture2D = _cells.get(rid)
+	_cells.erase(rid)
+	if tex == null:
+		var i: int = int(_index[rid]) % _per_page
+		var page := _page(int(_index[rid]) / _per_page)
+		if page.is_empty():
+			return null
+		var img := page.get_region(Rect2i(Vector2i(i % _cols, i / _cols) * Vector2i(_cell), Vector2i(_cell)))
+		img.generate_mipmaps()
+		tex = ImageTexture.create_from_image(img)
+	_cells[rid] = tex
+	if _cells.size() > KEEP_CELLS:
+		_cells.erase(_cells.keys()[0])
+	return tex
 
 ## Id whose baked render shows this part, or "" when it is drawn as a sketch.
 static func render_id(id: String) -> String:
@@ -52,11 +74,10 @@ static func draw(ci: CanvasItem, id: String, rect: Rect2, dim := 1.0, with_mark 
 	if rid == "":
 		PartSketch.draw(ci, id, rect, dim, with_mark)
 		return
-	var tex := _page(int(_index[rid]) / _per_page)
+	var tex := _picture(rid)
 	if tex == null:
 		return
-	var i: int = int(_index[rid]) % _per_page
-	var src := Rect2(Vector2(i % _cols, i / _cols) * _cell, _cell)
+	ci.set_meta("picture", tex)
 	var k := minf(rect.size.x / _cell.x, rect.size.y / _cell.y)
 	var size := _cell * k
-	ci.draw_texture_rect_region(tex, Rect2(rect.get_center() - size * 0.5, size), src, Color(dim, dim, dim))
+	ci.draw_texture_rect(tex, Rect2(rect.get_center() - size * 0.5, size), false, Color(dim, dim, dim))

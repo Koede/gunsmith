@@ -675,7 +675,7 @@
     "role": "piggy"
    }
   ],
-  "special": "Short-range match: +1 range when paired with FAM:pist.",
+  "special": "Short-range match: +1 range with pistol ammo.",
   "category": "optic",
   "kind": "part",
   "requires": [],
