@@ -174,7 +174,14 @@ func enter(from: Node) -> void:
 	layer.add_child(hud)
 	sfx.warm()
 	_load_gun()
-	set_target(target_kind)
+	var kept: Dictionary = bench.range_kept
+	if hud.touch_screen():
+		distance = 10                           # on a phone the paper at 25 m is a dot
+	distance = kept.get("distance", distance)
+	last_cards = kept.get("cards", last_cards)
+	if kept.get("mode", "") in modes:
+		mode = kept["mode"]
+	set_target(kept.get("target", target_kind))
 	cam.current = true
 	for l in bench.find_children("*", "Light3D", true, false):
 		if not l is DirectionalLight3D:
@@ -183,7 +190,7 @@ func enter(from: Node) -> void:
 		l.shadow_enabled = false                # made for a gun on a mat, not one at arm's length
 		_lit.append([l, l.light_energy])
 	_weapon_lights()
-	set_lights(bench.range_lights)
+	set_lights(kept.get("lights", "Day"))
 	if not hud.touch_screen() and DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	sfx.play("rack", -8.0)
@@ -210,7 +217,7 @@ func leave() -> void:
 		l[0].shadow_enabled = l[1]
 	for l in _lit:
 		l[0].light_energy = l[1]
-	bench.range_lights = lights
+	bench.range_kept = {"lights": lights, "target": target_kind, "distance": distance, "mode": mode, "cards": last_cards}
 	for l in _torches:
 		l["node"].queue_free()
 	left.emit()
@@ -322,24 +329,65 @@ func _find_sight() -> Dictionary:
 		var zoom := maxf(1.0, float(o.get("zoom_max", o.get("zoom", 1.0))))
 		if best.is_empty() or zoom > best["zoom"]:
 			best = {"eye": Vector3(all.position.x, glass.get_center().y, glass.get_center().z), "zoom": zoom, "dot": true, "name": rec["name"], "node": node, "tint": Color(0.2, 1.0, 0.35, 0.28) if fam == "opt_night_vision_optics" else Color(1.0, 0.45, 0.1, 0.25) if fam == "opt_thermal_optics" else Color.TRANSPARENT}
+	var own: Dictionary = PartDB.get_part(build.root["id"]).get("optic", {})
+	if not own.is_empty() and bench._part_nodes.has("") and (best.is_empty() or float(own.get("zoom", 1.0)) > best["zoom"]):      # drawn into the receiver
+		var body: Node3D = bench._part_nodes[""]
+		var pane := AABB(Vector3(-0.115, 0.06, 0), Vector3.ZERO)
+		for mi in bench._meshes_of(body):
+			if mi.get_meta("zone", "") in SEE_THROUGH:
+				pane = _on_gun(mi)
+		best = {"eye": Vector3(pane.position.x, pane.get_center().y, pane.get_center().z), "zoom": maxf(1.0, float(own.get("zoom", 1.0))), "dot": true, "name": PartDB.get_part(build.root["id"])["name"], "node": body, "tint": Color.TRANSPARENT, "own": true}
 	if best.is_empty() and irons.size != Vector3.ZERO:
 		best = {"eye": Vector3(irons.position.x, irons.end.y + 0.0005, 0.0), "zoom": 1.0, "dot": false, "name": "the iron sights"}
 		# a ring or a high notch is looked through, at the tip of the front post
 		var tip := Vector3(irons.position.x, front["box"].end.y + 0.0005, 0.0)
 		if front["node"] != rear["node"] and tip.y < best["eye"].y - 0.001 and not _blocked(rear["node"], tip):
 			best["eye"] = tip
+		if front["node"] == rear["node"] and front["box"].position.x < 0.1:      # a rear sight alone
+			var y := _peep(rear)
+			if _in_the_way(Vector3(irons.position.x, y, 0.0), rear["node"]) < 0.0:
+				best["eye"].y = y
 		for k in 6:                             # nor may anything else on the gun be in the way
 			var top := _in_the_way(best["eye"], null)
 			if top < 0.0:
 				break
 			best["eye"].y = top + 0.001
+	if not best.is_empty() and not best["dot"] and front["node"] != rear["node"] and best["eye"].y <= maxf(front["box"].end.y, rear["box"].end.y) + 0.002:
+		_line_up(best, rear, front)
 	if best.is_empty():
 		best = {"eye": Vector3(-0.1, 0.075, 0.0), "zoom": 1.0, "dot": false, "name": "the bare top of the gun"}
 	best["eye"].x = minf(best["eye"].x, back + 0.03)
+	if not best["dot"]:
+		best["eye"].x = minf(best["eye"].x, 0.0)         # a lone front sight is not what the eye goes up to
 	if best["dot"] and best["zoom"] < 1.9:
 		best["shut"] = best["tint"].a > 0.0 or _blocked(best["node"], best["eye"])
-		best["gone"] = _in_the_way(best["eye"], best["node"]) >= 0.0
+		best["gone"] = _in_the_way(best["eye"], best["node"], true) >= 0.0
+		if best.has("own") and best["shut"]:             # the glass is part of the receiver, which cannot be hidden alone
+			best["gone"] = true
 	return best
+
+## The eye goes to the bottom of the rear notch, or the middle of its ring, and the gun tips until the front post is on the aim.
+func _line_up(best: Dictionary, rear: Dictionary, front: Dictionary) -> void:
+	var tip := Vector3(front["box"].position.x, front["box"].end.y, front["box"].get_center().z)
+	best["eye"] = Vector3(rear["box"].position.x, _peep(rear), 0.0)
+	var d: Vector3 = tip - best["eye"]
+	best["turn"] = Vector3(-atan2(d.y, d.x), atan2(d.z, d.x), 0.0)
+
+## How high a rear sight is looked through: down the middle, an open notch first, else the hole of a ring.
+func _peep(rear: Dictionary) -> float:
+	var box: AABB = rear["box"]
+	var from := box.end.y
+	var open_top := true
+	for k in 70:
+		var y := box.end.y - 0.0003 - k * 0.0005
+		if y < box.position.y:
+			break
+		if _blocked(rear["node"], Vector3(box.position.x, y, 0.0006)):
+			if from - y > 0.0016:
+				return minf(box.end.y, y + 0.003) if open_top else (from + y) * 0.5
+			open_top = false
+			from = y
+	return box.end.y
 
 ## Many tubes are drawn solid behind their lens. Those are looked through like a scope, with a ring for the tube.
 func _blocked(node: Node3D, eye: Vector3) -> bool:
@@ -362,11 +410,13 @@ func _hits(mi: MeshInstance3D, eye: Vector3) -> bool:
 	return false
 
 ## The top of the lowest thing on the gun, `but` for one part, that stands between the eye and the target; -1 when it is clear.
-func _in_the_way(eye: Vector3, but: Node3D) -> float:
+func _in_the_way(eye: Vector3, but: Node3D, not_irons := false) -> float:
 	var top := -1.0
 	for key in bench._part_nodes:
 		var node: Node3D = bench._part_nodes[key]
 		if node == but:
+			continue
+		if not_irons and PartDB.get_part(node.get_meta("part_id", "")).get("category", "") == "optic":
 			continue
 		for mi in bench._meshes_of(node):
 			if _hits(mi, eye):
@@ -400,7 +450,7 @@ func _stand(delta: float) -> void:
 			_ads_since = _clock
 	else:
 		_ads_since = -1.0
-	var want := 1.0 if resting else 0.0
+	var want := 1.0 if resting and action.get("name", "") != "reload" else 0.0
 	if rest == want:
 		return
 	var spot := eye().y + tan(deg_to_rad(look.y)) * distance
@@ -560,7 +610,10 @@ func _weapon_lights() -> void:
 		for mi in bench._meshes_of(n):
 			var b := _on_gun(mi)
 			box = b if box.size == Vector3.ZERO else box.merge(b)
-		s.position = Vector3(box.end.x + 0.02, box.get_center().y, box.get_center().z)
+		var nose := box.end.x                            # from behind the muzzle it would only light up the barrel
+		for i in unit_info:
+			nose = maxf(nose, i["muzzle"].x)
+		s.position = Vector3(nose + 0.02, box.get_center().y, box.get_center().z)
 		s.rotation = Vector3(0, -PI * 0.5, 0)            # a lamp shines along its -Z, the gun points along +X
 		_torches.append({"node": s, "ir": l.get("ir", false), "flash": l.has("muzzle_flash_s"), "strobe": float(l.get("strobe_hz", 0.0))})
 
@@ -655,7 +708,8 @@ func _build_lane() -> void:
 		_slab(Vector3(0.2, 3.4, deep), Vector3(side * (LANE_HALF + 0.1), 1.6, -deep * 0.5 + 3.0), _wall_mat(Color(0.26, 0.28, 0.30), 1.0))
 	_slab(Vector3(LANE_HALF * 2, 3.4, 0.4), Vector3(0, 1.6, -deep + 3.2), _paint(Color(0.10, 0.09, 0.08), 1.0))
 	# the counter
-	_slab(Vector3(LANE_HALF * 2, 0.06, 0.45), Vector3(0, 0.93, -0.75), _paint(Color(0.20, 0.13, 0.08), 0.55))
+	_slab(Vector3(LANE_HALF * 2, 0.06, 0.45), Vector3(0, 0.93, -0.75), _wall_mat(Color(0.075, 0.05, 0.032), 0.0))
+	_slab(Vector3(0.9, 0.006, 0.36), Vector3(0.1, 0.963, -0.75), _paint(Color(0.012, 0.016, 0.02), 0.95))
 	_slab(Vector3(LANE_HALF * 2, 0.9, 0.05), Vector3(0, 0.45, -0.95), _paint(Color(0.13, 0.14, 0.16), 0.8))
 	# lamps, and a board on the wall at each distance
 	var lamp := StandardMaterial3D.new()
@@ -775,9 +829,9 @@ func _plate(r: float, x: float, y: float) -> Dictionary:
 	mi.mesh = c
 	mi.rotation_degrees = Vector3(90, 0, 0)
 	mi.position = Vector3(0, r, 0)
-	var m := _paint(Color(0.92, 0.92, 0.90), 0.55, 0.0)
+	var m := _paint(Color(0.42, 0.42, 0.40), 0.55, 0.0)
 	m.emission_enabled = true
-	m.emission = Color(0.9, 0.9, 0.86)
+	m.emission = Color(0.45, 0.45, 0.42)
 	m.emission_energy_multiplier = 0.25
 	mi.material_override = m
 	hinge.add_child(mi)
@@ -1644,21 +1698,24 @@ func _place_gun(delta: float) -> void:
 	cam.position = eye()
 	cam.rotation_degrees = Vector3(a.y, -a.x, 0)
 	var tall := hud.size.y > hud.size.x
-	cam.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(74.0 if tall else 56.0) * 0.5) / zoom_now()))
+	var wide := 74.0 if tall else 40.0 if hud.touch_screen() else 48.0      # sideways a phone is not high: closer, or the target is lost
+	cam.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(wide) * 0.5) / zoom_now()))
 	# from the hip: the grip low on the right. On the sights: the eye behind the glass.
 	var grip: Vector3 = Vector3(-0.06, -0.06, 0)
 	var g: Node3D = bench._part_nodes.get("grip")
 	if g != null and gun.is_ancestor_of(g):
 		grip = gun.global_transform.affine_inverse() * g.global_position
 	var turn := Basis(Vector3.UP, PI * 0.5)
-	var hip := Vector3(0.085 if tall else 0.13, -0.17, -0.30) - turn * grip
-	var short: bool = build.root["children"].get("stock", {}).is_empty()
-	var eye := Vector3(0, 0, -0.42 if short else -0.13) - turn * Vector3(sight["eye"])
+	var hip := Vector3(0.085 if tall else 0.13, -0.17, -0.30 if tall else -0.42) - turn * grip
+	var short: bool = build.root["children"].get("stock", {}).get("id", "stk_forearm_cuff") == "stk_forearm_cuff"      # a cuff holds the arm, not the shoulder
+	var line := Basis.from_euler(sight.get("turn", Vector3.ZERO))
+	var eye := Vector3(0, 0, -0.42 if short else -0.13) - line * turn * Vector3(sight["eye"])
 	var e := smoothstep(0.0, 1.0, ads)
 	var at := hip.lerp(eye, e)
 	var tilt := Vector3.ZERO
 	at += Vector3(0, kick * 0.004, kick * lerpf(0.05, 0.03, e))
 	tilt.x += kick * lerpf(0.055, 0.012, e)
+	tilt += Vector3(sight.get("turn", Vector3.ZERO)) * e
 	at += Vector3(sin(_clock * 1.3) * 0.0015, sin(_clock * 2.1) * 0.002, 0) * (1.0 - e)
 	var anim := 0.0
 	if _cycle_t >= 0.0:

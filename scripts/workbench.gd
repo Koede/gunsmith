@@ -2042,7 +2042,7 @@ func _keep() -> void:
 # --- the firing range ---------------------------------------------------------------------------
 
 var range_scene: FiringRange
-var range_lights := "Day"
+var range_kept := {}                   # target, distance, lights and last results, for the next visit
 var _came_from: Array = []
 
 ## Take the gun to the range. It is the same model and the same build: what is fired there is fired.
