@@ -436,8 +436,14 @@ func set_distance(d: int) -> void:
 	distance = d
 	set_target(target_kind)
 
+## Look at the middle of the target: the eye is higher than that.
+func _face_target() -> void:
+	look = Vector2(0.0, rad_to_deg(atan2((0.98 if target_kind == "Table" else TARGET_Y) - EYE.y, float(distance))))
+
 func set_target(kind: String) -> void:
-	target_kind = kind
+	if kind != target_kind or _holder == null or not is_equal_approx(_holder.position.z, -float(distance)):
+		target_kind = kind
+		_face_target()
 	if _holder != null:
 		_holder.queue_free()
 	_holder = Node3D.new()
@@ -722,11 +728,11 @@ func _shot(i: int, u: GunCycle, last: bool) -> void:
 	kick = minf(1.0, kick + 0.35 + rv * 0.012)
 	var m: Vector3 = unit_info[i]["muzzle"]
 	_flash.position = m + Vector3(0.05, 0, 0)
-	_flash.scale = Vector3.ONE * (0.35 if u.suppressed else 1.0) * randf_range(0.8, 1.25)
+	_flash.scale = Vector3.ONE * u.flash * (0.6 if u.suppressed else 1.0) * randf_range(0.8, 1.25)
 	_flash.rotation = Vector3(randf() * TAU, PI * 0.5, 0)
 	_flash.visible = true
 	_flash_light.position = Vector3(0, 0.0, -1.0)
-	_flash_light.light_energy = 0.5 if u.suppressed else 3.0
+	_flash_light.light_energy = (0.8 if u.suppressed else 3.0) * u.flash
 	_flash_left = 0.045
 	_flash_frames = 3
 	if u.layout != "revolver" and u.layout != "break_action":
@@ -897,7 +903,6 @@ func _flash_material() -> StandardMaterial3D:
 
 func start(name_: String, time: float, done: Callable) -> void:
 	action = {"name": name_, "t": 0.0, "time": time, "done": done, "beat": 0}
-	ads_on = false
 	_burst_left = 0
 
 ## Reload, or clear the stoppage when there is one: one button, as the hands would do it.
@@ -1190,6 +1195,12 @@ func _press(id: String) -> void:
 		"distance": next_distance()
 		"target": next_target()
 		"bench": leave()
+
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
+		release_fire()
+		_burst_left = 0
+		_touches.clear()
 
 func _input(ev: InputEvent) -> void:
 	if ev is InputEventScreenTouch:

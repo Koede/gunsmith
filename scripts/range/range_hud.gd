@@ -52,10 +52,10 @@ func _round_button(id: String, c: Vector2, r: float, label: String, on := false,
 
 func _pill(id: String, at: Vector2, label: String, w := 0.0) -> float:
 	var wide := maxf(w, _wide(label, 14) + 24.0)
-	var r := Rect2(at, Vector2(wide, 38))
+	var r := Rect2(at, Vector2(wide, 40))
 	_zones.append([id, r])
 	_box(r)
-	_text(label, at + Vector2(0, 24), 14, INK, HORIZONTAL_ALIGNMENT_CENTER, wide)
+	_text(label, at + Vector2(0, 25), 14, INK, HORIZONTAL_ALIGNMENT_CENTER, wide)
 	return at.x + wide + 6.0
 
 func _draw() -> void:
@@ -77,10 +77,11 @@ func _draw() -> void:
 			draw_line(mid + d * gap, mid + d * (gap + 8.0), Color(1, 1, 1, 0.8), 2.0)
 	var touch := touch_screen()
 	# along the top: where to
-	var x := _pill("bench", Vector2(8, 8), "Bench")
-	x = _pill("target", Vector2(x, 8), g.target_kind)
-	x = _pill("distance", Vector2(x, 8), "%d m" % g.distance)
-	x = _pill("clean", Vector2(x, 8), "Clean")
+	var keys := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED        # no pointer to press them with: name the keys
+	var x := _pill("bench", Vector2(8, 8), "B  Bench" if keys else "Bench")
+	x = _pill("target", Vector2(x, 8), ("T  " if keys else "") + g.target_kind)
+	x = _pill("distance", Vector2(x, 8), ("D  " if keys else "") + "%d m" % g.distance)
+	x = _pill("clean", Vector2(x, 8), "C  Clean" if keys else "Clean")
 	_target_view(Vector2(size.x - 118.0, 54.0) if size.x < size.y else Vector2(size.x - 124.0, 8.0), 110.0)
 	# thumbs
 	var low := size.y - (40.0 if size.y > size.x else 16.0)
@@ -140,12 +141,14 @@ func _gun_state(at: Vector2, touch: bool) -> void:
 func _middle(mid: Vector2, low: float, bad: GunCycle, touch: bool) -> void:
 	var g := range_node
 	# clear of the thumbs' buttons and of the view of the target
-	var y := size.y * 0.60 if not touch else clampf(low - 330.0, 214.0, size.y * 0.60)
+	var y := size.y * 0.60 if not touch else 214.0
 	if not g.action.is_empty():
 		var label: String = {"reload": "Reloading", "load": "Loading one by one, fire to stop", "clear": "Clearing", "clean": "Cleaning"}[g.action["name"]]
 		if bad != null:
 			label = GunCycle.STOPPAGES[bad.state["stop"]]["clear"]
-		_text(label, Vector2(0, y), 15, INK, HORIZONTAL_ALIGNMENT_CENTER, size.x)
+		var w := maxf(140.0, _wide(label, 15)) + 24.0
+		_box(Rect2(mid.x - w * 0.5, y - 22, w, 42))
+		_text(label, Vector2(0, y - 3), 15, INK, HORIZONTAL_ALIGNMENT_CENTER, size.x)
 		draw_rect(Rect2(mid.x - 60, y + 8, 120, 5), Color(1, 1, 1, 0.2))
 		draw_rect(Rect2(mid.x - 60, y + 8, 120.0 * clampf(g.action["t"] / g.action["time"], 0, 1), 5), CYAN)
 		return
@@ -168,7 +171,7 @@ func _middle(mid: Vector2, low: float, bad: GunCycle, touch: bool) -> void:
 		for i in lines.size():
 			_text(lines[i], Vector2(0, y - 2 + i * 20), 15, AMBER, HORIZONTAL_ALIGNMENT_CENTER, size.x)
 	elif g.string_shot == 0 and g._clock < 6.0:
-		var say_: String = "Drag to aim, FIRE to shoot" if touch else "Mouse to aim, left to fire, right for the sights, R reload, V mode, X barrels, C clean, B back" if g.links.size() > 1 else "Mouse to aim, left to fire, right for the sights, R reload, V mode, C clean, B back"
+		var say_: String = "Drag to aim, FIRE to shoot" if touch else "Mouse to aim, left to fire, right for the sights, R reload, V mode, X barrels" if g.links.size() > 1 else "Mouse to aim, left to fire, right for the sights, R reload, V mode"
 		var w := _wide(say_, 14) + 24.0
 		var top := size.y - 40.0 if not touch else low - 236.0
 		_box(Rect2(mid.x - w * 0.5, top, w, 28))
@@ -248,7 +251,7 @@ func _target_view(at: Vector2, s: float) -> void:
 	if g.junk != null:
 		_text("%d left" % g.junk.left_over(), at + Vector2(0, s + 13), 12, DIM, HORIZONTAL_ALIGNMENT_CENTER, s)
 		return
-	_text("%d / %d  ·  %d" % [mini(g.shots.size(), 99), FiringRange.STRING_SHOTS, score] if g.target_kind != "Plates" else "%d of 5 down" % g._targets.filter(func(t): return t["down"] > 0.0).size(), at + Vector2(0, s + 13), 12, DIM, HORIZONTAL_ALIGNMENT_CENTER, s)
+	_text("%d of %d  ·  %d pts" % [mini(g.shots.size(), 99), FiringRange.STRING_SHOTS, score] if g.target_kind != "Plates" else "%d of 5 down" % g._targets.filter(func(t): return t["down"] > 0.0).size(), at + Vector2(0, s + 13), 12, DIM, HORIZONTAL_ALIGNMENT_CENTER, s)
 
 func _scope(mid: Vector2) -> void:
 	var r := minf(size.x, size.y) * 0.46

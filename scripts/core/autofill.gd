@@ -2,7 +2,7 @@ class_name Autofill
 extends RefCounted
 ## Fills a build with the first parts that validate: every required slot plus a few common optional ones.
 ## Candidate order: no caliber warning, a feed of the kind the receiver takes and a barrel of a length usual for its class, the parts
-## data/quick_fill.json lists for the receiver's look, lowest rarity, parts with a detailed model, lowest price, then name. Used by presets and the "Quick build" button.
+## data/quick_fill.json lists for the receiver's look, lowest rarity, parts with a detailed model, lowest price, then name. Used by presets and when a new receiver leaves a gun that cannot fire.
 
 const COMMON := ["handguard", "stock", "grip", "rail_top", "sight_front", "sight_rear", "muzzle", "selector", "charging_handle", "bolt_release", "pin"]
 
@@ -92,6 +92,16 @@ static func _less(a: Array, b: Array) -> bool:
 		if a[i] != b[i]:
 			return a[i] < b[i]
 	return false
+
+## Make a gun fire again after its receiver was changed: what does not go with the new one makes room on the shelf, and the
+## places in `keys` are filled anew. Nothing is thrown away.
+static func make_work(build: Build, keys: Array) -> void:
+	for u in build.fire_units():
+		for host in [u["node"], build.root]:
+			for key in ["barrel", "feed", "bolt"]:
+				if host.get("children", {}).has(key):
+					build.remove(host, key)
+	fill(build, keys)
 
 static func fill(build: Build, optional_ids: Array = COMMON, depth := 0) -> void:
 	if depth > 6:

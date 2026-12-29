@@ -391,8 +391,8 @@ func _build_ui() -> void:
 	sv.add_theme_constant_override("separation", 6)
 	_sheet.add_child(sv)
 	_grabber = Control.new()
-	_grabber.custom_minimum_size.y = 16
-	_grabber.draw.connect(func(): _grabber.draw_line(Vector2(_grabber.size.x * 0.5 - 22, 8), Vector2(_grabber.size.x * 0.5 + 22, 8), Color(1, 1, 1, 0.45), 4.0, true))
+	_grabber.custom_minimum_size.y = 24
+	_grabber.draw.connect(func(): _grabber.draw_line(Vector2(_grabber.size.x * 0.5 - 22, 12), Vector2(_grabber.size.x * 0.5 + 22, 12), Color(1, 1, 1, 0.45), 4.0, true))
 	_grabber.gui_input.connect(_on_grabber)
 	sv.add_child(_grabber)
 	_tab_row = HBoxContainer.new()
@@ -438,7 +438,7 @@ func _build_ui() -> void:
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		b.add_theme_font_size_override("font_size", 14)
 		ih.add_child(b)
-	_frame_btn = _button("Frame", _frame_build)
+	_frame_btn = _button("Center", _frame_build)
 	_range_btn = _button("Range", open_range)
 	for b in [_frame_btn, _range_btn]:
 		b.theme = theme
@@ -452,7 +452,7 @@ func _build_ui() -> void:
 	status.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(status)
 	get_viewport().size_changed.connect(_layout)
-	_say("Pick a slot, or tap a part of the gun.")
+	_say("Drag to turn the gun. Tap a part of it to change that part.")
 
 func _button(text: String, cb: Callable) -> Button:
 	var b := Button.new()
@@ -697,6 +697,10 @@ func _make_options_page() -> void:
 	es.step = 0.01
 	es.custom_minimum_size.y = 40
 	_explode_slider = es
+	var track := PartCards._box(Color(0.30, 0.34, 0.40), Color.TRANSPARENT, 0, 3)
+	track.content_margin_top = 3
+	track.content_margin_bottom = 3
+	es.add_theme_stylebox_override("slider", track)
 	es.value_changed.connect(func(v): explode = v; _rebuild(false))
 	rv.add_child(es)
 	var ll := Label.new()
@@ -765,7 +769,9 @@ func _show_pages() -> void:
 		b.set_pressed_no_signal(b.text == _tab)
 
 func show_tab(t: String) -> void:
-	_delete_btn.text = "Delete"
+	if _delete_btn.text != "Delete":
+		_delete_btn.text = "Delete"
+		_say("Not deleted.")
 	_tab = t
 	if _sheet_size == 0:
 		_sheet_size = 1
@@ -831,8 +837,11 @@ func _layout() -> void:
 	_range_btn.position = Vector2(_free.size.x - 80.0, 58)
 	status.position = Vector2(10, 8)
 	status.size = Vector2(_free.size.x - 100.0, 0)
+	if _free.size.x < 400.0 and not _sideways:       # side by side: under each other they would lie on the gun
+		_range_btn.position = Vector2(_free.size.x - 156.0, 8)
+		status.size.x = _free.size.x - 172.0
 
-const SHEET_BAR := 70.0                 # grabber and tabs, all that is left when the sheet is put away
+const SHEET_BAR := 78.0                 # grabber and tabs, all that is left when the sheet is put away
 
 func _sync_buttons() -> void:
 	var node := _node_at(selected_path)
@@ -929,7 +938,7 @@ func open_preset(i: int) -> void:
 		return
 	_rebuild()
 	_frame_build()
-	_say("[b]%s[/b]\n%s" % [presets[i]["name"], Saves.trouble if presets[i].has("own") and Saves.trouble != "" else "Pick a slot, or tap a part of the gun."])
+	_say("[b]%s[/b]\n%s" % [presets[i]["name"], Saves.trouble if presets[i].has("own") and Saves.trouble != "" else "Drag to turn it. Tap a part to change it."])
 
 func _say(text: String) -> void:
 	_delete_btn.text = "Delete"
@@ -1033,6 +1042,8 @@ func _clone(src: Node3D) -> Node3D:
 	return n
 
 func _rebuild(full: bool = true) -> void:
+	if range_scene != null:                 # a rebuild asked for just before leaving for the range: it has the model now
+		return
 	for c in model_root.get_children():
 		c.queue_free()
 	for c in _anchor_gizmos.get_children():
@@ -1481,18 +1492,19 @@ func _on_card(i: int) -> void:
 	if not install_part(pid):
 		_undo_stack.pop_back()
 		return
-	if whole and _fit_dist(_build_box()) > dist:
+	if whole and (_fit_dist(_build_box()) > dist or _fit_dist(_build_box()) < dist * 0.6):      # it grew, or a rifle became a pistol
 		_frame_build()
-	var text := "[b]%s[/b]" % r["name"]
+	var text := "[b]%s[/b]" % r["name"] + _came_off(shelved)        # first: the box is small and this is news
+	var off := build.stash.size() > shelved
 	if change != "":
 		text += "\n" + change
 	if r["why"] != "":
 		text += "\n[color=#fc3]%s[/color]" % r["why"].replace("\n", " ")
-	elif change == "":
+	elif change == "" and not off and made_bonus == "":
 		text += "\n" + String(PartDB.get_part(pid).get("desc", ""))
 	if made_bonus != "":
 		text += made_bonus
-	_say(text + _came_off(shelved))
+	_say(text)
 
 func _describe(pid: String, lead: String) -> String:
 	return "[b]%s%s[/b]\n%s" % [lead, PartDB.get_part(pid)["name"], PartDB.get_part(pid).get("desc", "")]
@@ -1527,13 +1539,24 @@ func _came_off(before: int) -> String:
 
 var made_bonus := ""                   # what the last part completed, for the note under the gun
 
+func _can_fire() -> bool:
+	return Stats.compute(build)["units"].any(func(u): return not u["stats"].has("_dormant") and float(u["stats"].get("magazine_size", 0)) > 0.0)
+
 func install_part(pid: String) -> bool:
 	made_bonus = ""
 	var sel := _slot_of_selection()
 	if sel.is_empty() or sel["offer"].is_empty():
 		# swapping the root receiver: keep the compatible children
 		if selected_path.is_empty():
+			var fired := _can_fire()
+			var had := {}
+			build.walk(func(_n, path): if not path.is_empty(): had[String(path[-1]).get_slice("[", 0)] = true)
 			build.swap_receiver(pid)
+			for i in range(build.stash.size() - 1, -1, -1):        # what was on the shelf may fit this one
+				build.put_back(i)
+			if fired and not _can_fire():
+				Autofill.make_work(build, Autofill.COMMON.filter(func(k): return had.has(k)))
+				made_bonus = "\n[color=#7d7]New barrel and feed, so that it fires.[/color]"
 			selected_path = []
 			_rebuild()
 			return true
@@ -1576,9 +1599,9 @@ func _refresh_info(preview_id: String = "") -> void:
 		pid = sel["node"]["id"]
 	info_page.scroll_vertical = 0
 	if not _ammo_unit().is_empty() and preview_id == "":
-		info.text = _ammo_text(_ammo_unit()) + _gun_text() + _shelf_text()
+		info.text = _shelf_text() + _ammo_text(_ammo_unit()) + _gun_text()
 		return
-	info.text = (_part_text(pid) + _fit_text(sel, pid if preview_id != "" else "") if pid != "" else "[i]Empty slot. Pick a part from the list.[/i]\n") + _gun_text() + _shelf_text()
+	info.text = _shelf_text() + (_part_text(pid) + _fit_text(sel, pid if preview_id != "" else "") if pid != "" else "[i]Empty slot. Pick a part from the list.[/i]\n") + _gun_text()
 
 func _ammo_text(unit: Dictionary) -> String:
 	var t := ""
@@ -1692,10 +1715,10 @@ func _gun_text() -> String:
 func _shelf_text() -> String:
 	if build.stash.is_empty():
 		return ""
-	var t := "\n[b]Came off[/b]  (tap to put back)\n"
+	var t := "[b]Came off[/b]  (tap to put back)\n"
 	for i in range(build.stash.size() - 1, maxi(-1, build.stash.size() - 9), -1):
 		t += "  [url=shelf:%d]%s[/url]\n" % [i, PartDB.get_part(build.stash[i]["node"]["id"]).get("name", "")]
-	return t
+	return t + "\n"
 
 func _on_info_link(meta) -> void:
 	if not String(meta).begins_with("shelf:") or _info_swiped:
@@ -2015,6 +2038,7 @@ func _keep() -> void:
 # --- the firing range ---------------------------------------------------------------------------
 
 var range_scene: FiringRange
+var _came_from: Array = []
 
 ## Take the gun to the range. It is the same model and the same build: what is fired there is fired.
 func open_range() -> void:
@@ -2027,6 +2051,7 @@ func open_range() -> void:
 	explode = 0.0
 	xray = false
 	animate = false
+	_came_from = selected_path
 	selected_path = ["__none__"]
 	_rebuild()
 	for g in _anchor_gizmos_all():
@@ -2048,7 +2073,7 @@ func close_range() -> void:
 	$UI.visible = true
 	_bench_light(true)
 	cam.current = true
-	selected_path = []
+	selected_path = _came_from
 	_sync_view_options()
 	_rebuild()
 	if not r.card.is_empty():
@@ -2062,6 +2087,10 @@ func _bench_light(on: bool) -> void:
 		l.visible = on
 
 func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT]:      # fingers that lift now are never heard of
+		_touches.clear()
+		_tap.clear()
+		_ui_fingers.clear()
 	if what in [NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT] and _bench_dirty > 0.0:
 		_keep()
 
