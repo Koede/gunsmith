@@ -115,6 +115,10 @@ var _held_cases := -1                  # cases kept until the reload, or -1 when
 var picking := false                   # the list of challenges is open
 var ammo: Array = []                   # rows of the open list of rounds, or empty: {"cal", "load", "name", "says", "on"}
 var ammo_page := 0
+var fun := {}                          # switches for fun that are on (feature 14 rule 31); gone when you leave
+var fun_open := false
+const FUN := [["giant", "Giant targets", "Paper and steel at twice the size"], ["slow", "Slow motion", "Everything at two fifths of its speed"],
+	["low_gravity", "Low gravity", "Cases, cans and splinters float"], ["touchy", "Everything explodes", "Whatever breaks on the table goes off"]]
 var _before := {}                      # target, distance, lights and gun as they were before it
 
 # how things stand, for parts whose numbers count only in some situations
@@ -219,6 +223,7 @@ func leave() -> void:
 	for g in _red_hot:
 		g[1].material_overlay = null
 	stop_drill()
+	_set_fun({})
 	set_process(false)
 	set_process_input(false)
 	gun.visible = true
@@ -803,7 +808,7 @@ func set_target(kind: String) -> void:
 		"Paper":
 			var q := MeshInstance3D.new()
 			var m := QuadMesh.new()
-			m.size = Vector2(0.6, 0.8)
+			m.size = Vector2(0.6, 0.8) * big()
 			q.mesh = m
 			var mat := StandardMaterial3D.new()
 			mat.albedo_texture = _paper_texture()
@@ -818,20 +823,20 @@ func set_target(kind: String) -> void:
 			q.material_override = mat
 			q.position = Vector3(0, TARGET_Y, 0)
 			_holder.add_child(q)
-			_bar(Vector3(0.7, 0.03, 0.02), Vector3(0, TARGET_Y + 0.42, -0.01))
-			_bar(Vector3(0.02, 3.2 - TARGET_Y - 0.42, 0.02), Vector3(0, (3.2 + TARGET_Y + 0.42) * 0.5, -0.01))
+			_bar(Vector3(0.7, 0.03, 0.02), Vector3(0, TARGET_Y + 0.02 + 0.4 * big(), -0.01))
+			_bar(Vector3(0.02, 3.18 - TARGET_Y - 0.4 * big(), 0.02), Vector3(0, (3.22 + TARGET_Y + 0.4 * big()) * 0.5, -0.01))
 			_targets = [{"node": q, "r": 0.25, "x": 0.0, "y": TARGET_Y, "down": 0.0, "swing": 0.0}]
 		"Plates":
 			var x := -1.2
 			for cm in [30, 25, 20, 15, 12]:
-				_targets.append(_plate(cm * 0.005, x, 1.35))
+				_targets.append(_plate(cm * 0.005 * minf(big(), 1.9), x, 1.35))
 				x += 0.6
 			_bar(Vector3(3.2, 0.05, 0.05), Vector3(0, 1.12, -0.03))
 			for px in [-1.55, 1.55]:
 				_bar(Vector3(0.05, 1.12, 0.05), Vector3(px, 0.56, -0.03))
 		"Pop-ups":
 			for at in [[-1.5, 1.2], [0.0, 1.45], [1.5, 1.05]]:
-				var t := _plate(0.175, at[0], at[1])
+				var t := _plate(0.175 * big(), at[0], at[1])
 				t["down"] = 2.0
 				t["lie"] = 1.0
 				_targets.append(t)
@@ -839,10 +844,12 @@ func set_target(kind: String) -> void:
 				_bar(Vector3(0.36, 0.05, 0.12), Vector3(at[0], at[1] - 0.2, -0.03))
 		"Table":
 			junk = RangeJunk.new()
+			junk.gravity = gravity()
+			junk.touchy = fun.has("touchy")
 			junk.broke.connect(func(n: String, db: float): sfx.play(n, db - distance * 0.06, randf_range(0.92, 1.08)))
 			_holder.add_child(junk)
 		"Runner":
-			_targets.append(_plate(0.2, 0.0, TARGET_Y))
+			_targets.append(_plate(0.2 * big(), 0.0, TARGET_Y))
 			_bar(Vector3(LANE_HALF * 2, 0.04, 0.04), Vector3(0, TARGET_Y - 0.26, -0.03))
 	new_string()
 	string_jams = 0
@@ -986,9 +993,13 @@ func _close_string() -> void:
 		c["time"] = _pops_time / maxf(pops_hit, 1.0)
 	var key := "%s %d" % [target_kind, distance]
 	c["before"] = last_cards.get(key, {})
-	var keep := c.duplicate()
-	keep.erase("before")
-	last_cards[key] = keep
+	c["fun"] = FUN.filter(func(f): return fun.has(f[0])).map(func(f): return f[1])
+	if fun.is_empty():
+		var keep := c.duplicate()
+		keep.erase("before")
+		last_cards[key] = keep
+	else:                                   # no comparing with a string that counts
+		c["before"] = {}
 	card = c
 	card_age = 0.0
 	if c["hits"] >= (POPS if target_kind == "Pop-ups" else shots.size()) * 0.7 and c["hits"] > 0:
@@ -1005,6 +1016,19 @@ func pick_drill(open_: bool) -> void:
 	picking = open_ and drill == null
 	release_fire(true)
 	_free_mouse(picking)
+
+func _set_fun(on: Dictionary) -> void:
+	if fun == on:
+		return
+	fun = on
+	Engine.time_scale = 0.4 if fun.has("slow") else 1.0
+	set_target(target_kind)
+
+func big() -> float:
+	return 2.0 if fun.has("giant") else 1.0
+
+func gravity() -> float:
+	return 0.25 if fun.has("low_gravity") else 1.0
 
 # ---------------------------------------------------------------- rounds
 
@@ -1080,6 +1104,7 @@ func start_drill(r: Dictionary) -> void:
 		_free_mouse(false)
 		say("%s counts single holes.\nLoad a slug, or fire another barrel." % r["name"])
 		return
+	_set_fun({})
 	if drill == null:
 		bench._keep()                            # the gun as it is; nothing is written while a drill is on
 		_save_in = 0.0
@@ -1195,7 +1220,7 @@ func jammed_unit() -> GunCycle:
 	return null
 
 func press_fire() -> void:
-	if picking or not ammo.is_empty() or drill != null and drill.phase != "run":
+	if picking or fun_open or not ammo.is_empty() or drill != null and drill.phase != "run":
 		return
 	fire_held = true
 	_wants_release = false
@@ -1482,10 +1507,10 @@ func _land(b: Dictionary) -> void:
 		var tx: float = t["x"]
 		var rel := Vector2(p.x - tx, p.y - t["y"])
 		if target_kind == "Paper":
-			if absf(rel.x) < 0.3 and absf(rel.y) < 0.4:
+			if absf(rel.x) < 0.3 * big() and absf(rel.y) < 0.4 * big():
 				_hole(p)
 				sfx.play("thud", -24.0, 1.6)
-				score = _score_cm(rel.length() * 100.0)
+				score = _score_cm(rel.length() * 100.0 / big())
 				hit = true
 		elif rel.length() < t["r"]:
 			hit = true
@@ -1536,7 +1561,7 @@ func _hole(p: Vector2) -> void:
 	q.radial_segments = 10
 	mi.mesh = q
 	mi.rotation_degrees = Vector3(90, 0, 0)
-	mi.material_override = _paint(Color(0.02, 0.02, 0.02) if (p - Vector2(0, TARGET_Y)).length() > 0.1 else Color(0.75, 0.72, 0.66), 1.0)
+	mi.material_override = _paint(Color(0.02, 0.02, 0.02) if (p - Vector2(0, TARGET_Y)).length() > 0.1 * big() else Color(0.75, 0.72, 0.66), 1.0)
 	mi.position = Vector3(p.x, p.y, 0.002)
 	_holes.add_child(mi)
 
@@ -1892,7 +1917,7 @@ func _move_cases(delta: float) -> void:
 		if c["floor"]:
 			continue
 		var n: MeshInstance3D = c["node"]
-		c["v"].y -= 9.8 * delta
+		c["v"].y -= 9.8 * gravity() * delta
 		n.position += c["v"] * delta
 		n.rotation += c["w"] * delta
 		var floor_y := 0.965 if n.position.z < -0.52 and n.position.z > -0.98 else 0.005
@@ -2047,7 +2072,7 @@ func _move_feed(f: float) -> void:
 # ---------------------------------------------------------------- input
 
 func turn(px: Vector2) -> void:
-	if picking or not ammo.is_empty() or drill != null and drill.phase == "done":
+	if picking or fun_open or not ammo.is_empty() or drill != null and drill.phase == "done":
 		return
 	var k: float = 0.11 / zoom_now() * (1.0 if hud.touch_screen() else 0.6)
 	look += Vector2(px.x, -px.y) * k
@@ -2059,6 +2084,14 @@ func _press(id: String) -> void:
 	if id.begins_with("ammo:") and not ammo.is_empty():
 		load_with(ammo[int(id.get_slice(":", 1))])
 		return
+	if id.begins_with("fun:") and fun_open:
+		var on := fun.duplicate()
+		if not on.erase(id.get_slice(":", 1)):
+			on[id.get_slice(":", 1)] = true
+		_set_fun(on)
+		return
+	if fun_open and not id in ["fun", "bench"]:
+		return
 	if not ammo.is_empty() and not id in ["ammo", "more", "bench"]:
 		return
 	if drill != null and id in ["target", "distance", "clean", "lights", "ammo"] or drill != null and id == "link" and drill.rec.get("one_bullet", false) \
@@ -2067,6 +2100,10 @@ func _press(id: String) -> void:
 	match id:
 		"drills": pick_drill(not picking)
 		"ammo": pick_ammo(ammo.is_empty())
+		"fun":
+			fun_open = not fun_open and drill == null and not picking
+			release_fire(true)
+			_free_mouse(fun_open)
 		"more": ammo_page += 1
 		"again":
 			if drill != null:
@@ -2137,10 +2174,12 @@ func _input(ev: InputEvent) -> void:
 				KEY_L: _press("lights")
 				KEY_Z: _press("rest")
 				KEY_N: _press("ammo")
+				KEY_U: _press("fun")
 				KEY_G: _press("stop" if drill != null else "drills")
 				KEY_ENTER, KEY_KP_ENTER:
 					if drill != null and drill.phase == "done":
 						_press("again")
+				KEY_ESCAPE when fun_open: _press("fun")
 				KEY_ESCAPE when not ammo.is_empty(): _press("ammo")
 				KEY_ESCAPE when picking or drill != null: _press("stop" if drill != null else "drills")
 				KEY_B, KEY_TAB, KEY_ESCAPE: _press("bench")

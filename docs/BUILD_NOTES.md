@@ -95,6 +95,8 @@ bench; the model is lent, not copied.
   linking modules (feature 05) are not asked for.
 - **Rounds**: tapping the box with the rounds lists what the barrels in use take (`pick_ammo`, feature 14 rules 24 and 25). Picking one empties the gun and
   the hands load it; the bench keeps the choice.
+- **Switches for fun** (feature 14 rule 31, D-104): `FiringRange.fun`: giant targets, slow motion, low gravity, everything explodes. Never saved, off in drills and when you
+  leave, and a string shot with one is not kept to compare with. Targets grow to twice their size, not three times: at three the plates run into each other.
 - **Pop-ups** (feature 14 rule 8): three 35 cm plates, one at a time up for 1.5 s (2 s at 50 m, 2.5 s at 100 m), ten to a round.
 - **Table** (`junk.gd`): cans, bottles, melons, a crate and a keg as rigid bodies, frozen until the first hit. Broken pieces are
   only drawn, not simulated, to keep phones fast.

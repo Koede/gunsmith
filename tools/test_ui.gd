@@ -841,6 +841,40 @@ func _range(bench: Node) -> void:
 	r.leave()
 	bench.range_kept = {}
 	await _frames(2)
+	# switches for fun: big targets, slow time, and nothing of it stays
+	bench.open_range()
+	r = bench.range_scene
+	await _frames(1)
+	var r0: float = r._targets[0]["r"]
+	r._press("fun")
+	for id in ["giant", "slow", "low_gravity", "touchy"]:
+		r._press("fun:" + id)
+	r._press("fun")
+	r.set_target("Plates")
+	_check(r.fun.size() == 4 and Engine.time_scale == 0.4 and r._targets[0]["r"] > 0.25, "the switches switch")
+	r.last_cards = {}
+	for i in 5:
+		r.shots.append({"at": Vector2.ZERO, "hit": true, "score": 5, "t": float(i), "shot": i + 1, "off": Vector2.ZERO})
+	r._close_string()
+	_check(r.card["fun"].size() == 4 and r.last_cards.is_empty(), "a string for fun is not kept to compare with")
+	r.set_target("Table")
+	for k in 3:
+		await get_root().get_tree().physics_frame
+	r.junk._wake()
+	for p in r.junk.props.filter(func(x): return x["kind"] == "bottle"):
+		r.junk._break(p, Vector3.FORWARD)
+	for k in 40:
+		await get_root().get_tree().physics_frame
+	_check(r.junk.props.filter(func(x): return x["done"]).size() > 3, "and what breaks goes off")
+	r.start_drill(RangeDrill.all()[1])
+	_check(r.fun.is_empty() and Engine.time_scale == 1.0 and r._targets[0]["r"] < 0.2, "a drill turns them off")
+	r.stop_drill()
+	r._press("fun")
+	r._press("fun:slow")
+	r.leave()
+	_check(Engine.time_scale == 1.0 and r0 > 0.0, "and so does leaving")
+	bench.range_kept = {}
+	await _frames(2)
 	# iron sights: the eye behind the rear one, the tip of the front one on the aim
 	for id in ["rcv_heirloom_bolt", "rcv_dry_creek_lever", "rcv_twin_gorge"]:
 		bench._apply_preset(id)
