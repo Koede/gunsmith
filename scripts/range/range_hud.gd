@@ -104,15 +104,19 @@ func _gun_state(at: Vector2, touch: bool) -> void:
 		_text("Cannot fire", at + Vector2(10, 30), 16, RED)
 		return
 	var x := at.x + 10
-	var list: Array = g.units
+	var list: Array = g.chosen()
 	if list.size() > 2:                    # many barrels: say the emptiest once, and how many there are
 		_text("%d ×" % list.size(), Vector2(x, at.y + 30), 16, DIM)
 		x += 30
 		list = [list.reduce(func(a, b): return a if a.rounds() <= b.rounds() else b)]
 	for u: GunCycle in list:
-		var t := "%d" % u.state["mag"]
-		_text(t, Vector2(x, at.y + 30), 24, INK if int(u.state["mag"]) > 0 else AMBER)
+		var whole := u.full_mag() < u.capacity                # a cylinder or a breech: no round on top
+		var t := "%d" % (u.rounds() if whole else int(u.state["mag"]))
+		_text(t, Vector2(x, at.y + 30), 24, INK if int(t) > 0 else AMBER)
 		x += _wide(t, 24) + 3
+		if whole:
+			x += 12
+			continue
 		_text("+%d" % u.state["chamber"], Vector2(x, at.y + 30), 14, DIM if int(u.state["chamber"]) > 0 else RED)
 		x += 28
 	if g.units.size() == 1:
@@ -193,7 +197,7 @@ func _card(mid: Vector2, y: float) -> void:
 				lines.append("%+.1f s against last time" % (c["time"] - before["time"]))
 		"Table":
 			head = "%.1f seconds" % c["time"]
-			lines.append("The whole table with %d shots at %d m" % [c["shots"], c["distance"]])
+			lines.append("The whole table with %d shot%s at %d m" % [c["shots"], "" if c["shots"] == 1 else "s", c["distance"]])
 			if not before.is_empty():
 				lines.append("%+.1f s against last time" % (c["time"] - before["time"]))
 		"Runner":

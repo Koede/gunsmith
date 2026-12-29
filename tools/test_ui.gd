@@ -509,7 +509,8 @@ func _range(bench: Node) -> void:
 	for p2 in r.junk.props:
 		p2["done"] = true
 	r.shots.append({"at": Vector2.ZERO, "hit": true, "score": 0, "t": 1.0, "shot": 1, "off": Vector2.ZERO})
-	r._process(0.02)
+	for k in 12:
+		r._process(0.1)
 	_check(r.card.get("kind", "") == "Table", "a cleared table makes a card")
 	for k in 40:
 		r._process(0.1)

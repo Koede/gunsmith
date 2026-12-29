@@ -7,8 +7,8 @@ signal broke(sound: String, db: float)
 
 const TABLE_Y := 0.86
 const KINDS := {
-	"can": {"hp": 9999.0, "mass": 0.12}, "bottle": {"hp": 1.0, "mass": 0.5}, "melon": {"hp": 25.0, "mass": 2.5},
-	"crate": {"hp": 140.0, "mass": 4.0}, "keg": {"hp": 60.0, "mass": 6.0},
+	"can": {"hp": 9999.0, "mass": 0.12}, "bottle": {"hp": 1.0, "mass": 0.5}, "melon": {"hp": 8.0, "mass": 2.5},
+	"crate": {"hp": 100.0, "mass": 4.0}, "keg": {"hp": 40.0, "mass": 6.0},
 }
 
 var props: Array = []                  # {"body", "kind", "hp", "home", "done", "r"}
@@ -19,8 +19,10 @@ var _boom_t := 9.0
 func _ready() -> void:
 	_still(Vector3(3.4, 0.05, 0.6), Vector3(0, TABLE_Y - 0.025, 0), Color(0.33, 0.22, 0.13))
 	for x in [-1.6, 1.6]:
-		_still(Vector3(0.07, TABLE_Y, 0.5), Vector3(x, TABLE_Y * 0.5, 0), Color(0.16, 0.17, 0.19))
-	_still(Vector3(6.0, 0.4, 14.0), Vector3(0, -0.2, 0), Color.TRANSPARENT)
+		_still(Vector3(0.07, TABLE_Y - 0.05, 0.5), Vector3(x, TABLE_Y * 0.5 - 0.025, 0), Color(0.16, 0.17, 0.19))
+	_still(Vector3(6.0, 0.4, 60.0), Vector3(0, -0.2, -20.0), Color.TRANSPARENT)
+	for side in [-1.0, 1.0]:
+		_still(Vector3(0.4, 4.0, 60.0), Vector3(side * 2.6, 1.6, -20.0), Color.TRANSPARENT)
 	var reds := [Color(0.80, 0.16, 0.12), Color(0.92, 0.74, 0.16), Color(0.15, 0.45, 0.75)]
 	for row in 3:
 		for i in 3 - row:
@@ -87,13 +89,14 @@ func _prop(kind: String, at: Vector3, c: Color) -> void:
 	b.position = at
 	b.freeze = true                        # the stack stands dead still until the first hit
 	b.continuous_cd = true
+	b.linear_damp = 0.3
+	b.angular_damp = 1.0
 	var s := CollisionShape3D.new()
 	var r := 0.05
 	match kind:
 		"can":
-			var shape := CylinderShape3D.new()
-			shape.radius = 0.05
-			shape.height = 0.13
+			var shape := BoxShape3D.new()          # a stack of round shapes never comes to rest
+			shape.size = Vector3(0.092, 0.13, 0.092)
 			s.shape = shape
 			_mesh(b, _tube(0.05, 0.05, 0.118), Vector3.ZERO, _paint(c, 0.35, 0.3))
 			for y in [-0.062, 0.062]:
@@ -163,8 +166,10 @@ func hit(from: Vector3, to: Vector3, damage: float) -> bool:
 	if got.is_empty():
 		return false
 	var p := _of(got["collider"])
-	if p.is_empty():
-		return true                         # the table, or the floor
+	if p.is_empty():                        # the table, or the floor
+		broke.emit("thud", -10.0)
+		_scatter(got["position"], Color(0.45, 0.36, 0.27), 3, 0.015, 1.0)
+		return true
 	_wake()
 	var dir := (to - from).normalized()
 	var body: RigidBody3D = p["body"]
@@ -196,6 +201,7 @@ func _break(p: Dictionary, dir: Vector3) -> void:
 		return
 	var at: Vector3 = p["body"].global_position
 	p["done"] = true
+	p["body"].collision_layer = 0
 	p["body"].queue_free()
 	p["body"] = null
 	match p["kind"]:
@@ -217,11 +223,11 @@ func _break(p: Dictionary, dir: Vector3) -> void:
 				if not is_instance_valid(o["body"]):
 					continue
 				var away: Vector3 = o["body"].global_position - at
-				var push := clampf(1.0 - away.length() / 3.0, 0.0, 1.0)
+				var push := clampf(1.0 - away.length() / 1.9, 0.0, 1.0)
 				if o["kind"] in ["bottle", "melon"] and push > 0.45:
 					_break.call_deferred(o, away.normalized())
 				else:
-					o["body"].apply_impulse((away.normalized() + Vector3(0, 0.8, 0)) * push * 5.0 * o["body"].mass, Vector3(0.0, 0.02, 0.0))
+					o["body"].apply_impulse((away.normalized() + Vector3(0, 0.8, 0)) * push * 3.2 * o["body"].mass, Vector3(0.0, 0.02, 0.0))
 
 ## Pieces that fly, fall and are gone after two seconds. They touch nothing: that is all a phone can take.
 func _scatter(at: Vector3, c: Color, n: int, size: float, speed: float) -> void:
@@ -266,7 +272,7 @@ func _process(delta: float) -> void:
 	for p in props:
 		if not p["done"] and is_instance_valid(p["body"]) and not p["body"].freeze:
 			var b: RigidBody3D = p["body"]
-			if b.position.y < TABLE_Y - 0.1 or (b.position - p["home"]).length() > 0.25:
+			if b.position.y < TABLE_Y - 0.1 or b.sleeping and b.position.y < -0.5 or (b.position - p["home"]).length() > 0.25:
 				p["done"] = true
 
 func left_over() -> int:

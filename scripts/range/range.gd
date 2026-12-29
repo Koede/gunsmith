@@ -70,6 +70,7 @@ var _targets: Array = []               # {"node", "r", "x", "y", "down", "swing"
 var _holder: Node3D
 var junk: RangeJunk                    # the table of things to break, when that is the target
 var _junk_again := 0.0
+var _junk_clear := 0.0
 var links: Array = ["All"]             # which barrels a pull fires: all, in turn, or one of them
 var link := "All"
 var _turn := 0
@@ -448,6 +449,7 @@ func set_target(kind: String) -> void:
 	_pending.clear()
 	junk = null
 	_junk_again = 0.0
+	_junk_clear = 0.0
 	_runner_t = 0.0
 	match kind:
 		"Paper":
@@ -596,8 +598,9 @@ func say(text: String) -> void:
 	message = text
 	message_age = 0.0
 
+## The jammed barrel to show and clear first: one that this pull would have fired.
 func jammed_unit() -> GunCycle:
-	for u in units:
+	for u in (chosen() if link.begins_with("Barrel") else units):
 		if u.jammed():
 			return u
 	return null
@@ -651,7 +654,7 @@ func _try_fire() -> bool:
 		var every := _slowest_interval()
 		if link == "In turn":                          # the others get ready while one fires
 			_turn = turn[0] + 1
-			every /= units.size()
+			every /= maxi(1, units.filter(func(u): return not u.jammed() and u.rounds() > 0).size())
 		_cool += every
 		_cycle_t = 0.0
 		var hand: bool = mode == "manual" and not units[0].layout in ["revolver", "break_action"]
@@ -683,6 +686,9 @@ func _pulled() -> Array:
 	if link != "All":
 		return [clampi(int(link.get_slice(" ", 1)) - 1, 0, units.size() - 1)]
 	return range(units.size())
+
+func chosen() -> Array:
+	return _pulled().map(func(i): return units[i]) if link != "In turn" else units
 
 func next_link() -> void:
 	link = links[(links.find(link) + 1) % links.size()]
@@ -1006,8 +1012,10 @@ func _move_targets(delta: float) -> void:
 			if _junk_again <= 0.0:
 				set_target("Table")
 		elif junk.left_over() == 0 and not shots.is_empty():
-			_close_string()
-			_junk_again = 3.5
+			_junk_clear += delta                       # let it all come down first
+			if _junk_clear > 0.9:
+				_close_string()
+				_junk_again = 3.5
 	if target_kind == "Runner" and not _targets.is_empty():
 		_runner_t += delta
 		var t: Dictionary = _targets[0]
