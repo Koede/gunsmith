@@ -19,6 +19,8 @@
     {"id": "drill_hot_and_dirty", "name": "Hot and dirty", "goal": "Five plates at 25 m with a gun in need of care", "target": "Plates", "distance": 25,
       "limit": {"time_s": 60}, "scoring": "time_s", "medals": [50.0, 27.0, 12.0], "start": {"heat": 80, "foul": 62}},
     {"id": "drill_long_five", "name": "Long five", "goal": "Five shots at 100 m: bring a precise rifle", "target": "Paper", "distance": 100,
-      "limit": {"shots": 5, "time_s": 90}, "scoring": "score", "medals": [8, 18, 30], "one_bullet": true}
+      "limit": {"shots": 5, "time_s": 90}, "scoring": "score", "medals": [8, 18, 30], "one_bullet": true},
+    {"id": "drill_pop_ups", "name": "Pop-ups", "goal": "Ten plates at 10 m, each up for 1.5 s", "target": "Pop-ups", "distance": 10,
+      "limit": {"time_s": 60, "count": 10}, "scoring": "hits", "medals": [5, 8, 10]}
   ]
 }

@@ -5,8 +5,8 @@
 - **The bench:** 1,154 parts, each with its own model, on the handoff data model (build tree with fire units, validator with reasons and caliber chain, stats,
   autofill, 92 calibers, 68 loads), 103 receivers and seven example builds to start from. Saved builds, build codes, a round picker, a shelf for
   what came off, settings on parts that switch, five makers. Part picker with pictures, on the lower half of a phone. See `docs/parts-format.md` and `docs/BUILD_NOTES.md`.
-- **The range:** paper, plates, a runner and a table of things to break at 10 to 100 m; recoil, reloads, jams, heat and dirt; hands; several barrels fired together,
-  in turn or alone; day, dusk and night; resting on the counter; ten drills with medals; numbers that count only in some situations. See "Range" in `docs/BUILD_NOTES.md`.
+- **The range:** paper, plates, pop-ups, a runner and a table of things to break at 10 to 100 m; recoil, reloads, jams, heat and dirt; hands; several barrels fired together,
+  in turn or alone; day, dusk and night; resting on the counter; eleven drills with medals; numbers that count only in some situations. See "Range" in `docs/BUILD_NOTES.md`.
 - **Web build:** `tools/build_web.sh`, about 22 MB to download. Never opened in a real browser by us: only the unpacking code (in node) and the packed game (on a desktop) are tested.
 - **After adding or changing** a model run `tools/bake_previews.gd` (needs a renderer); after adding parts `tools/assign_makers.py`; after changing a sound or the
   paper `tools/bake_range.gd`.
