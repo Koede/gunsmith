@@ -23,6 +23,7 @@ static func lgt_pinpoint_torch(d: Draw) -> void:
 	d.z("rubber").cx(-55, -51, 6, 18, 0, 1)
 	for i in 3:
 		d.z("nickel").tube(50 + i * 6, 52 + i * 6, 11.4, 10, 18)
+	d.lens("lamp", 80, 18, 0, 9)
 
 static func lgt_floodlamp(d: Draw) -> void:
 	C.base(d, -20, 20, 8, "metal", "thumb", 1)
@@ -35,6 +36,7 @@ static func lgt_floodlamp(d: Draw) -> void:
 	for i in 6:
 		d.box(-27, -20, 12 + i * 5.4, 14.4 + i * 5.4, -22, 22, 0.6)
 	d.box(18, 36, 47, 49.4, -31, 31, 0.8)
+	d.lens("lamp", 23, 26, 0, 22)
 
 static func lgt_strobe_light(d: Draw) -> void:
 	C.base(d, -18, 18, 7, "polymer", "bolt", 1)
@@ -45,6 +47,7 @@ static func lgt_strobe_light(d: Draw) -> void:
 	for i in 8:
 		d.at(0, 17, 0, i * 45.0).solid([33, 2, 0, 36, 2, 0, 36, 10, 0, 33, 10, 0], -1.4, 1.4, 0.4).home()
 	d.still().z("paint_yellow").solid([-14, 14, 0, -4, 14, 0, -6, 19, 0, 3, 19, 0, -10, 27, 0, -7, 20, 0, -14, 20, 0], 12.4, 13.6, 0.2)
+	d.lens("lamp", 36, 17, 0, 10)
 
 static func lgt_ir_illuminator(d: Draw) -> void:
 	C.base(d, -22, 18, 7, "fabric", "bolt", 1)
@@ -56,12 +59,14 @@ static func lgt_ir_illuminator(d: Draw) -> void:
 		d.z("hole").cx(34.6, 35.4, 1.6, 19 + sin(a) * 5, cos(a) * 5, 0)
 	d.z("steel_dark").text("IR", -8, 15, 14.4, 1, 6, "mark_white").text("IR", -8, 15, 14.4, -1, 6, "mark_white")
 	d.z("rubber").box(-26, -14, 30, 33, -6, 6, 1)
+	d.lens("irlamp", 35.5, 19, 0, 8)
 
 static func lgt_micro_light(d: Draw) -> void:
 	C.base(d, -12, 12, 5, "polymer", "bolt", 1)
 	d.z("polymer").box(-14, 10, 4, 18, -10, 10, 3)
 	_lamp(d, "steel_dark", 12, [6, 7, 8, 8.4, 18, 8.4], "glow_amber", 3, 24)
 	d.z("paint_orange").box2(-15.4, -9, 8, 14, 8, 11, 1)
+	d.lens("lamp", 18, 12, 0, 6)
 
 static func lgt_red_filter_light(d: Draw) -> void:
 	C.base(d, -16, 14, 8, "metal", "bolt", 1)
@@ -70,6 +75,7 @@ static func lgt_red_filter_light(d: Draw) -> void:
 	d.z("steel_dark").cz(35, 35, -5, 5, 2, 0.3).tube(35, 39, 15.4, 12.6, 19, 0, 0.6)
 	d.z("paint_red").cx(36.4, 37.6, 12.8, 19, 0, 0.1).still()
 	d.z("rubber").box(-20, 0, 27.6, 31, -5, 5, 1.4)
+	d.lens("lamp", 38, 19, 0, 12)
 
 static func lgt_pressure_switch_light(d: Draw) -> void:
 	C.base(d, -14, 14, 8, "alu", "lever", 1)
@@ -80,6 +86,7 @@ static func lgt_pressure_switch_light(d: Draw) -> void:
 	d.z("rubber").loft([[-64, 4, 0, 3, 7, 2.8], [-68, 5, 0, 4.4, 10, 2.8], [-94, 5, 0, 4.4, 10, 2.8], [-98, 4, 0, 3, 7, 2.8]], 2, 2)
 	for i in 4:
 		d.z("paint_red").box(-91 + i * 6, -88.6 + i * 6, 8.6, 10.2, -6, 6, 0.4)
+	d.lens("lamp", 30, 18, 0, 11)
 
 static func lgt_beacon_light(d: Draw) -> void:
 	C.base(d, -18, 18, 7, "metal", "bolt", 1)
@@ -91,6 +98,7 @@ static func lgt_beacon_light(d: Draw) -> void:
 	d.turn_y([41, 15, 42, 16, 44, 16, 45, 13, 45, 0], 0, 0, 28)
 	d.move("spin", "rotate", Vector3(0, 1, 0), 360, Vector3.ZERO, [[0.0, 0.0], [1.0, 1.0]])
 	d.z("nickel").solid([-6, 18, 1, 6, 18, 1, 6, 36, 1, -6, 36, 1], -12.6, -11.4, 0.3).still()
+	d.lens("lamp", 12, 28, 0, 8)
 
 static func lgt_solar_lamp(d: Draw) -> void:
 	C.base(d, -24, 24, 7, "alu", "bolt", 2)
@@ -101,6 +109,7 @@ static func lgt_solar_lamp(d: Draw) -> void:
 		for k in 3:
 			d.z("paint_blue").box(-31 + i * 15.6, -17 + i * 15.6, 2.6, 3.8, -20 + k * 13.6, -7.4 + k * 13.6, 0.2)
 	d.home().z("glow_green").cz(-26, 14, 13.6, 14.6, 1.6, 0.2)
+	d.lens("lamp", 36, 14, 0, 8)
 
 static func lgt_muzzle_lamp(d: Draw) -> void:
 	B.tube(d.z("metal"), [-6, 11, -4, 13, 6, 13, 8, 17, 40, 17, 42, 15], 6, 36)
@@ -109,6 +118,7 @@ static func lgt_muzzle_lamp(d: Draw) -> void:
 		d.z("steel_dark").at(0, 0, 0, i * 45.0).box(40, 44, 6.6, 16, -0.9, 0.9, 0.3).home()
 	for i in 3:
 		d.z("copper").tube(12 + i * 8, 15 + i * 8, 18.4, 16)
+	d.lens("lamp", 42, 0, 0, 14)
 
 static func lgt_combo_light_laser(d: Draw) -> void:
 	C.base(d, -20, 20, 7, "polymer", "bolt", 1)
@@ -117,11 +127,12 @@ static func lgt_combo_light_laser(d: Draw) -> void:
 	d.z("steel_dark").cx(16, 26, 5, 33, 0, 0.6).z("glow_red").cx(25.4, 26.4, 2.6, 33, 0, 0.2)
 	d.z("paint_orange").box2(-26, -12, 14, 18, 14, 17, 0.8)
 	d.z("mark_white").text("L+", 0, 14, 15, 1, 5).text("L+", 0, 14, 15, -1, 5)
+	d.lens("lamp", 30, 17, 0, 11).lens("beam", 26.6, 33)
 
 # ---------------------------------------------------------------- lasers
 
-static func _eye(d: Draw, x: float, y: float, zz := 0.0, r := 4.0, glow := "glow_red") -> void:
-	d.z("steel_dark").cx(x - 6, x, r, y, zz, 0.6).z(glow).cx(x - 0.6, x + 0.5, r * 0.5, y, zz, 0.2)
+static func _eye(d: Draw, x: float, y: float, zz := 0.0, r := 4.0, glow := "glow_red", kind := "beam") -> void:
+	d.z("steel_dark").cx(x - 6, x, r, y, zz, 0.6).z(glow).cx(x - 0.6, x + 0.5, r * 0.5, y, zz, 0.2).lens(kind, x + 0.6, y, zz, r * 0.5)
 
 static func lsr_red_dot_beam(d: Draw) -> void:
 	C.base(d, -18, 18, 6, "alu", "bolt", 1)
@@ -141,7 +152,7 @@ static func lsr_green_beam(d: Draw) -> void:
 static func lsr_ir_pointer(d: Draw) -> void:
 	C.base(d, -26, 22, 7, "fabric", "lever", 1)
 	d.z("fabric").box(-34, 26, 6, 26, -16, 16, 3)
-	_eye(d, 31, 18, -8, 5, "glow_violet")
+	_eye(d, 31, 18, -8, 5, "glow_violet", "irbeam")
 	d.z("steel_dark").cx(24, 30, 6.6, 15, 7, 0.8).z("hole").cx(29.6, 30.4, 4.6, 15, 7, 0)
 	d.z("steel_dark").knurl("y", -14, 0, 25, 31, 7, 18, 0.8, 0.6).knurl("z", 6, 18, 15, 20, 4.4, 14, 0.7, 0.5)
 
@@ -178,7 +189,7 @@ static func lsr_dual_spectrum_laser(d: Draw) -> void:
 	C.base(d, -22, 22, 7, "metal", "bolt", 1)
 	for s in [1.0, -1.0]:
 		d.z("metal").cx(-34, 26, 8, 15, 8.6 * s, 1.4)
-		_eye(d, 30, 15, 8.6 * s, 5, "glow_red" if s > 0 else "glow_violet")
+		_eye(d, 30, 15, 8.6 * s, 5, "glow_red" if s > 0 else "glow_violet", "beam" if s > 0 else "irbeam")
 	d.move("knob", "rotate", Vector3(0, 1, 0), 90, Vector3(-6, 0, 0), [[0.0, 0.0], [0.4, 1.0], [0.6, 1.0], [1.0, 0.0]])
 	d.z("steel_dark").cy(-6, 0, 19, 26, 8, 1).z("mark_white").box(-6.8, -5.2, 25.8, 26.6, 0, 7, 0).still()
 

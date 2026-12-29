@@ -32,6 +32,7 @@
    "standard": "rail_m",
    "also_fits": [],
    "roles": [
+    "rail_side",
     "rail_under",
     "light_socket"
    ]

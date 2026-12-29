@@ -197,6 +197,31 @@ def slot(sid, stype, std, role):
     return {"id": sid, "type": stype, "standard": std, "rule": "optional", "capacity": 1, "anchor": "slot_" + sid, "role": role}
 
 
+# Lights, lasers and gadgets went on side rails only, which two handguards have: now they go under a barrel as well, and every
+# handguard takes one on each side (where exactly is measured on its model, tools/side_mounts.gd).
+def side_slots():
+    return [{"id": "rail_side_" + s, "type": "accessory", "standard": "rail_m", "rule": "optional", "capacity": 1, "anchor": "slot_rail_side_" + s,
+             "role": "rail_side", "explode": [0, 0, z]} for s, z in (("l", -1), ("r", 1))]
+
+
+SIDE_ROLES = ["rail_side", "rail_under", "light_socket"]
+
+
+def open_up(rec):
+    """Called by the importer for every finished record."""
+    fits = rec.get("fits") or {}
+    if fits.get("type") == "novelty":            # their own socket is on two guns only
+        fits.update({"type": "accessory", "standard": "rail_m", "roles": SIDE_ROLES + ["novelty"]})
+    if rec.get("category") in ("light", "laser", "accessory") and fits.get("standard") == "rail_m" and fits.get("roles"):
+        fits["roles"] = SIDE_ROLES + [r for r in fits["roles"] if r not in SIDE_ROLES]
+    offers = rec.get("offers") or []
+    for o in offers:
+        if o["type"] == "novelty":
+            o.update({"type": "accessory", "standard": "rail_m"})
+    if rec.get("category") == "handguard" and fits.get("standard") != "hg_p" and not any(o.get("role") in ("rail_side", "rail_lattice") for o in offers):
+        rec["offers"] = offers + side_slots()        # not on a pump: what hangs there would have to slide along
+
+
 # Bolt guns: the knob on the bolt handle and the bolt stop are parts. Pump guns: the forend you rack is a part.
 for _r in ["longwatch_sniper", "hollow_ridge_scout", "titan_anvil", "willow_hunter", "obelisk_heavy_rifle", "split_frame_packer",
            "ledger_target", "frontier_short_bolt", "hush_bolt", "heirloom_bolt", "twin_barrel_bolt"]:
@@ -432,3 +457,22 @@ _bal("mag_fol_glow", "Glow Follower", ("reload_time", PCT, -3))
 _bal("mnt_absolute_co_witness_mount", "Absolute Co-Witness Mount", ("spread", PCT, -2))
 _bal("mnt_lower_third_mount", "Lower-Third Mount", ("handling", ADD, 1))
 add("ret_plain_crosshair", set={"special": "Honest cross: nothing in the way of the aim"})
+add("opt_ir_lamp_nv", set={"light": {"range_m": 28, "cone_deg": 30, "ir": True}})
+
+# What a light is for: it helps in the dark while it is on (`lamp`), infrared only behind a night sight (`ir_lamp`).
+DARK = {"state": {"light_level": "dim", "lamp": True}}
+_bal("lgt_pinpoint_torch", "Pinpoint Torch", ("spread", PCT, -10, DARK), special="Spot Beam: a long, narrow cone")
+_bal("lgt_floodlamp", "Floodlamp", ("handling", ADD, 6, DARK), special="Wide Wash: lights the whole hall")
+_bal("lgt_strobe_light", "Strobe Light", ("handling", ADD, 4, DARK), special="Flicker: a moving target slows down while the light is on it")
+_bal("lgt_ir_illuminator", "IR Illuminator", ("spread", PCT, -14, {"state": {"light_level": "dim", "ir_lamp": True}}),
+     special="Dark Glow: lights the hall for a night sight, and nobody else sees it")
+_bal("lgt_micro_light", "Micro-Light", ("handling", ADD, 3, DARK), special="Small Frame: hardly weighs anything")
+_bal("lgt_red_filter_light", "Red-Filter Light", ("spread", PCT, -5, DARK), special="Soft Glow: a low red light")
+_bal("lgt_pressure_switch_light", "Pressure-Switch Light", ("handling", ADD, 3), ("spread", PCT, -8, DARK), special="Hold-On: lit for as long as you hold the switch")
+_bal("lgt_beacon_light", "Beacon Light", ("spread", PCT, -4, DARK), special="Painted Target: marks the target for parts that look for a mark",
+     set={"light": {"range_m": 20, "cone_deg": 30, "color": "red"}})
+_bal("lgt_solar_lamp", "Solar Lamp", ("durability", ADD, 3), ("handling", ADD, 3, DARK), special="Daylight Recharge: never runs down")
+add("lsr_pulse_beam", special="Pulse: a blinking blue dot that is easy to find")
+add("lsr_rainbow_laser", special="Disco Beam: six colors that meet on the target")
+add("lsr_dual_spectrum_laser", special="Toggle: the light switch goes from red to infrared")
+add("lsr_spread_fan_laser", special="Fan marker: five dots as wide as the pattern")

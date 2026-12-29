@@ -33,6 +33,7 @@
    "standard": "rail_m",
    "also_fits": [],
    "roles": [
+    "rail_side",
     "rail_under",
     "light_socket"
    ]
@@ -81,6 +82,7 @@
    "also_fits": [],
    "roles": [
     "rail_side",
+    "rail_under",
     "light_socket"
    ]
   },
@@ -88,7 +90,7 @@
   "rarity": 0,
   "price": 90,
   "complexity": 1,
-  "special": "Disco Beam: draws attention",
+  "special": "Disco Beam: six colors that meet on the target",
   "category": "laser",
   "kind": "part",
   "requires": [],

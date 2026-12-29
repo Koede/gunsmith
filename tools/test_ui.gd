@@ -404,7 +404,11 @@ func _tricks(bench: Node) -> void:
 	r.release_fire(true)
 	r._process(1.0)
 	_check(u.rounds() == had - 1, "a cancelled pull does nothing")
-	_check(r.tricks.lasers.size() == 1, "one laser, one dot")
+	_check(r.glow.beams.size() == 1 and r.glow.beams[0]["beam"].visible and r.glow.beams[0]["dot"].visible, "one laser, one beam and its dot")
+	_check(absf(r.glow.beams[0]["dot"].position.z + r.distance) < 0.3, "the dot is at the target")
+	r._press("glow")
+	r._process(0.02)
+	_check(r.glow.mode == "Off" and not r.glow.beams[0]["beam"].visible, "the switch puts it out")
 	_check(is_equal_approx(r.tricks.ends_at(r.eye(), Vector3(0, tan(atan2(FiringRange.TARGET_Y - r.eye().y, float(r.distance))), -1).normalized()).z, -float(r.distance)), "the dot lies on the target")
 	_check(absf(r.tricks.ends_at(r.eye(), Vector3(1, 0, -1).normalized()).x - FiringRange.LANE_HALF) < 0.01, "or on the wall")
 	r.leave()
@@ -493,7 +497,51 @@ func _tricks(bench: Node) -> void:
 	_check(r._cases.size() == 3 and r._held_cases == 0, "until the reload")
 	r.leave()
 	await _frames(2)
+	await _lights(bench)
 	_check(Words.later(PartDB.get_part("mz_wirecutter_bayonet")) and not Words.later(PartDB.get_part("lsr_green_beam")), "a part says when its special effect is not in the game")
+
+## Lamps, infrared and the pressure switch.
+func _lights(bench: Node) -> void:
+	var r := await _with(bench, "rcv_ridge_r1", ["lgt_pinpoint_torch"])
+	_check(r.glow.lamps.size() == 1 and r.glow.lamps[0]["spot"].visible and r.glow.modes == ["On", "Off"], "a torch lights the hall")
+	r.set_lights("Night")
+	r._process(0.1)
+	_check(r.active.any(func(a): return a["id"] == "lgt_pinpoint_torch"), "and helps in the dark")
+	r._press("glow")
+	r._process(0.1)
+	_check(not r.glow.lamps[0]["spot"].visible and not r.active.any(func(a): return a["id"] == "lgt_pinpoint_torch"), "but not when it is off")
+	r.leave()
+	await _frames(2)
+	_check(bench.glow.lamps.size() == 1 and bench.glow.lamps[0]["cone"].visible, "it shines on the bench as well")
+	bench._checks["Lasers and lights on"].button_pressed = false
+	await _frames(2)
+	_check(not bench.glow.lamps[0]["cone"].visible, "until it is switched off")
+	bench._checks["Lasers and lights on"].button_pressed = true
+	r = await _with(bench, "rcv_ridge_r1", ["lgt_pressure_switch_light"])
+	r._process(0.02)
+	var idle: bool = r.glow.lamps[0]["spot"].visible
+	r._press("glow")
+	r._process(0.02)
+	var squeezed: bool = r.glow.lamps[0]["spot"].visible
+	r.glow.held = false
+	r._process(0.02)
+	_check(not idle and squeezed and not r.glow.lamps[0]["spot"].visible, "a pressure switch lights the lamp while it is held")
+	r.leave()
+	await _frames(2)
+	r = await _with(bench, "rcv_ridge_r1", ["lgt_ir_illuminator", "lsr_dual_spectrum_laser"])
+	r.set_lights("Night")
+	r._process(0.1)
+	_check(r.glow.lamps[0]["ir"] and not r.glow.lamps[0]["spot"].visible, "infrared is dark to the eye")
+	r.sight["tint"] = Color(0.2, 1.0, 0.35, 0.28)
+	r.ads_on = true
+	for k in 40:
+		r._process(0.05)
+	_check(r.glow.lamps[0]["spot"].visible and r.glow.lit_infrared() and r._night_eye() > 0.5, "and bright through a night sight")
+	r.glow.set_mode("Laser")
+	r._process(0.1)
+	_check(r.glow.beams.filter(func(b): return b["beam"].visible or b["dot"].visible).size() == 1 and r._night_eye() < 0.5, "each kind has its place on the switch")
+	r.leave()
+	await _frames(2)
 
 func _with(bench: Node, receiver: String, ids: Array) -> FiringRange:
 	bench.build = Build.for_receiver(receiver)
@@ -501,11 +549,12 @@ func _with(bench: Node, receiver: String, ids: Array) -> FiringRange:
 	for id in ids:
 		var rec := PartDB.get_part(id)
 		var done := false
-		for n in bench.build.all_nodes():
-			for s in bench.build.slots_of_node(n):
-				if not done and s["offer"].get("type", "") == rec["fits"]["type"] and Validator.can_install(bench.build, n, s, id)["ok"]:
-					bench.build.install(n, s["key"], id)
-					done = true
+		for free in [true, false]:                 # an empty slot first, or the second lamp takes the place of the first
+			for n in bench.build.all_nodes():
+				for s in bench.build.slots_of_node(n):
+					if not done and n["children"].has(s["key"]) != free and s["offer"].get("type", "") == rec["fits"]["type"] and Validator.can_install(bench.build, n, s, id)["ok"]:
+						bench.build.install(n, s["key"], id)
+						done = true
 		_check(done, "%s goes on %s" % [id, receiver])
 	bench.selected_path = []
 	bench._rebuild()

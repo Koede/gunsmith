@@ -38,6 +38,11 @@
    "variant": "laser"
   },
   "uid": 2315,
-  "since": 2
+  "since": 2,
+  "light": {
+   "range_m": 25,
+   "cone_deg": 20,
+   "ir": true
+  }
  }
 ]

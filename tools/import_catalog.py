@@ -13,7 +13,7 @@ and hand-written part files (content/base/parts/<category>/detailed_*.json) are 
 import json, os, re, sys, collections
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from catalog_fixes import FIXES, STATE_TAGS, WORDS
+from catalog_fixes import FIXES, STATE_TAGS, WORDS, open_up
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "docs/design/HANDOFF.md")
@@ -166,6 +166,7 @@ def parse_settings(text, label, rid):
 def apply_fix(rec):
     f = FIXES.get(rec["id"])
     if not f:
+        open_up(rec)
         return
     used_fixes.add(rec["id"])
     for k in ("requires", "requires_any", "forbids", "fits", "ammo", "desc", "special", "modifiers", "settings", "wells"):
@@ -186,6 +187,7 @@ def apply_fix(rec):
             offs[o["id"]] = {**offs.get(o["id"], {}), **json.loads(json.dumps(o))}
         rec["offers"] = [o for o in offs.values() if o["id"] not in f.get("offers-", [])]
     rec.update(json.loads(json.dumps(f.get("set", {}))))
+    open_up(rec)
 
 
 used_fixes = set()

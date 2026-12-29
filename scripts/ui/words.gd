@@ -121,7 +121,7 @@ const _STATES := {
 	"hands=one": "in one hand", "hands=shouldered": "when shouldered", "hands=two": "in two hands", "heat=>=": "above %s heat",
 	"heat=<": "below %s heat", "hip=true": "from the hip", "hit_class=barrier": "against barriers", "hit_class=target": "on a target hit",
 	"hit_streak=>=": "after %s hits in a row", "indoors=true": "indoors", "jammed=true": "when jammed",
-	"ladder_match=true": "with the ladder set to the range", "light_level=day": "by day", "light_level=dim": "in dim light",
+	"ladder_match=true": "with the ladder set to the range", "lamp=true": "with its light on", "ir_lamp=true": "under infrared light", "light_level=day": "by day", "light_level=dim": "in dim light",
 	"light_level=dusk": "at dusk", "light_level=night": "at night", "link=both": "when both barrels fire together",
 	"linked_fire=true": "when both barrels fire together", "load_power=hot": "with hot loads", "load_power=hush": "with quiet loads",
 	"mag_fill=>=": "while the magazine is over %s%% full", "mag_fill=<": "while the magazine is under %s%% full",

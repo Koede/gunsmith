@@ -67,6 +67,34 @@
      1,
      0
     ]
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
+    ]
    }
   ],
   "mass_kg": 0.28,
@@ -174,6 +202,34 @@
      0.3,
      1,
      0
+    ]
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
     ]
    }
   ],
@@ -383,6 +439,34 @@
      1,
      0
     ]
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
+    ]
    }
   ],
   "mass_kg": 0.32,
@@ -479,6 +563,34 @@
      1,
      0
     ]
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
+    ]
    }
   ],
   "mass_kg": 0.26,
@@ -565,6 +677,34 @@
      1,
      0
     ]
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
+    ]
    }
   ],
   "mass_kg": 0.24,
@@ -625,6 +765,34 @@
      0.3,
      1,
      0
+    ]
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
     ]
    }
   ],
@@ -717,6 +885,34 @@
      1,
      0
     ]
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
+    ]
    }
   ],
   "mass_kg": 0.17,
@@ -796,6 +992,34 @@
      1,
      0
     ]
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
+    ]
    }
   ],
   "mass_kg": 0.19,
@@ -856,6 +1080,34 @@
      0.3,
      1,
      0
+    ]
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
     ]
    }
   ],
@@ -918,6 +1170,34 @@
      1,
      0
     ]
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
+    ]
    }
   ],
   "mass_kg": 0.27,
@@ -978,6 +1258,34 @@
      0.3,
      1,
      0
+    ]
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
     ]
    }
   ],
@@ -1044,6 +1352,34 @@
      0.3,
      1,
      0
+    ]
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
     ]
    }
   ],
@@ -1135,6 +1471,34 @@
      0.3,
      1,
      0
+    ]
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
     ]
    }
   ],
@@ -1244,6 +1608,34 @@
      0.3,
      1,
      0
+    ]
+   },
+   {
+    "id": "rail_side_l",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_l",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "rail_side_r",
+    "type": "accessory",
+    "standard": "rail_m",
+    "rule": "optional",
+    "capacity": 1,
+    "anchor": "slot_rail_side_r",
+    "role": "rail_side",
+    "explode": [
+     0,
+     0,
+     1
     ]
    }
   ],

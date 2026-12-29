@@ -1,24 +1,22 @@
 class_name RangeTricks
 extends Node3D
-## Things single parts do at the range beyond their numbers: laser dots, tracers, a vent for a hot gun, a case catcher, confetti.
+## Things single parts do at the range beyond their numbers: tracers, a vent for a hot gun, a case catcher, confetti.
 ## The records name most of them in their `cycle`, `malf` and `handling` fields; a few go by id, because the record only has
 ## words for them. FiringRange asks this node at fixed moments and stays free of part names.
 
-const COLORS := {"lsr_green_beam": Color(0.2, 1.0, 0.3), "lsr_rainbow_laser": Color.WHITE}
-const INFRARED := ["lsr_ir_pointer"]
 ## Parts whose special effect the catalog puts off, but that work here all the same (see `Words.later`).
 const WORKS := ["lsr_ir_pointer", "lsr_red_dot_beam", "lsr_green_beam", "lsr_grip_laser", "acc_combo_tracker", "trg_charge_release", "trg_charge_burst",
 	"trg_heat_gate_burst", "opt_grand_stack", "opt_needle_scope", "pin_cock_and_fire_hammer", "opt_rusted_barn_dot", "opt_match_stretch_variable",
+	"lsr_clip_guard_laser", "lsr_rainbow_laser", "lgt_strobe_light", "lgt_red_filter_light", "lgt_beacon_light", "lgt_solar_lamp", "opt_ir_lamp_nv", "opt_dot_assist_nv",
 	"spr_silent_return_spring", "buf_silent_buffer", "mz_team_pennant", "mz_ceremonial_sabre_lug"]
 ## Half of what the card says works.
 const PARTLY := ["opt_glowvial_flip_pair", "opt_glowvial_dot_post", "opt_glowvial_night_notch", "fgp_pivot_ball", "rel_auto_drop_release", "rcv_pocket_twin"]
 ## The catalog does not put these off, but nothing here does what they say.
 const IDLE := ["rcv_ricochet_gun", "rcv_twin_tube_lever", "mag_split_dual_feed", "mag_dual_belt_switcher", "mag_over_under_duo", "rcv_choir_cylinder",
-	"acc_smoke_puff_mortar", "acc_bubble_cannon", "acc_paint_splat_gun", "acc_sound_whistle_pod", "lgt_pressure_switch_light", "mag_fol_glow",
-	"gas_burst_timer_gas", "grp_steepback", "saf_dead_man_safety", "opt_range_readout_dot", "lsr_pulse_beam"]
+	"acc_smoke_puff_mortar", "acc_bubble_cannon", "acc_paint_splat_gun", "acc_sound_whistle_pod", "mag_fol_glow",
+	"gas_burst_timer_gas", "grp_steepback", "saf_dead_man_safety", "opt_range_readout_dot"]
 
 var range_node: FiringRange
-var lasers: Array = []                 # [{"id", "dot": MeshInstance3D, "mat", "ir", "fan"}]
 var tracers := 0                       # 1: every third round, 2: the last three
 var catcher := 0                       # rounds since the catcher last gave one back
 var has := {}                          # part id -> true
@@ -44,8 +42,6 @@ func read(build: Build) -> void:
 			charge = {"hold_s": float(cyc["charge_shot"]["hold_s"]), "rounds": 1, "mode": "semi"}
 		elif cyc.has("charge_burst"):
 			charge = {"hold_s": float(cyc["charge_burst"]["hold_s"]), "rounds": int(cyc["charge_burst"]["rounds"]), "mode": "burst"}
-		if "aim_laser" in rec.get("tags", []):
-			_laser(n)
 		breath = maxf(breath, float(rec.get("handling", {}).get("hold_breath_pct", 0.0)) * 0.01)
 		if Build.setting_of(n).get("id", "") == "folded" and (cyc.get("fire_blocked_when_folded", false) or n["id"] == "rcv_karst_folding"):
 			blocked = "It does not fire while it is folded.\nUnfold it on the bench."
@@ -87,6 +83,20 @@ func damage(charged: float) -> float:
 		d *= 1.0 + 0.2 * floorf(charged * float(charge["tiers"]) + 0.001)
 	return d
 
+## Something has marked the target: a beacon that shines on it.
+func marked() -> bool:
+	return has.has("lgt_beacon_light") and range_node.glow != null and range_node.glow.lit()
+
+## How fast a target moves against the usual.
+func pace() -> float:
+	var g := range_node
+	if has.has("lgt_strobe_light") and g.glow.lit() and not g._targets.is_empty():
+		var a := g.aim()
+		var t: Dictionary = g._targets[0]
+		if absf(g.eye().x + tan(deg_to_rad(a.x)) * g.distance - t["x"]) < maxf(0.6, g.distance * 0.12):
+			return 0.55
+	return 1.0
+
 ## A reload is over.
 func reloaded() -> void:
 	reserve = 8 if has.has("mag_buttstock_reservoir") else 0
@@ -115,45 +125,7 @@ func every_frame(delta: float) -> void:
 			g.sfx.play("mag", -20.0, 1.5)
 
 
-# ---------------------------------------------------------------- lasers
-
-func _laser(n: Dictionary) -> void:
-	var id: String = n["id"]
-	var mi := MeshInstance3D.new()
-	var q := QuadMesh.new()
-	q.size = Vector2.ONE
-	mi.mesh = q
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	m.billboard_keep_scale = true
-	m.disable_fog = true
-	var fan := id == "lsr_spread_fan_laser"
-	m.albedo_texture = _ring() if fan else _glow()
-	m.albedo_color = COLORS.get(id, Color(1.0, 0.12, 0.08))
-	mi.material_override = m
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(mi)
-	lasers.append({"id": id, "dot": mi, "mat": m, "fan": fan, "ir": id in INFRARED or Build.setting_of(n).get("id", "") == "ir"})
-
-static func _glow() -> ImageTexture:
-	var img := Image.create(32, 32, false, Image.FORMAT_RGBA8)
-	for y in 32:
-		for x in 32:
-			var r := Vector2(x - 15.5, y - 15.5).length() / 16.0
-			img.set_pixel(x, y, Color(1, 1, 1, clampf(1.2 - r * 2.6, 0.0, 1.0) + 0.35 * pow(clampf(1.0 - r, 0.0, 1.0), 2.0)))
-	img.generate_mipmaps()                 # seen small from far off: without them it is not drawn at all
-	return ImageTexture.create_from_image(img)
-
-static func _ring() -> ImageTexture:
-	var img := Image.create(64, 64, false, Image.FORMAT_RGBA8)
-	for y in 64:
-		for x in 64:
-			var r := Vector2(x - 31.5, y - 31.5).length() / 32.0
-			img.set_pixel(x, y, Color(1, 1, 1, clampf(1.0 - absf(r - 0.9) * 14.0, 0.0, 1.0)))
-	img.generate_mipmaps()                 # seen small from far off: without them it is not drawn at all
-	return ImageTexture.create_from_image(img)
+# ---------------------------------------------------------------- where things end
 
 ## Where a straight line from the eye ends: on the target, or on the walls, the floor or the back of the lane.
 func ends_at(from: Vector3, dir: Vector3) -> Vector3:
@@ -177,30 +149,6 @@ func ends_at(from: Vector3, dir: Vector3) -> Vector3:
 	elif dir.y > 1e-5:
 		far = minf(far, (3.2 - from.y) / dir.y)
 	return from + dir * far
-
-func _process(_delta: float) -> void:
-	var g := range_node
-	if lasers.is_empty() or g.cam == null:
-		return
-	var a := g.aim()
-	var dir := Vector3(tan(deg_to_rad(a.x)), tan(deg_to_rad(a.y)), -1.0).normalized()
-	var from := g.eye()
-	var on := ends_at(from, dir)
-	var away := from.distance_to(on)
-	for l in lasers:
-		var show: bool = g.action.is_empty() and (not l["ir"] or g.night_vision())
-		if l["id"] == "lsr_pulse_beam":
-			show = show and fmod(g._clock, 0.8) < 0.5
-		l["dot"].visible = show
-		if not show:
-			continue
-		l["dot"].position = on - dir * minf(0.02 + away * 0.002, 0.2)
-		var wide := 0.03 + away * 0.018 / g.zoom_now()
-		if l["fan"]:
-			wide = maxf(wide, away * float(g.chosen()[0].stats.get("spread", 5.0)) * g.past_range(g.chosen()[0]) * (0.001 if g.ads > 0.8 else 0.002) * 2.0 / 0.9) if not g.units.is_empty() else wide
-		l["dot"].scale = Vector3.ONE * wide
-		if l["id"] == "lsr_rainbow_laser":
-			l["mat"].albedo_color = Color.from_hsv(fmod(g._clock * 0.25, 1.0), 0.85, 1.0)
 
 # ---------------------------------------------------------------- shots
 

@@ -1925,8 +1925,8 @@
    },
    {
     "id": "novelty",
-    "type": "novelty",
-    "standard": "aux_s",
+    "type": "accessory",
+    "standard": "rail_m",
     "rule": "optional",
     "capacity": 1,
     "anchor": "slot_novelty",

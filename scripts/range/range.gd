@@ -94,6 +94,8 @@ var _flash: MeshInstance3D
 var _flash_light: OmniLight3D
 var _puffs: Array = []
 var _flash_left := 0.0
+var glow: GunLights                    # the lasers and lamps on the gun
+var _swing := Basis.IDENTITY            # how far the gun is turned away from where the sights point, while the hands are busy
 var _flash_frames := 0
 var _shadows: Array = []
 var _stuck: Node3D
@@ -210,7 +212,13 @@ func enter(from: Node) -> void:
 		_shadows.append([l, l.shadow_enabled])
 		l.shadow_enabled = false                # made for a gun on a mat, not one at arm's length
 		_lit.append([l, l.light_energy])
-	_weapon_lights()
+	glow = GunLights.new()
+	add_child(glow)
+	var nose := Vector3.ZERO
+	for i in unit_info:
+		nose = nose.max(i["muzzle"])
+	glow.gather(bench._part_nodes, gun, nose)
+	glow.set_mode(kept.get("glow", bench.glow_mode()))
 	set_lights(kept.get("lights", "Day"))
 	if not hud.touch_screen() and DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -223,6 +231,7 @@ func leave() -> void:
 		return
 	for g in _red_hot:
 		g[1].material_overlay = null
+	glow.put_out()
 	stop_drill()
 	_set_fun({})
 	set_process(false)
@@ -241,9 +250,7 @@ func leave() -> void:
 		l[0].shadow_enabled = l[1]
 	for l in _lit:
 		l[0].light_energy = l[1]
-	bench.range_kept = {"lights": lights, "target": target_kind, "distance": distance, "mode": mode if modes.size() > 1 else bench.range_kept.get("mode", ""), "cards": last_cards}
-	for l in _torches:
-		l["node"].queue_free()
+	bench.range_kept = {"lights": lights, "target": target_kind, "distance": distance, "mode": mode if modes.size() > 1 else bench.range_kept.get("mode", ""), "cards": last_cards, "glow": glow.mode}
 	left.emit()
 
 func _load_gun() -> void:
@@ -552,6 +559,7 @@ func now(i: int) -> Dictionary:
 		"hit_streak": _streak, "hit_class": "target",
 		"target_moving": target_kind == "Runner", "target_switch": target_kind in ["Plates", "Pop-ups", "Table"] and _clock - _last_hit < 1.2,
 		"charged": _charged, "light_level": LEVEL[lights], "nv": night_vision(),
+		"lamp": glow != null and glow.lit(), "ir_lamp": glow != null and glow.lit_infrared() and light_tube(), "target_marked": tricks != null and tricks.marked(),
 		"load_power": PartDB.loads.get(unit_info[i]["load"], {}).get("power", "std"), "cal_family": PartDB.calibers.get(unit_info[i]["cal"], {}).get("caliber_family", ""),
 	}
 	d.merge(_always)
@@ -597,8 +605,6 @@ func _look_ahead(delta: float, i: int) -> void:
 
 # ---------------------------------------------------------------- light and dark
 
-var _torches: Array = []               # [{"node", "energy", "ir", "strobe", "flash"}]
-
 func set_lights(l: String) -> void:
 	lights = l
 	_relight()
@@ -611,8 +617,6 @@ func _relight() -> void:
 	for g in _glow:
 		g.call(k)
 	_dim_target()
-	for t in _torches:
-		t["node"].visible = lights != "Day" and not t["flash"] and (not t["ir"] or night_vision())
 
 ## The target has a lamp of its own; at night it is nearly out.
 func _dim_target() -> void:
@@ -627,35 +631,46 @@ func _dim_target() -> void:
 func night_vision() -> bool:
 	return sight.get("tint", Color.TRANSPARENT).a > 0.0 and ads > 0.9
 
-func _night_eye() -> float:
-	return 0.55 if night_vision() else 0.0
+## A sight that makes the most of what light there is, infrared included; the others see warmth.
+func light_tube() -> bool:
+	return night_vision() and sight["tint"].g > 0.9
 
-## Lamps on the gun burn whenever it is not day.
-func _weapon_lights() -> void:
-	for key in bench._part_nodes:
-		var n: Node3D = bench._part_nodes[key]
-		var rec: Dictionary = PartDB.get_part(n.get_meta("part_id", ""))
-		var l: Dictionary = rec.get("light", {})
-		if l.is_empty():
-			continue
-		var s := SpotLight3D.new()
-		s.spot_range = float(l.get("range_m", 14.0)) * 2.2
-		s.spot_angle = clampf(float(l.get("cone_deg", 30.0)) * 0.5, 5.0, 40.0)
-		s.spot_attenuation = 0.6
-		s.spot_angle_attenuation = 0.5
-		s.light_energy = clampf(300.0 / s.spot_angle, 8.0, 40.0)
-		s.light_color = Color(1.0, 0.25, 0.18) if l.get("color", "") == "red" else Color(1.0, 0.98, 0.92)
-		gun.add_child(s)
-		var box := AABB()
-		for mi in bench._meshes_of(n):
-			var b := _on_gun(mi)
-			box = b if box.size == Vector3.ZERO else box.merge(b)
-		var nose := box.end.x                            # from behind the muzzle it would only light up the barrel
-		for i in unit_info:
-			nose = maxf(nose, i["muzzle"].x)
-		s.position = Vector3(nose + 0.02, box.get_center().y, box.get_center().z)
-		s.rotation = Vector3(0, -PI * 0.5, 0)            # a lamp shines along its -Z, the gun points along +X
-		_torches.append({"node": s, "ir": l.get("ir", false), "flash": l.has("muzzle_flash_s"), "strobe": float(l.get("strobe_hz", 0.0))})
+## How much a night sight shows of a dark hall: warmth is always there, a light tube is grainy without a lamp of its own.
+func _night_eye() -> float:
+	return 0.0 if not night_vision() else 0.55 if not light_tube() or glow.lit_infrared() else 0.34
+
+## The switch on the gun: its lasers and lamps, one after the other, or all of them off.
+func next_glow() -> void:
+	if glow.modes.is_empty():
+		return
+	glow.next_mode()
+	sfx.play("click", -8.0, 1.5)
+	_relight()
+	var ir_only: bool = glow.mode == "Infrared" or glow.mode == "On" and glow.infrared()
+	say("%s." % {"On": "Lights on", "All on": "Lasers and lights on", "Laser": "Laser on", "Light": "Light on", "Infrared": "Infrared on", "Off": "Lights off"}[glow.mode]
+		+ ("\nOnly a night sight can see it." if ir_only and not light_tube() else ""))
+
+func _shine() -> void:
+	var from := eye()
+	var a := aim()
+	var dir := Vector3(tan(deg_to_rad(a.x)), tan(deg_to_rad(a.y)), -1.0).normalized()
+	var busy := absf(_swing.get_euler().length()) > 0.01
+	var on := tricks.ends_at(from, dir)
+	var away := from.distance_to(on)
+	var ring := 0.0
+	if not units.is_empty():
+		ring = away * float(chosen()[0].stats.get("spread", 5.0)) * past_range(chosen()[0]) * (0.001 if ads > 0.8 else 0.002)
+	glow.shine(_clock, func(b: Dictionary) -> Array:
+		var end := on
+		if busy:                                  # the gun is turned away: the beam goes where it points
+			var lens: Vector3 = b["at"].global_position
+			var there := cam.global_transform.affine_inverse() * on - cam.global_transform.affine_inverse() * lens
+			end = tricks.ends_at(lens, (cam.global_basis * (_swing * there)).normalized())
+		if b["id"] == "lsr_spread_fan_laser" and b["i"] != 2:        # the others stand on the edge of the pattern
+			end += cam.global_basis.x * (b["i"] - 2) * 0.5 * maxf(ring, 0.02) + cam.global_basis.y * (0.0 if absi(b["i"] - 2) == 2 else 0.75 * maxf(ring, 0.02))
+		var gone := from.distance_to(end)
+		return [end - (end - from).normalized() * minf(0.02 + gone * 0.002, 0.2), true, 0.03 + gone * 0.018 / zoom_now()],
+		light_tube(), {"Day": 0.5, "Dusk": 0.8, "Night": 1.0}[lights], gun.visible)
 
 # ---------------------------------------------------------------- the lane
 
@@ -1433,10 +1448,7 @@ func _shot(i: int, u: GunCycle, last: bool) -> void:
 	_flash.visible = true
 	_flash_light.position = Vector3(0, 0.0, -1.0)
 	_flash_light.light_energy = (0.8 if u.suppressed else 3.0) * u.flash * minf(_heft, 1.35)
-	for t in _torches:
-		if t["flash"] and lights != "Day":
-			t["node"].visible = true
-			t["until"] = _clock + 0.4               # a string of shots makes a steady light, no flicker
+	glow.flash(_clock)
 	_flash_left = 0.045
 	_flash_frames = 3
 	if u.layout != "revolver" and u.layout != "break_action":
@@ -1613,7 +1625,7 @@ func _smoke_at(at: Vector3, big: float) -> void:
 		m.billboard_keep_scale = true
 		m.disable_fog = true
 		if _cloud == null:
-			_cloud = RangeTricks._glow()
+			_cloud = GunLights.glow()
 		m.albedo_texture = _cloud
 		mi.material_override = m
 		add_child(mi)
@@ -1833,6 +1845,7 @@ func _process(delta: float) -> void:
 	_settle(delta)
 	_place_gun(delta)
 	_move_smoke(delta)
+	_shine()
 	_show_heat()
 	if not units.is_empty():
 		var first: int = _pulled()[0]
@@ -1891,7 +1904,7 @@ func _move_targets(delta: float) -> void:
 				_close_string()
 				_junk_again = 3.5
 	if target_kind == "Runner" and not _targets.is_empty():
-		_runner_t += delta
+		_runner_t += delta * tricks.pace()
 		var t: Dictionary = _targets[0]
 		t["x"] = sin(_runner_t * 0.9) * (LANE_HALF - 0.5)
 		t["node"].position.x = t["x"]
@@ -1955,11 +1968,6 @@ func _settle(delta: float) -> void:
 	ads = move_toward(ads, want, delta * speed)
 	if night_vision() != saw:
 		_relight()
-	for t in _torches:
-		if t["flash"] and t["node"].visible and _clock > t.get("until", 0.0):
-			t["node"].visible = false
-		if t["strobe"] > 0.0 and lights != "Day":
-			t["node"].visible = fmod(_clock * minf(t["strobe"], 1.5), 1.0) < 0.6       # slow: fast flashing is dangerous for some people
 	_flash_left -= delta
 	_flash_frames -= 1
 	if _flash.visible and _flash_left <= 0.0 and _flash_frames <= 0:       # seen for two frames at least
@@ -2012,6 +2020,7 @@ func _place_gun(delta: float) -> void:
 	at += Vector3(0, kick * 0.004, kick * lerpf(0.05, 0.03, e)) * _heft
 	tilt.x += kick * lerpf(0.055, 0.012, e) * _heft * _heft
 	tilt += Vector3(sight.get("turn", Vector3.ZERO)) * e
+	var held_so := tilt
 	at += Vector3(sin(_clock * 1.3) * 0.0015, sin(_clock * 2.1) * 0.002, 0) * (1.0 - e)
 	var anim := 0.0
 	if _cycle_t >= 0.0:
@@ -2055,6 +2064,7 @@ func _place_gun(delta: float) -> void:
 		tilt += Vector3(0.25, 0.35, 0.45) * smoothstep(0.0, 1.0, _lift)
 		at += Vector3(-0.05, 0.10, -0.12) * smoothstep(0.0, 1.0, _lift)
 	rig.transform = Transform3D(Basis.from_euler(tilt), at)
+	_swing = Basis.from_euler(tilt - held_so)
 	_open_sight(ads > 0.6 and not scoped())
 	gun.visible = not ((scoped() or sight.get("gone", false)) and ads > 0.93)
 	hands.visible = gun.visible
@@ -2124,6 +2134,9 @@ func _press(id: String) -> void:
 		"clean": press_clean()
 		"lights": set_lights(LIGHTS[(LIGHTS.find(lights) + 1) % LIGHTS.size()])
 		"rest": resting = not resting
+		"glow":
+			glow.held = glow.squeezed()              # a pressure switch: for as long as the finger stays
+			next_glow()
 		"distance": next_distance()
 		"target": next_target()
 		"bench": leave()
@@ -2131,6 +2144,7 @@ func _press(id: String) -> void:
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
 		release_fire(true)
+		glow.held = false
 		_burst_left = 0
 		_touches.clear()
 
@@ -2150,6 +2164,8 @@ func _input(ev: InputEvent) -> void:
 				_press("ammo")
 			if _touches.get(ev.index, "") == "fire":
 				release_fire()
+			elif _touches.get(ev.index, "") == "glow":
+				glow.held = false
 			_touches.erase(ev.index)
 		get_viewport().set_input_as_handled()
 	elif ev is InputEventScreenDrag:
@@ -2167,6 +2183,7 @@ func _input(ev: InputEvent) -> void:
 		if ev.button_index == MOUSE_BUTTON_LEFT:
 			if not ev.pressed:
 				release_fire()
+				glow.held = false
 			elif z != "":
 				_press(z)
 			else:
@@ -2177,6 +2194,8 @@ func _input(ev: InputEvent) -> void:
 		if ev.keycode == KEY_SPACE:
 			if ev.pressed: press_fire()
 			else: release_fire()
+		elif ev.keycode == KEY_E and not ev.pressed:
+			glow.held = false
 		elif ev.pressed:
 			match ev.keycode:
 				KEY_R: _press("reload")
@@ -2190,6 +2209,7 @@ func _input(ev: InputEvent) -> void:
 				KEY_Z: _press("rest")
 				KEY_N: _press("ammo")
 				KEY_U: _press("fun")
+				KEY_E: _press("glow")
 				KEY_G: _press("stop" if drill != null else "drills")
 				KEY_ENTER, KEY_KP_ENTER:
 					if drill != null and drill.phase == "done":

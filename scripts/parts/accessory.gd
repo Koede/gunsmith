@@ -30,6 +30,7 @@ static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
 			b.mb("rubber").add_cyl(0.0090, -0.058, -0.046, Transform3D(Basis.IDENTITY, Vector3(0, yc, 0)), 0.0016, 28)
 			b.mb("rubber").add_box(Vector3(0.016, 0.0062, 0.0074), 0.0026, Transform3D(Basis.IDENTITY, Vector3(0.002, yc + 0.0128, 0)))
 			b.mb("alu").add_box(Vector3(0.024, 0.0100, 0.0200), 0.003, Transform3D(Basis.IDENTITY, Vector3(-0.004, 0.0105, 0)))
+			b.anchor("lamp_0", Transform3D(Basis.from_scale(Vector3.ONE * 0.013), Vector3(0.058, yc, 0)))
 		"laser":
 			_clamp(b, -0.020, 0.020)
 			var yc2 := 0.0160
@@ -39,6 +40,8 @@ static func build(variant: String, b: ModelBuilder, p: Dictionary) -> void:
 			b.mb("emissive_red").add_sphere(0.0021, Transform3D(Basis.IDENTITY, Vector3(0.0314, 0.0215, -0.0060)), 10)
 			b.mb("hole").add_cyl(0.0058, 0.0, 0.0010, Transform3D(Basis.IDENTITY, Vector3(0.0304, 0.0215, 0.0060)), 0.0003, 24)
 			b.mb("lens_coat").add_cyl(0.0046, 0.0, 0.0010, Transform3D(Basis.IDENTITY, Vector3(0.0314, 0.0215, 0.0060)), 0.0003, 24)
+			b.anchor("beam_0", Transform3D(Basis.from_scale(Vector3.ONE * 0.002), Vector3(0.0335, 0.0215, -0.0060)))
+			b.anchor("irlamp_0", Transform3D(Basis.from_scale(Vector3.ONE * 0.0046), Vector3(0.0330, 0.0215, 0.0060)))
 			steel.add_cyl(0.0025, 0.0, 0.0026, Kit.along_y(Vector3(0.012, 0.0310, 0.0)), 0.0005, 14)
 			steel.add_cyl(0.0025, 0.0, 0.0026, Kit.along_z(Vector3(0.012, 0.0215, 0.0118)), 0.0005, 14)
 			b.mb("rubber").add_box(Vector3(0.0165, 0.0075, 0.0058), 0.0025, Transform3D(Basis.IDENTITY, Vector3(-0.018, 0.0318, 0.0)))

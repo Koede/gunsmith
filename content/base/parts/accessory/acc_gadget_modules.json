@@ -31,7 +31,9 @@
    "standard": "rail_m",
    "also_fits": [],
    "roles": [
-    "rail_side"
+    "rail_side",
+    "rail_under",
+    "light_socket"
    ]
   },
   "mass_kg": 0.1,
@@ -78,7 +80,9 @@
    "standard": "rail_m",
    "also_fits": [],
    "roles": [
-    "rail_side"
+    "rail_side",
+    "rail_under",
+    "light_socket"
    ]
   },
   "mass_kg": 0.1,
@@ -169,7 +173,9 @@
    "standard": "rail_m",
    "also_fits": [],
    "roles": [
-    "rail_side"
+    "rail_side",
+    "rail_under",
+    "light_socket"
    ]
   },
   "mass_kg": 0.1,
@@ -228,7 +234,9 @@
    "standard": "rail_m",
    "also_fits": [],
    "roles": [
-    "rail_under"
+    "rail_side",
+    "rail_under",
+    "light_socket"
    ]
   },
   "mass_kg": 0.125,
@@ -276,7 +284,9 @@
    "standard": "rail_m",
    "also_fits": [],
    "roles": [
-    "rail_side"
+    "rail_side",
+    "rail_under",
+    "light_socket"
    ]
   },
   "mass_kg": 0.1,
@@ -314,7 +324,9 @@
    "standard": "rail_m",
    "also_fits": [],
    "roles": [
-    "rail_side"
+    "rail_side",
+    "rail_under",
+    "light_socket"
    ]
   },
   "mass_kg": 0.1,

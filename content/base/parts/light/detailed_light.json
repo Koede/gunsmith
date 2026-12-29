@@ -3,7 +3,18 @@
   "id": "lgt_beacon_lamp",
   "name": "Beacon Weapon Light",
   "desc": "Rail light with a pressure switch.",
-  "modifiers": [],
+  "modifiers": [
+   {
+    "stat": "spread",
+    "op": "mul_pct",
+    "value": -7,
+    "label": "Beacon Weapon Light",
+    "state": {
+     "light_level": "dim",
+     "lamp": true
+    }
+   }
+  ],
   "light": {
    "range_m": 30,
    "cone_deg": 14
