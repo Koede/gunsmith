@@ -91,3 +91,11 @@ bench; the model is lent, not copied.
 - **Table** (`junk.gd`): cans, bottles, melons, a crate and a keg as rigid bodies, frozen until the first hit. Broken pieces are
   only drawn, not simulated, to keep phones fast.
 - Not there yet: wear, wind and drop, moving about, drills.
+
+## Makers
+
+Five houses from the handoff (feature 15, rule 16): Halvorn Works, Kestrel-Vane, Ombra, Vanta and Halo Forge. Four parts of one
+house on a gun bring a small bonus, six a second one (the handoff has three and five; most quick-filled guns had three by chance), and a part from each of the five another. `tools/assign_makers.py` gives
+each part the house whose trade its numbers suit best, at most 13% of a category for each house; about half the parts have no
+name. Rerun it after adding parts (`tools/check.gd` complains about ids that are gone). The handoff's penalty for mixing brands
+is left out: quick-filled guns are a mix, and a sandbox should not punish that.

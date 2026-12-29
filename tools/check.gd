@@ -143,6 +143,10 @@ func _init() -> void:
 			else:
 				tris += int(node.get_meta("tris"))
 			node.free()
+	for id in PartDB._made_by:
+		if not PartDB.parts.has(id) or not PartDB.makers.has(PartDB._made_by[id]):
+			print("ERROR makers.json: ", id, " is no part or its maker is unknown; run tools/assign_makers.py")
+			errors += 1
 	print("detailed parts %s" % str(detailed))
 	var left := PartDB.parts.keys().filter(func(id): return not PartDB.has_model(id))
 	print("parts %d (detailed %d, drawn %d, borrowing a detailed model %d, still placeholders %d)  calibers %d  loads %d  errors %d  warnings %d" % [PartDB.parts.size(), detailed.values().reduce(func(a, b): return a + b, 0), PartDB.models.size(), PartDB.shared_models.size(), left.size(), PartDB.calibers.size(), PartDB.loads.size(), errors, warns])

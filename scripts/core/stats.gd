@@ -143,6 +143,30 @@ static func mods_of(node: Dictionary) -> Array:
 	var set_mods: Array = Build.setting_of(node).get("modifiers", [])
 	return out if set_mods.is_empty() else out + set_mods
 
+const HELD := ["handling", "steadiness"]          # worked out for the whole gun, not for each barrel
+
+## Parts of one house help each other (handoff feature 15, rule 16): {"count": {house: n}, "modifiers": [...], "variety": bool,
+## "tiers": [[house, index], ...]}.
+static func makers_of(build: Build, off: Dictionary) -> Dictionary:
+	var count := {}
+	for n in build.all_nodes():
+		var h: String = PartDB.get_part(n["id"]).get("maker", "")
+		if h != "" and not off.has(n["uid"]):
+			count[h] = count.get(h, 0) + 1
+	var mods := []
+	var tiers := []                        # [house, which tier] for each one reached
+	for h in count:
+		for i in PartDB.makers[h]["tiers"].size():
+			var t: Dictionary = PartDB.makers[h]["tiers"][i]
+			if count[h] >= int(t["count"]):
+				mods.append_array(t["modifiers"])
+				tiers.append([h, i])
+	var all: bool = count.size() >= int(PartDB.variety["makers"])
+	if all:
+		mods.append_array(PartDB.variety["modifiers"])
+		tiers.append(["variety", 0])
+	return {"count": count, "modifiers": mods, "variety": all, "tiers": tiers}
+
 ## Full computation. Returns {build:{stat:value}, units:[{id, caliber, stats, state}], conditional: n, idle: n}.
 ## `build` holds "_dormant": true when no unit can fire. Refused parts keep their weight and count for nothing else.
 static func compute(build: Build) -> Dictionary:
@@ -189,6 +213,8 @@ static func compute(build: Build) -> Dictionary:
 				else:
 					list.append({"m": m, "kind": kind})
 		applies[n["uid"]] = list
+	out["makers"] = makers_of(build, off)
+	var house_mods: Array = out["makers"]["modifiers"].map(func(m): return {"m": m, "kind": "part"})
 	var any_unit := false
 	var hand_ammo: Array = []
 	for i in units.size():
@@ -216,6 +242,13 @@ static func compute(build: Build) -> Dictionary:
 				if not by_stat.has(st):
 					by_stat[st] = []
 				by_stat[st].append(e)
+		for e in house_mods:                           # what matching makers bring, once for the gun
+			var hs: String = e["m"]["stat"]
+			if hs in HELD:
+				continue
+			if not by_stat.has(hs):
+				by_stat[hs] = []
+			by_stat[hs].append({"m": e["m"], "kind": e["kind"], "share": live_units} if hs in SUMMED and live_units > 1 else e)
 		var us := {}
 		for stat in ub:
 			us[stat] = ub[stat]
@@ -264,6 +297,8 @@ static func compute(build: Build) -> Dictionary:
 			elif e["m"]["stat"] == "steadiness":
 				stb_mods.append(e)
 	hand_mods.append_array(hand_ammo)
+	hand_mods.append_array(house_mods.filter(func(e): return e["m"]["stat"] == "handling"))
+	stb_mods.append_array(house_mods.filter(func(e): return e["m"]["stat"] == "steadiness"))
 	var wref: float = float(rrec.get("weight_ref", 3.0))
 	var hnd := fold(float(base.get("handling", 70)), hand_mods, "handling") - 5.0 * maxf(0.0, weight - wref)
 	hnd *= 1.0 - 0.10 * maxi(0, units.size() - Validator.unit_limit(build))

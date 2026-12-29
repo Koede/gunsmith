@@ -56,6 +56,9 @@ static func part(c: Control, id: String, title: String, number: String, state: i
 		c.draw_circle(at, 9, YELLOW, true, -1.0, true)
 		c.draw_line(at + Vector2(0, -5), at + Vector2(0, 1.5), Color.BLACK, 2.2)
 		c.draw_circle(at + Vector2(0, 4.8), 1.4, Color.BLACK)
+	var house: String = PartDB.get_part(id).get("maker", "")
+	if house != "":                         # a stripe in the maker's colour under the picture
+		c.draw_rect(Rect2(6, ph - 1, c.size.x - 12, 2.5), Color(PartDB.makers[house]["color"], 0.35 if state == BLOCKED else 0.95))
 	_text(c, title, Vector2(6, ph + 3), c.size.x - 12, 13, Color(0.55, 0.57, 0.6) if state == BLOCKED else Color(0.94, 0.95, 0.97), 2)
 	if current:
 		c.draw_style_box(_box(Color.TRANSPARENT, CYAN, 2), r)
@@ -214,8 +217,10 @@ static func slot_row(c: Control, id: String, title: String, required: bool, curr
 	if current:
 		c.draw_style_box(_box(Color.TRANSPARENT, CYAN, 2), Rect2(x - 6.0, 0, c.size.x - x + 6.0, c.size.y))
 
-static func chip(c: Control, title: String, current: bool, square := false) -> void:
+static func chip(c: Control, title: String, current: bool, square := false, stripe := Color.TRANSPARENT) -> void:
 	c.draw_style_box(_box(Color(0.20, 0.55, 0.68) if current else CARD, Color.TRANSPARENT, 0, 6 if square else 16), Rect2(0, 2, c.size.x, c.size.y - 4))
+	if stripe.a > 0.0:                      # the same colour as under the cards
+		c.draw_rect(Rect2(14, c.size.y - 7, c.size.x - 28, 2.5), stripe)
 	_text(c, title, Vector2(0, c.size.y * 0.5 - 10), c.size.x, 14, Color.WHITE if current else Color(0.82, 0.85, 0.89), 1, true)
 
 static func chip_width(title: String) -> float:

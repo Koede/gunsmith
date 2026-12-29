@@ -479,7 +479,7 @@ func _make_parts_page() -> void:
 	chip_row = TouchList.new()
 	chip_row.sideways = true
 	chip_row.custom_minimum_size.y = 36
-	chip_row.painter = func(c, i): PartCards.chip(c, _chips[i]["text"], _chips[i]["key"] == _filter)
+	chip_row.painter = func(c, i): PartCards.chip(c, _chips[i]["text"], _chips[i]["key"] == _filter, false, _chips[i].get("stripe", Color.TRANSPARENT))
 	chip_row.tapped.connect(func(i): set_filter(_chips[i]["key"]))
 	v.add_child(chip_row)
 	setting_row = TouchList.new()
@@ -1397,7 +1397,7 @@ func _refresh_candidates() -> void:
 					state = PartCards.WARN
 					why = "\n".join(r["warnings"])
 			_rows.append({"id": pid, "name": rec["name"], "state": state, "why": why, "number": PartCards.key_number(rec),
-				"family": PartCards.family_label(rec), "model": PartDB.has_model(pid),
+				"family": PartCards.family_label(rec), "maker": rec.get("maker", ""), "model": PartDB.has_model(pid),
 				"current": not sel["node"].is_empty() and sel["node"]["id"] == pid})
 		_rows.sort_custom(func(a, b): return a["state"] < b["state"] or (a["state"] == b["state"] and a["name"] < b["name"]))
 		for r in _rows:
@@ -1430,6 +1430,10 @@ func _refresh_chips() -> void:
 			names.sort()
 		for f in names:
 			_chips.append({"key": "f:" + f, "text": "%s %d" % [f, fam[f]]})
+	for h in PartDB.makers:
+		var made := _rows.filter(func(r): return r.get("maker", "") == h).size()
+		if made > 0 and made < _rows.size():
+			_chips.append({"key": "m:" + h, "text": "%s %d" % [PartDB.makers[h]["name"], made], "stripe": Color(PartDB.makers[h]["color"])})
 	if not _chips.any(func(c): return c["key"] == _filter):
 		_filter = "all"
 	chip_row.widths = _chips.map(func(c): return PartCards.chip_width(c["text"]))
@@ -1446,7 +1450,7 @@ func _show_rows(jump: bool) -> void:
 			"all": return true
 			"fits": return r["state"] != PartCards.BLOCKED
 			"model": return r["model"]
-		return "f:" + r["family"] == _filter)
+		return "f:" + r["family"] == _filter or "m:" + r.get("maker", "") == _filter)
 	part_grid.set_items(_shown.size(), jump)
 	if jump and not _shown.is_empty() and _shown[0].get("family", "") == "Rounds":
 		return                      # the rounds come first; the load further down can wait
@@ -1486,6 +1490,8 @@ func _on_card(i: int) -> void:
 		text += "\n[color=#fc3]%s[/color]" % r["why"].replace("\n", " ")
 	elif change == "":
 		text += "\n" + String(PartDB.get_part(pid).get("desc", ""))
+	if made_bonus != "":
+		text += made_bonus
 	_say(text + _came_off(shelved))
 
 func _describe(pid: String, lead: String) -> String:
@@ -1519,7 +1525,10 @@ func _came_off(before: int) -> String:
 	var names := build.stash.slice(before).map(func(e): return PartDB.get_part(e["node"]["id"]).get("name", ""))
 	return "\n[color=#fc3]Came off: %s%s[/color]" % [", ".join(names.slice(0, 3)), " and %d more" % (names.size() - 3) if names.size() > 3 else ""]
 
+var made_bonus := ""                   # what the last part completed, for the note under the gun
+
 func install_part(pid: String) -> bool:
+	made_bonus = ""
 	var sel := _slot_of_selection()
 	if sel.is_empty() or sel["offer"].is_empty():
 		# swapping the root receiver: keep the compatible children
@@ -1534,8 +1543,15 @@ func install_part(pid: String) -> bool:
 		_refresh_info(pid)
 		return false
 	var key: String = selected_path[selected_path.size() - 1]
+	var had: Array = Stats.makers_of(build, Validator.not_counted(build))["tiers"]
 	build.install(sel["parent"], key, pid)
 	_rebuild()
+	var has: Array = Stats.makers_of(build, Validator.not_counted(build))["tiers"]
+	for row in [["#7d7", "bonus", has.filter(func(t): return not t in had)], ["#fc3", "bonus lost", had.filter(func(t): return not t in has)]]:
+		for t in row[2]:
+			var house: Dictionary = PartDB.makers.get(t[0], PartDB.variety)
+			var mods: Array = PartDB.variety["modifiers"] if t[0] == "variety" else house["tiers"][t[1]]["modifiers"]
+			made_bonus += "\n[color=%s]%s %s: %s[/color]" % [row[0], house["name"], row[1], ", ".join(mods.map(func(m): return Words.modifier(m)))]
 	return true
 
 func _on_remove() -> void:
@@ -1584,6 +1600,9 @@ func _part_text(pid: String) -> String:
 	var rec := PartDB.get_part(pid)
 	var t := "[b]%s[/b]\n[color=#9aa]%s  ·  %s[/color]\n" % [rec["name"], Words.plain(String(rec["category"])), RARITY[clampi(int(rec.get("rarity", 0)), 0, 3)]]
 	t += "Weight %s kg   Price %d   Complexity %d\n" % [Words.number(rec.get("mass_kg", 0.0)), rec.get("price", 0), rec.get("complexity", 0)]
+	if rec.has("maker"):
+		var house: Dictionary = PartDB.makers[rec["maker"]]
+		t += "[color=#%s]%s[/color]  %s\n" % [house["color"], house["name"], house["desc"]]
 	if rec.get("desc", "") != "":
 		t += "[i]%s[/i]\n" % rec["desc"]
 	var cals := PartDB.accepted_calibers(rec)
@@ -1637,10 +1656,33 @@ func _fit_text(sel: Dictionary, pid: String) -> String:
 		t += "\n[color=#fc3]%s[/color]\n" % w
 	return t
 
+## Which houses are on the gun, what that brings, and what one more part would bring.
+func _makers_text(m: Dictionary) -> String:
+	var count: Dictionary = m.get("count", {})
+	if count.is_empty():
+		return ""
+	var t := "\n[b]Makers[/b]\n"
+	var houses := count.keys()
+	houses.sort_custom(func(a, b): return count[a] > count[b] or count[a] == count[b] and a < b)
+	for h in houses:
+		var house: Dictionary = PartDB.makers[h]
+		t += "[color=#%s]%s[/color]  %d part%s\n" % [house["color"], house["name"], count[h], "" if count[h] == 1 else "s"]
+		for tier in house["tiers"]:
+			var what := ", ".join(tier["modifiers"].map(func(x): return Words.modifier(x)))
+			if count[h] >= int(tier["count"]):
+				t += "  [color=#7d7]%s[/color]\n" % what
+			else:
+				t += "  [color=#9aa]%d more: %s[/color]\n" % [int(tier["count"]) - count[h], what]
+				break
+	var v := ", ".join(PartDB.variety["modifiers"].map(func(x): return Words.modifier(x)))
+	t += "  [color=#7d7]All five makers: %s[/color]\n" % v if m["variety"] else "[color=#9aa]A part from each of the five: %s[/color]\n" % v
+	return t
+
 ## Every number of the whole gun.
 func _gun_text() -> String:
-	var st: Dictionary = Stats.compute(build)["build"]
-	var t := "\n[b]The whole gun[/b]\n[table=2]"
+	var all := Stats.compute(build)
+	var st: Dictionary = all["build"]
+	var t := _makers_text(all.get("makers", {})) + "\n[b]The whole gun[/b]\n[table=2]"
 	for k in Words.STATS:
 		if st.has(k):
 			t += "[cell]%s   [/cell][cell]%s[/cell]" % [Words.stat(k), "-" if st.has("_dormant") and not k in ["weight", "price", "complexity", "handling", "steadiness"] else Words.value(k, st[k])]
