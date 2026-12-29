@@ -48,9 +48,7 @@ static func part(c: Control, id: String, title: String, number: String, state: i
 	var pic := Rect2(4, 4, c.size.x - 8, ph - 4)
 	PartPicture.draw(c, id, pic, 0.42 if state == BLOCKED else 1.0)
 	if number != "":
-		var w := ThemeDB.fallback_font.get_string_size(number, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
-		c.draw_rect(Rect2(pic.position.x, pic.end.y - 16, w + 8, 16), Color(0.05, 0.06, 0.08, 0.8))
-		c.draw_string(ThemeDB.fallback_font, Vector2(pic.position.x + 4, pic.end.y - 4), number, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0.9, 0.95, 1.0))
+		_mark(c, pic, number)
 	var at := pic.position + Vector2(12, 12)
 	if state == BLOCKED:
 		c.draw_circle(at, 9, Color(0.05, 0.06, 0.08), true, -1.0, true)
@@ -63,6 +61,26 @@ static func part(c: Control, id: String, title: String, number: String, state: i
 	_text(c, title, Vector2(6, ph + 3), c.size.x - 12, 13, Color(0.55, 0.57, 0.6) if state == BLOCKED else Color(0.94, 0.95, 0.97), 2)
 	if current:
 		c.draw_style_box(_box(Color.TRANSPARENT, CYAN, 2), r)
+
+## Card of a saved build, with the photo taken when it was saved.
+static func build(c: Control, photo: Texture2D, title: String, mark: String, current: bool) -> void:
+	var r := Rect2(Vector2.ZERO, c.size)
+	c.draw_style_box(_box(Color(0.12, 0.27, 0.34) if current else CARD), r)
+	var pic := Rect2(4, 4, c.size.x - 8, c.size.y - 44.0)
+	c.draw_rect(pic, PartPicture.BG_MODEL)
+	if photo != null:
+		var k := minf(pic.size.x / photo.get_width(), pic.size.y / photo.get_height())
+		var size := photo.get_size() * k
+		c.draw_texture_rect(photo, Rect2(pic.get_center() - size * 0.5, size), false)
+	_mark(c, pic, mark)
+	_text(c, title, Vector2(6, c.size.y - 37.0), c.size.x - 12, 13, Color(0.94, 0.95, 0.97), 2)
+	if current:
+		c.draw_style_box(_box(Color.TRANSPARENT, CYAN, 2), r)
+
+static func _mark(c: Control, pic: Rect2, text: String) -> void:
+	var w := ThemeDB.fallback_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+	c.draw_rect(Rect2(pic.position.x, pic.end.y - 16, w + 8, 16), Color(0.05, 0.06, 0.08, 0.8))
+	c.draw_string(ThemeDB.fallback_font, Vector2(pic.position.x + 4, pic.end.y - 4), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0.9, 0.95, 1.0))
 
 ## Slot tile: what sits in the slot, or a plus sign (amber when the gun needs something there).
 static func slot(c: Control, id: String, title: String, required: bool, current: bool) -> void:

@@ -88,11 +88,14 @@ var _listed_path: Array = ["__none__"]
 var _cand_ids: Array = []
 var _preset_index := 0
 var _undo_stack: Array = []
+var keep_bench := false                 # write the gun on the bench down after every change, and start with it next time
+var _bench_dirty := 0.0
+var _delete_btn: Button
+var _photos := {}                       # own build id -> texture
 
 func _ready() -> void:
 	PartDB.ensure_loaded()
 	Mats.load_finishes()
-	_load_presets()
 	_make_environment()
 	model_root = Node3D.new()
 	add_child(model_root)
@@ -101,7 +104,13 @@ func _ready() -> void:
 	_build_ui()
 	var args := _parse_args()
 	var preset_id: String = args.get("preset", "carbine")
+	keep_bench = DisplayServer.get_name() != "headless" and not args.has("shot")
 	_apply_preset(preset_id)
+	if keep_bench and not args.has("preset"):
+		var left := Saves.load_bench()
+		if not left.is_empty():
+			build = left["build"]
+			_set_preset(left["base"])
 	if args.has("finish"):
 		_set_all_finish(args["finish"])
 	if args.has("catalog"):
@@ -158,9 +167,9 @@ func _parse_args() -> Dictionary:
 	return out
 
 func _load_presets() -> void:
-	# Finished example builds first, then one entry per receiver, grouped by class. Picking a receiver seats its unit
+	# The player's own builds first, then the finished examples, then one entry per receiver, grouped by class. Picking a receiver seats its unit
 	# bundle and fills the gun.
-	presets = []
+	presets = Saves.list().map(func(b): return {"id": "own:" + b["id"], "name": b["name"], "own": b["id"]})
 	for p in JSON.parse_string(FileAccess.get_file_as_string(PartDB.CONTENT + "/data/presets.json")):
 		presets.append({"id": p["id"], "name": String(p["name"]), "tree": p["tree"]})
 	var rows := []
@@ -334,10 +343,9 @@ func _build_ui() -> void:
 	preset_opt.fit_to_longest_item = false
 	preset_opt.clip_text = true
 	preset_opt.allow_reselect = true          # picking the build you are on starts it over
-	for p in presets:
-		preset_opt.add_item(p["name"])
 	preset_opt.item_selected.connect(open_preset)
 	_left_box.add_child(preset_opt)
+	_fill_presets()
 	_right_panel = PanelContainer.new()
 	_right_panel.theme = theme
 	_right_panel.add_theme_stylebox_override("panel", side)
@@ -471,16 +479,127 @@ func _make_slots_page() -> void:
 	_pages["Slots"] = slot_list
 
 func _make_builds_page() -> void:
+	var v := VBoxContainer.new()
+	_pages["Builds"] = v
+	var row := HBoxContainer.new()
+	v.add_child(row)
+	_delete_btn = _button("Delete", _on_delete_build)
+	for b in [_button("Save", save_build), _button("Copy code", _on_copy_code), _button("Use code", _on_use_code), _delete_btn]:
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.add_theme_font_size_override("font_size", 14)
+		row.add_child(b)
 	build_grid = TouchList.new()
+	build_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	build_grid.painter = func(c, i):
 		var p: Dictionary = presets[i]
+		if p.has("own"):
+			if not _photos.has(p["own"]):
+				_photos[p["own"]] = Saves.photo_of(p["own"])
+			PartCards.build(c, _photos[p["own"]], p["name"], "Mine", i == _preset_index)
+			return
 		var rid: String = p["tree"]["id"] if p.has("tree") else p["id"]
 		if PartPicture.render_id("preset:" + p["id"]) != "":
 			rid = "preset:" + p["id"]
 		PartCards.part(c, rid, p["name"], "Example" if p.has("tree") else PartCards.family_label(PartDB.get_part(p["id"])), PartCards.OK, i == _preset_index)
 	build_grid.tapped.connect(open_preset)
+	v.add_child(build_grid)
+
+## The list of builds changed: show it, still on the build that is open.
+func _fill_presets(open_id := "") -> void:
+	var id: String = open_id if open_id != "" else _open_build().get("id", "")
+	_load_presets()
+	preset_opt.clear()
+	for p in presets:
+		preset_opt.add_item(p["name"])
+	_set_preset(id)
+
+## The entry the gun on the bench came from, or {} when it came from none (a code, a deleted build).
+func _open_build() -> Dictionary:
+	return presets[_preset_index] if _preset_index >= 0 and _preset_index < presets.size() else {}
+
+func _set_preset(id: String) -> void:
+	_preset_index = -1
+	for i in presets.size():
+		if presets[i]["id"] == id:
+			_preset_index = i
+	preset_opt.select(_preset_index)
+	if _preset_index < 0:
+		preset_opt.text = "Unsaved build"
 	build_grid.set_items(presets.size())
-	_pages["Builds"] = build_grid
+	_delete_btn.text = "Delete"
+	_delete_btn.disabled = not _open_build().has("own")
+
+## Save the gun on the bench: over the open build when that is one of the player's own, else as a new one.
+func save_build() -> void:
+	var open := _open_build()
+	var name: String = open["name"] if open.has("own") else Saves.fresh_name(PartDB.get_part(build.root["id"])["name"])
+	var id := Saves.save(build, name, open.get("own", ""), _photo())
+	if id == "":
+		_say("[b]Not saved[/b]\nThis device does not let the game keep files.")
+		return
+	_photos.erase(id)
+	_fill_presets("own:" + id)
+	build_grid.reveal(_preset_index)
+	_say("[b]Saved as %s[/b]\n%s" % [name, "Your build is up to date." if open.has("own") else "It is the first card under Builds."])
+
+## A picture of the gun as it stands, for the card.
+func _photo() -> Image:
+	if DisplayServer.get_name() == "headless":
+		return null
+	var img := get_viewport().get_texture().get_image()
+	var k := img.get_width() / _logical_size().x
+	var box := Rect2()
+	var whole := _build_box()
+	for i in 8:
+		var q := cam.unproject_position(whole.get_endpoint(i))
+		box = Rect2(q, Vector2.ZERO) if i == 0 else box.expand(q)
+	box = box.grow(8.0).intersection(_free)
+	if box.size.x < 20.0 or box.size.y < 20.0:
+		return null
+	img = img.get_region(Rect2i(Rect2(box.position * k, box.size * k)))
+	var f := minf(264.0 / img.get_width(), 160.0 / img.get_height())
+	img.resize(maxi(1, int(img.get_width() * f)), maxi(1, int(img.get_height() * f)), Image.INTERPOLATE_LANCZOS)
+	return img
+
+func _on_delete_build() -> void:
+	var open := _open_build()
+	if not open.has("own"):
+		return
+	if _delete_btn.text == "Delete":
+		_delete_btn.text = "Sure?"           # a second tap deletes; anything else puts the button back
+		_say("[b]Delete %s?[/b]\nTap Sure to delete the saved build. The gun stays on the bench." % open["name"])
+		return
+	Saves.erase(open["own"])
+	_fill_presets("none")
+	_say("[b]%s deleted[/b]\nIt is still on the bench. Save keeps it." % open["name"])
+
+func _on_copy_code() -> void:
+	var code := Saves.to_code(build)
+	DisplayServer.clipboard_set(code)
+	_say("[b]Code copied[/b]\nPaste it anywhere. Use code turns it back into this gun.")
+
+func _on_use_code() -> void:
+	var text := ""
+	if OS.has_feature("web"):               # a browser hands over the clipboard only through its own box
+		var got = JavaScriptBridge.eval("(function(){try{return window.prompt('Paste a build code')||''}catch(e){return ''}})()", true)
+		text = got if got is String else ""
+	else:
+		text = DisplayServer.clipboard_get()
+	use_code(text)
+
+func use_code(text: String) -> bool:
+	var b := Saves.from_code(text)
+	if b == null:
+		_say("[b]No build code found[/b]\nCopy a code that starts with GS1 first.")
+		return false
+	_remember()
+	build = b
+	_set_preset("none")
+	selected_path = []
+	_rebuild()
+	_frame_build()
+	_say("[b]%s[/b]\nBuilt from the code." % PartDB.get_part(build.root["id"])["name"])
+	return true
 
 func _make_options_page() -> void:
 	var sc := ScrollContainer.new()
@@ -691,7 +810,7 @@ func _add_check(parent: Control, text: String, val: bool, cb: Callable) -> void:
 # --- undo ---------------------------------------------------------------------------------
 
 func _remember() -> void:
-	_undo_stack.append({"stash": build.stash.map(func(e): return {"tree": build.to_dict(e["node"]), "reason": e["reason"], "path": e.get("path", [])}), "tree": build.to_dict(), "finish": build.default_finish, "path": selected_path, "preset": _preset_index})
+	_undo_stack.append({"stash": build.stash.map(func(e): return {"tree": build.to_dict(e["node"]), "reason": e["reason"], "path": e.get("path", [])}), "tree": build.to_dict(), "finish": build.default_finish, "path": selected_path, "preset": _open_build().get("id", "")})
 	if _undo_stack.size() > 40:
 		_undo_stack.pop_front()
 
@@ -704,9 +823,7 @@ func undo() -> void:
 	build.stash = u["stash"].map(func(e): return {"node": build.from_dict(e["tree"]), "reason": e["reason"], "path": e["path"]})
 	build.default_finish = u["finish"]
 	selected_path = u["path"]
-	_preset_index = u["preset"]
-	preset_opt.select(_preset_index)
-	build_grid.redraw_all()
+	_set_preset(u["preset"])
 	_rebuild()
 	_say("[b]Undone[/b]")
 
@@ -715,7 +832,6 @@ func open_preset(i: int) -> void:
 	_apply_preset(presets[i]["id"])
 	_rebuild()
 	_frame_build()
-	build_grid.redraw_all()
 	_say("[b]%s[/b]\nPick a slot, or tap a part of the gun." % presets[i]["name"])
 
 func _say(text: String) -> void:
@@ -728,7 +844,14 @@ func _apply_preset(preset_id: String) -> void:
 	for i in presets.size():
 		if presets[i]["id"] == preset_id:
 			var fin := build.default_finish
-			if presets[i].has("tree"):
+			if presets[i].has("own"):
+				var own := Saves.load_build(presets[i]["own"])
+				if own == null:
+					_say("[b]%s[/b]\nThis saved build cannot be read." % presets[i]["name"])
+					return
+				build = own
+				fin = own.default_finish
+			elif presets[i].has("tree"):
 				build = Build.new()
 				build.root = build.from_dict(presets[i]["tree"])
 			else:
@@ -736,9 +859,7 @@ func _apply_preset(preset_id: String) -> void:
 				Autofill.fill(build)
 			build.default_finish = fin
 			selected_path = []
-			_preset_index = i
-			if preset_opt:
-				preset_opt.select(i)
+			_set_preset(preset_id)
 			return
 
 func _on_finish(i: int) -> void:
@@ -837,6 +958,7 @@ func _rebuild(full: bool = true) -> void:
 	_sync_finish()
 	_sync_buttons()
 	_trim_caches()
+	_bench_dirty = 0.6
 
 func _place(node: Dictionary, parent: Node3D, path: Array, local_xf: Transform3D, parent_tpl: Node3D = null) -> void:
 	var rec := PartDB.get_part(node["id"])
@@ -1636,6 +1758,10 @@ func _process(delta: float) -> void:
 	var off := (_view_centre() - vs * 0.5) * per_px
 	cam.h_offset = -off.x
 	cam.v_offset = off.y
+	if _bench_dirty > 0.0:
+		_bench_dirty -= delta
+		if _bench_dirty <= 0.0 and keep_bench:
+			Saves.save_bench(build, _open_build().get("id", ""))
 	if animate:
 		anim_t = fmod(anim_t + delta * 0.6, 1.0)
 	_apply_animation()

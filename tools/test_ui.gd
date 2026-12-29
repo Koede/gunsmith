@@ -251,6 +251,63 @@ func _phone(bench: Node) -> void:
 				break
 	_check(cut.is_empty(), "no gun runs off its half of the screen %s" % [cut])
 
+## Save, change, open, delete; the bench comes back; codes. In a folder of its own, so a player's builds are never touched.
+func _saves(bench: Node) -> void:
+	Saves.dir = "user://test_builds/"
+	Saves.bench_file = "user://test_bench.json"
+	for b in Saves.list():
+		Saves.erase(b["id"])
+	bench._apply_preset("marksman")
+	bench._rebuild()
+	var gun := JSON.stringify(bench.build.to_dict())
+	bench.save_build()
+	_check(Saves.list().size() == 1 and bench._open_build().has("own"), "Save makes a build of your own")
+	bench.selected_path = ["grip"]
+	bench._on_remove()
+	bench.save_build()
+	_check(Saves.list().size() == 1 and not Saves.load_build(Saves.list()[0]["id"]).root["children"].has("grip"), "saving again updates it")
+	bench.undo()
+	bench.save_build()
+	bench.open_preset(5)
+	bench.save_build()
+	_check(Saves.list().size() == 2, "a changed example is saved as a new build")
+	bench.open_preset(1)
+	_check(JSON.stringify(bench.build.to_dict()) == gun, "a saved build opens as it was")
+	bench._on_delete_build()
+	_check(Saves.list().size() == 2, "one tap on Delete only asks")
+	bench._on_delete_build()
+	_check(Saves.list().size() == 1 and bench._open_build().is_empty() and JSON.stringify(bench.build.to_dict()) == gun, "the second deletes the file and leaves the gun")
+	bench.save_build()
+	_check(Saves.list().size() == 2, "saving after a delete makes a new one and overwrites nothing")
+	# codes
+	var code := Saves.to_code(bench.build)
+	bench._apply_preset("carbine")
+	_check(bench.use_code("  " + code + "\n") and JSON.stringify(bench.build.to_dict()) == gun, "a code (%d letters) gives the same gun back" % code.length())
+	var wrong := 0
+	for t in ["", "hello", "GS1-", "GS1-!!!!", code.left(40), code.insert(30, "A"), "GS1-" + Marshalls.raw_to_base64("[1,2]".to_utf8_buffer().compress(FileAccess.COMPRESSION_DEFLATE)).trim_suffix("=").trim_suffix("="), "GS1-" + "A".repeat(30000)]:
+		var before := JSON.stringify(bench.build.to_dict())
+		if bench.use_code(t) and Validator.audit(bench.build).is_empty() or JSON.stringify(bench.build.to_dict()) != before and PartDB.get_part(bench.build.root["id"]).is_empty():
+			wrong += 1
+	_check(wrong == 0, "a broken code does no harm")
+	# the bench: written down after a change, and back at the next start
+	bench.open_preset(8)
+	Saves.save_bench(bench.build, bench._open_build()["id"])
+	var left := Saves.load_bench()
+	_check(JSON.stringify(left["build"].to_dict()) == JSON.stringify(bench.build.to_dict()) and left["base"] == bench._open_build()["id"], "the gun on the bench is still there next time")
+	# damaged and hand-made files
+	var f := FileAccess.open(Saves.dir + "bad.json", FileAccess.WRITE)
+	f.store_string("{\"root\": {\"id\": 5}, \"name\": [1]")
+	f.close()
+	f = FileAccess.open(Saves.dir + "odd.json", FileAccess.WRITE)
+	f.store_string("{\"root\": {\"id\": \"rcv_harrow_standard\", \"finish\": 3, \"children\": {\"grip\": {\"id\": \"gone_part\"}, \"nowhere\": {\"id\": \"grp_x\"}, \"stock\": 7}}, \"stash\": [1, {}], \"finish\": []}")
+	f.close()
+	_check(Saves.load_build("bad") == null and Saves.load_build("odd").root["children"].is_empty(), "damaged files are skipped, unknown parts dropped")
+	for b in Saves.list() + [{"id": "bad"}]:
+		Saves.erase(b["id"])
+	DirAccess.remove_absolute(Saves.dir)
+	DirAccess.remove_absolute(Saves.bench_file)
+	bench._fill_presets("carbine")
+
 ## Every part has a picture, and parts offered in the same slot do not share a drawing.
 func _pictures() -> void:
 	var missing := []
@@ -333,6 +390,7 @@ func _run() -> void:
 	await _frames(2)
 	_check(bench.build.root["children"]["stock"]["id"] == "stk_rampart_plate", "and is on the gun")
 	await _desktop_cards(bench)
+	_saves(bench)
 	await _phone(bench)
 	_pictures()
 	print("failures: %d" % failures)
