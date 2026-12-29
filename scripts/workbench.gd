@@ -868,6 +868,7 @@ func _layout() -> void:
 		_sheet.position = Vector2(0, top)
 		_sheet.size = Vector2(vs.x, vs.y - top)
 		_free = Rect2(0, 0, vs.x, top - bar_h)
+	_note_h = minf(_note_h, maxf(64.0, _free.size.y * 0.5))
 	_infobar.size = Vector2(_free.size.x - 16.0, _note_h)
 	_infobar.position = Vector2(8, _free.end.y + bar_h - 6.0 - _note_h)          # a long note grows upward
 	_frame_btn.size = Vector2(72, 44)
@@ -992,7 +993,7 @@ func _say(text: String) -> void:
 var _note_h := 64.0
 
 func _fit_note() -> void:
-	var want := clampf(note.get_content_height() + 14.0, 64.0, minf(124.0, _free.size.y * 0.5))
+	var want := clampf(note.get_content_height() + 14.0, 64.0, maxf(64.0, minf(124.0, _free.size.y * 0.5)))
 	if compact and not is_equal_approx(want, _note_h):
 		_note_h = want
 		_layout()

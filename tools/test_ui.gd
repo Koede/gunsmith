@@ -760,8 +760,29 @@ func _range(bench: Node) -> void:
 		r._process(0.05)
 	_check(low == 1.0 and r.rest < 0.2 and not r.action.is_empty(), "the gun comes off the counter for a reload")
 	r.leave()
-	bench.range_kept = {}
 	await _frames(2)
+	bench.range_kept["mode"] = "auto"
+	bench._apply_preset("rcv_heirloom_bolt")
+	bench._rebuild()
+	bench.open_range()
+	bench.range_scene.leave()
+	await _frames(2)
+	_check(bench.range_kept["mode"] == "auto", "a gun with one way to fire does not forget the other's")
+	bench.range_kept = {}
+	# a long note: whole when there is room, never over the top of a small one
+	root.size = Vector2i(360, 640)
+	bench.force_size = Vector2(360, 640)
+	bench._layout()
+	bench._say("[b]Long[/b]" + "\nanother line of it".repeat(5))
+	await _frames(3)
+	var tall: float = bench._infobar.size.y
+	var size: int = bench._sheet_size
+	bench._sheet_size = 2
+	bench._layout()
+	await _frames(1)
+	_check(tall > 90.0 and is_equal_approx(bench._infobar.size.y, 64.0) and bench._infobar.get_rect().end.y <= bench._sheet.position.y, "a long note grows, and gives way to a tall sheet (%d, %d)" % [tall, bench._infobar.size.y])
+	bench._sheet_size = size
+	bench._say("")
 	# iron sights: the eye behind the rear one, the tip of the front one on the aim
 	for id in ["rcv_heirloom_bolt", "rcv_dry_creek_lever", "rcv_twin_gorge"]:
 		bench._apply_preset(id)
