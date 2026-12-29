@@ -384,7 +384,7 @@ func _target_view(at: Vector2, s: float) -> void:
 			var t: Dictionary = g._targets[i]
 			var row := g.target_kind == "Plates"       # they stand close together: spread over the picture
 			var q := c + Vector2((i - (n - 1) * 0.5) * (s - 16.0) / n if row else t["x"] / FiringRange.LANE_HALF * (s * 0.5 - 8.0), 0)
-			draw_circle(q, maxf(3.0, t["r"] * (75.0 if row else 60.0)), Color(0.35, 0.37, 0.4) if t["down"] > 0.0 else GREEN if t["swing"] > 0.0 else INK, true, -1.0, true)
+			draw_circle(q, maxf(3.0, t["r"] * (48.0 if row else 60.0)), Color(0.35, 0.37, 0.4) if t["down"] > 0.0 else GREEN if t["swing"] > 0.0 else INK, true, -1.0, true)
 	var score := 0
 	for h in g.shots:
 		score += h["score"]

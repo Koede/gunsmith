@@ -217,7 +217,7 @@ func leave() -> void:
 		l[0].shadow_enabled = l[1]
 	for l in _lit:
 		l[0].light_energy = l[1]
-	bench.range_kept = {"lights": lights, "target": target_kind, "distance": distance, "mode": mode, "cards": last_cards}
+	bench.range_kept = {"lights": lights, "target": target_kind, "distance": distance, "mode": mode if modes.size() > 1 else bench.range_kept.get("mode", ""), "cards": last_cards}
 	for l in _torches:
 		l["node"].queue_free()
 	left.emit()
@@ -369,8 +369,11 @@ func _find_sight() -> Dictionary:
 ## The eye goes to the bottom of the rear notch, or the middle of its ring, and the gun tips until the front post is on the aim.
 func _line_up(best: Dictionary, rear: Dictionary, front: Dictionary) -> void:
 	var tip := Vector3(front["box"].position.x, front["box"].end.y, front["box"].get_center().z)
-	best["eye"] = Vector3(rear["box"].position.x, _peep(rear), 0.0)
-	var d: Vector3 = tip - best["eye"]
+	var at := Vector3(rear["box"].position.x, _peep(rear), 0.0)
+	var d := tip - at
+	if _in_the_way(at, null, true, d.normalized()) >= 0.0:        # the gun itself hides the post: over it, as before
+		return
+	best["eye"] = at
 	best["turn"] = Vector3(-atan2(d.y, d.x), atan2(d.z, d.x), 0.0)
 
 ## How high a rear sight is looked through: down the middle, an open notch first, else the hole of a ring.
@@ -393,16 +396,16 @@ func _peep(rear: Dictionary) -> float:
 func _blocked(node: Node3D, eye: Vector3) -> bool:
 	return bench._meshes_of(node).any(func(mi): return _hits(mi, eye))
 
-func _hits(mi: MeshInstance3D, eye: Vector3) -> bool:
+func _hits(mi: MeshInstance3D, eye: Vector3, way := Vector3.RIGHT) -> bool:
 	var z: String = mi.get_meta("zone", "")
 	if z in SEE_THROUGH or z.begins_with("glow_") or z == "emissive_red":
 		return false
 	var box := _on_gun(mi)
-	if box.end.x < eye.x or eye.y < box.position.y or eye.y > box.end.y or eye.z < box.position.z or eye.z > box.end.z:
+	if box.end.x < eye.x or not box.grow(0.0001).intersects_segment(eye - way * 0.05, eye + way * 2.0):
 		return false
 	var back: Transform3D = (gun.global_transform.affine_inverse() * mi.global_transform).affine_inverse()
-	var from := back * (eye - Vector3(0.05, 0, 0))
-	var dir := (back.basis * Vector3.RIGHT).normalized()
+	var from := back * (eye - way * 0.05)
+	var dir := (back.basis * way).normalized()
 	var f: PackedVector3Array = mi.mesh.get_faces()
 	for i in range(0, f.size(), 3):
 		if Geometry3D.ray_intersects_triangle(from, dir, f[i], f[i + 1], f[i + 2]) != null:
@@ -410,7 +413,7 @@ func _hits(mi: MeshInstance3D, eye: Vector3) -> bool:
 	return false
 
 ## The top of the lowest thing on the gun, `but` for one part, that stands between the eye and the target; -1 when it is clear.
-func _in_the_way(eye: Vector3, but: Node3D, not_irons := false) -> float:
+func _in_the_way(eye: Vector3, but: Node3D, not_irons := false, way := Vector3.RIGHT) -> float:
 	var top := -1.0
 	for key in bench._part_nodes:
 		var node: Node3D = bench._part_nodes[key]
@@ -419,7 +422,7 @@ func _in_the_way(eye: Vector3, but: Node3D, not_irons := false) -> float:
 		if not_irons and PartDB.get_part(node.get_meta("part_id", "")).get("category", "") == "optic":
 			continue
 		for mi in bench._meshes_of(node):
-			if _hits(mi, eye):
+			if _hits(mi, eye, way):
 				var y := _on_gun(mi).end.y
 				top = y if top < 0.0 else minf(top, y)
 	return top
@@ -478,6 +481,8 @@ func _read_parts() -> void:
 		for d in Build.setting_of(n).get("deferred", []):
 			if String(d).begins_with("cycle.burst_count "):
 				_burst = clampi(int(String(d).get_slice(" ", 1)), 2, 6)
+			elif String(d).begins_with("handling.ads_mult "):
+				_ads_mult *= float(String(d).get_slice(" ", 1))
 	_ads_mult = clampf(_ads_mult, 0.6, 2.0)
 
 func _burst_now() -> int:

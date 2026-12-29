@@ -271,7 +271,7 @@ func _make_environment() -> void:
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(6, 6)
 	floor_mi.mesh = pm
-	floor_mi.position = Vector3(0.05, -0.30, 0)
+	floor_mi.position = Vector3(0.05, MAT_Y, 0)
 	var fm := ShaderMaterial.new()
 	fm.shader = Shader.new()
 	fm.shader.code = MAT_SHADER
@@ -291,6 +291,7 @@ func _make_environment() -> void:
 # The same pages are used everywhere: on a wide screen they sit in a left and a right panel; on a phone they become the
 # tabs of a sheet on the lower half of the screen (right half when it is held sideways), so the gun stays in view.
 
+const MAT_Y := -0.30
 const TABS := ["Parts", "Slots", "Builds", "Options", "Details"]
 
 func _build_ui() -> void:
@@ -408,7 +409,7 @@ func _build_ui() -> void:
 			ts.content_margin_left = 2           # five tabs have to fit a narrow phone
 			ts.content_margin_right = 2
 			b.add_theme_stylebox_override(st, ts)
-		b.custom_minimum_size.y = 38
+		b.custom_minimum_size.y = 42
 		b.add_theme_font_size_override("font_size", 14)
 		_tab_row.add_child(b)
 	_sheet_body = VBoxContainer.new()
@@ -478,13 +479,13 @@ func _make_parts_page() -> void:
 	v.add_child(slot_strip)
 	chip_row = TouchList.new()
 	chip_row.sideways = true
-	chip_row.custom_minimum_size.y = 36
+	chip_row.custom_minimum_size.y = 40
 	chip_row.painter = func(c, i): PartCards.chip(c, _chips[i]["text"], _chips[i]["key"] == _filter, false, _chips[i].get("stripe", Color.TRANSPARENT))
 	chip_row.tapped.connect(func(i): set_filter(_chips[i]["key"]))
 	v.add_child(chip_row)
 	setting_row = TouchList.new()
 	setting_row.sideways = true
-	setting_row.custom_minimum_size.y = 36
+	setting_row.custom_minimum_size.y = 40
 	setting_row.painter = func(c, i): PartCards.chip(c, _settings[i]["label"], _settings[i]["current"], true)
 	setting_row.tapped.connect(func(i): choose_setting(_settings[i]["id"]))
 	setting_row.visible = false
@@ -517,7 +518,8 @@ func _make_builds_page() -> void:
 	var v := VBoxContainer.new()
 	_pages["Builds"] = v
 	_delete_btn = _button("Delete", _on_delete_build)
-	_build_row = _row([_button("Save", save_build), _button("Save as new", save_build.bind(true)), _delete_btn])
+	_rename_btn = _button("Rename", _on_rename)
+	_build_row = _row([_button("Save", save_build), _button("Save new", save_build.bind(true)), _rename_btn, _delete_btn])
 	build_grid = TouchList.new()
 	build_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	build_grid.painter = func(c, i):
@@ -567,6 +569,7 @@ func _set_preset(id: String) -> void:
 	build_grid.set_items(presets.size())
 	_delete_btn.text = "Delete"
 	_delete_btn.disabled = not _open_build().has("own")
+	_rename_btn.disabled = _delete_btn.disabled
 
 ## Save the gun on the bench: over the open build when it is the player's own and still on the same receiver, else as a new one.
 func save_build(as_new := false) -> void:
@@ -635,6 +638,34 @@ func _on_delete_build() -> void:
 	_fill_presets("none")
 	_say("[b]%s deleted[/b]\nIt is still on the bench. Save keeps it." % open["name"])
 
+var _rename_btn: Button
+
+func _on_rename() -> void:
+	var open := _open_build()
+	if open.has("own") and not WebBox.open("A name for this build", "", "Rename", func(t: String): rename_build(open["own"], t), open["name"]):
+		var box := ConfirmationDialog.new()
+		box.title = "A name for this build"
+		box.ok_button_text = "Rename"
+		var line := LineEdit.new()
+		line.text = open["name"]
+		line.max_length = Saves.NAME_MAX
+		line.custom_minimum_size = Vector2(260, 44)
+		line.select_all_on_focus = true
+		box.add_child(line)
+		box.register_text_enter(line)
+		box.confirmed.connect(func(): rename_build(open["own"], line.text))
+		box.visibility_changed.connect(func(): if not box.visible: box.queue_free())
+		add_child(box)
+		box.popup_centered()
+		line.grab_focus()
+
+func rename_build(id: String, name: String) -> void:
+	var said := Saves.rename(id, name)
+	if said == "":
+		return
+	_fill_presets()
+	_say("[b]Now called %s[/b]" % said)
+
 func _on_copy_code() -> void:
 	var code := Saves.to_code(build)
 	if WebBox.open("This gun as a line of text. Paste it anywhere; Use code turns it back into the gun.", code, "Copy", func(_t): pass):
@@ -699,7 +730,7 @@ func _make_options_page() -> void:
 	track.content_margin_top = 3
 	track.content_margin_bottom = 3
 	es.add_theme_stylebox_override("slider", track)
-	es.value_changed.connect(func(v): explode = v; _rebuild(false))
+	es.value_changed.connect(_on_explode)
 	rv.add_child(es)
 	var ll := Label.new()
 	ll.text = "Model detail"
@@ -711,13 +742,22 @@ func _make_options_page() -> void:
 		lo.add_item(t)
 	lo.item_selected.connect(func(i): force_lod = i - 1; _apply_lod_override())
 	rv.add_child(lo)
-	rv.add_child(_button("Frame build (F)", _frame_build))
+	_center_btn = _button("Center the gun", _frame_build)
+	rv.add_child(_center_btn)
 	var cl := Label.new()
 	cl.text = "This gun as a line of text"
 	rv.add_child(cl)
 	rv.add_child(_row([_button("Copy code", _on_copy_code), _button("Use code", _on_use_code)]))
 	for c in rv.get_children():
 		c.mouse_filter = Control.MOUSE_FILTER_PASS      # so a drag that starts on a control still scrolls the page
+
+## Pulled apart the gun is longer and lower: it stays in the picture, and above the mat.
+func _on_explode(v: float) -> void:
+	var whole := dist > _fit_dist(_build_box()) * 0.95
+	explode = v
+	_rebuild(false)
+	if whole:
+		_frame_build()
 
 func _setup_scale() -> void:
 	# On a phone the canvas is in device pixels; scale the UI so text and buttons are CSS-pixel sized.
@@ -794,6 +834,7 @@ func _layout() -> void:
 	_right_panel.visible = not compact
 	for c in [_sheet, _frame_btn, _undo_btn, _remove_btn]:
 		c.visible = compact
+	_center_btn.text = "Center the gun" if compact else "Center the gun (F)"
 	_sync_buttons()
 	for k in ["normal_font_size", "bold_font_size"]:
 		status.add_theme_font_size_override(k, 11 if compact else 14)
@@ -827,8 +868,9 @@ func _layout() -> void:
 		_sheet.position = Vector2(0, top)
 		_sheet.size = Vector2(vs.x, vs.y - top)
 		_free = Rect2(0, 0, vs.x, top - bar_h)
-	_infobar.position = Vector2(8, _free.end.y + 2)
-	_infobar.size = Vector2(_free.size.x - 16.0, bar_h - 8.0)
+	_note_h = minf(_note_h, maxf(64.0, _free.size.y * 0.5))
+	_infobar.size = Vector2(_free.size.x - 16.0, _note_h)
+	_infobar.position = Vector2(8, _free.end.y + bar_h - 6.0 - _note_h)          # a long note grows upward
 	_frame_btn.size = Vector2(72, 44)
 	_frame_btn.position = Vector2(_free.size.x - 80.0, 8)
 	_range_btn.size = Vector2(72, 44)
@@ -839,7 +881,7 @@ func _layout() -> void:
 		_range_btn.position = Vector2(_free.size.x - 156.0, 8)
 		status.size.x = _free.size.x - 172.0
 
-const SHEET_BAR := 78.0                 # grabber and tabs, all that is left when the sheet is put away
+const SHEET_BAR := 82.0                 # grabber and tabs, all that is left when the sheet is put away
 
 func _sync_buttons() -> void:
 	var node := _node_at(selected_path)
@@ -890,6 +932,7 @@ func _sync_view_options() -> void:
 	_explode_slider.set_value_no_signal(explode)
 
 var _checks := {}
+var _center_btn: Button
 var _explode_slider: HSlider
 
 func _add_check(parent: Control, text: String, val: bool, cb: Callable) -> void:
@@ -942,7 +985,18 @@ func open_preset(i: int) -> void:
 func _say(text: String) -> void:
 	_delete_btn.text = "Delete"
 	note.text = text
+	_note_h = 64.0
 	_layout()
+	if compact:
+		_fit_note.call_deferred()
+
+var _note_h := 64.0
+
+func _fit_note() -> void:
+	var want := clampf(note.get_content_height() + 14.0, 64.0, maxf(64.0, minf(124.0, _free.size.y * 0.5)))
+	if compact and not is_equal_approx(want, _note_h):
+		_note_h = want
+		_layout()
 
 # --- presets / data ---------------------------------------------------------------------
 
@@ -1060,6 +1114,7 @@ func _rebuild(full: bool = true) -> void:
 		_apply_lod_override()
 	PartDB.hitch_to_slide(_part_nodes[""], _part_nodes.keys().filter(func(k): return String(k).get_slice("|", String(k).get_slice_count("|") - 1).get_slice("#", 0) in PartDB.ON_SLIDE).map(func(k): return _part_nodes[k]))
 	_apply_xray()
+	_lower_mat()
 	build.hold()                             # the lists and the numbers only read the gun
 	_refresh_candidates()
 	_refresh_info()
@@ -1272,10 +1327,10 @@ func _ammo_rows(unit: Dictionary) -> void:
 			"why": "" if ok else "The barrel takes it, but the rest of the gun does not", "number": Words.FAMILIES.get(rec.get("caliber_family", ""), ""), "family": "Rounds"})
 	if now == "":
 		return                      # nothing to load
-	var plain := {"id": "", "round": now, "load": "", "name": "Standard load", "state": PartCards.OK, "current": load_now == "", "model": true, "why": "", "number": "", "family": "Loads"}
-	var loads := Validator.loads_for(build, unit).map(func(l): return {"id": l, "round": now, "load": l, "name": PartDB.loads[l]["name"], "state": PartCards.OK, "current": l == load_now, "model": true, "why": "", "number": "", "family": "Loads"})
+	var plain := {"id": "", "round": now, "load": "", "name": "Standard load", "state": PartCards.OK, "current": load_now in ["", "load_ball"], "model": true, "why": "", "number": "", "family": "Loads"}
+	var loads := Validator.loads_for(build, unit).filter(func(l): return l != "load_ball").map(func(l): return {"id": l, "round": now, "load": l, "name": PartDB.loads[l]["name"], "state": PartCards.OK, "current": l == load_now, "model": true, "why": "", "number": "", "family": "Loads"})
 	loads.sort_custom(func(a, b): return a["name"] < b["name"])
-	_rows.append(plain)
+	_rows.append(plain)                     # ball is the standard load under another name
 	_rows.append_array(loads)
 
 func _choose_round(r: Dictionary) -> void:
@@ -1496,15 +1551,13 @@ func _on_card(i: int) -> void:
 	if whole and (_fit_dist(_build_box()) > dist or _fit_dist(_build_box()) < dist * 0.6):      # it grew, or a rifle became a pistol
 		_frame_build()
 	var text := "[b]%s[/b]" % r["name"] + _came_off(shelved)        # first: the box is small and this is news
-	var off := build.stash.size() > shelved
-	if change != "":
-		text += "\n" + change
 	if r["why"] != "":
 		text += "\n[color=#fc3]%s[/color]" % r["why"].replace("\n", " ")
-	elif change == "" and not off and made_bonus == "":
+	text += made_bonus
+	if change != "":
+		text += "\n" + change
+	elif r["why"] == "" and build.stash.size() <= shelved and made_bonus == "":
 		text += "\n" + String(PartDB.get_part(pid).get("desc", ""))
-	if made_bonus != "":
-		text += made_bonus
 	_say(text)
 
 func _describe(pid: String, lead: String) -> String:
@@ -1600,9 +1653,9 @@ func _refresh_info(preview_id: String = "") -> void:
 		pid = sel["node"]["id"]
 	info_page.scroll_vertical = 0
 	if not _ammo_unit().is_empty() and preview_id == "":
-		info.text = _shelf_text() + _ammo_text(_ammo_unit()) + _gun_text()
+		info.text = _shelf_text(_ammo_text(_ammo_unit()) + _gun_text())
 		return
-	info.text = _shelf_text() + (_part_text(pid) + _fit_text(sel, pid if preview_id != "" else "") if pid != "" else "[i]Empty slot. Pick a part from the list.[/i]\n") + _gun_text()
+	info.text = _shelf_text((_part_text(pid) + _fit_text(sel, pid if preview_id != "" else "") if pid != "" else "[i]Empty slot. Pick a part from the list.[/i]\n") + _gun_text())
 
 func _ammo_text(unit: Dictionary) -> String:
 	var t := ""
@@ -1714,14 +1767,20 @@ func _gun_text() -> String:
 			t += "[cell]%s   [/cell][cell]%s[/cell]" % [Words.stat(k), "-" if st.has("_dormant") and not k in ["weight", "price", "complexity", "handling", "steadiness"] else Words.value(k, st[k])]
 	return t + "[/table]\n"
 
-## Parts that lost their place in the last changes. Tapping one puts it back where it fits.
-func _shelf_text() -> String:
+## `more` with the parts that lost their place in the last changes around it. Tapping one puts it back; those with no place on this gun wait for another.
+func _shelf_text(more: String) -> String:
 	if build.stash.is_empty():
-		return ""
-	var t := "[b]Came off[/b]  (tap to put back)\n"
+		return more
+	var fits := ""
+	var waits := []
 	for i in range(build.stash.size() - 1, maxi(-1, build.stash.size() - 9), -1):
-		t += "  [url=shelf:%d]%s[/url]\n" % [i, PartDB.get_part(build.stash[i]["node"]["id"]).get("name", "")]
-	return t + "\n"
+		var name: String = PartDB.get_part(build.stash[i]["node"]["id"]).get("name", "")
+		if build.place_for(i).is_empty():
+			waits.append(name)
+		else:
+			fits += "  [url=shelf:%d]%s[/url]\n[font_size=%d] [/font_size]\n" % [i, name, 13 if compact else 4]
+	return ("[b]Came off[/b]  (tap to put back)\n" + fits if fits != "" else "") + more \
+		+ ("\n[b]Kept for a gun that takes them[/b]\n[color=#9aa]%s[/color]\n" % ", ".join(waits) if not waits.is_empty() else "")
 
 func _on_info_link(meta) -> void:
 	if not String(meta).begins_with("shelf:") or _info_swiped:
@@ -1783,9 +1842,13 @@ func _build_box() -> AABB:
 			first = false
 	return aabb
 
+## The top of a phone's screen that the numbers of the gun take.
+func _status_h() -> float:
+	return clampf(status.get_content_height() + 14.0, 56.0, 92.0)
+
 ## Where on the screen the point the camera turns around sits: the middle of what the panels leave free.
 func _view_centre() -> Vector2:
-	return _free.get_center() + (Vector2(0, 18) if compact else Vector2.ZERO)
+	return _free.get_center() + (Vector2(0, _status_h() * 0.5 - 10.0) if compact else Vector2.ZERO)
 
 ## Camera distance that shows all of the gun.
 func _fit_dist(aabb: AABB) -> float:
@@ -1793,7 +1856,7 @@ func _fit_dist(aabb: AABB) -> float:
 	var vs := _logical_size()
 	var t := tan(deg_to_rad(cam.fov * 0.5)) / maxf(vs.y, 1.0)          # half the view's height, per px of the screen
 	var tx := t * maxf(_free.size.x - 16.0, 60.0)
-	var ty := t * maxf(_free.size.y - (56.0 if compact else 0.0), 60.0)
+	var ty := t * maxf(_free.size.y - (_status_h() if compact else 0.0), 60.0)
 	var view := Basis.from_euler(Vector3(deg_to_rad(-pitch), deg_to_rad(yaw), 0))
 	var shift := (_view_centre() - vs * 0.5) * 2.0 * t                # the camera steps aside by this much, so near corners move further
 	return clampf(_far_enough(aabb, view, tx, ty, shift), 0.3, 8.0)
@@ -1804,6 +1867,10 @@ func _far_enough(aabb: AABB, view: Basis, tx: float, ty: float, shift: Vector2) 
 		var c := view.inverse() * (aabb.get_endpoint(i) - aabb.get_center())
 		d = maxf(d, c.z + maxf(absf(c.x + shift.x * c.z) / tx, absf(c.y - shift.y * c.z) / ty))
 	return d
+
+func _lower_mat() -> void:
+	if range_scene == null and model_root.is_inside_tree():
+		_bench_nodes[0].position.y = minf(MAT_Y, _build_box().position.y - 0.03)
 
 func _frame_build() -> void:
 	var aabb := _build_box()

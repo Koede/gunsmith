@@ -308,6 +308,10 @@ func _saves(bench: Node) -> void:
 	_check(Saves.list().size() == 1 and bench._open_build().is_empty() and JSON.stringify(bench.build.to_dict()) == gun, "the second deletes the file and leaves the gun")
 	bench.save_build()
 	_check(Saves.list().size() == 2, "saving after a delete makes a new one and overwrites nothing")
+	bench.rename_build(bench._open_build()["own"], "  Night [b]runner\nof the long name that goes on and on ")
+	_check(bench._open_build()["name"] == "Night (b)runner of the long name" and Saves.list().size() == 2 and JSON.stringify(Saves.load_build(bench._open_build()["own"]).to_dict()) == gun, "a build takes a name (%s)" % bench._open_build()["name"])
+	bench.rename_build(bench._open_build()["own"], "  ")
+	_check(bench._open_build()["name"] != "", "but not an empty one")
 	# codes
 	var code := Saves.to_code(bench.build)
 	bench._apply_preset("carbine")
@@ -497,6 +501,22 @@ func _with(bench: Node, receiver: String, ids: Array) -> FiringRange:
 
 ## Trying another receiver keeps what fits, brings shelved parts back, and always leaves a gun that fires.
 func _receivers(bench: Node) -> void:
+	bench._apply_preset("carbine")
+	bench.selected_path = []
+	bench.install_part("rcv_fleet_sidearm")
+	var says: String = bench.info.text
+	_check(not says.contains("[url=shelf:") and says.contains("Kept for a gun that takes them"), "only parts with a place are offered back")
+	bench.select_slot(["fu_1", bench.AMMO])
+	bench._refresh_candidates()
+	_check(bench._rows.filter(func(x): return x["family"] == "Loads" and x["current"]).size() == 1 and not bench._rows.any(func(x): return x["id"] == "load_ball"), "the standard load is there once")
+	bench._apply_preset("heavy")
+	bench._rebuild()
+	bench._frame_build()
+	var mat: float = bench._bench_nodes[0].position.y
+	bench._on_explode(1.0)
+	_check(bench._bench_nodes[0].position.y < bench._build_box().position.y and bench.dist > bench._fit_dist(bench._build_box()) * 0.95, "pulled apart, the gun stays in view and above the mat")
+	bench._on_explode(0.0)
+	_check(is_equal_approx(bench._bench_nodes[0].position.y, mat), "and the mat comes back")
 	bench._apply_preset("carbine")
 	var had: int = bench.build.all_nodes().size()
 	var dead := []
@@ -740,8 +760,29 @@ func _range(bench: Node) -> void:
 		r._process(0.05)
 	_check(low == 1.0 and r.rest < 0.2 and not r.action.is_empty(), "the gun comes off the counter for a reload")
 	r.leave()
-	bench.range_kept = {}
 	await _frames(2)
+	bench.range_kept["mode"] = "auto"
+	bench._apply_preset("rcv_heirloom_bolt")
+	bench._rebuild()
+	bench.open_range()
+	bench.range_scene.leave()
+	await _frames(2)
+	_check(bench.range_kept["mode"] == "auto", "a gun with one way to fire does not forget the other's")
+	bench.range_kept = {}
+	# a long note: whole when there is room, never over the top of a small one
+	root.size = Vector2i(360, 640)
+	bench.force_size = Vector2(360, 640)
+	bench._layout()
+	bench._say("[b]Long[/b]" + "\nanother line of it".repeat(5))
+	await _frames(3)
+	var tall: float = bench._infobar.size.y
+	var size: int = bench._sheet_size
+	bench._sheet_size = 2
+	bench._layout()
+	await _frames(1)
+	_check(tall > 90.0 and is_equal_approx(bench._infobar.size.y, 64.0) and bench._infobar.get_rect().end.y <= bench._sheet.position.y, "a long note grows, and gives way to a tall sheet (%d, %d)" % [tall, bench._infobar.size.y])
+	bench._sheet_size = size
+	bench._say("")
 	# iron sights: the eye behind the rear one, the tip of the front one on the aim
 	for id in ["rcv_heirloom_bolt", "rcv_dry_creek_lever", "rcv_twin_gorge"]:
 		bench._apply_preset(id)

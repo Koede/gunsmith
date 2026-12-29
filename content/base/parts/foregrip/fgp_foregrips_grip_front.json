@@ -690,6 +690,14 @@
    {
     "id": "angled",
     "label": "Angled",
+    "modifiers": [
+     {
+      "stat": "handling",
+      "op": "add",
+      "value": 4,
+      "label": "Flip Grip"
+     }
+    ],
     "deferred": [
      "handling.ads_mult 0.94"
     ]

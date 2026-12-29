@@ -1,7 +1,7 @@
 [
  {
   "id": "carbine",
-  "name": "Carbine (red dot)",
+  "name": "Carbine with a red dot",
   "tree": {
    "id": "rcv_ridge_r1",
    "children": {
@@ -61,7 +61,7 @@
  },
  {
   "id": "marksman",
-  "name": "Marksman (4x, match barrel)",
+  "name": "Marksman rifle",
   "tree": {
    "id": "rcv_ridge_r1",
    "children": {
@@ -121,7 +121,7 @@
  },
  {
   "id": "compact",
-  "name": "Compact (suppressed)",
+  "name": "Quiet compact",
   "tree": {
    "id": "rcv_ridge_r1s",
    "children": {
@@ -181,7 +181,7 @@
  },
  {
   "id": "heavy",
-  "name": "Support (LPVO, drum, accessories)",
+  "name": "Support gun with a drum",
   "tree": {
    "id": "rcv_ridge_r1",
    "children": {
@@ -263,7 +263,7 @@
  },
  {
   "id": "grove",
-  "name": "Old Grove Hunter (walnut)",
+  "name": "Old Grove Hunter",
   "tree": {
    "id": "rcv_ridge_r1",
    "children": {
@@ -323,7 +323,7 @@
  },
  {
   "id": "hive",
-  "name": "Hive Custom (signature parts)",
+  "name": "Hive Custom",
   "tree": {
    "id": "rcv_ridge_r1",
    "children": {

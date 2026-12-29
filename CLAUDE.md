@@ -32,7 +32,8 @@ number of parts, inspects them, and takes them to a firing range.
 - Parts are data. They live in `content/base/parts/<category>/*.json`; see `docs/parts-format.md`. The catalog is
   generated from HANDOFF Part 5 by `tools/import_catalog.py` (ids are kept stable in `content/base/data/ids.lock.json`).
   Rerunning the importer overwrites the generated files, so extend the importer or `tools/catalog_fixes.py` instead of editing them. Hand-made parts
-  with a model go in `detailed_<category>.json` next to them; the importer leaves those alone.
+  with a model go in `detailed_<category>.json` next to them; the importer leaves those alone. After it, run
+  `tools/assign_makers.py`; after changing a model `tools/bake_previews.gd`, after a range sound `tools/bake_range.gd`.
 
 ## How to work here
 

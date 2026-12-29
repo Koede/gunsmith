@@ -3,7 +3,7 @@
 A 3D gun builder (Godot 4, GDScript). Build guns from data-driven parts, swap anything per slot, look at the
 internals, then take the build to the firing range. All names are fictional.
 
-- **The bench:** 1,154 parts, all modeled, on 103 receivers. Saved builds, build codes to share, a round picker, parts with settings, five makers
+- **The bench:** 1,154 parts, all modeled, on 103 receivers. Saved builds with names, build codes to share, a round picker, parts with settings, five makers
   whose parts help each other, and a shelf that keeps what came off.
 - **The range:** paper, plates, a runner and a table of things to break, from 10 to 100 m. Recoil, reloads, jams with a cause, heat and dirt, day to
   night, resting on the counter, and ten drills with medals.
