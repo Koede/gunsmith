@@ -61,3 +61,25 @@ Where the code differs from, or fills a gap in, `docs/design/HANDOFF.md`.
   `tools/import_catalog.py`), and so does their rarity. They all cost 100 before. Quick fill does not
   look at these worked-out prices.
 - Three adapters that could be chained into themselves for a bonus each time now go on once per chain.
+
+## Range
+
+First milestone of the handoff ("One gun, end to end"): `scripts/core/gun_cycle.gd` holds the rules of one barrel while it
+fires, `scripts/range/range.gd` the lane, the aiming and the scoring, `range_hud.gd` what is drawn over it and `sfx.gd` the
+sounds. Sounds and the paper target are worked out in code and written once by `tools/bake_range.gd`. The Range button on the bench opens it with the gun on the
+bench; the model is lent, not copied.
+
+- **State** (chamber, magazine, heat, dirt, shots, stoppage) lives in `node["state"]` of the fire unit, so it survives the
+  bench, undo and saving. Build codes leave it out.
+- **Stoppages** are never a bare roll. Each step (strike, gas, eject, feed) starts with a margin; an unreliable build, dirt,
+  heat, a weak load or an over-full magazine take points off, and the step fails when a jitter of +-14 crosses the rest. The
+  margins are ours: a clean gun of ordinary reliability does not jam, and after 100 to 200 rounds without cleaning it starts
+  to. `forecast()` is the exact chance and is what the screen shows. Clean resets dirt and heat.
+- **Where a shot goes**: the aim (drag, sway, recoil that has not settled) plus a point in a disc of the gun's spread in
+  mrad, as in handoff feature 10; twice that from the hip. Sights are set for the distance chosen. The card tells the part of
+  the group that is the gun's from the part that is the hands'.
+- **Shot loads** send 5 to 20 pellets inside the gun's own spread. The handoff's four times wider cloud is not used, because
+  our shot calibers already carry a wide spread.
+- **Sights**: the eye goes behind the glass of the strongest optic on the rail; from 2x up the picture is drawn like a scope,
+  and so is a tube whose model is solid behind the lens. Without one it looks over or through the irons.
+- Not there yet: hands, wear, wind and drop, moving about, drills.

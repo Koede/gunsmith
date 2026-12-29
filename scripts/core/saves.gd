@@ -56,6 +56,13 @@ static func _clean(d, depth: int, budget: Array) -> Dictionary:
 	for k in Build.EXTRA:
 		if d.get(k) is String:
 			out[k] = d[k]
+	if d.get("state") is Dictionary:
+		var s := {}
+		for k in ["chamber", "mag", "heat", "foul", "shots"]:
+			if d["state"].get(k) is float or d["state"].get(k) is int:
+				s[k] = clampf(float(d["state"][k]), 0.0, 100.0 if k in ["heat", "foul"] else 1.0 if k == "chamber" else 1e7)
+		s["stop"] = str(d["state"].get("stop", ""))
+		out["state"] = s
 	var keys := PartDB.slots_of(id).map(func(s): return s["key"])
 	var kids = d.get("children", {})
 	if kids is Dictionary:
@@ -159,7 +166,7 @@ static func _short(n: Dictionary, finish: String) -> Array:
 		kids[k] = _short(n["children"][k], finish)
 	var extra := {}
 	for k in Build.EXTRA:
-		if n.has(k):
+		if n.has(k) and k != "state":        # a code is the gun, not how dirty it is
 			extra[k] = n[k]
 	if n["finish"] != "" and n["finish"] != finish:
 		extra["finish"] = n["finish"]
@@ -173,7 +180,7 @@ static func _long(a, depth := 0) -> Dictionary:
 		d["children"][k] = _long(a[1][k], depth + 1)
 	if a.size() > 2 and a[2] is Dictionary:
 		for k in a[2]:
-			if k in Build.EXTRA or k == "finish":
+			if (k in Build.EXTRA and k != "state") or k == "finish":        # a shared gun arrives clean and full
 				d[k] = a[2][k]
 	return d
 

@@ -367,6 +367,138 @@ func _saves(bench: Node) -> void:
 	bench._fill_presets("carbine")
 
 ## Every part has a picture, and parts offered in the same slot do not share a drawing.
+## To the range and back: fire a string, run dry, reload, jam, clear, change the target, go home.
+func _range(bench: Node) -> void:
+	bench._apply_preset("carbine")
+	bench._rebuild()
+	var parts: int = bench._part_nodes.size()
+	bench.open_range()
+	await _frames(2)
+	var r: FiringRange = bench.range_scene
+	_check(r != null and r.units.size() == 1 and not bench.get_node("UI").visible, "the range opens with the gun and without the bench")
+	_check(bench.model_root.is_ancestor_of(bench._part_nodes["stock"]) and r.is_ancestor_of(bench.model_root), "the gun is in the hands")
+	var u: GunCycle = r.units[0]
+	var had := u.rounds()
+	r.ads_on = true
+	r.ads = 1.0
+	for i in 10:
+		r.press_fire()
+		r._process(0.02)
+		r.release_fire()
+		for k in 12:
+			r._process(0.05)
+		r.look = Vector2.ZERO
+	_check(u.rounds() == had - 10, "ten pulls, ten rounds (%d, %d)" % [had, u.rounds()])
+	_check(r.card.get("shots", 0) == 10 and r.shots.size() == 10 and r.card["group"] > 0.0, "ten shots make a card: %s" % [r.card])
+	_check(is_finite(r.climb.length()) and r.climb.length() < 0.5, "the recoil settles")
+	r.press_fire()                          # held in semi: one shot only
+	for k in 20:
+		r._process(0.05)
+	r.release_fire()
+	_check(u.rounds() == had - 11, "semi fires once for each pull")
+	r.mode = "auto"
+	r.press_fire()
+	for k in 200:
+		r._process(0.05)
+	r.release_fire()
+	_check(u.rounds() == 0 or u.jammed(), "automatic fires while the trigger is held")
+	if u.jammed():
+		r.press_reload()
+		for k in 60:
+			r._process(0.1)
+	u.state["mag"] = 0
+	u.state["chamber"] = 0
+	r.press_reload()
+	_check(r.action.get("name", "") == "reload", "reloading takes the hands")
+	r.press_fire()
+	r._process(0.05)
+	_check(u.rounds() == 0, "no firing in the middle of it")
+	r.release_fire()
+	for k in 80:
+		r._process(0.1)
+	_check(u.rounds() == u.capacity and r.action.is_empty(), "and leaves a full gun")
+	u._stop("stovepipe", "eject")
+	r.press_fire()
+	r._process(0.05)
+	r.release_fire()
+	_check(u.rounds() == u.capacity, "a jammed gun does not fire")
+	r.press_reload()
+	for k in 40:
+		r._process(0.1)
+	_check(not u.jammed(), "the same button clears it")
+	# two thumbs
+	await _frames(2)
+	r.hud.queue_redraw()
+	await _frames(2)
+	r.set_target("Plates")
+	r.set_distance(10)
+	_check(r._targets.size() == 5, "five plates")
+	r.next_target()
+	_check(r.target_kind == "Runner", "then the runner")
+	var shots_: int = u.state["shots"]
+	r.leave()
+	await _frames(2)
+	_check(bench.range_scene == null and bench.get_node("UI").visible and bench.cam.current, "back at the bench")
+	_check(bench._part_nodes.size() == parts and bench.model_root.get_parent() == bench and bench.model_root.transform.is_equal_approx(Transform3D.IDENTITY), "with the gun as it was")
+	_check(int(bench.build.root["children"]["fu_1"]["state"]["shots"]) == shots_ and shots_ > 11, "and it remembers its rounds (%d)" % shots_)
+	# undo does not put fired rounds back
+	bench.selected_path = ["stock"]
+	bench._remember()
+	bench.build.root["children"]["fu_1"]["state"]["mag"] = 3
+	bench.undo()
+	_check(int(bench.build.root["children"]["fu_1"]["state"]["mag"]) == 3, "undo leaves the magazine as it is")
+	# through a scope the gun is hidden; it has to be back on the bench, and leaving twice is once
+	bench._apply_preset("marksman")
+	bench._rebuild()
+	bench.open_range()
+	r = bench.range_scene
+	r.ads_on = true
+	r.ads = 1.0
+	r._process(0.02)
+	_check(r.scoped() and not bench.model_root.visible, "the scope fills the view")
+	r.leave()
+	r.leave()
+	await _frames(2)
+	_check(bench.model_root.visible and bench.range_scene == null, "and the gun is back on the bench")
+	# four barrels, one of them stuck: a string still ends; and the rate does not hang on the frame rate
+	bench._apply_preset("rcv_whirlwind_rotary")
+	bench._rebuild()
+	bench.open_range()
+	r = bench.range_scene
+	r.units[3].state["stop"] = "stovepipe"
+	r.press_fire()
+	r.release_fire()
+	r._process(0.02)
+	for k in 10:
+		r._process(0.05)
+	_check(r.string_shot == 3 and r.shots.size() == 3, "a tap shorter than a frame fires the barrels that can (%d)" % r.string_shot)
+	r.mode = "auto"
+	for u2 in r.units:
+		u2.state.merge({"stop": "", "mag": 100, "chamber": 1, "shots": 0}, true)
+	r.press_fire()
+	for k in 20:
+		r._process(0.05)
+	r.release_fire()
+	var due: float = 1.0 / r.units[0].interval()
+	_check(absf(int(r.units[0].state["shots"]) - due) <= 1.5 and r.card.get("shots", 0) >= 10, "one second of fire is %.1f shots (%d)" % [due, r.units[0].state["shots"]])
+	r.leave()
+	await _frames(1)
+	# every kind of gun can go, one that cannot fire as well
+	for id in ["bare", "rcv_snub_wheel", "rcv_barrow_pump", "rcv_whirlwind_rotary", "rcv_dry_creek_lever"]:
+		bench._apply_preset(id)
+		bench._rebuild()
+		bench.open_range()
+		await _frames(1)
+		r = bench.range_scene
+		for i in 3:
+			r.press_fire()
+			for k in 8:
+				r._process(0.05)
+			r.release_fire()
+		_check(r.units.is_empty() == (id == "bare") and (id == "bare" or int(r.units[0].state["shots"]) >= 2), "%s at the range" % id)
+		r.leave()
+		await _frames(1)
+
 func _pictures() -> void:
 	var missing := []
 	var same := []
@@ -449,6 +581,7 @@ func _run() -> void:
 	_check(bench.build.root["children"]["stock"]["id"] == "stk_rampart_plate", "and is on the gun")
 	await _desktop_cards(bench)
 	_saves(bench)
+	await _range(bench)
 	await _phone(bench)
 	_pictures()
 	print("failures: %d" % failures)

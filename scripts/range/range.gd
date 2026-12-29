@@ -1,0 +1,1124 @@
+class_name FiringRange
+extends Node3D
+## The firing range: one lane, three kinds of target, and the gun from the bench held in the player's hands (handoff
+## feature 14, first milestone). The workbench opens it with `enter(bench)`; it borrows the bench's gun model and gives it
+## back on leaving. What the gun does is decided by GunCycle; this file aims, shows, scores and makes the noise.
+## The lane runs along -Z. The gun model points along +X, so it is turned a quarter to the left in the hands.
+
+signal left
+
+const DISTANCES := [10, 25, 50, 100]
+const TARGETS := ["Paper", "Plates", "Runner"]
+const RINGS_CM := [2.5, 5.0, 7.5, 10.0, 12.5, 15.0, 17.5, 20.0, 22.5, 25.0]      # outer edge of the 10, 9, 8... ring
+const STRING_SHOTS := 10
+const EYE := Vector3(0, 1.6, 0)
+const TARGET_Y := 1.45
+const LANE_HALF := 2.4
+const PAPER := "res://content/base/range/paper.res"
+const SEE_THROUGH := ["glass", "lens_coat", "screen", "hole"]
+
+var bench: Node
+var build: Build
+var units: Array = []                  # GunCycle, one for each barrel that can fire
+var unit_info: Array = []              # {feed, feed_rest, muzzle} for each of them
+var gun_stats: Dictionary = {}
+var modes: Array = ["semi"]
+var mode := "semi"
+var distance := 25
+var target_kind := "Paper"
+var last_cards := {}                   # "Paper 25" -> the card before
+var card: Dictionary = {}
+var card_age := 99.0
+var message := ""
+var message_age := 99.0
+
+var cam: Camera3D
+var sfx: Sfx
+var hud: RangeHud
+var rig: Node3D                        # what the gun hangs on, in front of the camera
+var gun: Node3D
+
+# aiming
+var look := Vector2.ZERO               # degrees, right and up
+var climb := Vector2.ZERO              # recoil that is still settling
+var climb_v := Vector2.ZERO
+var kick := 0.0                        # 0..1, how far the gun is pushed back
+var ads := 0.0
+var ads_on := false
+var sight := {}                        # {"eye": Vector3 on the model, "zoom": n, "dot": bool}
+var fire_held := false
+var _burst_left := 0
+var _cool := 0.0                       # until the gun can fire again
+var _wants_release := false
+var _tapped := 0.0                     # a tap shorter than a frame still fires
+var _save_in := 0.0
+var _clock := 0.0
+
+# what the hands are doing: {"name", "t", "time", "done": Callable}
+var action := {}
+var _cycle_t := -1.0                   # the action moving after a shot, 0..1
+var _cycle_time := 0.1
+
+# string
+var shots: Array = []                  # {"at": Vector2 cm from the middle, "hit": bool, "score": n, "t": s, "shot": n}
+var string_shot := 0
+var string_jams := 0
+
+var _pending: Array = []               # bullets in the air: {"t", "dir": Vector2 metres at the target, ...}
+var _targets: Array = []               # {"node", "r", "x", "y", "down", "swing"}
+var _holder: Node3D
+var _holes: Node3D
+var _cases: Array = []
+var _flash: MeshInstance3D
+var _flash_light: OmniLight3D
+var _puffs: Array = []
+var _flash_left := 0.0
+var _flash_frames := 0
+var _shadows: Array = []
+var _stop_loading := false              # a shot ends the filling of a tube
+var _runner_t := 0.0
+var _touches := {}                     # finger -> zone id or "look"
+
+# ---------------------------------------------------------------- coming and going
+
+func enter(from: Node) -> void:
+	bench = from
+	build = bench.build
+	name = "Range"
+	_build_lane()
+	cam = Camera3D.new()
+	cam.near = 0.02
+	cam.far = 160.0
+	cam.position = EYE
+	cam.environment = _environment()
+	add_child(cam)
+	rig = Node3D.new()
+	cam.add_child(rig)
+	gun = bench.model_root
+	gun.get_parent().remove_child(gun)
+	rig.add_child(gun)
+	gun.transform = Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3.ZERO)
+	_flash = MeshInstance3D.new()
+	var q := QuadMesh.new()
+	q.size = Vector2(0.24, 0.24)
+	_flash.mesh = q
+	_flash.material_override = _flash_material()
+	_flash.visible = false
+	gun.add_child(_flash)
+	_flash_light = OmniLight3D.new()
+	_flash_light.light_color = Color(1.0, 0.78, 0.45)
+	_flash_light.omni_range = 6.0
+	_flash_light.light_energy = 0.0
+	cam.add_child(_flash_light)
+	sfx = Sfx.new()
+	add_child(sfx)
+	var layer := CanvasLayer.new()
+	layer.layer = 5
+	add_child(layer)
+	hud = RangeHud.new()
+	hud.range_node = self
+	layer.add_child(hud)
+	sfx.warm()
+	_load_gun()
+	set_target(target_kind)
+	cam.current = true
+	for l in bench.find_children("*", "DirectionalLight3D", true, false):
+		_shadows.append([l, l.shadow_enabled])
+		l.shadow_enabled = false                # made for a gun on a mat, not one at arm's length
+	if not hud.touch_screen() and DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	sfx.play("rack", -8.0)
+	if units.is_empty():
+		say("This gun cannot fire.\nThe bench says what is missing.")
+
+func leave() -> void:
+	if not is_processing():
+		return
+	set_process(false)
+	set_process_input(false)
+	gun.visible = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	for i in unit_info.size():
+		_rest_feed(i)
+	_open_sight(false)
+	rig.remove_child(gun)
+	gun.transform = Transform3D.IDENTITY
+	_flash.queue_free()
+	for l in _shadows:
+		l[0].shadow_enabled = l[1]
+	left.emit()
+
+func _load_gun() -> void:
+	units.clear()
+	unit_info.clear()
+	var full := Stats.compute(build)
+	gun_stats = full["build"]
+	for u in full["units"]:
+		if u["stats"].has("_dormant") or int(u["stats"].get("magazine_size", 0)) <= 0:
+			continue
+		units.append(GunCycle.for_unit(build, u))
+		var path: Array = u["path"]
+		var feed: Node3D = bench._part_nodes.get("|".join(path + ["feed"]))
+		unit_info.append({"feed": feed, "feed_rest": feed.transform if feed != null else Transform3D.IDENTITY, "muzzle": _muzzle_of(path), "port": _port()})
+	modes = GunCycle.modes_of(build)
+	mode = modes[-1] if modes.size() == 1 else modes[0]
+	sight = _find_sight()
+
+## The front end of a barrel and all that is screwed on it, on the gun model.
+func _muzzle_of(path: Array) -> Vector3:
+	var key := "|".join(path + ["barrel"])
+	var box := AABB()
+	for k in bench._part_nodes:
+		if k == key or String(k).begins_with(key + "|"):
+			for mi in bench._meshes_of(bench._part_nodes[k]):
+				var b := _on_gun(mi)
+				box = b if box.size == Vector3.ZERO else box.merge(b)
+	var brl: Node3D = bench._part_nodes.get(key)
+	if brl == null:
+		return Vector3(0.4, 0.03, 0)
+	var axis: Vector3 = gun.global_transform.affine_inverse() * brl.global_position
+	return Vector3(box.end.x + 0.01, axis.y, axis.z)
+
+func _port() -> Vector3:
+	var n: Node3D = bench._part_nodes.get("ejection_port")
+	return gun.global_transform.affine_inverse() * n.global_position if n != null else Vector3(0.02, 0.045, 0.02)
+
+func _on_gun(mi: MeshInstance3D) -> AABB:
+	return (gun.global_transform.affine_inverse() * mi.global_transform) * mi.mesh.get_aabb()
+
+## Where the eye goes: the middle of the glass of the best optic, or just over the tops of the iron sights.
+func _find_sight() -> Dictionary:
+	var best := {}
+	var irons := AABB()
+	var front := {}
+	var rear := {}
+	var back := 99.0                        # the rearmost thing on the rail: the eye stays behind it
+	for key in bench._part_nodes:
+		var node: Node3D = bench._part_nodes[key]
+		var rec := PartDB.get_part(node.get_meta("part_id", ""))
+		if rec.get("category", "") != "optic":
+			continue
+		var o: Dictionary = rec.get("optic", {})
+		var all := AABB()
+		var lens := {}                      # what is looked through, by what it is made of
+		for mi in bench._meshes_of(node):
+			var b := _on_gun(mi)
+			all = b if all.size == Vector3.ZERO else all.merge(b)
+			var z: String = mi.get_meta("zone", "")
+			if z in SEE_THROUGH:
+				lens[z] = b
+		back = minf(back, all.position.x)
+		if o.has("zoom_mult"):             # a magnifier is not looked through by itself
+			continue
+		var fam: String = rec.get("part_family", "")
+		if fam.contains("iron") or fam in ["notch_sight", "post_sight"]:
+			if absf(all.get_center().z) < 0.02:
+				irons = all if irons.size == Vector3.ZERO else irons.merge(all)
+				if front.is_empty() or all.position.x > front["box"].position.x:
+					front = {"box": all, "node": node}
+				if rear.is_empty() or all.position.x < rear["box"].position.x:
+					rear = {"box": all, "node": node}
+			continue
+		var glass := all
+		for z in SEE_THROUGH:
+			if lens.has(z):
+				glass = lens[z]
+				break
+		if absf(glass.get_center().z) > 0.012:                            # a canted sight comes second
+			continue
+		var zoom := maxf(1.0, float(o.get("zoom_max", o.get("zoom", 1.0))))
+		if best.is_empty() or zoom > best["zoom"]:
+			best = {"eye": Vector3(all.position.x, glass.get_center().y, glass.get_center().z), "zoom": zoom, "dot": true, "name": rec["name"], "node": node, "tint": Color(0.2, 1.0, 0.35, 0.28) if fam == "opt_night_vision_optics" else Color(1.0, 0.45, 0.1, 0.25) if fam == "opt_thermal_optics" else Color.TRANSPARENT}
+	if best.is_empty() and irons.size != Vector3.ZERO:
+		best = {"eye": Vector3(irons.position.x, irons.end.y + 0.0005, 0.0), "zoom": 1.0, "dot": false, "name": "the iron sights"}
+		# a ring or a high notch is looked through, at the tip of the front post
+		var tip := Vector3(irons.position.x, front["box"].end.y + 0.0005, 0.0)
+		if front["node"] != rear["node"] and tip.y < best["eye"].y - 0.001 and not _blocked(rear["node"], tip):
+			best["eye"] = tip
+		for k in 6:                             # nor may anything else on the gun be in the way
+			var top := _in_the_way(best["eye"], null)
+			if top < 0.0:
+				break
+			best["eye"].y = top + 0.001
+	if best.is_empty():
+		best = {"eye": Vector3(-0.1, 0.075, 0.0), "zoom": 1.0, "dot": false, "name": "the bare top of the gun"}
+	best["eye"].x = minf(best["eye"].x, back + 0.03)
+	if best["dot"] and best["zoom"] < 1.9:
+		best["shut"] = best["tint"].a > 0.0 or _blocked(best["node"], best["eye"])
+		best["gone"] = _in_the_way(best["eye"], best["node"]) >= 0.0
+	return best
+
+## Many tubes are drawn solid behind their lens. Those are looked through like a scope, with a ring for the tube.
+func _blocked(node: Node3D, eye: Vector3) -> bool:
+	return bench._meshes_of(node).any(func(mi): return _hits(mi, eye))
+
+func _hits(mi: MeshInstance3D, eye: Vector3) -> bool:
+	var z: String = mi.get_meta("zone", "")
+	if z in SEE_THROUGH or z.begins_with("glow_") or z == "emissive_red":
+		return false
+	var box := _on_gun(mi)
+	if box.end.x < eye.x or eye.y < box.position.y or eye.y > box.end.y or eye.z < box.position.z or eye.z > box.end.z:
+		return false
+	var back: Transform3D = (gun.global_transform.affine_inverse() * mi.global_transform).affine_inverse()
+	var from := back * (eye - Vector3(0.05, 0, 0))
+	var dir := (back.basis * Vector3.RIGHT).normalized()
+	var f: PackedVector3Array = mi.mesh.get_faces()
+	for i in range(0, f.size(), 3):
+		if Geometry3D.ray_intersects_triangle(from, dir, f[i], f[i + 1], f[i + 2]) != null:
+			return true
+	return false
+
+## The top of the lowest thing on the gun, `but` for one part, that stands between the eye and the target; -1 when it is clear.
+func _in_the_way(eye: Vector3, but: Node3D) -> float:
+	var top := -1.0
+	for key in bench._part_nodes:
+		var node: Node3D = bench._part_nodes[key]
+		if node == but:
+			continue
+		for mi in bench._meshes_of(node):
+			if _hits(mi, eye):
+				var y := _on_gun(mi).end.y
+				top = y if top < 0.0 else minf(top, y)
+	return top
+
+## With the eye at a sight without zoom the glass must not be in the way: at the bench it is drawn dark, to look like
+## glass from outside.
+func _open_sight(open_: bool) -> void:
+	var n: Node3D = sight.get("node")
+	if n == null or not is_instance_valid(n) or sight.get("opened", false) == open_:
+		return
+	sight["opened"] = open_
+	for mi in bench._meshes_of(n):
+		var z: String = mi.get_meta("zone", "")
+		if sight.get("shut", false) or z in SEE_THROUGH or z.begins_with("glow_") or z == "emissive_red":
+			mi.visible = not open_
+
+# ---------------------------------------------------------------- the lane
+
+func _environment() -> Environment:
+	var e := Environment.new()
+	e.background_mode = Environment.BG_COLOR
+	e.background_color = Color(0.05, 0.06, 0.07)
+	e.sky = bench._env.sky
+	e.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	e.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	e.ambient_light_energy = 0.9
+	e.tonemap_mode = Environment.TONE_MAPPER_ACES
+	e.fog_enabled = true
+	e.fog_light_color = Color(0.30, 0.34, 0.38)
+	e.fog_density = 0.004
+	return e
+
+const WALL := """
+shader_type spatial;
+uniform vec3 tint : source_color = vec3(0.3);
+uniform vec3 stripe : source_color = vec3(0.3);
+uniform float kind = 0.0;
+uniform float glow = 0.0;
+varying vec3 at;
+float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
+float noise(vec2 p) {
+	vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+}
+void vertex() { at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
+void fragment() {
+	vec2 p = kind < 0.5 ? at.xz : vec2(at.z, at.y);
+	float n = noise(p * 1.3) * 0.5 + noise(p * 6.0) * 0.3 + noise(p * 23.0) * 0.2;
+	vec3 c = tint * (0.75 + 0.5 * n);
+	vec2 q = kind < 0.5 ? p / vec2(2.4, 5.0) : p / vec2(5.0, 1.5);
+	vec2 e = abs(fract(q + 0.5) - 0.5) * (kind < 0.5 ? vec2(2.4, 5.0) : vec2(5.0, 1.5));
+	float gap = 1.0 - smoothstep(0.004, 0.014, min(e.x, e.y));
+	c *= 1.0 - 0.45 * gap * clamp(1.0 - max(fwidth(p.x), fwidth(p.y)) * 12.0, 0.0, 1.0);
+	if (kind > 0.5 && at.y > 1.02 && at.y < 1.14) { c = stripe * (0.8 + 0.3 * n); }
+	ALBEDO = c;
+	EMISSION = c * glow;
+	ROUGHNESS = 0.92;
+	SPECULAR = 0.2;
+}
+"""
+
+func _wall_mat(tint: Color, kind: float, stripe := Color(0.75, 0.45, 0.12), glow := 0.0) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = Shader.new()
+	m.shader.code = WALL
+	m.set_shader_parameter("tint", tint)
+	m.set_shader_parameter("stripe", stripe)
+	m.set_shader_parameter("kind", kind)
+	m.set_shader_parameter("glow", glow)
+	return m
+
+static func _paint(c: Color, rough := 0.7, metal := 0.0) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = c
+	m.roughness = rough
+	m.metallic = metal
+	return m
+
+func _slab(size: Vector3, at: Vector3, mat: Material) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var b := BoxMesh.new()
+	b.size = size
+	mi.mesh = b
+	mi.material_override = mat
+	mi.position = at
+	add_child(mi)
+	return mi
+
+func _build_lane() -> void:
+	var deep := 112.0
+	_slab(Vector3(LANE_HALF * 2, 0.2, deep), Vector3(0, -0.1, -deep * 0.5 + 3.0), _wall_mat(Color(0.20, 0.20, 0.21), 0.0))
+	_slab(Vector3(LANE_HALF * 2, 0.2, deep), Vector3(0, 3.3, -deep * 0.5 + 3.0), _wall_mat(Color(0.30, 0.31, 0.33), 0.0, Color(0.75, 0.45, 0.12), 0.22))
+	for side in [-1.0, 1.0]:
+		_slab(Vector3(0.2, 3.4, deep), Vector3(side * (LANE_HALF + 0.1), 1.6, -deep * 0.5 + 3.0), _wall_mat(Color(0.26, 0.28, 0.30), 1.0))
+	_slab(Vector3(LANE_HALF * 2, 3.4, 0.4), Vector3(0, 1.6, -deep + 3.2), _paint(Color(0.10, 0.09, 0.08), 1.0))
+	# the counter
+	_slab(Vector3(LANE_HALF * 2, 0.06, 0.45), Vector3(0, 0.93, -0.75), _paint(Color(0.20, 0.13, 0.08), 0.55))
+	_slab(Vector3(LANE_HALF * 2, 0.9, 0.05), Vector3(0, 0.45, -0.95), _paint(Color(0.13, 0.14, 0.16), 0.8))
+	# lamps, and a board on the wall at each distance
+	var lamp := StandardMaterial3D.new()
+	lamp.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	lamp.albedo_color = Color(1.0, 0.97, 0.9)
+	for z in [4, 10, 17, 25, 34, 44, 55, 67, 80, 95]:
+		_slab(Vector3(1.5, 0.05, 0.22), Vector3(0, 3.17, -z), lamp)
+	for d in DISTANCES:
+		for side in [-1.0, 1.0]:
+			var l := Label3D.new()
+			l.text = str(d)
+			l.font_size = 96
+			l.pixel_size = 0.0022 + d * 0.00007
+			l.modulate = Color(0.95, 0.96, 1.0)
+			l.outline_size = 0
+			l.position = Vector3(side * (LANE_HALF - 0.32 - d * 0.004), 2.35, -float(d))
+			add_child(l)
+			_slab(Vector3(LANE_HALF * 2, 0.004, 0.06), Vector3(0, 0.003, -float(d)), _paint(Color(0.75, 0.45, 0.12), 0.9))
+	for z in [2.5, 12.0]:
+		var o := OmniLight3D.new()
+		o.position = Vector3(0, 2.9, -z)
+		o.omni_range = 9.0
+		o.light_energy = 1.4
+		o.light_color = Color(1.0, 0.95, 0.88)
+		add_child(o)
+
+# ---------------------------------------------------------------- targets
+
+func set_distance(d: int) -> void:
+	distance = d
+	set_target(target_kind)
+
+func set_target(kind: String) -> void:
+	target_kind = kind
+	if _holder != null:
+		_holder.queue_free()
+	_holder = Node3D.new()
+	_holder.position = Vector3(0, 0, -float(distance))
+	add_child(_holder)
+	_holes = Node3D.new()
+	_holder.add_child(_holes)
+	_targets.clear()
+	_pending.clear()
+	_runner_t = 0.0
+	match kind:
+		"Paper":
+			var q := MeshInstance3D.new()
+			var m := QuadMesh.new()
+			m.size = Vector2(0.6, 0.8)
+			q.mesh = m
+			var mat := StandardMaterial3D.new()
+			mat.albedo_texture = _paper_texture()
+			mat.albedo_color = Color(0.55, 0.55, 0.55)
+			mat.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
+			mat.roughness = 0.95
+			mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+			mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+			mat.emission_enabled = true                       # a lamp of its own, so it reads at 100 m
+			mat.emission_texture = mat.albedo_texture
+			mat.emission_energy_multiplier = 0.22
+			q.material_override = mat
+			q.position = Vector3(0, TARGET_Y, 0)
+			_holder.add_child(q)
+			_bar(Vector3(0.7, 0.03, 0.02), Vector3(0, TARGET_Y + 0.42, -0.01))
+			_bar(Vector3(0.02, 3.2 - TARGET_Y - 0.42, 0.02), Vector3(0, (3.2 + TARGET_Y + 0.42) * 0.5, -0.01))
+			_targets = [{"node": q, "r": 0.25, "x": 0.0, "y": TARGET_Y, "down": 0.0, "swing": 0.0}]
+		"Plates":
+			var x := -1.2
+			for cm in [30, 25, 20, 15, 12]:
+				_targets.append(_plate(cm * 0.005, x, 1.35))
+				x += 0.6
+			_bar(Vector3(3.2, 0.05, 0.05), Vector3(0, 1.12, -0.03))
+			for px in [-1.55, 1.55]:
+				_bar(Vector3(0.05, 1.12, 0.05), Vector3(px, 0.56, -0.03))
+		"Runner":
+			_targets.append(_plate(0.2, 0.0, TARGET_Y))
+			_bar(Vector3(LANE_HALF * 2, 0.04, 0.04), Vector3(0, TARGET_Y - 0.26, -0.03))
+	new_string()
+	string_jams = 0
+
+func _bar(size: Vector3, at: Vector3) -> void:
+	var mi := MeshInstance3D.new()
+	var b := BoxMesh.new()
+	b.size = size
+	mi.mesh = b
+	mi.material_override = _paint(Color(0.16, 0.17, 0.19), 0.6, 0.4)
+	mi.position = at
+	_holder.add_child(mi)
+
+func _plate(r: float, x: float, y: float) -> Dictionary:
+	var hinge := Node3D.new()
+	hinge.position = Vector3(x, y - r, 0)
+	_holder.add_child(hinge)
+	var mi := MeshInstance3D.new()
+	var c := CylinderMesh.new()
+	c.top_radius = r
+	c.bottom_radius = r
+	c.height = 0.012
+	c.radial_segments = 40
+	mi.mesh = c
+	mi.rotation_degrees = Vector3(90, 0, 0)
+	mi.position = Vector3(0, r, 0)
+	var m := _paint(Color(0.92, 0.92, 0.90), 0.55, 0.0)
+	m.emission_enabled = true
+	m.emission = Color(0.9, 0.9, 0.86)
+	m.emission_energy_multiplier = 0.25
+	mi.material_override = m
+	hinge.add_child(mi)
+	return {"node": hinge, "face": m, "r": r, "x": x, "y": y, "down": 0.0, "swing": 0.0, "back": 0.0}
+
+static var _paper: ImageTexture
+
+static func _paper_texture() -> ImageTexture:
+	if _paper == null and ResourceLoader.exists(PAPER):       # drawn beforehand by tools/bake_range.gd
+		_paper = load(PAPER)
+	if _paper == null:
+		_paper = draw_paper()
+	return _paper
+
+static func draw_paper() -> ImageTexture:
+	var w := 480
+	var h := 640
+	var img := Image.create(w, h, true, Image.FORMAT_RGB8)
+	var per_cm := w / 60.0
+	var cream := Color(0.93, 0.90, 0.82)
+	var ink := Color(0.10, 0.10, 0.11)
+	for y in h:
+		for x in w:
+			var cm := Vector2(x - w * 0.5, y - h * 0.5).length() / per_cm
+			var c := ink if cm < 10.0 else cream
+			for r in RINGS_CM:
+				if absf(cm - r) < 0.11:
+					c = cream if r < 10.0 else ink
+			if cm < 0.35:
+				c = Color(0.85, 0.2, 0.15)
+			img.set_pixel(x, y, c)
+	img.generate_mipmaps()
+	return ImageTexture.create_from_image(img)
+
+# ---------------------------------------------------------------- strings and cards
+
+func new_string() -> void:
+	shots.clear()
+	string_shot = 0
+	if _holes != null:
+		for c in _holes.get_children():
+			c.queue_free()
+
+func _score_cm(cm: float) -> int:
+	for i in RINGS_CM.size():
+		if cm <= RINGS_CM[i]:
+			return 10 - i
+	return 0
+
+func _close_string() -> void:
+	var hits := shots.filter(func(s): return s["hit"])
+	var c := {"kind": target_kind, "distance": distance, "shots": shots.size(), "hits": hits.size(), "jams": string_jams, "gun": PartDB.get_part(build.root["id"])["name"],
+		"time": shots[-1]["t"] - shots[0]["t"] if shots.size() > 1 else 0.0, "score": 0, "group": 0.0, "by_gun": 0.0, "by_hand": 0.0, "at": Vector2.ZERO}
+	for s in shots:
+		c["score"] += s["score"]
+	if target_kind == "Paper" and hits.size() >= 3:
+		var mid := Vector2.ZERO
+		for a in hits:
+			mid += a["at"] / hits.size()
+			for b in hits:
+				c["group"] = maxf(c["group"], a["at"].distance_to(b["at"]))
+				c["by_gun"] = maxf(c["by_gun"], a["off"].distance_to(b["off"]))
+				c["by_hand"] = maxf(c["by_hand"], (a["at"] - a["off"]).distance_to(b["at"] - b["off"]))
+		c["at"] = mid
+	var key := "%s %d" % [target_kind, distance]
+	c["before"] = last_cards.get(key, {})
+	var keep := c.duplicate()
+	keep.erase("before")
+	last_cards[key] = keep
+	card = c
+	card_age = 0.0
+	sfx.play("card", -10.0)
+	_pending.clear()
+	string_shot = 0                         # the next shot starts a new string; the holes stay until then
+	string_jams = 0
+
+# ---------------------------------------------------------------- firing
+
+func say(text: String) -> void:
+	message = text
+	message_age = 0.0
+
+func jammed_unit() -> GunCycle:
+	for u in units:
+		if u.jammed():
+			return u
+	return null
+
+func press_fire() -> void:
+	fire_held = true
+	_wants_release = false
+	if units.is_empty():
+		sfx.play("click", -6.0)
+		return
+	_stop_loading = true
+	_tapped = 0.12
+	if mode == "burst":
+		_burst_left = 3
+
+func release_fire() -> void:
+	fire_held = false
+
+## One pull, on every barrel at once. True when it fired and another pull may already be due in this frame.
+func _try_fire() -> bool:
+	if units.is_empty() or _cool > 0.0 or not action.is_empty():
+		return false
+	if _burst_left <= 0 and _tapped <= 0.0 and (not fire_held or _wants_release):
+		return false
+	_tapped = 0.0
+	var fired := []
+	var stop := ""
+	for i in units.size():
+		var u: GunCycle = units[i]
+		if u.jammed():
+			stop = u.state["stop"]
+			continue
+		var r := u.pull()
+		if r["shot"]:
+			fired.append(i)
+		if r["stop"] != "":
+			stop = r["stop"]
+			string_jams += 1
+			sfx.play("click" if stop == "no_fire" else "rack", -8.0)
+	for i in fired:
+		_shot(i, units[i], i == fired[-1])
+	_burst_left = maxi(0, _burst_left - 1)
+	if mode != "auto" and _burst_left <= 0:
+		_wants_release = true
+	if stop != "":
+		_burst_left = 0
+		_wants_release = true
+	if not fired.is_empty():
+		_touched()
+		var every := _slowest_interval()
+		_cool += every
+		_cycle_t = 0.0
+		var hand: bool = mode == "manual" and not units[0].layout in ["revolver", "break_action"]
+		_cycle_time = every * 0.92 if hand else clampf(every * 0.95, 0.05, 0.14)
+		if hand and stop == "" and units[0].rounds() > 0:
+			sfx.play("rack", -12.0, 0.9)
+	elif stop == "":
+		sfx.play("click", -4.0)
+		_burst_left = 0
+		_wants_release = true
+		say("Empty. Reload.")
+	return not fired.is_empty() and _cool <= 0.0
+
+## Something changed that has to be kept: written a moment later, and at once when the page goes to the background.
+func _touched() -> void:
+	_save_in = 1.0
+	bench._bench_dirty = 1.0
+
+func _slowest_interval() -> float:
+	var t := 0.0
+	for u in units:
+		t = maxf(t, u.interval())
+	return t
+
+func _shot(i: int, u: GunCycle, last: bool) -> void:
+	var n := 0                              # while the plates get up a shot counts for nothing
+	if not _getting_up():
+		if string_shot == 0:
+			new_string()
+		string_shot += 1
+		n = string_shot
+	var aim := look + climb
+	var spread := float(u.stats.get("spread", 5.0)) * (1.0 if ads > 0.8 else 2.0)
+	var fly := float(distance) / maxf(float(u.stats.get("velocity", 700.0)), 60.0)
+	for k in u.pellets:
+		var off := Vector2.from_angle(u.rng.randf() * TAU) * sqrt(u.rng.randf()) * spread * 0.001
+		_pending.append({"t": fly, "aim": aim, "off": off, "shot": n, "n": u.pellets, "last": k == u.pellets - 1 and last, "dmg": float(u.stats.get("damage", 30.0))})
+	sfx.shot(float(u.stats.get("noise", 70.0)), float(u.stats.get("damage", 30.0)), u.suppressed)
+	# the kick: up and to one side, more from the hip
+	var rv := float(u.stats.get("recoil_v", 30.0)) * (0.55 if ads_on else 0.8)
+	var rh := float(u.stats.get("recoil_h", 10.0))
+	climb_v += Vector2(randf_range(-1.0, 1.0) * rh * 0.55, rv * 0.95)
+	look += Vector2(randf_range(-0.3, 0.3) * rh * 0.02, rv * 0.009)       # the part the shooter has to pull back down
+	kick = minf(1.0, kick + 0.35 + rv * 0.012)
+	var m: Vector3 = unit_info[i]["muzzle"]
+	_flash.position = m + Vector3(0.05, 0, 0)
+	_flash.scale = Vector3.ONE * (0.35 if u.suppressed else 1.0) * randf_range(0.8, 1.25)
+	_flash.rotation = Vector3(randf() * TAU, PI * 0.5, 0)
+	_flash.visible = true
+	_flash_light.position = Vector3(0, 0.0, -1.0)
+	_flash_light.light_energy = 0.5 if u.suppressed else 3.0
+	_flash_left = 0.045
+	_flash_frames = 3
+	if u.layout != "revolver" and u.layout != "break_action":
+		_throw_case(unit_info[i]["port"], u)
+	if hud.touch_screen():
+		Input.vibrate_handheld(18)
+
+func _getting_up() -> bool:
+	return target_kind == "Plates" and _targets.any(func(t): return t["back"] > 0.0)
+
+func _throw_case(port: Vector3, u: GunCycle) -> void:
+	var mi: MeshInstance3D
+	if _cases.size() >= 24:
+		mi = _cases[0]["node"]
+		_cases.pop_front()
+	else:
+		mi = MeshInstance3D.new()
+		var c := CylinderMesh.new()
+		c.top_radius = 0.0045
+		c.bottom_radius = 0.005
+		c.height = 0.03
+		c.radial_segments = 10
+		mi.mesh = c
+		mi.material_override = _paint(Color(0.85, 0.62, 0.25), 0.3, 0.9)
+		add_child(mi)
+	var side := cam.global_transform.basis.x
+	mi.global_position = gun.global_transform * port
+	_cases.append({"node": mi, "v": side * randf_range(1.4, 2.3) + Vector3.UP * randf_range(1.2, 2.0) + cam.global_transform.basis.z * randf_range(0.0, 0.7), "w": Vector3(randf(), randf(), randf()) * 25.0, "floor": false, "delay": 0.0 if mode != "manual" else _slowest_interval() * 0.4})
+
+func _land(b: Dictionary) -> void:
+	# where the bullet crosses the target's plane, in metres; the sights are set for this distance
+	var d := float(distance)
+	var p := Vector2(tan(deg_to_rad(b["aim"].x)) * d + b["off"].x * d, EYE.y + tan(deg_to_rad(b["aim"].y)) * d + b["off"].y * d)
+	var hit := false
+	var score := 0
+	var at := Vector2(p.x, p.y - TARGET_Y) * 100.0
+	for t in _targets:
+		if t["down"] > 0.0:
+			continue
+		var tx: float = t["x"]
+		var rel := Vector2(p.x - tx, p.y - t["y"])
+		if target_kind == "Paper":
+			if absf(rel.x) < 0.3 and absf(rel.y) < 0.4:
+				_hole(p)
+				sfx.play("thud", -24.0, 1.6)
+				score = _score_cm(rel.length() * 100.0)
+				hit = true
+		elif rel.length() < t["r"]:
+			hit = true
+			score = 5 + int(round(5.0 * (1.0 - rel.length() / t["r"])))
+			sfx.play("ring", clampf(-6.0 - d * 0.08, -16.0, -6.0), 1.25 - t["r"] * 1.6)
+			t["swing"] = 1.0
+			if target_kind == "Plates":
+				t["down"] = 1.0
+			break
+	if not hit:
+		_puff(p)
+	if b["shot"] == 0:
+		return
+	# a cloud counts once, by its best pellet
+	var same := shots.filter(func(s): return s["shot"] == b["shot"])
+	var s := {"at": at, "hit": hit, "score": score, "t": _clock, "shot": b["shot"], "off": b["off"] * d * 100.0}
+	if b["n"] > 1 and not same.is_empty():
+		if score > same[0]["score"] or hit and not same[0]["hit"]:
+			same[0]["hit"] = same[0]["hit"] or hit
+			same[0]["score"] = maxi(score, same[0]["score"])
+			same[0]["at"] = at
+			same[0]["off"] = s["off"]
+	else:
+		shots.append(s)
+	if not b["last"]:
+		return
+	if target_kind == "Plates":
+		if _targets.all(func(t): return t["down"] > 0.0):
+			_close_string()
+			for t in _targets:
+				t["back"] = 2.0
+	elif b["shot"] >= STRING_SHOTS and string_shot >= STRING_SHOTS:
+		_close_string()
+
+func _hole(p: Vector2) -> void:
+	var mi := MeshInstance3D.new()
+	var q := CylinderMesh.new()
+	q.top_radius = 0.0045
+	q.bottom_radius = 0.0045
+	q.height = 0.001
+	q.radial_segments = 10
+	mi.mesh = q
+	mi.rotation_degrees = Vector3(90, 0, 0)
+	mi.material_override = _paint(Color(0.02, 0.02, 0.02) if (p - Vector2(0, TARGET_Y)).length() > 0.1 else Color(0.75, 0.72, 0.66), 1.0)
+	mi.position = Vector3(p.x, p.y, 0.002)
+	_holes.add_child(mi)
+
+func _puff(p: Vector2) -> void:
+	# it goes on to the back wall
+	var back := 108.0
+	var at := Vector3(p.x, p.y, -distance) - EYE
+	at = EYE + at * (back / float(distance))
+	at.x = clampf(at.x, -LANE_HALF + 0.05, LANE_HALF - 0.05)
+	at.y = clampf(at.y, 0.03, 3.1)
+	if _puffs.size() > 10:
+		_puffs.pop_front()["node"].queue_free()
+	var mi := MeshInstance3D.new()
+	var s := SphereMesh.new()
+	s.radius = 0.12
+	s.height = 0.24
+	s.radial_segments = 8
+	s.rings = 4
+	mi.mesh = s
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.albedo_color = Color(0.7, 0.66, 0.6, 0.5)
+	mi.material_override = m
+	add_child(mi)
+	mi.position = at
+	_puffs.append({"node": mi, "t": 0.0, "mat": m})
+
+func _flash_material() -> StandardMaterial3D:
+	var img := Image.create(64, 64, false, Image.FORMAT_RGBA8)
+	for y in 64:
+		for x in 64:
+			var v := Vector2(x - 31.5, y - 31.5) / 32.0
+			var spikes := 0.6 + 0.4 * absf(cos(v.angle() * 3.0))
+			var a := clampf(1.0 - v.length() / spikes, 0.0, 1.0)
+			img.set_pixel(x, y, Color(1.0, 0.75 + 0.25 * a, 0.35 + 0.6 * a * a, pow(a, 1.4)))
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = ImageTexture.create_from_image(img)
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return m
+
+# ---------------------------------------------------------------- what the hands do
+
+func start(name_: String, time: float, done: Callable) -> void:
+	action = {"name": name_, "t": 0.0, "time": time, "done": done, "beat": 0}
+	ads_on = false
+	_burst_left = 0
+
+## Reload, or clear the stoppage when there is one: one button, as the hands would do it.
+func press_reload() -> void:
+	if not action.is_empty() or units.is_empty():
+		return
+	var bad := jammed_unit()
+	if bad != null:
+		start("clear", bad.clear_time(), func():
+			for u in units:
+				u.clear()
+			sfx.play("rack", -8.0))
+		return
+	var need := units.filter(func(u): return u.can_reload())
+	if need.is_empty():
+		say("The magazine is full.")
+		return
+	var t := 0.0
+	for u in need:
+		t = maxf(t, u.reload_time())
+	if need.all(func(u): return u.loose()):
+		_stop_loading = false
+		start("load", t, func():
+			for u in need:
+				if u.can_reload():
+					u.load_one()
+			sfx.play("mag", -12.0, 1.3)
+			if not _stop_loading and need.any(func(u): return u.can_reload()):
+				press_reload.call_deferred())
+		return
+	start("reload", t, func():
+		for u in need:
+			u.reload())
+
+func press_clean() -> void:
+	if action.is_empty() and not units.is_empty():
+		start("clean", 2.0, func():
+			for u in units:
+				u.clean()
+			say("Wiped down and cooled off."))
+
+func next_mode() -> void:
+	mode = modes[(modes.find(mode) + 1) % modes.size()]
+	sfx.play("click", -10.0, 1.4)
+
+func next_distance() -> void:
+	set_distance(DISTANCES[(DISTANCES.find(distance) + 1) % DISTANCES.size()])
+
+func next_target() -> void:
+	set_target(TARGETS[(TARGETS.find(target_kind) + 1) % TARGETS.size()])
+
+func _rest_feed(i: int) -> void:
+	var f: Node3D = unit_info[i]["feed"]
+	if f != null and is_instance_valid(f):
+		f.transform = unit_info[i]["feed_rest"]
+
+# ---------------------------------------------------------------- every frame
+
+func _process(delta: float) -> void:
+	_clock += delta
+	card_age += delta
+	message_age += delta
+	_cool = maxf(-delta, _cool - delta)      # what is left over of a frame counts for the next shot
+	if _save_in > 0.0:
+		_save_in -= delta
+		if _save_in <= 0.0:
+			bench._keep()
+	for u in units:
+		u.tick(delta)
+	if not action.is_empty():
+		_act(delta)
+	for k in 4:
+		if not _try_fire():
+			break
+	_tapped = maxf(0.0, _tapped - delta)
+	_fly(delta)
+	_move_targets(delta)
+	_move_cases(delta)
+	_settle(delta)
+	_place_gun()
+	hud.queue_redraw()
+
+func _act(delta: float) -> void:
+	action["t"] += delta
+	var f: float = action["t"] / maxf(action["time"], 0.01)
+	if action["name"] == "reload":
+		for step in [[0.16, "mag"], [0.62, "mag"], [0.86, "rack"]]:
+			if f >= step[0] and action["beat"] < [0.16, 0.62, 0.86].find(step[0]) + 1:
+				action["beat"] += 1
+				if step[1] != "rack" or units[0].state["chamber"] == 0:
+					sfx.play(step[1], -8.0)
+	if f >= 1.0:
+		_touched()
+		var done: Callable = action["done"]
+		action = {}
+		done.call()
+
+func _fly(delta: float) -> void:
+	for i in range(_pending.size() - 1, -1, -1):
+		_pending[i]["t"] -= delta
+	var due := _pending.filter(func(b): return b["t"] <= 0.0)
+	if due.is_empty():
+		return
+	_pending = _pending.filter(func(b): return b["t"] > 0.0)
+	for b in due:
+		_land(b)
+
+func _move_targets(delta: float) -> void:
+	if target_kind == "Runner" and not _targets.is_empty():
+		_runner_t += delta
+		var t: Dictionary = _targets[0]
+		t["x"] = sin(_runner_t * 0.9) * (LANE_HALF - 0.5)
+		t["node"].position.x = t["x"]
+	for t in _targets:
+		if target_kind == "Paper":
+			break
+		t["swing"] = maxf(0.0, t["swing"] - delta * 1.6)
+		var lean := 0.0
+		if t["down"] > 0.0:
+			t["down"] = minf(2.0, t["down"] + delta * 5.0)
+			lean = -deg_to_rad(88.0) * smoothstep(1.0, 2.0, t["down"])
+			if t["back"] > 0.0:
+				t["back"] -= delta
+				if t["back"] <= 0.0:
+					t["down"] = 0.0
+		elif t["swing"] > 0.0:
+			lean = sin(t["swing"] * 26.0) * t["swing"] * 0.16
+		t["node"].rotation.x = lean
+
+func _move_cases(delta: float) -> void:
+	for c in _cases:
+		if c["delay"] > 0.0:
+			c["delay"] -= delta
+			c["node"].visible = c["delay"] <= 0.0
+			if c["node"].visible:
+				c["node"].global_position = gun.global_transform * unit_info[0]["port"]
+			continue
+		if c["floor"]:
+			continue
+		var n: MeshInstance3D = c["node"]
+		c["v"].y -= 9.8 * delta
+		n.position += c["v"] * delta
+		n.rotation += c["w"] * delta
+		var floor_y := 0.965 if n.position.z < -0.52 and n.position.z > -0.98 else 0.005
+		if n.position.y < floor_y:
+			n.position.y = floor_y
+			if absf(c["v"].y) < 0.8:
+				c["floor"] = true
+				n.rotation = Vector3(PI * 0.5, randf() * TAU, 0)
+			else:
+				if c["v"].y < -1.5:
+					sfx.play("case", -26.0, randf_range(0.9, 1.15))
+				c["v"] = Vector3(c["v"].x * 0.5, -c["v"].y * 0.35, c["v"].z * 0.5)
+
+func _settle(delta: float) -> void:
+	# recoil is a push on a spring; the hands bring most of it back by themselves
+	var left_ := minf(delta, 0.25)                  # small steps, or a slow frame would throw the spring out of the room
+	while left_ > 0.0:
+		var h := minf(left_, 0.008)
+		climb_v += (-climb * 190.0 - climb_v * 21.0) * h
+		climb += climb_v * h
+		left_ -= h
+	kick = maxf(0.0, kick - delta * (4.0 + 4.0 * kick))
+	look.x = clampf(look.x, -28.0, 28.0)
+	look.y = clampf(look.y, -30.0, 24.0)
+	var want := 1.0 if ads_on and action.is_empty() else 0.0
+	var speed := 1000.0 / clampf(150.0 + 5.0 * (100.0 - float(gun_stats.get("handling", 60.0))), 120.0, 900.0)
+	ads = move_toward(ads, want, delta * speed)
+	_flash_left -= delta
+	_flash_frames -= 1
+	if _flash.visible and _flash_left <= 0.0 and _flash_frames <= 0:       # seen for two frames at least
+		_flash.visible = false
+		_flash_light.light_energy = 0.0
+	for p in _puffs:
+		p["t"] += delta
+		p["node"].scale = Vector3.ONE * (1.0 + p["t"] * 2.5)
+		p["mat"].albedo_color.a = maxf(0.0, 0.5 - p["t"] * 0.7)
+		if p["t"] > 0.75:
+			p["node"].queue_free()
+	_puffs = _puffs.filter(func(p): return p["t"] <= 0.75)
+
+## How far the hands wander, in degrees. Steady builds and a rested eye wander less.
+func _sway() -> Vector2:
+	var s := lerpf(0.32, 0.07, float(gun_stats.get("steadiness", 50.0)) / 100.0) * lerpf(1.6, 1.0, ads)
+	return Vector2(sin(_clock * 1.13) + 0.5 * sin(_clock * 2.31 + 1.0), 0.8 * sin(_clock * 1.67 + 0.6) + 0.4 * sin(_clock * 2.9)) * s
+
+func scoped() -> bool:
+	return sight.get("zoom", 1.0) >= 1.9
+
+func zoom_now() -> float:
+	return lerpf(1.0, clampf(float(sight.get("zoom", 1.0)), 1.0, 12.0) if scoped() else 1.5, smoothstep(0.55, 1.0, ads))
+
+func aim() -> Vector2:
+	return look + climb + _sway()
+
+func _place_gun() -> void:
+	var a := aim()
+	cam.rotation_degrees = Vector3(a.y, -a.x, 0)
+	var tall := hud.size.y > hud.size.x
+	cam.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(74.0 if tall else 56.0) * 0.5) / zoom_now()))
+	# from the hip: the grip low on the right. On the sights: the eye behind the glass.
+	var grip: Vector3 = Vector3(-0.06, -0.06, 0)
+	var g: Node3D = bench._part_nodes.get("grip")
+	if g != null and gun.is_ancestor_of(g):
+		grip = gun.global_transform.affine_inverse() * g.global_position
+	var turn := Basis(Vector3.UP, PI * 0.5)
+	var hip := Vector3(0.085 if tall else 0.13, -0.17, -0.30) - turn * grip
+	var short: bool = build.root["children"].get("stock", {}).is_empty()
+	var eye := Vector3(0, 0, -0.42 if short else -0.13) - turn * Vector3(sight["eye"])
+	var e := smoothstep(0.0, 1.0, ads)
+	var at := hip.lerp(eye, e)
+	var tilt := Vector3.ZERO
+	at += Vector3(0, kick * 0.004, kick * lerpf(0.05, 0.03, e))
+	tilt.x += kick * lerpf(0.055, 0.012, e)
+	at += Vector3(sin(_clock * 1.3) * 0.0015, sin(_clock * 2.1) * 0.002, 0) * (1.0 - e)
+	var anim := 0.0
+	if _cycle_t >= 0.0:
+		_cycle_t += get_process_delta_time() / _cycle_time
+		anim = clampf(_cycle_t, 0.0, 1.0)
+		if _cycle_t >= 1.0:
+			_cycle_t = -1.0
+			anim = 0.0
+	var bad := jammed_unit()
+	if _cycle_t < 0.0 and not units.is_empty():
+		if bad != null and bad.state["stop"] != "no_fire":
+			anim = 0.5
+		elif bad == null and mode != "manual" and units[0].rounds() == 0:
+			anim = 0.5                      # the action stays open on an empty magazine
+	if not action.is_empty():
+		var f: float = clampf(action["t"] / maxf(action["time"], 0.01), 0.0, 1.0)
+		var up := sin(PI * f)
+		tilt += Vector3(0.25, 0.35, 0.45) * smoothstep(0.0, 0.18, f) * (1.0 - smoothstep(0.82, 1.0, f))
+		at += Vector3(-0.03, 0.03, 0.02) * minf(1.0, up * 2.0)
+		if action["name"] == "load":
+			tilt *= 0.7
+			at.y += sin(PI * f) * 0.006
+		elif action["name"] == "reload":
+			_move_feed(f)
+			if f > 0.84:
+				anim = 1.0 - (f - 0.84) / 0.16 if units[0].state["chamber"] == 0 else 0.0
+		elif action["name"] == "clear":
+			anim = absf(sin(PI * 2.0 * f)) * 0.5
+	rig.transform = Transform3D(Basis.from_euler(tilt), at)
+	_open_sight(ads > 0.6 and not scoped())
+	gun.visible = not ((scoped() or sight.get("gone", false)) and ads > 0.93)
+	bench.anim_t = anim
+	bench._apply_animation()
+
+## The old feed goes down and out, the new one comes up and in.
+func _move_feed(f: float) -> void:
+	var out := smoothstep(0.14, 0.36, f) * (1.0 - smoothstep(0.44, 0.64, f))
+	for i in unit_info.size():
+		var n: Node3D = unit_info[i]["feed"]
+		if n == null or not is_instance_valid(n) or units[i].loose() or units[i].layout in ["revolver", "break_action"]:
+			continue
+		var rest: Transform3D = unit_info[i]["feed_rest"]
+		n.transform = Transform3D(rest.basis * Basis(Vector3.BACK, -out * 0.35), rest.origin + Vector3(-0.03, -0.32, 0) * out)
+
+# ---------------------------------------------------------------- input
+
+func turn(px: Vector2) -> void:
+	var k: float = 0.11 / zoom_now() * (1.0 if hud.touch_screen() else 0.6)
+	look += Vector2(px.x, -px.y) * k
+
+func _press(id: String) -> void:
+	match id:
+		"fire": press_fire()
+		"aim": ads_on = not ads_on and action.is_empty()
+		"reload": press_reload()
+		"mode": next_mode()
+		"clean": press_clean()
+		"distance": next_distance()
+		"target": next_target()
+		"bench": leave()
+
+func _input(ev: InputEvent) -> void:
+	if ev is InputEventScreenTouch:
+		if ev.pressed:
+			var z := hud.zone_at(ev.position)
+			_touches[ev.index] = z if z != "" else "look"
+			if z != "":
+				_press(z)
+		else:
+			if _touches.get(ev.index, "") == "fire":
+				release_fire()
+			_touches.erase(ev.index)
+		get_viewport().set_input_as_handled()
+	elif ev is InputEventScreenDrag:
+		if _touches.get(ev.index, "") in ["look", "fire"]:        # the thumb on Fire can steer as well
+			turn(ev.relative)
+		get_viewport().set_input_as_handled()
+	elif (ev is InputEventMouseMotion or ev is InputEventMouseButton) and ev.device == InputEvent.DEVICE_ID_EMULATION:
+		get_viewport().set_input_as_handled()
+	elif ev is InputEventMouseMotion:
+		turn(ev.relative)
+	elif ev is InputEventMouseButton:
+		var z := hud.zone_at(ev.position) if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED else ""
+		if ev.button_index == MOUSE_BUTTON_LEFT:
+			if not ev.pressed:
+				release_fire()
+			elif z != "":
+				_press(z)
+			else:
+				press_fire()
+		elif ev.button_index == MOUSE_BUTTON_RIGHT:
+			ads_on = ev.pressed and action.is_empty()
+	elif ev is InputEventKey and not ev.echo:
+		if ev.keycode == KEY_SPACE:
+			if ev.pressed: press_fire()
+			else: release_fire()
+		elif ev.pressed:
+			match ev.keycode:
+				KEY_R: _press("reload")
+				KEY_V: _press("mode")
+				KEY_C: _press("clean")
+				KEY_T: _press("target")
+				KEY_D: _press("distance")
+				KEY_F: _press("aim")
+				KEY_B, KEY_TAB, KEY_ESCAPE: _press("bench")
